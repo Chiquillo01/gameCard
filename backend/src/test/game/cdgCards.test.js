@@ -123,14 +123,14 @@ describe('Grover, el Goblin Guardián', () => {
 });
 
 describe('Orco Mago', () => {
-  it('the rival\'s monsters can\'t be destroyed in battle; once per turn a random state on one of them', async () => {
+  it('once per turn a random state on one of the rival\'s monsters, which it no longer protects in battle', async () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
     const theirs = await onField(state, 1, 'Kraken');
     const mago = await instance(0, 'Orco Mago');
     require('../../game/zones').placeMonster(state, mago, 0, { position: 'attack' });
     recomputeContinuous(state);
-    expect(monster(state, theirs).cannotBeDestroyedByBattle).toBe(true);
+    expect(monster(state, theirs).cannotBeDestroyedByBattle).toBeFalsy();
     expect(activate(state, 0, 'ORCO_MAGO_RANDOM_STATUS', mago, [theirs]).ok).toBe(true);
     passAll(state);
     const { statusesOf } = require('../../game/statuses');
@@ -197,7 +197,7 @@ describe('Catedral de los Goblins', () => {
 });
 
 describe('Grover, el Goblin Solitario', () => {
-  it('discards a card to negate a support\'s activation and destroy it', async () => {
+  it('once per turn, discards a card to negate a support\'s activation and destroy it', async () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 1);
     const solitario = await instance(0, 'Grover, el Goblin Solitario');
@@ -213,6 +213,13 @@ describe('Grover, el Goblin Solitario', () => {
     expect(monster(state, victim)).toBeDefined();
     expect(state.players[0].graveyard).toContain(discard);
     expect(state.players[1].graveyard).toContain(relampago);
+
+    const spare = await toHand(state, 0, 'Slime');
+    const second = await toHand(state, 1, 'Relámpago');
+    expect(applyAction(state, 1, { type: 'ACTIVATE_SUPPORT', instanceId: second, targets: [victim] }).ok).toBe(true);
+    expect(activate(state, 0, 'GROVER_SOLITARIO_NEGATE_SUPPORT', solitario, [spare]).ok).toBe(false);
+    passAll(state);
+    expect(monster(state, victim)).toBeUndefined();
   });
 });
 
@@ -322,17 +329,112 @@ describe('Orco Jefe on the field', () => {
 });
 
 describe('Catedral de los Goblins', () => {
-  it('when its controller compiles, destroys a card on the field', async () => {
+  it('once per turn, when its controller compiles a Goblin (not an Orco), destroys a card on the field', async () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
     placeSupport(state, await instance(0, 'Catedral de los Goblins'), 0, { faceDown: false });
     const target = await onField(state, 1, 'Kraken');
-    const fusion = await instance(0, 'Orco Gigante');
-    state.players[0].extra.push(fusion);
-    const mats = [await onField(state, 0, 'Orco Guerrero'), await onField(state, 0, 'Orco Gladiador')];
-    expect(applyAction(state, 0, { type: 'COMPILE_SUMMON', instanceId: fusion, materialInstanceIds: mats }).ok).toBe(true);
-    resolveChoices(state, 0, (pending) => (pending.options.find((o) => o.instanceId === target) || {}).instanceId);
-    passAll(state);
+    const other = await onField(state, 1, 'Slime');
+    const compile = async (name, ...materials) => {
+      const fusion = await instance(0, name);
+      state.players[0].extra.push(fusion);
+      const mats = [];
+      for (const m of materials) mats.push(await onField(state, 0, m));
+      expect(applyAction(state, 0, { type: 'COMPILE_SUMMON', instanceId: fusion, materialInstanceIds: mats }).ok).toBe(true);
+      resolveChoices(state, 0, (pending) => (pending.options.find((o) => [target, other].includes(o.instanceId)) || {}).instanceId);
+      passAll(state);
+    };
+    await compile('Orco Gigante', 'Orco Guerrero', 'Orco Gladiador');
+    expect(monster(state, target)).toBeDefined();
+    await compile('Grover, el Goblin Guardián', 'Grover, el Goblin', 'Goblin Guardián');
     expect(monster(state, target)).toBeUndefined();
+    await compile('Grover, el Goblin Reptante', 'Grover, el Goblin', 'Goblin Reptante');
+    expect(monster(state, other)).toBeDefined();
+  });
+});
+
+describe('The RDLH edition', () => {
+  const cards = require('../../data/seed/cards_final.json');
+  const effects = require('../../data/seed/effects_final.json');
+
+  it('has its 30 cards, 61 to 90, all with effects that exist', () => {
+    const cdg = cards.filter((c) => c.expansion === 'CdG').sort((a, b) => a.number - b.number);
+    expect(cdg.map((c) => c.number)).toEqual(Array.from({ length: 30 }, (_, i) => 61 + i));
+    const ids = new Set(effects.map((e) => e._id));
+    expect(cdg.filter((c) => !c.effectCodes.length || c.effectCodes.some((id) => !ids.has(id))).map((c) => c.name)).toEqual([]);
+  });
+});
+
+describe('Grover, el Goblin Astuto', () => {
+  const { placeMonster } = require('../../game/zones');
+
+  it('once per turn brings back a Goblin of Nivel 2 or less from the Cementerio', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const astuto = await instance(0, 'Grover, el Goblin Astuto');
+    placeMonster(state, astuto, 0, { position: 'attack' });
+    const goblin = await toGraveyard(state, 0, 'Goblin Guardián');
+    await toGraveyard(state, 0, 'Orco Guerrero');
+    await toGraveyard(state, 0, 'Grover, el Goblin Guardián'); // Nivel 5
+    const ask = applyAction(state, 0, { type: 'ACTIVATE_EFFECT', effectId: 'GROVER_ASTUTO_REVIVE', sourceInstanceId: astuto });
+    expect(ask.options.map((o) => o.instanceId)).toEqual([goblin]);
+    expect(activate(state, 0, 'GROVER_ASTUTO_REVIVE', astuto, [goblin]).ok).toBe(true);
+    passAll(state);
+    placePending(state);
+    expect(monster(state, goblin)).toBeDefined();
+    const again = await toGraveyard(state, 0, 'Goblin Ardiente');
+    expect(activate(state, 0, 'GROVER_ASTUTO_REVIVE', astuto, [again]).ok).toBe(false);
+  });
+
+  it.each([['Mazo', toDeckTop], ['Cementerio', toGraveyard]])('sent to the Cementerio, adds a "Grover, el Goblin" from the %s', async (_, put) => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const astuto = await instance(0, 'Grover, el Goblin Astuto');
+    placeMonster(state, astuto, 0, { position: 'attack' });
+    const grover = await put(state, 0, 'Grover, el Goblin');
+    require('../../game/effects/fieldActions').sendToGraveyard({ state, controllerIndex: 1, sourceInstanceId: null }, { entry: monster(state, astuto), ownerIndex: 0 });
+    passAll(state);
+    resolveChoices(state, 0);
+    passAll(state);
+    expect(state.players[0].hand).toContain(grover);
+  });
+});
+
+describe('Grover, el Goblin Reptante', () => {
+  const { attackAndResolve } = require('./chainHelpers');
+  const { placeMonster } = require('../../game/zones');
+
+  it('attacks directly past the rival\'s monsters, which lose 1 Atk for the damage', async () => {
+    const state = await makeDuel();
+    const reptante = await instance(0, 'Grover, el Goblin Reptante');
+    placeMonster(state, reptante, 0, { position: 'attack' });
+    const theirs = await onField(state, 1, 'Orco Guerrero');
+    const mine = await onField(state, 0, 'Slime');
+    recomputeContinuous(state);
+    const [before, mineBefore, vp] = [atk(state, theirs), atk(state, mine), state.players[1].vp];
+    toPhase(state, 'battle', 0);
+    expect(applyAction(state, 0, { type: 'DECLARE_ATTACK', attackerInstanceId: mine, targetInstanceId: null }).ok).toBe(false);
+    expect(attackAndResolve(state, 0, reptante).ok).toBe(true);
+    passAll(state);
+    recomputeContinuous(state);
+    expect(state.players[1].vp).toBe(vp - 4);
+    expect(atk(state, theirs)).toBe(before - 1);
+    expect(atk(state, mine)).toBe(mineBefore);
+  });
+
+  it('destroyed in battle, the rival\'s monsters lose 2 Atk', async () => {
+    const state = await makeDuel();
+    const reptante = await instance(1, 'Grover, el Goblin Reptante');
+    placeMonster(state, reptante, 1, { position: 'attack' });
+    const attacker = await onField(state, 0, 'Orco Jefe');
+    recomputeContinuous(state);
+    toPhase(state, 'battle', 0);
+    recomputeContinuous(state);
+    const before = atk(state, attacker);
+    expect(attackAndResolve(state, 0, attacker, reptante).ok).toBe(true);
+    passAll(state);
+    recomputeContinuous(state);
+    expect(state.players[1].graveyard).toContain(reptante);
+    expect(atk(state, attacker)).toBe(before - 2);
   });
 });

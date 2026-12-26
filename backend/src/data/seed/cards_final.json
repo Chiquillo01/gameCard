@@ -1451,7 +1451,7 @@
   },
   {
     "name": "Grover, el Goblin Guardián",
-    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792313568/groverGoblinGuardianTCG.jpg",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1797968718/61.jpg",
     "attribute": "Tierra",
     "type": "Goblin",
     "breed": "Goblin",
@@ -1488,7 +1488,7 @@
   },
   {
     "name": "Goblin Reptante",
-    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792314922/goblinreptanteTCG.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1797968731/62.png",
     "attribute": "Tierra",
     "type": "Goblin",
     "breed": "Goblin",
@@ -1509,7 +1509,7 @@
   },
   {
     "name": "Goblin Ardiente",
-    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792313569/goblinArfdienteTCG.jpg",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1797968716/63.jpg",
     "attribute": "Fuego",
     "type": "Goblin",
     "breed": "Goblin",
@@ -1530,7 +1530,7 @@
   },
   {
     "name": "Goblin Guardián",
-    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792313570/goblinGuardianTCG.jpg",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1797968720/64.jpg",
     "attribute": "Tierra",
     "type": "Goblin",
     "breed": "Goblin",
@@ -1551,7 +1551,7 @@
   },
   {
     "name": "Orco Traicionero",
-    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792313572/orcoTraicioneroTCG.jpg",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1797968722/65.jpg",
     "attribute": "Tierra",
     "type": "Orco",
     "breed": "Orco",
@@ -1574,7 +1574,7 @@
   },
   {
     "name": "Orcos del primer Batallón",
-    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792313573/orcosPrimerBatallonTCG.jpg",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1797968723/66.jpg",
     "attribute": "Tierra",
     "type": "Orco",
     "breed": "Orco",
@@ -1597,7 +1597,7 @@
   },
   {
     "name": "Orco Guerrero",
-    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792173850/orcoguerrerotcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798057288/67.png",
     "attribute": "Tierra",
     "type": "Orco",
     "breed": "Orco",
@@ -1618,7 +1618,7 @@
   },
   {
     "name": "Orco Lanzador de Dardos",
-    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792173852/orcolanzadordardostcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798058984/68.jpg",
     "attribute": "Tierra",
     "type": "Orco",
     "breed": "Orco",
@@ -1638,8 +1638,8 @@
     ]
   },
   {
-    "name": "Orco Conjurador",
-    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792340001/52.jpg",
+    "name": "Orco Agitador",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798059089/69.jpg",
     "attribute": "Tierra",
     "type": "Orco",
     "breed": "Orco",
@@ -1672,7 +1672,7 @@
   },
   {
     "name": "Goblin Astuto",
-    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792173771/goblinastutotcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798057598/70.png",
     "attribute": "Tierra",
     "type": "Goblin",
     "breed": "Goblin",
@@ -1695,7 +1695,7 @@
   },
   {
     "name": "Goblin Solitario",
-    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792314122/goblinSolitarioTCG.jpg",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1797968729/71.jpg",
     "attribute": "Tierra",
     "type": "Goblin",
     "breed": "Goblin",
@@ -1716,7 +1716,7 @@
   },
   {
     "name": "Trampa de Madera",
-    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792173898/trampamaderatcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798059166/72.png",
     "attribute": "none",
     "type": "counter",
     "description": "En el oscuro laberinto de un calabozo olvidado, una trampa ingeniosa de madera yace oculta en el suelo. Su mecanismo se activa cuando una intrépida aventurera, desconociendo el peligro, pisa el panel de activación, liberando una estructura que se cierra con precisión mortal. Las tablas de madera robusta, reforzadas con clavos oxidados, se ensamblan Rápidamente, atrapando su pierna con fuerza.",
@@ -1740,7 +1740,7 @@
   },
   {
     "name": "Grover, el Goblin Solitario",
-    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792313575/groverGoblinSolitarioTCG.jpg",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1797968725/73.jpg",
     "attribute": "Tierra",
     "type": "Goblin",
     "breed": "Goblin",
@@ -1749,7 +1749,7 @@
     "rarity": "epic",
     "category": "fusion",
     "expansion": "CdG",
-    "effect": "Cuando se activa un efecto de Soporte, descarta 1 carta:\n• Niega la activación y destruye esa carta.",
+    "effect": "Una vez por turno, cuando se activa un efecto de Soporte, descarta 1 carta:\n• Niega la activación y destruye esa carta.",
     "invocationText": "Compilación - \"Grover, el Goblin\" + \"Goblin Solitario\"",
     "atk": 7,
     "def": 4,
@@ -1777,7 +1777,7 @@
   },
   {
     "name": "Grover, el Goblin",
-    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792313576/graverGoblinTCG.jpg",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1797968726/74.jpg",
     "attribute": "Viento",
     "type": "Goblin",
     "breed": "Goblin",
@@ -1799,7 +1799,7 @@
   },
   {
     "name": "El Duende Elegido",
-    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792185171/duendeElegidoTCG.jpg",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1797968719/75.jpg",
     "attribute": "none",
     "type": "counter",
     "description": "-",
@@ -1823,7 +1823,7 @@
   },
   {
     "name": "Catedral de los Goblins",
-    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792175298/catedralGoblinsTCG.jpg",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798058647/76.jpg",
     "attribute": "none",
     "type": "continuous",
     "description": "-",
@@ -1831,7 +1831,7 @@
     "category": "support",
     "subtype": "continuous",
     "expansion": "CdG",
-    "effect": "Cuando se Invoca un monstruo compilado, selecciona una carta en el Campo:\n• Destrúyela.\nActivación 2, si esta carta está en el Cementerio y controlas a \"Grover, el Goblin\":\n• Añade esta carta a tu Mano.\nLos monstruos que mencionan a \"Grover, el Goblin\" en su texto ganan +2 Atk y Vida.",
+    "effect": "Una vez por turno, cuando se Invoca un monstruo compilado Goblin, selecciona una carta en el Campo:\n• Destrúyela.\nActivación 2, si esta carta está en el Cementerio y controlas a \"Grover, el Goblin\":\n• Añade esta carta a tu Mano.\nLos monstruos que mencionan a \"Grover, el Goblin\" en su texto ganan +2 Atk y Vida.",
     "invocationText": "Activación - 3 Píxel",
     "state": 2,
     "number": 76,
@@ -1849,7 +1849,7 @@
   },
   {
     "name": "Ciudadela de los Verdes",
-    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792176189/ciudadelaVerdesTCG.jpg",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798058649/77.jpg",
     "attribute": "none",
     "type": "field",
     "description": "-",
@@ -1874,7 +1874,7 @@
   },
   {
     "name": "En busca del Goblin",
-    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792173726/enbuscadeltrasgotcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798059476/78.jpg",
     "attribute": "none",
     "type": "instant",
     "description": "-",
@@ -1899,7 +1899,7 @@
   },
   {
     "name": "Orco Jefe",
-    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792313858/orcoJefeTCG.jpg",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1797968727/79.jpg",
     "attribute": "Tierra",
     "type": "Orco",
     "breed": "Orco",
@@ -1923,8 +1923,33 @@
     ]
   },
   {
+    "name": "Olla de la Usura",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798057661/80.jpg",
+    "attribute": "none",
+    "type": "normal",
+    "description": "Este objeto maldito, conocido como la Olla de la Usura, es una reliquia utilizada por magos y hechiceros para canalizar poder a cambio de un precio terrible. Con un diseño desgastado y grietas que revelan su antigüedad, la olla retiene su rostro icónico con una sonrisa siniestra y ojos que brillan con avaricia. Aquellos que osan usarla son atraídos por su promesa de poder, solo para descubrir que sus deseos siempre vienen acompañados de maldiciones inevitables.",
+    "rarity": "legendary",
+    "category": "support",
+    "subtype": "normal",
+    "expansion": "CdG",
+    "effect": "Activación 1:\n• Roba 2 cartas.\nActivación 2, si tu oponente tiene más cartas en la Mano que tu:\nExilia esta carta en el Cementerio:\n• Roba 2 cartas.",
+    "invocationText": "Activación - 2 Píxel",
+    "state": 1,
+    "number": 80,
+    "activationCost": {
+      "fn": "payPixels",
+      "args": {
+        "amount": 2
+      }
+    },
+    "effectCodes": [
+      "OLLA_USURA_DRAW",
+      "OLLA_USURA_GY_DRAW"
+    ]
+  },
+  {
     "name": "Rabia de Sangre Verde",
-    "image": "/assets/CardImg/generated/rabia-de-sangre-verde.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798057175/81.jpg",
     "attribute": "none",
     "type": "instant",
     "description": "-",
@@ -1933,13 +1958,13 @@
     "subtype": "instant",
     "expansion": "CdG",
     "effect": "Activación 1, si este turno un \"Orco\" es sacrificado, selecciona un soporte en campo del oponente:\n• Destruyelo",
-    "invocationText": "Activación - 2 Píxel",
+    "invocationText": "Activación - 1 Píxel",
     "state": 3,
     "number": 81,
     "activationCost": {
       "fn": "payPixels",
       "args": {
-        "amount": 2
+        "amount": 1
       }
     },
     "effectCodes": [
@@ -1948,7 +1973,7 @@
   },
   {
     "name": "Furia de la Horda",
-    "image": "/assets/CardImg/generated/furia-de-la-horda.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798056580/82.jpg",
     "attribute": "none",
     "type": "instant",
     "description": "-",
@@ -1956,7 +1981,7 @@
     "category": "support",
     "subtype": "instant",
     "expansion": "CdG",
-    "effect": "Activación 1, si este turno un \"Orco\" es sacrificado:\n• Todos los \"Orco\" ganan +2 hasta el final del turno.",
+    "effect": "Activación 1, si este turno un \"Orco\" es sacrificado:\n• Todos los \"Orco\" ganan +2 Atk hasta el final del turno.",
     "invocationText": "Activación - 2 Píxel",
     "state": 3,
     "number": 82,
@@ -1971,8 +1996,85 @@
     ]
   },
   {
+    "name": "Grover, el Goblin Astuto",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798058981/83.jpg",
+    "attribute": "Tierra",
+    "type": "Goblin",
+    "breed": "Goblin",
+    "family": "Grokkar",
+    "description": "-",
+    "rarity": "rare",
+    "category": "fusion",
+    "expansion": "CdG",
+    "effect": "Una vez por turno. Selecciona 1 monstruo Goblin de Nivel 2 o inferior de tu Cementerio:\n• Invócalo especial.\nSi esta carta es enviada al Cementerio:\n• Añade a tu Mano 1 \"Grover, el Goblin\" de tu Mazo o Cementerio.",
+    "invocationText": "Compilación - \"Grover, el Goblin\" + \"Goblin Astuto\"",
+    "atk": 5,
+    "def": 4,
+    "level": 5,
+    "state": 3,
+    "number": 83,
+    "activationCost": {
+      "fn": "compileFrom",
+      "args": {
+        "materials": [
+          {
+            "count": 1,
+            "name": "Grover, el Goblin"
+          },
+          {
+            "count": 1,
+            "name": "Goblin Astuto"
+          }
+        ]
+      }
+    },
+    "effectCodes": [
+      "GROVER_ASTUTO_REVIVE",
+      "GROVER_ASTUTO_SEARCH"
+    ]
+  },
+  {
+    "name": "Grover, el Goblin Reptante",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798058987/84.jpg",
+    "attribute": "Tierra",
+    "type": "Goblin",
+    "breed": "Goblin",
+    "family": "Grokkar",
+    "description": "-",
+    "rarity": "rare",
+    "category": "fusion",
+    "expansion": "CdG",
+    "effect": "Puede atacar directamente aunque tu oponente controle monstruos.\nAl infligir daño de batalla a tu oponente:\n• Todos los monstruos de tu oponente pierden 1 Atk.\nAl ser destruida en batalla:\n• Todos los monstruos de tu oponente pierden 2 Atk.",
+    "invocationText": "Compilación - \"Grover, el Goblin\" + \"Goblin Reptante\"",
+    "atk": 4,
+    "def": 5,
+    "level": 5,
+    "state": 3,
+    "number": 84,
+    "activationCost": {
+      "fn": "compileFrom",
+      "args": {
+        "materials": [
+          {
+            "count": 1,
+            "name": "Grover, el Goblin"
+          },
+          {
+            "count": 1,
+            "name": "Goblin Reptante"
+          }
+        ]
+      }
+    },
+    "effectCodes": [
+      "GROVER_REPTANTE_DIRECT",
+      "GROVER_REPTANTE_DAMAGE",
+      "GROVER_REPTANTE_DESTROYED"
+    ]
+  },
+  {
     "name": "Orco Gladiador",
-    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792173849/orcogladiadortcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798057291/85.png",
     "attribute": "Tierra",
     "type": "Orco",
     "breed": "Orco",
@@ -1993,7 +2095,7 @@
   },
   {
     "name": "Grover, el Goblin Ardiente",
-    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792313860/graverGoblinArdienteTCG.jpg",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1797968728/86.jpg",
     "attribute": "Fuego",
     "type": "Goblin",
     "breed": "Goblin",
@@ -2032,7 +2134,7 @@
   },
   {
     "name": "Orco Mago",
-    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792179353/conjuradorOrcoTCG.jpg",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1797968717/87.jpg",
     "attribute": "Arcano",
     "type": "Orco",
     "breed": "Orco",
@@ -2041,7 +2143,7 @@
     "rarity": "rare",
     "category": "fusion",
     "expansion": "CdG",
-    "effect": "Los monstruos de tu oponente no pueden ser destruidos en batalla.\nUna vez por turno, selecciona un monstruo en el Campo de tu oponente:\n• Aplica un efecto aleatorio a ese monstruo.",
+    "effect": "Una vez por turno, selecciona un monstruo en el Campo de tu oponente:\n• Aplica un estado aleatorio a ese monstruo.",
     "invocationText": "Compilación - 3 \"Orco\"",
     "atk": 5,
     "def": 6,
@@ -2060,13 +2162,12 @@
       }
     },
     "effectCodes": [
-      "ORCO_MAGO_BATTLE_SHIELD",
       "ORCO_MAGO_RANDOM_STATUS"
     ]
   },
   {
     "name": "Orco Gigante",
-    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792173848/orcogigantetcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798059484/88.jpg",
     "attribute": "Tierra",
     "type": "Orco",
     "breed": "Orco",
@@ -2099,7 +2200,7 @@
   },
   {
     "name": "Contraataque de Batalla",
-    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792259838/contrataqueBatallaTCG.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798057596/89.png",
     "attribute": "none",
     "type": "counter",
     "description": "En la arena, un intrépido guerrero humanoide se enfrenta a una criatura monstruosa, con movimientos cargados de tensión y estrategia. Los ecos de la multitud se mezclan con el sonido del acero al chocar, mientras ambos combatientes muestran su destreza y resistencia.",
@@ -2123,7 +2224,7 @@
   },
   {
     "name": "Espíritu de batalla",
-    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792173735/espiritubatallatcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798057593/90.png",
     "attribute": "none",
     "type": "equipment",
     "description": "En medio del campamento militar, el espíritu de un guerrero legendario surge con un resplandor etéreo, llamando a la carga con un grito silencioso que llena de coraje a las tropas. Su figura es espectral y está envuelta en un aura brillante y armadura traslúcida. Los soldados mortales, inspirados por su presencia, se preparan para la batalla.",
@@ -3756,7 +3857,7 @@
   },
   {
     "name": "Renovación de Vida",
-    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792527047/285.jpg",
+    "image": "/assets/CardImg/generated/renovacion-de-vida.png",
     "attribute": "none",
     "type": "normal",
     "description": "-",
@@ -6954,31 +7055,6 @@
     "state": 5,
     "number": 380,
     "effectCodes": []
-  },
-  {
-    "name": "Olla de la Usura",
-    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792173845/ollausuratcg.png",
-    "attribute": "none",
-    "type": "normal",
-    "description": "Este objeto maldito, conocido como la Olla de la Usura, es una reliquia utilizada por magos y hechiceros para canalizar poder a cambio de un precio terrible. Con un diseño desgastado y grietas que revelan su antigüedad, la olla retiene su rostro icónico con una sonrisa siniestra y ojos que brillan con avaricia. Aquellos que osan usarla son atraídos por su promesa de poder, solo para descubrir que sus deseos siempre vienen acompañados de maldiciones inevitables.",
-    "rarity": "legendary",
-    "category": "support",
-    "subtype": "normal",
-    "expansion": "GyH",
-    "effect": "En activación:\n• Roba 2 cartas.\nExilia esta carta en el Cementerio si tu oponente tiene más cartas en la mano que tu:\n• Roba 2 cartas.",
-    "invocationText": "Activación - 2 Píxel",
-    "state": 1,
-    "number": 381,
-    "activationCost": {
-      "fn": "payPixels",
-      "args": {
-        "amount": 2
-      }
-    },
-    "effectCodes": [
-      "OLLA_USURA_DRAW",
-      "OLLA_USURA_GY_DRAW"
-    ]
   },
   {
     "name": "Paseo Temporal",

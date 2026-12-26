@@ -7835,7 +7835,7 @@
     ]
   },
   {
-    "oncePerTurn": false,
+    "oncePerTurn": true,
     "conditions": [],
     "source": "authored",
     "_id": "GROVER_SOLITARIO_NEGATE_SUPPORT",
@@ -8018,7 +8018,7 @@
     ]
   },
   {
-    "oncePerTurn": false,
+    "oncePerTurn": true,
     "conditions": [],
     "source": "authored",
     "_id": "CATEDRAL_DESTROY_ON_COMPILE",
@@ -8027,7 +8027,8 @@
       "fn": "allySummoned",
       "args": {
         "filter": {
-          "category": "Compilado"
+          "category": "Compilado",
+          "breed": "Goblin"
         }
       }
     },
@@ -8975,25 +8976,6 @@
           },
           "atk": 2,
           "target": "self"
-        }
-      }
-    ],
-    "source": "authored"
-  },
-  {
-    "_id": "ORCO_MAGO_BATTLE_SHIELD",
-    "type": "continuous",
-    "oncePerTurn": false,
-    "conditions": [
-      {
-        "fn": "faceUp"
-      }
-    ],
-    "actions": [
-      {
-        "fn": "preventBattleDestruction",
-        "args": {
-          "side": "opponent"
         }
       }
     ],
@@ -12640,6 +12622,118 @@
             "category": "monster",
             "family": "Insecto",
             "maxLevel": 5
+          }
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "_id": "GROVER_ASTUTO_REVIVE",
+    "oncePerTurn": true,
+    "conditions": [],
+    "type": "ignition",
+    "actions": [
+      {
+        "fn": "specialSummonFromGY",
+        "args": {
+          "filter": {
+            "category": "monster",
+            "breed": "Goblin",
+            "maxLevel": 2
+          }
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "_id": "GROVER_ASTUTO_SEARCH",
+    "oncePerTurn": false,
+    "conditions": [],
+    "type": "triggered",
+    "trigger": {
+      "fn": "sentToGraveyard"
+    },
+    "actions": [
+      {
+        "fn": "addCardToHandFromDeck",
+        "args": {
+          "count": 1,
+          "scope": [
+            "deck",
+            "graveyard"
+          ],
+          "filter": {
+            "name": "Grover, el Goblin"
+          }
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "_id": "GROVER_REPTANTE_DIRECT",
+    "oncePerTurn": false,
+    "conditions": [
+      {
+        "fn": "faceUp"
+      }
+    ],
+    "type": "continuous",
+    "trigger": {
+      "fn": "whileOnField"
+    },
+    "actions": [
+      {
+        "fn": "enableDirectAttack",
+        "args": {}
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "_id": "GROVER_REPTANTE_DAMAGE",
+    "oncePerTurn": false,
+    "conditions": [],
+    "type": "triggered",
+    "trigger": {
+      "fn": "battleDamageDealt",
+      "args": {
+        "actor": "self"
+      }
+    },
+    "actions": [
+      {
+        "fn": "grantBuff",
+        "args": {
+          "target": "allEnemyMonsters",
+          "buff": {
+            "atk": -1
+          }
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "_id": "GROVER_REPTANTE_DESTROYED",
+    "oncePerTurn": false,
+    "conditions": [],
+    "type": "triggered",
+    "trigger": {
+      "fn": "sentToGraveyard",
+      "args": {
+        "reason": "battle"
+      }
+    },
+    "actions": [
+      {
+        "fn": "grantBuff",
+        "args": {
+          "target": "allEnemyMonsters",
+          "buff": {
+            "atk": -2
           }
         }
       }

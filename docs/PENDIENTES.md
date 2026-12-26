@@ -120,8 +120,10 @@ edición es cambiar una línea y volver a cargar las dos semillas. Queda:
     Ankheg siga boca arriba en el Campo. **Falta:** que el tablero la pinte.
 - **Ediciones visibles:** solo se ven MDB, LDL, RDLH, DAI, EDC y SBE. Para mostrar otra, `visible: true`
   en `expansions_final.json` y volver a cargar la semilla. Ocultar no borra nada: sus cartas siguen en
-  las colecciones y en los mazos. Los cofres de las ocultas no se listan ni se venden; los mazos de
-  estructura (Tiempo Primitivo y Colmena Infinita) sí.
+  las colecciones y en los mazos. Los cofres y mazos de estructura de las ocultas no se listan ni
+  se venden.
+- **Renovación de Vida (SBE, 157):** su imagen de Cloudinary (`285.jpg`) ya no existe; usa la provisional
+  de `/assets/CardImg/generated/` hasta que haya una nueva.
 - **Cartas en varias ediciones** (p. ej. `"expansion": ["LS", "PAO"]`): se hará cuando Edgar pase el
   nuevo Excel de cartas. Hoy `expansion` es un texto. Hará falta: pasarlo a lista en
   `Schema/card.js` (Mongoose convierte `"PAO"` en `["PAO"]`, así que las cartas de un solo set no

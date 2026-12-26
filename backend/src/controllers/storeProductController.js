@@ -27,16 +27,15 @@ const canAfford = (user, product, paymentMethod, quantity = 1) => {
   return user[paymentMethod] >= unitCost * quantity;
 };
 
-// Products sold as chests: what they give is drawn from their edition's cards.
 const CHEST_CATEGORIES = ['chest', 'spEdition'];
 
-// The editions hidden for now (`visible: false`): their chests aren't listed nor sold. Structure
-// decks and currency packs aren't affected.
+// The editions hidden for now (`visible: false`): their chests and structure decks aren't listed
+// nor sold. Products of no edition (currency packs) aren't affected.
 const hiddenEditions = () => Expansion.distinct('code', { visible: false });
 
 const getProducts = async (req, res) => {
   try {
-    const products = await StoreProduct.find({ $nor: [{ category: { $in: CHEST_CATEGORIES }, expansion: { $in: await hiddenEditions() } }] });
+    const products = await StoreProduct.find({ expansion: { $nin: await hiddenEditions() } });
     res.status(200).json(products);
   } catch (error) {
     res.status(500).send();
@@ -138,6 +137,7 @@ const productFor = async (req, categories) => {
   const product = await StoreProduct.findById(req.params.productId);
   if (!product) return { status: 404, error: 'Producto no encontrado' };
   if (!categories.includes(product.category)) return { status: 400, error: 'Este producto no se compra así.' };
+  if (product.expansion && (await hiddenEditions()).includes(product.expansion)) return { status: 404, error: 'Este producto no está disponible por el momento.' };
   return { product };
 };
 
@@ -150,7 +150,6 @@ const buyChest = async (req, res) => {
 
     const { product, status, error } = await productFor(req, CHEST_CATEGORIES);
     if (!product) return res.status(status).json({ error });
-    if ((await hiddenEditions()).includes(product.expansion)) return res.status(404).json({ error: 'Este cofre no está disponible por el momento.' });
 
     const user = await User.findById(userId);
     if (!user) return res.status(404).json({ error: 'Usuario no encontrado' });

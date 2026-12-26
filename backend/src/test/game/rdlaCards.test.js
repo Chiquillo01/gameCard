@@ -57,7 +57,7 @@ describe('Rabia de Sangre Verde', () => {
     passAll(state);
     settle(state, 0);
     expect(state.players[1].graveyard).toContain(catedral);
-    expect(state.players[0].pixelcoins).toBe(3);
+    expect(state.players[0].pixelcoins).toBe(4);
   });
 });
 

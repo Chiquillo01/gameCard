@@ -38,7 +38,7 @@ describe('visible editions', () => {
     expect([...expansions].sort((a, b) => a.order - b.order).filter((e) => e.visible).map((e) => e.code)).toEqual(VISIBLE);
   });
 
-  it('are the only ones whose chest the store lists and sells; other products stay', async () => {
+  it('are the only ones whose products the store lists and sells; currency packs stay', async () => {
     await StoreProduct.insertMany(catalog());
     const listed = (await fakeRequest.get('/store/products')).body;
     const chests = listed.filter((p) => ['chest', 'spEdition'].includes(p.category));
@@ -48,13 +48,15 @@ describe('visible editions', () => {
       expect(p.reward.cards).toBe(6);
       expect(p.dropTable.map((d) => [d.count, d.odds.legendary])).toEqual([[3, 0], [2, 0], [1, 0.02]]);
     });
-    expect(listed.length - chests.length).toBe(catalog().filter((p) => !['chest', 'spEdition'].includes(p.category)).length);
+    expect(listed.length - chests.length).toBe(catalog().filter((p) => ['pixelcoins', 'pixelgems'].includes(p.category)).length);
 
     const user = await fakeRequest.post('/auth/register').send({ userName: 'Chest Buyer', email: 'chest.buyer@example.com', password: '123456Ab!' });
-    const hidden = await StoreProduct.findOne({ expansion: 'PAO' });
-    const res = await fakeRequest.post(`/store/products/${hidden._id}/buy-chest`).set('Authorization', `Bearer ${user.body.token}`).send({ paymentMethod: 'pixelcoins' });
-    expect(res.status).toBe(404);
-    expect(res.body.error).toMatch(/no está disponible/);
+    for (const [expansion, route] of [['PAO', 'buy-chest'], ['TP', 'buy-structure'], ['CE', 'buy-structure']]) {
+      const hidden = await StoreProduct.findOne({ expansion });
+      const res = await fakeRequest.post(`/store/products/${hidden._id}/${route}`).set('Authorization', `Bearer ${user.body.token}`).send({ paymentMethod: 'pixelcoins' });
+      expect(res.status).toBe(404);
+      expect(res.body.error).toMatch(/no está disponible/);
+    }
     await StoreProduct.deleteMany({});
   });
 });
