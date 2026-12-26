@@ -346,11 +346,11 @@ describe('Capitán Bandido', () => {
   });
 });
 
-describe('Ba-o la diosa del Inframundo', () => {
+describe('Diana, diosa del Inframundo', () => {
   it('is compiled from a Compilación and 2 monsters of Nivel 4 or more, brings back a Compilación (nothing else) when it exiles itself, and returns in the Fase Final', async () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
-    const diana = await instance(0, 'Ba-o la diosa del Inframundo');
+    const diana = await instance(0, 'Diana, diosa del Inframundo');
     state.players[0].extra.push(diana);
     const mats = [await onField(state, 0, 'Héroe del Caos'), await onField(state, 0, 'Beholder')];
     const other = await onField(state, 0, 'Slime'); // Nivel 2

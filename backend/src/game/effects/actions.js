@@ -210,7 +210,7 @@ function exileTarget(ctx, args, targets) {
     const until = untilStandby ? ' hasta la próxima Fase de Espera de su dueño' : nextTurn ? ' hasta el final del siguiente turno' : ' hasta la Fase Final';
     log(ctx.state, `${sourceName(ctx.state, instanceId)} es exiliada${temporary && isMonster ? until : ''} (por ${ctxSource(ctx)}).`);
   });
-  // "Exilia esta carta..., y si lo haces, X" (Ba-o la diosa del Inframundo).
+  // "Exilia esta carta..., y si lo haces, X" (Diana, diosa del Inframundo).
   ctx.previousSucceeded = exiled > 0;
 }
 
