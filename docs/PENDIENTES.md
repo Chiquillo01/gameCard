@@ -84,8 +84,7 @@ edición es cambiar una línea y volver a cargar las dos semillas. Queda:
   Infinita, `EET` = Edición Especial: Tokens). El código se ve en la carta. Cambiarlos es tocar
   `cards_final.json`, la tienda y los nombres de los tests (`adbCards.test.js`…); las colecciones
   de los usuarios no se ven afectadas (guardan el id de la carta).
-- **DAI (cartas 91-120):** falta su nombre completo; hoy se llama "DAI" en `expansions_final.json`
-  (es cambiar esa línea). Su cofre usa la imagen genérica `Chest.png`, la misma que el de
+- **Descenso al Inframundo (DAI, cartas 91-120):** su cofre usa la imagen genérica `Chest.png`, la misma que el de
   Esperanza del Caos, y Contenedor sospechoso (97) sigue con su imagen antigua (el prompt nuevo
   está en `PROMPTS_IMAGENES.md`). Cómo se han leído los textos que admitían dudas:
   - Señora del Gremio: cuentan las búsquedas, las excavaciones, los robos por efecto y las cartas
