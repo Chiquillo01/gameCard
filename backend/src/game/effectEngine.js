@@ -193,6 +193,8 @@ function resolveActions(ctx, effect, targets = []) {
       if (!a.picks.length && pool.length <= count && !a.upTo) stepTargets = pool;
       if (!stepTargets.length) {
         if (step.fn === 'destroy' || step.fn === 'destroyUpToHeroCount') ctx.destroyedCount = 0;
+        // "Pierde 2 Atk y tú ganas 2 VP" (Lamprea del Bosque Oscuro): with no monster, no VP either.
+        if (step.fn === 'grantBuff') ctx.previousSucceeded = false;
         return;
       }
       previousTargets = stepTargets;

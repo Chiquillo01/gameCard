@@ -12739,5 +12739,35 @@
       }
     ],
     "source": "authored"
+  },
+  {
+    "_id": "LAMPREA_BO_DRAIN",
+    "type": "triggered",
+    "oncePerTurn": false,
+    "trigger": {
+      "fn": "onSummon"
+    },
+    "conditions": [],
+    "actions": [
+      {
+        "fn": "grantBuff",
+        "args": {
+          "target": "enemyMonster",
+          "count": 1,
+          "buff": {
+            "atk": -2
+          },
+          "prompt": "Elige el monstruo del oponente que pierde 2 Atk"
+        }
+      },
+      {
+        "fn": "gainVP",
+        "args": {
+          "amount": 2,
+          "conditionalOn": "previousActionSucceeded"
+        }
+      }
+    ],
+    "source": "authored"
   }
 ]

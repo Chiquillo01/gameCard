@@ -3856,29 +3856,25 @@
     ]
   },
   {
-    "name": "Renovación de Vida",
-    "image": "/assets/CardImg/generated/renovacion-de-vida.png",
-    "attribute": "none",
-    "type": "normal",
+    "name": "Lamprea del Bosque Oscuro",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798305593/157.jpg",
+    "attribute": "Agua",
+    "type": "Pez",
+    "breed": "Pez",
+    "family": "Marino",
     "description": "-",
     "rarity": "common",
-    "category": "support",
-    "subtype": "normal",
+    "category": "monster",
     "expansion": "SBE",
-    "effect": "Activación 1: \n• Invoca especial un monstruo Planta de tu Mano.",
-    "invocationText": "Activación - 2 Píxel",
+    "effect": "Al ser invocada. Selecciona 1 monstruo en el Campo de tu oponente:\n• Pierde 2 Atk y tú ganas 2 VP.",
+    "atk": 3,
+    "def": 2,
+    "level": 3,
     "state": 4,
     "number": 157,
-    "activationCost": {
-      "fn": "payPixels",
-      "args": {
-        "amount": 2
-      }
-    },
     "effectCodes": [
-      "RENOVACION_VIDA_SUMMON"
-    ],
-    "obtainable": true
+      "LAMPREA_BO_DRAIN"
+    ]
   },
   {
     "name": "Ciempiés Gigante",

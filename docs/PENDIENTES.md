@@ -122,8 +122,8 @@ edición es cambiar una línea y volver a cargar las dos semillas. Queda:
   en `expansions_final.json` y volver a cargar la semilla. Ocultar no borra nada: sus cartas siguen en
   las colecciones y en los mazos. Los cofres y mazos de estructura de las ocultas no se listan ni
   se venden.
-- **Renovación de Vida (SBE, 157):** su imagen de Cloudinary (`285.jpg`) ya no existe; usa la provisional
-  de `/assets/CardImg/generated/` hasta que haya una nueva.
+- **Lamprea del Bosque Oscuro (SBE, 157):** ocupa el sitio de Renovación de Vida, que queda aparcada.
+  Su familia, raza, atributo, Atk, Vida, Nivel y efecto son provisionales: falta que Edgar los confirme.
 - **Cartas en varias ediciones** (p. ej. `"expansion": ["LS", "PAO"]`): se hará cuando Edgar pase el
   nuevo Excel de cartas. Hoy `expansion` es un texto. Hará falta: pasarlo a lista en
   `Schema/card.js` (Mongoose convierte `"PAO"` en `["PAO"]`, así que las cartas de un solo set no

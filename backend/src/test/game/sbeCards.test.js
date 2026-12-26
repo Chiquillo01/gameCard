@@ -517,3 +517,64 @@ describe('Insecto Buscador / Cactus Violento / Espora Venenosa / Carnívoras', (
     expect(atk(state, moss)).toBe(4 + 2);
   });
 });
+
+describe('Lamprea del Bosque Oscuro', () => {
+  const LAMPREA = 'Lamprea del Bosque Oscuro';
+
+  it('when summoned, the rival\'s picked monster loses 2 Atk for good and its player gains 2 VP', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const ent = await onField(state, 1, 'Ent');
+    const orco = await onField(state, 1, 'Orco Guerrero');
+    const own = await onField(state, 0, 'Slime');
+    const before = atk(state, orco);
+    const vp = state.players[0].vp;
+    const lamprea = await toHand(state, 0, LAMPREA);
+    expect(applyAction(state, 0, { type: 'NORMAL_SUMMON', instanceId: lamprea, position: 'attack' }).ok).toBe(true);
+    expect(viewFor(state, 0).pendingTriggerChoice.options.map((o) => o.instanceId).sort()).toEqual([ent, orco].sort());
+    answer(state, [orco]);
+    expect(atk(state, orco)).toBe(before - 2);
+    expect(state.players[0].vp).toBe(vp + 2);
+    expect(monster(state, own).permBuff).toBeUndefined();
+    toPhase(state, 'main1', 1);
+    recomputeContinuous(state);
+    expect(atk(state, orco)).toBe(before - 2);
+  });
+
+  it('with no monster on the rival\'s Campo nothing happens', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const own = await onField(state, 0, 'Kraken');
+    const [before, vp] = [atk(state, own), state.players[0].vp];
+    const lamprea = await toHand(state, 0, LAMPREA);
+    expect(applyAction(state, 0, { type: 'NORMAL_SUMMON', instanceId: lamprea, position: 'attack' }).ok).toBe(true);
+    answer(state);
+    recomputeContinuous(state);
+    expect(state.players[0].vp).toBe(vp);
+    expect([atk(state, own), atk(state, lamprea)]).toEqual([before, 3]);
+  });
+
+  it('Nuberu brings it back from the Cementerio, and its effect happens again', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const nuberu = await onField(state, 0, 'Nuberu del Bosque Oscuro');
+    const lamprea = await toGraveyard(state, 0, LAMPREA);
+    const orco = await onField(state, 1, 'Orco Guerrero');
+    const [before, vp] = [atk(state, orco), state.players[0].vp];
+    destroy(state, 1, 0, nuberu);
+    answer(state, [lamprea, orco]);
+    expect(monster(state, lamprea)).toBeDefined();
+    expect(atk(state, orco)).toBe(before - 2);
+    expect(state.players[0].vp).toBe(vp + 2);
+  });
+
+  it('is found by the cards that search a "Bosque Oscuro" monster', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const lamprea = await toDeckTop(state, 0, LAMPREA);
+    const atalaya = await toHand(state, 0, 'Atalaya del Bosque Oscuro');
+    expect(applyAction(state, 0, { type: 'NORMAL_SUMMON', instanceId: atalaya, position: 'attack' }).ok).toBe(true);
+    answer(state, [lamprea]);
+    expect(state.players[0].hand).toContain(lamprea);
+  });
+});

@@ -96,7 +96,7 @@ Detailed pixel art illustration for a fantasy trading card game, same style as t
 
 # Prompts para cartas que aún no están en la BD
 
-## Lamprea del Bosque Oscuro
+## 157 · Lamprea del Bosque Oscuro (ya en la BD)
 
 ```text
 Detailed pixel art illustration for a fantasy trading card game, same style as the rest of the set: fine retro pixels, rich textures, dramatic atmospheric lighting, a full detailed background scene, the subject large and centred. No text, no letters, no border, no card frame. Landscape 4:3 (423x308). Subject: a giant lamprea, a long eel-like jawless fish with slimy dark olive-green skin mottled with moss-coloured spots and a row of small gill holes along its neck; it bursts out of the black water in an arc, its round suction-cup mouth wide open towards the viewer, lined with rings of hooked yellowish teeth spiralling inward; small pale glowing eyes, a ragged fin running along its back, water and swamp weeds spraying around it. Setting: the swamp of the Dark Forest at night, twisted black trees with roots sunk in murky green water, hanging moss, floating lily pads, drifting mist and faint green will-o'-the-wisp lights reflecting on the surface.
