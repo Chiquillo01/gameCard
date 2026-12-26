@@ -7176,7 +7176,13 @@
     "conditions": [],
     "actions": [
       {
-        "fn": "ownStandbyEveryTurn"
+        "fn": "ownStandbyEveryTurn",
+        "args": {
+          "filter": {
+            "nameContains": "Safira",
+            "category": "monster"
+          }
+        }
       }
     ],
     "source": "authored"

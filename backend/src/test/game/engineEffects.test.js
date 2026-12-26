@@ -1098,6 +1098,16 @@ describe('Camino de la Reina', () => {
     expect(state.players[0].hand).toHaveLength(hand);
   });
 
+  it('only for "Safira": another monster\'s "tu Fase de Espera" effect still waits for its own turn', async () => {
+    const { checkConditions } = require('../../game/effects/conditions');
+    const { state, joven } = await throughRivalStandby({ faceDown: false });
+    const slime = await onField(state, 0, 'Slime');
+    const effect = { trigger: { fn: 'phase', args: { timing: 'standbyPhase' } } };
+    const ownTurn = (sourceInstanceId) => checkConditions({ state, controllerIndex: 0, sourceInstanceId, effect }, [{ fn: 'ownTurn' }]);
+    expect(ownTurn(joven)).toBe(true);
+    expect(ownTurn(slime)).toBe(false);
+  });
+
   it('does nothing face down or when it isn\'t there', async () => {
     for (const opts of [{ faceDown: true }, null]) {
       // eslint-disable-next-line no-await-in-loop

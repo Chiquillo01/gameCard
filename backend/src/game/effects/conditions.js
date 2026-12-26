@@ -277,20 +277,22 @@ function isEquippedToRace(ctx, args) {
 
 // "En tu siguiente Fase de Espera": it's the controller's own turn, and the card has been on the
 // field since before this turn (Safira's "en la siguiente fase de espera tributa esta carta").
-// Camino de la Reina makes its controller's own Fase de Espera effects work in the rival's too.
+// Camino de la Reina makes its controller's "Safira" Fase de Espera effects work in the rival's too.
 function ownTurn(ctx) {
   if (ctx.state.turnPlayer === ctx.controllerIndex) return true;
   const trigger = ctx.effect && ctx.effect.trigger;
   return !!trigger && trigger.fn === 'phase' && !!trigger.args && trigger.args.timing === 'standbyPhase' && standbyEveryTurn(ctx);
 }
 
-// Whether one of the player's face-up cards that isn't negated carries that rule.
+// Whether one of the player's face-up cards that isn't negated carries that rule for the card whose
+// effect this is (the rule's `filter`).
 function standbyEveryTurn(ctx) {
   const { isNegated } = require('../negation');
   const { field } = player(ctx.state, ctx.controllerIndex);
+  const source = getFieldMonster(ctx.state, ctx.sourceInstanceId);
   return [...field.monsters, ...field.support, field.territory]
     .filter((e) => e && !e.faceDown && !e.isMonsterEquip && !isNegated(ctx.state, e))
-    .some((e) => effectCodesOf(e).map(getEffect).some((x) => x && (x.actions || []).some((a) => a.fn === 'ownStandbyEveryTurn')));
+    .some((e) => effectCodesOf(e).map(getEffect).some((x) => x && (x.actions || []).some((a) => a.fn === 'ownStandbyEveryTurn' && matchesFilter(source, (a.args && a.args.filter) || {}))));
 }
 
 // "En la fase de batalla" (Basilisco): during that phase of its controller's turn.
