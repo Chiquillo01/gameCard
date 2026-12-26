@@ -15,6 +15,18 @@ function isProtectedFrom(entry, ownerIndex, ctx) {
   return !!entry.immuneToOpponentEffects && ownerIndex !== ctx.controllerIndex;
 }
 
+// What a monster counted as on the field, kept for events about it once it has left.
+function entrySnapshot({ instanceId, cardId, isToken, tokenDef, position, breedOverride, familyOverride, nameOverride, gainsAllTypes }) {
+  return { instanceId, cardId, isToken, tokenDef, position, breedOverride, familyOverride, nameOverride, gainsAllTypes };
+}
+
+// Cards an effect just added to `controllerIndex`'s hand (a search, a dig, an effect's draw, a stolen
+// card — not one merely returned to it): Señora del Gremio can take one.
+function announceAddedToHand(state, controllerIndex, instanceIds) {
+  const added = instanceIds.filter((id) => player(state, controllerIndex).hand.includes(id));
+  if (added.length) require('../effectEngine').fireTrigger(state, 'cardsAddedToHand', { controllerIndex, instanceIds: added });
+}
+
 function fieldEntries(ctx, side, zone) {
   const rows = [];
   const push = (idx, list, kind) => list.filter(Boolean).forEach((entry) => rows.push({ entry, ownerIndex: idx, kind }));
@@ -70,7 +82,7 @@ function sendToGraveyard(ctx, row) {
   if (!entry.isToken) {
     const { fireTrigger } = require('../effectEngine');
     fireTrigger(ctx.state, 'sentToGraveyard', { instanceId: entry.instanceId, cardId: entry.cardId, ownerIndex, from: 'field', reason: 'effect' });
-    if (wasMonster) fireTrigger(ctx.state, 'onMonsterDestroyed', { instanceId: entry.instanceId, cardId: entry.cardId, ownerIndex, reason: 'effect', byPlayer: ctx.controllerIndex, atk, bySourceCardId });
+    if (wasMonster) fireTrigger(ctx.state, 'onMonsterDestroyed', { instanceId: entry.instanceId, cardId: entry.cardId, ownerIndex, reason: 'effect', byPlayer: ctx.controllerIndex, atk, bySourceCardId, controlledBy: ownerIndex, victim: entrySnapshot(entry) });
   }
 }
 
@@ -80,6 +92,9 @@ function sendToGraveyard(ctx, row) {
 function destroy(ctx, args, targets) {
   ctx.destroyedCount = 0;
   let rows;
+  // "Destruye al monstruo atacado" (Perro de la Muerte): the one in the battle that set it off.
+  if (args.target === 'defender') targets = [ctx.event && ctx.event.defenderInstanceId].filter(Boolean);
+  if (args.target === 'defender' && !targets.length) return;
   if (Array.isArray(targets) && require('../targets').stepPool(ctx, { fn: 'destroy', args })) {
     rows = fieldEntries(ctx, 'any', 'any').filter((r) => targets.includes(r.entry.instanceId));
   } else if (targets && targets.length && targets.every((t) => typeof t === 'string')) {
@@ -189,7 +204,8 @@ function normalizeSearchArgs(fn, args = {}) {
 // from, and also what a plain automatic resolution (no choice offered) falls back to.
 // `excludeAttributesOf` (Licántropo Zombie: "con diferente atributo a los monstruos Licántropo que
 // tengas en Cementerio") drops candidates sharing an attribute with those cards.
-function searchCandidates(state, controllerIndex, fn, args) {
+// `notNamedLikeEvent`: "con distinto nombre" to the card the effect reacts to (Guarida del Gremio).
+function searchCandidates(state, controllerIndex, fn, args, ctx = null) {
   const pl = player(state, controllerIndex);
   const { filter, zones } = normalizeSearchArgs(fn, args);
   let taken = [];
@@ -203,6 +219,7 @@ function searchCandidates(state, controllerIndex, fn, args) {
     : null;
   // Armadura Sunna, Líquida: "con nombre distinto a las que tienes en Cementerio".
   const graveNames = args.notNamedLikeGraveyard ? pl.graveyard.map((id) => getCard(cardIdFromInstance(id)).name) : [];
+  if (args.notNamedLikeEvent && ctx && ctx.event && ctx.event.cardId) graveNames.push(getCard(ctx.event.cardId).name);
   const ids = [];
   zones.forEach((zone) => pl[zone].forEach((id) => {
     if (graveNames.includes(getCard(cardIdFromInstance(id)).name)) return;
@@ -231,7 +248,7 @@ function runSearch(ctx, fn, args, targets) {
   const pl = player(ctx.state, ctx.controllerIndex);
   const { filter, zones } = normalizeSearchArgs(fn, args);
   const count = searchCount(ctx, fn, args);
-  const candidates = searchCandidates(ctx.state, ctx.controllerIndex, fn, args);
+  const candidates = searchCandidates(ctx.state, ctx.controllerIndex, fn, args, ctx);
   const picked = (targets && targets.length ? targets.filter((id) => candidates.includes(id)) : candidates).slice(0, count);
   const moved = [];
   const movedFrom = {};
@@ -244,6 +261,8 @@ function runSearch(ctx, fn, args, targets) {
     movedFrom[id] = zone;
   });
   log(ctx.state, `${pl.userId} añade ${moved.length} carta(s) a la mano.`);
+  // "..., y si lo haces, X" (Reina Arpía): a following conditionalOn step runs only if something came.
+  ctx.previousSucceeded = moved.length > 0;
   // Rulebook, Avispa Mutante: "Si es añadida a tu Mano desde el Mazo o Cementerio, invocarlo
   // inmediatamente de forma especial." — every search lands cards from one of those two zones.
   const { fireHandTrigger } = require('../summon');
@@ -252,6 +271,7 @@ function runSearch(ctx, fn, args, targets) {
   if (moved.length && zones.includes('deck')) require('../draw').runMirrors(ctx.state, 'search', ctx.controllerIndex, moved.length);
   const fromDeck = moved.filter((id) => movedFrom[id] === 'deck');
   if (fromDeck.length) require('../effectEngine').fireTrigger(ctx.state, 'addedFromDeckToHand', { controllerIndex: ctx.controllerIndex, cardIds: fromDeck.map(cardIdFromInstance) });
+  announceAddedToHand(ctx.state, ctx.controllerIndex, moved);
 }
 
 const addCardToHandFromDeck = (ctx, args, targets) => runSearch(ctx, 'addCardToHandFromDeck', args, targets);
@@ -333,7 +353,12 @@ function sendFromDeckToGY(ctx, args, targets) {
 function preventBattleDestruction(ctx, args) {
   const side = args.side === 'opponent' ? (ctx.controllerIndex === 0 ? 1 : 0) : ctx.controllerIndex;
   const mine = player(ctx.state, side).field.monsters.filter(Boolean);
-  const targets = args.target === 'self' ? mine.filter((m) => m.instanceId === ctx.sourceInstanceId) : mine.filter((m) => !args.attribute || matchesFilter(m, { attribute: args.attribute }));
+  // "Otros monstruos \"Arpía\" que controles" (Reina Arpía): a filter, and not the card itself.
+  const targets = args.target === 'self'
+    ? mine.filter((m) => m.instanceId === ctx.sourceInstanceId)
+    : mine.filter((m) => (!args.attribute || matchesFilter(m, { attribute: args.attribute }))
+      && (!args.filter || matchesFilter(m, args.filter))
+      && !(args.excludeSelf && m.instanceId === ctx.sourceInstanceId));
   targets.forEach((m) => { m.cannotBeDestroyedByBattle = true; });
 }
 
@@ -391,6 +416,7 @@ function excavate(ctx, args, targets) {
     log(ctx.state, `${pl.userId} añade ${getCard(cardIdFromInstance(id)).name} a la mano.`);
   });
   sendRest();
+  announceAddedToHand(ctx.state, ctx.controllerIndex, picked);
 }
 
 // "No puede ser destruida ni exiliada por efectos de cartas" (La Tortuga Pagos): `target: 'self'`,
@@ -446,6 +472,8 @@ module.exports = {
   sendFromDeckToGY,
   // Not actions — shared with targets.js / effectEngine.js.
   sendToGraveyard,
+  entrySnapshot,
+  announceAddedToHand,
   summonByEffect,
   searchCandidates,
   normalizeSearchArgs,

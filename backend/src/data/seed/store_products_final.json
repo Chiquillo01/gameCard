@@ -1,21 +1,20 @@
 [
   {
-    "name": "Ataque de las Bestias",
-    "description": "Contiene 2 cartas comunes y 2 carta raras y 1 épica. Probabilidad del 2% de obtener una carta legendaria.",
-    "imageUrl": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792098371/Chest.png",
+    "description": "Contiene 3 cartas comunes y 2 carta raras y 1 épica. Probabilidad del 2% de obtener una carta legendaria.",
+    "imageUrl": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1797001045/MDB.png",
     "price": {
       "pixelcoins": 100,
       "pixelgems": 10
     },
     "reward": {
-      "cards": 5,
+      "cards": 6,
       "pixelgems": 0
     },
     "category": "chest",
     "expansion": "AdB",
     "dropTable": [
       {
-        "count": 2,
+        "count": 3,
         "odds": {
           "common": 1
         }
@@ -36,22 +35,21 @@
     ]
   },
   {
-    "name": "Introducción de Leyendas",
-    "description": "Contiene 2 cartas comunes y 2 carta raras y 1 épica. Probabilidad del 2% de obtener una carta legendaria.",
-    "imageUrl": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792098371/Chest.png",
+    "description": "Contiene 3 cartas comunes y 2 carta raras y 1 épica. Probabilidad del 2% de obtener una carta legendaria.",
+    "imageUrl": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1797153566/IDL.png",
     "price": {
       "pixelcoins": 100,
       "pixelgems": 10
     },
     "reward": {
-      "cards": 5,
+      "cards": 6,
       "pixelgems": 0
     },
     "category": "chest",
     "expansion": "IdL",
     "dropTable": [
       {
-        "count": 2,
+        "count": 3,
         "odds": {
           "common": 1
         }
@@ -72,22 +70,21 @@
     ]
   },
   {
-    "name": "Coliseo de Guerreros",
-    "description": "Contiene 2 cartas comunes y 2 carta raras y 1 épica. Probabilidad del 2% de obtener una carta legendaria.",
+    "description": "Contiene 3 cartas comunes y 2 carta raras y 1 épica. Probabilidad del 2% de obtener una carta legendaria.",
     "imageUrl": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792098961/ChestCdG.png",
     "price": {
       "pixelcoins": 100,
       "pixelgems": 10
     },
     "reward": {
-      "cards": 5,
+      "cards": 6,
       "pixelgems": 0
     },
     "category": "chest",
     "expansion": "CdG",
     "dropTable": [
       {
-        "count": 2,
+        "count": 3,
         "odds": {
           "common": 1
         }
@@ -108,7 +105,41 @@
     ]
   },
   {
-    "name": "Esperanza del Caos",
+    "description": "Contiene 3 cartas comunes y 2 carta raras y 1 épica. Probabilidad del 2% de obtener una carta legendaria.",
+    "imageUrl": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792098371/Chest.png",
+    "price": {
+      "pixelcoins": 100,
+      "pixelgems": 10
+    },
+    "reward": {
+      "cards": 6,
+      "pixelgems": 0
+    },
+    "category": "chest",
+    "expansion": "DAI",
+    "dropTable": [
+      {
+        "count": 3,
+        "odds": {
+          "common": 1
+        }
+      },
+      {
+        "count": 2,
+        "odds": {
+          "rare": 1
+        }
+      },
+      {
+        "count": 1,
+        "odds": {
+          "epic": 0.98,
+          "legendary": 0.02
+        }
+      }
+    ]
+  },
+  {
     "description": "Contiene 2 cartas comunes y 2 carta raras y 1 épica. Probabilidad del 2% de obtener una carta legendaria.",
     "imageUrl": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792098371/Chest.png",
     "price": {
@@ -144,7 +175,6 @@
     ]
   },
   {
-    "name": "Sombras del Bosque Encantado",
     "description": "Contiene 2 cartas comunes y 2 carta raras y 1 épica. Probabilidad del 2% de obtener una carta legendaria.",
     "imageUrl": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792098961/ChestSBE.png",
     "price": {
@@ -180,7 +210,6 @@
     ]
   },
   {
-    "name": "Perdición del Arrecife Oculto",
     "description": "Contiene 2 cartas comunes y 2 carta raras y 1 épica. Probabilidad del 2% de obtener una carta legendaria.",
     "imageUrl": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792098960/ChestPAO.png",
     "price": {
@@ -216,7 +245,6 @@
     ]
   },
   {
-    "name": "Nacimiento de la Magia",
     "description": "Contiene 2 cartas comunes y 2 carta raras y 1 épica. Probabilidad del 2% de obtener una carta legendaria.",
     "imageUrl": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792130757/ChestNdM.png",
     "price": {
@@ -252,7 +280,6 @@
     ]
   },
   {
-    "name": "Descomposicion sin Fin",
     "description": "Contiene 2 cartas comunes y 2 carta raras y 1 épica. Probabilidad del 2% de obtener una carta legendaria.",
     "imageUrl": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792098839/ChestDsF.png",
     "price": {
@@ -288,7 +315,6 @@
     ]
   },
   {
-    "name": "Ganancia y Honor",
     "description": "Cofre edición especia que ofrece cartas muy poderosas para ser el rey de los Choques.",
     "imageUrl": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792130757/ChestGyH.png",
     "price": {
@@ -324,7 +350,6 @@
     ]
   },
   {
-    "name": "Ediocion Espacial Tokens",
     "description": "Seis tokens para disfrutar.",
     "imageUrl": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792130757/ChestEET.png",
     "price": {
@@ -347,7 +372,6 @@
     ]
   },
   {
-    "name": "Colmena Eterna",
     "description": "Paquete de estructura que ofrece un pack economico para empezar ha jugar con la compra de una sola unidad.",
     "imageUrl": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792130757/ChestCE.png",
     "price": {
@@ -428,7 +452,6 @@
     ]
   },
   {
-    "name": "Tiempo Primitivo",
     "description": "Paquete de estructura que ofrece un pack economico para empezar ha jugar con la compra de una sola unidad.",
     "imageUrl": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792098371/Chest.png",
     "price": {

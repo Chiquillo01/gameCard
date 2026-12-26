@@ -3,7 +3,8 @@ const { Card } = require('../../data/Schema/card');
 const { Effect } = require('../../data/Schema/effect');
 const { Deck } = require('../../data/Schema/deck');
 const { User } = require('../../data/Schema/user');
-const cards = require('../../data/seed/cards_final.json');
+// Parked cards (cards_parked.json) keep their rules tested too.
+const cards = [...require('../../data/seed/cards_final.json'), ...require('../../data/seed/cards_parked.json').cards];
 const effects = require('../../data/seed/effects_final.json');
 const { createMatch, applyAction, viewFor } = require('../../game/engine');
 const { attackAndResolve, placePending } = require('./chainHelpers');
@@ -25,7 +26,7 @@ afterAll(async () => {
 });
 
 // Player A's deck is exactly `namesA` (x1 each) so they all start in hand; B gets `namesB` (x2).
-const PLAIN = ['Carnívora Come Hombres', 'El Primer Ginete', 'Dragón de Oscuridad Bebe', 'Inferno, el Dragón de Fuego', 'Oscuro, el Dragón de Oscuridad', 'Roco, el Dragón de Tierra', 'Sky, el Dragón de Viento', 'Capitán Bandido'];
+const PLAIN = ['Carnívora Come Hombres', 'El Primer Ginete', 'Dragón de Oscuridad Bebé', 'Inferno, el Dragón de Fuego', 'Oscuro, el Dragón de Oscuridad', 'Roco, el Dragón de Tierra', 'Sky, el Dragón de Viento', 'Capitán Bandido'];
 
 async function makeMatch(namesA, namesB = PLAIN) {
   const build = async (tag, names, amount) => {

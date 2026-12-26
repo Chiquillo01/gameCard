@@ -34,9 +34,9 @@ describe('Costs the data uses', () => {
   it('Dragón de Tierra Bebe: discards itself and the Dragón the player picks, then summons from the Mazo', async () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
-    const bebe = await toHand(state, 0, 'Dragón de Tierra Bebe');
-    const fire = await toHand(state, 0, 'Dragón de Fuego Bebe');
-    const wind = await toHand(state, 0, 'Dragón de Viento Bebe');
+    const bebe = await toHand(state, 0, 'Dragón de Tierra Bebé');
+    const fire = await toHand(state, 0, 'Dragón de Fuego Bebé');
+    const wind = await toHand(state, 0, 'Dragón de Viento Bebé');
     const roco = await toDeckTop(state, 0, 'Roco, el Dragón de Tierra');
 
     // Available from the hand (its cost discards it from there).

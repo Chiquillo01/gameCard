@@ -14,7 +14,7 @@ export const PHASES = [
 
 export const PHASE_LABELS = Object.fromEntries(PHASES.map((p) => [p.id, p.label]));
 
-// What "Avanzar fase" leads to (rulebook: the very first turn has no Battle Phase).
+// The phase one step on (rulebook: the very first turn has no Battle Phase).
 export function advanceLabel(phase, turnNumber) {
   if (phase === 'end') return 'Pasar turno ▸';
   if (phase === 'main1' && turnNumber === 1) return 'Ir a Final ▸';
@@ -56,8 +56,16 @@ export function trend(current, printed) {
   return current > printed ? 'up' : 'down';
 }
 
-export function PhaseTracker({ phase, isMyTurn, turnNumber, turnPlayerName }) {
+// Each phase is a button: on your turn, pick any later one to go there (never back; the very first
+// turn has no Battle Phase nor Principal 2). "Final" goes there and then passes the turn.
+export function PhaseTracker({ phase, isMyTurn, turnNumber, turnPlayerName, canAct, onPick }) {
   const current = PHASES.findIndex((p) => p.id === phase);
+  const reachable = (p, i) => {
+    if (!isMyTurn || !canAct) return false;
+    if (p.id === 'end' && phase === 'end') return true; // already there (stopped by an effect): pass the turn
+    if (i <= current) return false;
+    return !(turnNumber === 1 && (p.id === 'battle' || p.id === 'main2'));
+  };
   return (
     <div className={styles.phaseTracker}>
       <span className={`${styles.turnTag} ${isMyTurn ? styles.turnTagMine : styles.turnTagRival}`}>
@@ -65,11 +73,16 @@ export function PhaseTracker({ phase, isMyTurn, turnNumber, turnPlayerName }) {
       </span>
       <ol className={styles.phaseSteps}>
         {PHASES.map((p, i) => (
-          <li
-            key={p.id}
-            className={`${styles.phaseStep} ${i < current ? styles.phaseDone : ''} ${i === current ? styles.phaseCurrent : ''}`}
-          >
-            {p.label}
+          <li key={p.id}>
+            <button
+              type='button'
+              className={`${styles.phaseStep} ${i < current ? styles.phaseDone : ''} ${i === current ? styles.phaseCurrent : ''} ${reachable(p, i) ? styles.phaseStepPickable : ''}`}
+              disabled={!reachable(p, i)}
+              title={reachable(p, i) ? (p.id === 'end' ? 'Ir a la Fase Final y pasar el turno' : `Ir a ${p.label}`) : undefined}
+              onClick={() => onPick(p.id)}
+            >
+              {p.label}
+            </button>
           </li>
         ))}
       </ol>
@@ -100,12 +113,13 @@ export function guideFor({ view, me, enemy, isMyTurn, attacker, canAttackDirectl
   }
   if (!isMyTurn) return { tone: 'wait', text: `Turno de ${enemy.name}. Espera a que termine; si ataca, podrás responder.` };
 
-  const next = advanceLabel(view.phase, view.turnNumber).replace(" ▸", "");
+  // The phases on the top bar are buttons: the guide names the one to press.
+  const next = advanceLabel(view.phase, view.turnNumber).replace(" ▸", "").replace(/^Ir a /, "");
   const summon = me.normalSummonUsed ? 'ya usaste tu invocación normal' : 'aún tienes tu invocación normal';
   switch (view.phase) {
     case 'draw':
     case 'standby':
-      return { tone: 'info', text: `Pulsa "${next}" hasta llegar a tu Fase Principal.` };
+      return { tone: 'info', text: `Pulsa "${next}" en la barra de fases para llegar a tu Fase Principal.` };
     case 'main1':
       return {
         tone: 'info',
@@ -118,13 +132,13 @@ export function guideFor({ view, me, enemy, isMyTurn, attacker, canAttackDirectl
       }
       const ready = me.field.monsters.filter((m) => m && !m.faceDown && m.attacksLeft > 0 && m.position === 'attack').length;
       return ready
-        ? { tone: 'action', text: `Fase de Batalla: pulsa uno de tus monstruos en Ataque para elegirlo como atacante (${ready} pueden atacar). "${next}" termina la batalla.` }
-        : { tone: 'info', text: `Fase de Batalla: no te queda ningún monstruo que pueda atacar. Pulsa "${next}".` };
+        ? { tone: 'action', text: `Fase de Batalla: pulsa uno de tus monstruos en Ataque para elegirlo como atacante (${ready} pueden atacar). Pulsa "${next}" en la barra de fases para terminar la batalla.` }
+        : { tone: 'info', text: `Fase de Batalla: no te queda ningún monstruo que pueda atacar. Pulsa "${next}" en la barra de fases.` };
     }
     case 'main2':
-      return { tone: 'info', text: `Fase Principal 2: aún puedes invocar (${summon}) y jugar Apoyos. "${next}" y luego "Pasar turno" terminan tu turno.` };
+      return { tone: 'info', text: `Fase Principal 2: aún puedes invocar (${summon}) y jugar Apoyos. Pulsa "Final" en la barra de fases para terminar tu turno.` };
     case 'end':
-      return { tone: 'info', text: `Fase Final: pulsa "${next}" para ceder el turno al rival.` };
+      return { tone: 'info', text: `Fase Final: pulsa "Final" en la barra de fases para ceder el turno al rival.` };
     default:
       return null;
   }

@@ -18,8 +18,10 @@ function changePosition(state, controllerIndex, instanceId, newPosition) {
   if (monster.positionLocked) return { ok: false, reason: 'position-locked' };
   if (monster.forcedAttack && newPosition === 'defense') return { ok: false, reason: 'forced-attack-position' };
 
+  // A monster in defense (face up or face down) can only go to attack: turning a face-down one
+  // face up in defense isn't a position change. Face-down monsters are always in defense.
   const wasFaceDown = monster.faceDown;
-  if (!wasFaceDown && monster.position === newPosition) return { ok: false, reason: 'same-position' };
+  if (monster.position === newPosition) return { ok: false, reason: 'same-position' };
 
   monster.position = newPosition;
   monster.faceDown = false;

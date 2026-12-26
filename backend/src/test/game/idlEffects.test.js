@@ -100,7 +100,7 @@ describe('Can del Infierno', () => {
     expect(monster(state, can)).toBeDefined();
   });
 
-  it('is special summoned by sacrificing a monster; once per turn 5 VP to the rival', async () => {
+  it('is special summoned by sacrificing a monster; once per turn 3 VP to the rival', async () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
     const can = await toHand(state, 0, 'Can del Infierno');
@@ -115,7 +115,7 @@ describe('Can del Infierno', () => {
     const vp = state.players[1].vp;
     expect(applyAction(state, 0, { type: 'ACTIVATE_EFFECT', effectId: 'CAN_INFIERNO_CHOICE', sourceInstanceId: can, targets: ['choice:0'] }).ok).toBe(true);
     passAll(state);
-    expect(state.players[1].vp).toBe(vp - 5);
+    expect(state.players[1].vp).toBe(vp - 3);
     expect(applyAction(state, 0, { type: 'ACTIVATE_EFFECT', effectId: 'CAN_INFIERNO_CHOICE', sourceInstanceId: can, targets: ['choice:0'] }).ok).toBe(false);
   });
 });

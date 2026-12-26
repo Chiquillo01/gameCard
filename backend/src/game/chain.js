@@ -150,6 +150,8 @@ function finishChain(state, recomputeContinuous, checkWin) {
   state.chainLastActionWasPass = false;
   recomputeContinuous(state);
   checkWin(state);
+  // A battle that waited for an effect on the Pila (combat.performBattle).
+  require('./combat').resumeBattle(state);
   // Trampa de Madera: "Niega el ataque y termina la Fase de Batalla" — the phase ends once the Pila
   // that asked for it is done.
   if (state.endBattlePhaseRequested) {

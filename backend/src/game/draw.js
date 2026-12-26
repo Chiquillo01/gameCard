@@ -22,6 +22,7 @@ function drawCards(state, playerIndex, amount = 1, { fromEffect = false, mirrore
   if (fromEffect) {
     const { fireHandTrigger } = require('./summon');
     drawn.forEach((id) => fireHandTrigger(state, 'addedToHand', id, playerIndex));
+    require('./effects/fieldActions').announceAddedToHand(state, playerIndex, drawn);
   }
   if (!mirrored && drawn.length) runMirrors(state, 'draw', playerIndex, drawn.length);
   return drawn;

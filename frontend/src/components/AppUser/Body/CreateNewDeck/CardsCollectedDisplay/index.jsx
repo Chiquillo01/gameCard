@@ -1,9 +1,9 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef } from 'react';
 import { FaFilter, FaSortAmountDown } from 'react-icons/fa';
 import SearchBar from '../SearchBar';
 import FilterMenu from '../FilterMenu';
 import CardItem from '../CardItem';
-import { getProducts } from '../../../../../lib/utils/apiStore';
+import { useExpansions, expansionName } from '../../../../../lib/utils/expansions';
 import styles from './cardscollecteddisplay.module.css';
 
 const RARITY_RANK = { common: 0, rare: 1, epic: 2, legendary: 3 };
@@ -23,15 +23,8 @@ const CardsCollectedDisplay = ({ cards, addCard, onAddCard }) => {
     rarity: '',
     expansion: '',
   });
-  // An edition's name is the name of its product in the store (its chest or structure deck);
-  // the card itself only carries the code ("AdB").
-  const [expansionNames, setExpansionNames] = useState({});
-  useEffect(() => {
-    getProducts().then((products) => {
-      if (!products) return;
-      setExpansionNames(Object.fromEntries(products.filter((p) => p.expansion).map((p) => [p.expansion, p.name])));
-    });
-  }, []);
+  // The editions (name and order) come from the database; the card itself only carries the code.
+  const expansions = useExpansions();
 
   const [sortOption, setSortOption] = useState('');
 
@@ -87,9 +80,14 @@ const CardsCollectedDisplay = ({ cards, addCard, onAddCard }) => {
   const availableTypes = [...new Set(cards.map((c) => c.type))].filter(Boolean).sort();
   const availableAttributes = [...new Set(cards.map((c) => c.attribute))].filter((a) => a && a !== 'none').sort();
   const availableFamilies = [...new Set(cards.map((c) => c.family))].filter(Boolean).sort();
+  // Listed in the editions' own order; an edition the database doesn't know goes last, by code.
+  const expansionOrder = (code) => {
+    const i = expansions.findIndex((e) => e.code === code);
+    return i === -1 ? Infinity : i;
+  };
   const availableExpansions = [...new Set(cards.map((c) => c.expansion))].filter(Boolean)
-    .map((code) => ({ code, name: expansionNames[code] || code }))
-    .sort((a, b) => a.name.localeCompare(b.name));
+    .sort((a, b) => expansionOrder(a) - expansionOrder(b) || a.localeCompare(b))
+    .map((code) => ({ code, name: expansionName(code, expansions) }));
 
   const filteredCards = cards
     .filter((card) => {

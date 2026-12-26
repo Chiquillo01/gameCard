@@ -66,12 +66,42 @@ editar se mantiene la fecha de publicación y se muestra la de edición).
   - Cuesta 400 gemas, cuando la relación de los cofres (100 monedas = 10 gemas) daría 40. Por
     decidir.
 - **Ediciones Especiales:** el filtro ya existe, pero muestra "¡Próximamente!" porque sus dos
-  productos (Ganancia por Honor y Ediocion Espacial Tokens) siguen ocultos hasta tener imagen
+  productos (Ganancia y Honor y Edición Especial: Tokens) siguen ocultos hasta tener imagen
   propia (la tienda esconde los que usan la imagen provisional).
-  - Ganancia por Honor lleva una tabla de premios provisional (2 comunes, 2 épicas y 1 épica con un
+  - Ganancia y Honor lleva una tabla de premios provisional (2 comunes, 2 épicas y 1 épica con un
     10% de ser legendaria): su expansión no tiene raras. Revisarla al ponerle imagen.
-  - El nombre "Ediocion Espacial Tokens" tiene erratas; como la semilla busca los productos por
-    nombre, cambiarlo crearía uno nuevo en vez de renombrar este.
+
+## Ediciones
+
+Los nombres y el orden de las ediciones están en `backend/src/data/seed/expansions_final.json`
+(colección `expansions`, la carga `seedCardsAndEffects.js` y se leen con `GET /card/expansions`).
+Las cartas y los productos de la tienda solo guardan el código (`AdB`); el producto de cada
+edición toma su nombre de ahí y la semilla de la tienda lo busca por código, así que renombrar una
+edición es cambiar una línea y volver a cargar las dos semillas. Queda:
+
+- **Los códigos ya no casan con algunos nombres** (`AdB` = Majestuosidad de Bestias, `IdL` =
+  Llegada de Leyendas, `CdG` = Rugido de la Horda, `DsF` = Descomposición Eterna, `CE` = Colmena
+  Infinita, `EET` = Edición Especial: Tokens). El código se ve en la carta. Cambiarlos es tocar
+  `cards_final.json`, la tienda y los nombres de los tests (`adbCards.test.js`…); las colecciones
+  de los usuarios no se ven afectadas (guardan el id de la carta).
+- **DAI (cartas 91-120):** falta su nombre completo; hoy se llama "DAI" en `expansions_final.json`
+  (es cambiar esa línea). Su cofre usa la imagen genérica `Chest.png`, la misma que el de
+  Esperanza del Caos, y Contenedor sospechoso (97) sigue con su imagen antigua (el prompt nuevo
+  está en `PROMPTS_IMAGENES.md`). Cómo se han leído los textos que admitían dudas:
+  - Señora del Gremio: cuentan las búsquedas, las excavaciones, los robos por efecto y las cartas
+    quitadas de la Mano; no las que "vuelven" a la Mano. Es opcional, y decir que no, no gasta el uso.
+  - Ladrón de Tumbas cuenta como "Matón" en todas partes: Campo, Mano, Mazo y Cementerio.
+  - Acechador Invisible: el máximo de 6 es de su propio Atk; lo que dan los Equipos va aparte.
+  - Mimeto no puede elegir Reinos ni monstruos equipados; el Soporte que vuelve a voltearse paga
+    otra vez su coste.
+  - Cortabolsas y Señora del Gremio: la carta robada va al Cementerio de su dueño al usarse.
+- **Cartas en varias ediciones** (p. ej. `"expansion": ["LS", "PAO"]`): se hará cuando Edgar pase el
+  nuevo Excel de cartas. Hoy `expansion` es un texto. Hará falta: pasarlo a lista en
+  `Schema/card.js` (Mongoose convierte `"PAO"` en `["PAO"]`, así que las cartas de un solo set no
+  cambian), que la semilla valide cada código de la lista, que el filtro "Edición" del creador de
+  mazos acepte la carta por cualquiera de sus sets, y que la carta muestre el primer código como
+  principal (con los nombres al pasar el ratón). Los cofres no cambian: `{ expansion: "PAO" }` ya
+  encuentra las cartas cuya lista contiene "PAO".
 
 ## IA del bot
 

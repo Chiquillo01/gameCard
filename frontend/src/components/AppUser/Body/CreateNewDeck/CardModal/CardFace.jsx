@@ -12,6 +12,7 @@ import {
   getContrastColor,
 } from '../../../../../lib/utils/cardDisplay';
 import { LEVEL_BADGE_IMAGES } from '../../../../../lib/utils/levelBadges';
+import { useExpansions, expansionName } from '../../../../../lib/utils/expansions';
 import styles from './cardmodal.module.css';
 
 export const EffectDisplay = ({ effect }) => {
@@ -26,6 +27,7 @@ export const EffectDisplay = ({ effect }) => {
 // duel's hover preview. `style` lets the caller size/scale it; `onClick` is for the modal.
 const CardFace = ({ card, style, onClick }) => {
   const { name, image, rarity, category, expansion, atk, def, effect, level, family, invocationText } = card;
+  const expansions = useExpansions();
 
   const rarityColor = RARITY_COLORS[rarity] || 'gray';
   const categoryColor = CATEGORY_COLORS[category] || '#1a1a1a';
@@ -81,7 +83,7 @@ const CardFace = ({ card, style, onClick }) => {
         {/* Familia y Clase | Colección */}
         <div className={styles.metaRow}>
           <span className={styles.cardFamily}>{familyClassLabel}</span>
-          <span className={styles.cardExpansion}>{expansion}</span>
+          <span className={styles.cardExpansion} title={expansionName(expansion, expansions)}>{expansion}</span>
         </div>
 
         {/* Texto del efecto + método de invocación, mismo bloque pero con su propio color */}

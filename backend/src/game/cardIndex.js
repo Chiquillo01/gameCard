@@ -72,6 +72,14 @@ function extraBreedsOf(card) {
   return breeds;
 }
 
+// Names a card also goes by (Ladrón de Tumbas: "también se considera \"Matón\""), read from its
+// `rule` effects' gainName actions.
+function extraNamesOf(card) {
+  return ((card && card.effectCodes) || []).map(getEffect)
+    .filter((e) => e && e.type === 'rule')
+    .flatMap((e) => (e.actions || []).filter((a) => a.fn === 'gainName' && a.args && a.args.name).map((a) => a.args.name));
+}
+
 // "Solo puede ser invocada especial por el efecto de X" (Safira): the filter the summoning card has to
 // match, from the card's onlySummonedBy rule — or null when any effect may summon it.
 function summonedOnlyBy(card) {
@@ -92,4 +100,4 @@ function maySummon(card, sourceInstanceId) {
   return require('./filters').matchesCardFilter(getCard(cardIdFromInstance(sourceInstanceId)), only);
 }
 
-module.exports = { loadCardIndex, getCard, getEffect, isIndexLoaded, effectCodesOf, isEffectless, extraAttributesOf, extraBreedsOf, summonedOnlyBy, maySummon };
+module.exports = { loadCardIndex, getCard, getEffect, isIndexLoaded, effectCodesOf, isEffectless, extraAttributesOf, extraBreedsOf, extraNamesOf, summonedOnlyBy, maySummon };

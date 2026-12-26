@@ -65,6 +65,278 @@
       "effectCodes": [
         "DUERGAR_BUFF"
       ]
+    },
+    {
+      "name": "Anillo de Boda",
+      "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792173291/anilloBodatcg.png",
+      "attribute": "none",
+      "type": "instant",
+      "description": "El anillo, forjado en oro y mithril, simboliza un amor eterno y un pacto inquebrantable entre almas destinadas a encontrarse. En las leyendas, se dice que quien porta este anillo está protegido por la fuerza de su vínculo y el poder de su compromiso. Un objeto sencillo, pero con un peso emocional y simbólico que lo trasciende.",
+      "rarity": "epic",
+      "category": "support",
+      "subtype": "instant",
+      "expansion": "AdB",
+      "effect": "En activación y para el resto del turno: \n• Si tu oponente roba una carta, tú también lo harás.\n• Si tu oponente gana VP, tú también lo harás.\nExilia esta carta en el Cementerio y gana estos efectos hasta el final del turno:\n• Si tu oponente destruye un monstruo tuyo, tu oponente destuye uno de los suyos (a su elección).\n• Si tu oponente exilia un monstruo tuyo, tu oponente exilia uno de los suyos (a su elección).",
+      "invocationText": "Activación - 3 Píxel",
+      "state": 2,
+      "number": 315,
+      "activationCost": {
+        "fn": "payPixels",
+        "args": {
+          "amount": 3
+        }
+      },
+      "effectCodes": [
+        "ANILLO_BODA_TURNO",
+        "ANILLO_BODA_CEMENTERIO"
+      ]
+    },
+    {
+      "name": "Viaje de Unión",
+      "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792173920/viajeuniontcg.png",
+      "attribute": "none",
+      "type": "instant",
+      "description": "Un viaje de unión por un sendero rodeado de árboles y vegetación mística. Este momento refleja no solo la esperanza del viaje, sino también el vínculo que fortalece sus pasos hacia lo desconocido. Es un homenaje al compañerismo y al amor eterno.",
+      "rarity": "epic",
+      "category": "support",
+      "subtype": "instant",
+      "expansion": "AdB",
+      "effect": "En activación y para el resto del turno:\n• Si tu oponente agrega alguna carta de su Mazo, inmediatamente después robas 1 carta.",
+      "invocationText": "Activación - 1 Píxel",
+      "state": 2,
+      "number": 316,
+      "activationCost": {
+        "fn": "payPixels",
+        "args": {
+          "amount": 1
+        }
+      },
+      "effectCodes": [
+        "VIAJE_UNION_DRAW_ON_SEARCH"
+      ]
+    },
+    {
+      "name": "Loto de Obsidiana",
+      "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792173833/lotoobsidianatcg.png",
+      "attribute": "none",
+      "type": "normal",
+      "description": "Estos lotos son flores raras que se encuentran en los pantanos de la jungla. Su jugo es un veneno mortal, al igual que su forma en polvo, y el aroma de sus flores trae sueños malignos. Es infamemente utilizado por algunos magos, quienes queman el polen e inhalan el humo verde. Aunque esto causa un sueño similar al coma, las pesadillas carmesí en su interior restauran sus poderes mágicos.",
+      "rarity": "legendary",
+      "category": "support",
+      "subtype": "normal",
+      "expansion": "AdB",
+      "effect": "En activación:\n• Genera 3 píxel.\nExilia esta carta en el Cementerio si tu oponente tiene más píxel que tu excepto en el turno que fue enviada al Cementerio:\n• Genera 3 píxel.\nLos efectos de esta carta no pueden ser negados por efectos de cartas.",
+      "invocationText": "Activación - descarta 1 carta",
+      "state": 1,
+      "number": 317,
+      "activationCost": {
+        "fn": "discart",
+        "args": {
+          "count": 1
+        }
+      },
+      "effectCodes": [
+        "UNNEGATABLE",
+        "OBSIDIAN_PIXEL_GEN",
+        "OBSIDIAN_GRAVE_PIXEL"
+      ]
+    },
+    {
+      "name": "Des - Compilación",
+      "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792185318/descompilacionTCG.jpg",
+      "attribute": "none",
+      "type": "instant",
+      "description": "-",
+      "rarity": "common",
+      "category": "support",
+      "subtype": "instant",
+      "expansion": "IdL",
+      "effect": "En activación, selecciona una Compilación en el Campo:\n• Descompilala, y si lo haces, niega los efectos de los materiales invocados.",
+      "invocationText": "Activación - 2 Píxel",
+      "state": 4,
+      "number": 177,
+      "activationCost": {
+        "fn": "payPixels",
+        "args": {
+          "amount": 2
+        }
+      },
+      "effectCodes": [
+        "DES_COMPILACION_DECOMPILE"
+      ]
+    },
+    {
+      "name": "La Virtud del Más Débil",
+      "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792332162/179.jpg",
+      "attribute": "none",
+      "type": "equipment",
+      "description": "-",
+      "rarity": "common",
+      "category": "support",
+      "subtype": "equipment",
+      "expansion": "IdL",
+      "effect": "Si el monstruo enlazado a esta carta es atacado:\n• Gana el mismo Ataque que el monstruo atacante\nEsta carta solo puede ser equipada a un monstruo con 0 Atk.",
+      "invocationText": "Activación - 2 Píxel",
+      "state": 4,
+      "number": 179,
+      "activationCost": {
+        "fn": "payPixels",
+        "args": {
+          "amount": 2
+        }
+      },
+      "effectCodes": [
+        "VIRTUD_DEBIL_EQUIP",
+        "VIRTUD_DEBIL_ATTACKED"
+      ]
+    },
+    {
+      "name": "Hoguera",
+      "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792173804/hogueratcg.png",
+      "attribute": "none",
+      "type": "normal",
+      "description": "-",
+      "rarity": "epic",
+      "category": "support",
+      "subtype": "normal",
+      "expansion": "IdL",
+      "effect": "En activación:\n• Añade a tu Mano 1 monstruo Fuego o Lava desde tu Mazo.\nExilia esta carta del Cementerio y selecciona 2 monstruos de Fuego y/o Lava en el Cementerio:\n• Baraja esos monstruos en el Mazo y, si lo haces, roba 1 carta.",
+      "invocationText": "Activación - 2 Píxel",
+      "state": 2,
+      "number": 187,
+      "activationCost": {
+        "fn": "payPixels",
+        "args": {
+          "amount": 2
+        }
+      },
+      "effectCodes": [
+        "HOGUERA_SEARCH",
+        "HOGUERA_GY_RECYCLE"
+      ]
+    },
+    {
+      "name": "Ángel de Platino",
+      "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792173149/angeldeplatinotcg.png",
+      "attribute": "none",
+      "type": "continuous",
+      "description": "Criatura artefacto que puede volar. En su corazón descansa el secreto de la inmortalidad. Con él, no puedes perder el juego y tus oponentes no pueden ganarlo.",
+      "rarity": "legendary",
+      "category": "support",
+      "subtype": "continuous",
+      "expansion": "IdL",
+      "effect": "Tú no puedes perder y tu oponente no puede ganar.",
+      "invocationText": "Activación - 8 Píxel",
+      "state": 1,
+      "number": 189,
+      "activationCost": {
+        "fn": "payPixels",
+        "args": {
+          "amount": 8
+        }
+      },
+      "effectCodes": [
+        "CONTINUOUS_UNIQUE",
+        "ANGELPLATINO_NOLOSE_NOWIN"
+      ]
+    },
+    {
+      "name": "Chispa",
+      "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792173686/chispatcg.png",
+      "attribute": "none",
+      "type": "normal",
+      "description": "Una chispa pequeña pero brillante descansa en la palma de una mano extendida, iluminando la oscuridad circundante con un destello de esperanza y poder latente. Su color amarillo vibrante insinúa el inicio de algo grande, el preludio de una transformación. En esta sencilla escena, la chispa encarna la promesa de un poder aún por desatar.",
+      "rarity": "rare",
+      "category": "support",
+      "subtype": "normal",
+      "expansion": "IdL",
+      "effect": "En activación:\n• Haz 6 VP a tu oponente.",
+      "invocationText": "Activación - 2 Píxel",
+      "state": 3,
+      "number": 198,
+      "activationCost": {
+        "fn": "payPixels",
+        "args": {
+          "amount": 2
+        }
+      },
+      "effectCodes": [
+        "CHISPA_BURN"
+      ]
+    },
+    {
+      "name": "Refuerzos",
+      "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792173870/refuerzostcg.png",
+      "attribute": "none",
+      "type": "normal",
+      "description": "Cuando la batalla parece perdida, el resonar de un cuerno de guerra rompe la tensión del Campo. Guerreros de todas las razas y habilidades acuden a la llamada, liderados por un imponente comandante. Su postura heroica y su determinación inspiran esperanza en los corazones de los combatientes. Unidos por una causa mayor, marchan como un solo ejército para enfrentarse a la amenaza. Este despliegue de fuerza y valentía marca un punto de inflexión en la batalla, mostrando que incluso en la desesperación, la unidad puede prevalecer.",
+      "rarity": "epic",
+      "category": "support",
+      "subtype": "normal",
+      "expansion": "CdG",
+      "effect": "En activación:\n• Agrega a tu mano un monstruo que comparta atributo con un monstruo que tengas en Campo.\nExilia esta carta del Cementerio excepto el turno que fue enviada al Cementerio:\n• Baraja al Mazo 2 monstruo del Cementerio y si lo haces roba 1 carta.",
+      "invocationText": "Activación - 3 Píxel",
+      "state": 2,
+      "number": 333,
+      "activationCost": {
+        "fn": "payPixels",
+        "args": {
+          "amount": 3
+        }
+      },
+      "effectCodes": [
+        "REFUERZOS_SEARCH",
+        "REFUERZOS_GY_SHUFFLE_DRAW"
+      ]
+    },
+    {
+      "name": "Tormenta de Relámpagos",
+      "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792173892/tormentarelampagostcg.png",
+      "attribute": "none",
+      "type": "normal",
+      "description": "La Tormenta de Relámpagos es una defensa mágica devastadora, creada por poderosos magos para proteger fortalezas y castillos de enemigos temibles. Los rayos ramificados iluminan la noche oscura, destruyendo todo a su paso. Este fenómeno es tanto un espectáculo aterrador como un arma letal, encarnando el caos y la ira de la naturaleza, amplificada por la magia.",
+      "rarity": "epic",
+      "category": "support",
+      "subtype": "normal",
+      "expansion": "CdG",
+      "effect": "En activación:\n• Destruye todos los monstruos en el Campo.",
+      "invocationText": "Activación - 3 Píxel",
+      "state": 2,
+      "number": 334,
+      "activationCost": {
+        "fn": "payPixels",
+        "args": {
+          "amount": 3
+        }
+      },
+      "effectCodes": [
+        "TORMENTA_RELAMPAGOS_DESTROY_ALL"
+      ]
+    },
+    {
+      "name": "Capitán Bandido",
+      "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792175223/capitanBandidoTCG.jpg",
+      "attribute": "Tierra",
+      "type": "Ladrón",
+      "breed": "Ladrón",
+      "family": "Humano",
+      "description": "-",
+      "rarity": "legendary",
+      "category": "monster",
+      "expansion": "CdG",
+      "effect": "Una vez por turno, selecciona un monstruo en el Campo de tu oponente:\n• Toma el control de ese monstruo, y si lo haces, pasa a ser un Ladrón y destruye los otros monstruos que controle.\nEsta carta no puede ser destruida en batalla.\nLos monstruos \"Matón\" ganan +4 Atk/Vida.",
+      "invocationText": "Solo puede ser invocado especial si controlas 5 \"Matón\" en Campo y/o Cementerio.",
+      "atk": 7,
+      "def": 5,
+      "level": 6,
+      "state": 1,
+      "number": 335,
+      "effectCodes": [
+        "CAPITAN_BANDIDO_STEAL",
+        "CAPITAN_BANDIDO_BATTLE_IMMUNE",
+        "CAPITAN_BANDIDO_MATON_BUFF",
+        "CAPITAN_BANDIDO_SPECIAL_SUMMON"
+      ]
     }
   ],
   "effects": [

@@ -105,14 +105,14 @@ describe('Battle events', () => {
     expect(state.players[0].hand.length).toBe(hand - 1);
   });
 
-  it('Acechador Invisible attacks directly past a rival monster and gains +2 Atk when it deals damage', async () => {
+  it('Acechador Invisible attacks directly past a rival monster and gains +1 Atk when it deals damage', async () => {
     const state = await makeDuel();
     const acechador = await onField(state, 0, 'Acechador Invisible');
     await onField(state, 1, 'Slime');
     toPhase(state, 'battle', 0);
     expect(attack(state, 0, acechador)).toMatchObject({ ok: true });
     expect(state.players[1].vp).toBe(STARTING_VP - 1);
-    expect(monster(state, acechador).baseAtk).toBe(1 + 2);
+    expect(monster(state, acechador).baseAtk).toBe(1 + 1);
   });
 
   it('Esqueleto de relámpago: after it deals damage, the rival discards a card of their choice', async () => {

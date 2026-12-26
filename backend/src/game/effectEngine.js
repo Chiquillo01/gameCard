@@ -219,6 +219,15 @@ function triggerAccepts(state, m, effect, eventName, eventArgs) {
   if (args.monsterFamily && !eventCard && eventArgs.breed && !sameWord(eventArgs.breed, args.monsterFamily)) return false;
   if (eventName === 'phase' && args.timing && (TIMING_ALIASES[args.timing] || args.timing) !== eventArgs.timing) return false;
   if (eventName === 'allySummoned' && eventArgs.cardId && !matchesCardFilter(getCard(eventArgs.cardId), args.filter || {})) return false;
+  if (eventName === 'monsterSacrificed' && !matchesCardFilter(eventCard, args.filter || {})) return false;
+  // "Cuando [el monstruo equipado] destruye un monstruo en batalla" (Daga del Gremio).
+  if (eventName === 'allyDestroysMonsterInBattle' && args.equipped && (!m.equippedTo || m.equippedTo !== eventArgs.destroyerInstanceId)) return false;
+  // "Cuando tu oponente añada una carta a su Mano fuera de la Fase de Robo" (Señora del Gremio).
+  if (eventName === 'cardsAddedToHand') {
+    if (args.by === 'opponent' && eventArgs.controllerIndex === m.controllerIndex) return false;
+    if (args.exceptPhase && state.phase === args.exceptPhase) return false;
+  }
+  if (eventName === 'allyDestroysMonsterInBattle' && args.filter && !(eventArgs.destroyer && matchesFilter(eventArgs.destroyer, args.filter))) return false;
   // "Cuando es invocado por el efecto de un Licano".
   const bySource = eventArgs.bySourceCardId ? getCard(eventArgs.bySourceCardId) : null;
   // "En invocación normal" / "En invocación especial".
@@ -243,6 +252,10 @@ function triggerAccepts(state, m, effect, eventName, eventArgs) {
   }
   if (eventName === 'onMonsterDestroyed') {
     if (args.target === 'self' && m.instanceId !== eventArgs.instanceId) return false;
+    // "Cuando un Ladrón que controles sea destruido" (Guarida del Gremio): who controlled it and what
+    // it counted as on the field (Jefe de Matones turns the monsters it takes into Ladrones).
+    if (args.controlled && eventArgs.controlledBy !== m.controllerIndex) return false;
+    if (args.filter && !(eventArgs.victim ? matchesFilter(eventArgs.victim, args.filter) : matchesCardFilter(eventCard, args.filter))) return false;
     // `reason` / `bySource` (the card that destroyed it), or any of the `anyOf` alternatives
     // (Noche Eterna: "destruido en batalla o por efecto de una carta Inmortal").
     const fits = (alt) => (!alt.reason || [].concat(alt.reason).includes(eventArgs.reason))
@@ -253,6 +266,9 @@ function triggerAccepts(state, m, effect, eventName, eventArgs) {
   // "Antes de la fase de daño: sube a la Mano esta carta y al defensor" (Serpiente de Muelle): with
   // no defender (a direct attack) there's nothing to do.
   if (eventName === 'beforeDamageCalculation' && args.requiresDefender && !eventArgs.defenderInstanceId) return false;
+  // "Si esta carta ataca" and "si batalla con un monstruo de Nivel 5 o menor" (Perro de la Muerte).
+  if (eventName === 'beforeDamageCalculation' && args.role === 'attacker' && eventArgs.attackerInstanceId !== m.instanceId) return false;
+  if (eventName === 'beforeDamageCalculation' && args.defenderFilter && !matchesFilter(getFieldMonster(state, eventArgs.defenderInstanceId), args.defenderFilter)) return false;
   if (eventName === 'direct_damage_dealt') {
     if (eventArgs.controllerIndex !== m.controllerIndex) return false;
     if (args.source === 'self' && m.instanceId !== eventArgs.instanceId) return false;
@@ -325,6 +341,9 @@ const fromGraveyard = (effect) => !!(effect && (effect.type === 'triggered' || e
 // card an event is about when it has just left the field ("cuando es enviada al Cementerio",
 // "si es destruida"). A negated card's triggers don't fire.
 function fireTrigger(state, eventName, eventArgs = {}) {
+  // "Cada vez que se sacrifica un \"Orco\"" (Orco Gigante): a sacrifice is also news for every card on the
+  // field, not only for the sacrificed card itself.
+  if (eventName === 'sentToGraveyard' && eventArgs.sacrificed && eventArgs.cardId) fireTrigger(state, 'monsterSacrificed', { cardId: eventArgs.cardId, ownerIndex: eventArgs.ownerIndex });
   // Every monster destroyed this turn (in battle, by an effect or as a cost), for "por cada X
   // destruido este turno" (Orco Gigante). Tokens aren't cards and don't count.
   if (eventName === 'onMonsterDestroyed' && eventArgs.cardId) {
@@ -351,6 +370,7 @@ function fireTrigger(state, eventName, eventArgs = {}) {
       if (SELF_EVENTS.includes(eventName) && eventArgs.instanceId && m.instanceId !== eventArgs.instanceId) return;
       if (eventName === 'allySummoned' && (eventArgs.faceDown || eventArgs.controllerIndex !== controllerIndex || m.instanceId === eventArgs.instanceId)) return;
       if (eventName === 'opponentSummoned' && eventArgs.controllerIndex === controllerIndex) return;
+      if (eventName === 'allyDestroysMonsterInBattle' && eventArgs.controllerIndex !== controllerIndex) return;
       // Hada del Bosque Oscuro: "si se añade un monstruo Hada del Deck a la Mano" (its controller's).
       if (eventName === 'addedFromDeckToHand' && eventArgs.controllerIndex !== controllerIndex) return;
       const card = getCard(m.cardId);
@@ -384,6 +404,8 @@ function fireTrigger(state, eventName, eventArgs = {}) {
 function runTriggered(state, ctx, effect, card, targets) {
   if (declined(targets)) {
     log(state, `${player(state, ctx.controllerIndex).userId} decide no usar el efecto de ${card.name}.`);
+    // Not using it isn't using it up: "una vez por turno" stays available.
+    if (effect.oncePerTurn && state.turnLimits) delete state.turnLimits[`${state.turnNumber}:${effect._id}:${ctx.sourceInstanceId}`];
     return false;
   }
   const costChoice = effect.cost && pendingCostChoice(ctx, effect.cost, targets);
@@ -640,6 +662,8 @@ function recomputeContinuous(state) {
       s.negatedByContinuous = false;
       s.cannotBeDestroyedByEffects = false;
       s.cannotBeExiledByEffects = false;
+      // Mimeto left the field: the Soporte it kept face-down can be turned over again.
+      if (s.flipLockedBy && !getFieldMonster(state, s.flipLockedBy)) delete s.flipLockedBy;
     });
   });
   applyTimedBuffs(state);

@@ -40,6 +40,7 @@ function computeAvailableEffects(state, ownerIndex, instanceId, cardId) {
   // Negated (Espectro, Sello Temporal...): no effect of it can be activated.
   if (loc.zone === 'field:monster' && entry && isNegated(state, entry)) return [];
   const setFast = loc.zone === 'field:support' && entry && entry.faceDown;
+  if (setFast && entry.flipLockedBy) return []; // Mimeto keeps it face-down
   // Set face-down, only what turning it over runs (its "en activación" effects) — never an effect
   // meant for the Cementerio/Exilio (Anillo de Boda's second one).
   const onPlay = setFast ? require('./support').onPlayEffects(card).map((e) => e._id) : null;
@@ -187,7 +188,10 @@ function dispatchAction(state, playerIndex, action) {
     case 'ADVANCE_PHASE':
       return advancePhase(state);
 
+    // Summoning from the hand (or by a card's own summon method) is a Main Phase action, like
+    // changing position or playing an Apoyo Normal (rulebook).
     case 'NORMAL_SUMMON':
+      if (state.phase !== 'main1' && state.phase !== 'main2') return { ok: false, reason: 'not-main-phase' };
       return normalSummon(state, playerIndex, action.instanceId, {
         position: action.position || 'attack',
         faceDown: !!action.faceDown,
@@ -195,6 +199,7 @@ function dispatchAction(state, playerIndex, action) {
       });
 
     case 'SPECIAL_SUMMON':
+      if (state.phase !== 'main1' && state.phase !== 'main2') return { ok: false, reason: 'not-main-phase' };
       return specialSummon(state, playerIndex, action.instanceId, action.targets || [], action.slot ?? null);
 
     case 'ACTIVATE_SUPPORT':

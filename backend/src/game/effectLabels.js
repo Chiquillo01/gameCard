@@ -22,6 +22,8 @@ function what(args = {}) {
 const count = (c, noun) => (n(c) === 1 ? `1 ${noun}` : `${c} ${noun}`);
 const stat = (b = {}) => [b.atk ? `${b.atk > 0 ? '+' : ''}${b.atk} Atk` : '', b.def ? `${b.def > 0 ? '+' : ''}${b.def} Vida` : ''].filter(Boolean).join(' / ');
 
+const f1 = (a) => (a.filter && a.filter.name ? `1 "${a.filter.name}"` : `1 ${what(a)}`);
+
 const ACTIONS = {
   negateActivation: () => 'Niega la activación',
   negateAndSendToGraveyard: () => 'Niega la activación y la manda al Cementerio',
@@ -79,6 +81,8 @@ const ACTIONS = {
   excavateOpponentToGY: () => 'Excava el Mazo rival y manda una al Cementerio',
   returnAllToDeck: (a) => `Devuelve al Mazo los ${what(a)} del Cementerio`,
   drawPerActivatedThisTurn: (a) => `Roba por cada ${what(a)} usado este turno`,
+  sendFromDeckToGY: (a) => `Envía ${f1(a)} del Mazo al Cementerio`,
+  stealPixels: (a) => `Roba hasta ${n(a.amount)} píxel(es) al rival`,
   target: (a) => (a.effect && a.effect.fn === 'decompileMonster' ? 'Descompila un monstruo' : 'Elige un objetivo'),
 };
 

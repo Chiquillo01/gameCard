@@ -81,7 +81,9 @@ const Layout = () => {
     <main>
       {/* Bottom-right, out of the way of the top bars (the duel's phase button lives up there).
           Toasts don't set their own position, so this is the one place it's decided. */}
-      <ToastContainer position='bottom-right' theme='dark' />
+      {/* Raised off the bottom edge so a toast never covers the buttons pages keep down there
+          (the deck builder's "Actualizar Mazo"). */}
+      <ToastContainer position='bottom-right' theme='dark' style={{ bottom: '6rem' }} />
       {!isHomePage && !isActiveDuelPath(location.pathname) && (
         <Link to={isDeckBuilder ? '/deck' : '/'} className={styles.backToTavern}>
           ← Volver a {isDeckBuilder ? 'los mazos' : 'la taberna'}

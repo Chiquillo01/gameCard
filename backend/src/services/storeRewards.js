@@ -43,7 +43,8 @@ async function drawChest(productDoc, random = Math.random) {
   const product = productDoc.toObject ? productDoc.toObject() : productDoc;
   const size = dropTableSize(product.dropTable);
   if (!size) return null;
-  const cards = await Card.find({ expansion: product.expansion, obtainable: { $ne: false } }).lean();
+  // A card taken out of cards_final.json is kept aside on a negative number (seedCardsAndEffects): not drawn.
+  const cards = await Card.find({ expansion: product.expansion, obtainable: { $ne: false }, number: { $gt: 0 } }).lean();
   const byRarity = new Map();
   cards.forEach((card) => {
     if (!byRarity.has(card.rarity)) byRarity.set(card.rarity, []);

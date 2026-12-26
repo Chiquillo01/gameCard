@@ -253,6 +253,7 @@ function imposeActivationCost(ctx, args) {
 // summon.allowsSameTurnDecompile): nothing to do when "run".
 function gainAttribute() {}
 function gainBreed() {}
+function gainName() {}
 function onlySummonedBy() {}
 function summonRequires() {}
 
@@ -484,7 +485,54 @@ function drawPerActivatedThisTurn(ctx, args) {
   if (n) require('../draw').drawCards(ctx.state, ctx.controllerIndex, n, { fromEffect: true });
 }
 
+// --- DAI: the Gremio de Ladrones ------------------------------------------------------------------
+
+// Botín Robado: "tu oponente pierde hasta 2 Píxel y tú generas la misma cantidad".
+function stealPixels(ctx, args) {
+  const rival = player(ctx.state, opponentIndex(ctx.controllerIndex));
+  const me = player(ctx.state, ctx.controllerIndex);
+  const amount = Math.min(args.amount || 1, rival.pixelcoins);
+  rival.pixelcoins -= amount;
+  me.pixelcoins += amount;
+  log(ctx.state, `${me.userId} roba ${amount} pixel(es) a ${rival.userId}.`);
+}
+
+// A card of the rival's hand into the controller's. It stays its owner's card: once used it goes to
+// the rival's Cementerio (zones.moveToZone).
+function takeFromRivalHand(ctx, id) {
+  require('../zones').moveToZone(ctx.state, id, 'hand', ctx.controllerIndex);
+  require('./fieldActions').announceAddedToHand(ctx.state, ctx.controllerIndex, [id]);
+}
+
+// Cortabolsas: "añade a tu Mano 1 carta al azar de la Mano de tu oponente".
+function takeRandomCardFromHand(ctx) {
+  const rival = player(ctx.state, opponentIndex(ctx.controllerIndex));
+  if (!rival.hand.length) return;
+  const id = rival.hand[Math.floor(Math.random() * rival.hand.length)];
+  log(ctx.state, `${player(ctx.state, ctx.controllerIndex).userId} se queda una carta al azar de la Mano de ${rival.userId}.`);
+  takeFromRivalHand(ctx, id);
+}
+
+// Señora del Gremio: "añade esa carta a tu Mano en su lugar" — one of the cards the rival just added,
+// while it's still in their hand (targets.js pools them).
+function addedCards(ctx) {
+  const rival = player(ctx.state, opponentIndex(ctx.controllerIndex));
+  return ((ctx.event && ctx.event.instanceIds) || []).filter((id) => rival.hand.includes(id));
+}
+
+function takeAddedCard(ctx, args, targets) {
+  const added = addedCards(ctx);
+  const id = added.length === 1 ? added[0] : (targets || []).find((t) => added.includes(t));
+  if (!id) return;
+  log(ctx.state, `${player(ctx.state, ctx.controllerIndex).userId} se queda la carta que ${player(ctx.state, opponentIndex(ctx.controllerIndex)).userId} había añadido a su Mano.`);
+  takeFromRivalHand(ctx, id);
+}
+
 module.exports = {
+  gainName,
+  stealPixels,
+  takeRandomCardFromHand,
+  takeAddedCard,
   equipSelfTo,
   grantEquippedFlags,
   excavateOpponentToGY,
@@ -534,5 +582,6 @@ module.exports = {
 // Not a card action (every enumerable export here is registered as one): resolveTriggerChoice
 // calls it once the player has picked the support zone for a monster being equipped.
 Object.defineProperty(module.exports, 'equipFromChoice', { value: equipFromChoice, enumerable: false });
+Object.defineProperty(module.exports, 'addedCards', { value: addedCards, enumerable: false });
 Object.defineProperty(module.exports, 'compilableFromExtra', { value: compilableFromExtra, enumerable: false });
 Object.defineProperty(module.exports, 'opponentTopCards', { value: opponentTopCards, enumerable: false });

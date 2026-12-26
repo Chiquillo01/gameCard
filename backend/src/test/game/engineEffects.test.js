@@ -265,7 +265,7 @@ describe('Actions and flags that used to do nothing', () => {
   it('Moneda de la Fortuna runs the step the coin picks', async () => {
     const state = await makeDuel();
     registry.coinFlip({ state, controllerIndex: 0 }, getEffect('MONEDA_FORTUNA_COINFLIP').actions[0].args);
-    expect(state.players[0].vp).toBe(state.lastCoinFlip ? STARTING_VP + 5 : STARTING_VP - 3); // heads +5, tails -3
+    expect(state.players[0].vp).toBe(state.lastCoinFlip ? STARTING_VP + 8 : STARTING_VP - 2); // heads +8, tails -2
   });
 
   it('Licántropo Cazador summoned by a Licano\'s effect: Atk 10 until the end of the next turn, and back to the Mazo at the end of the Battle Phase, bringing out another Licano', async () => {
@@ -385,12 +385,12 @@ describe('Espora Venenosa', () => {
 });
 
 describe('Orco Gigante', () => {
-  it('gains +2 Atk for each "Orco" sacrificed this turn; a destroyed one or a non-Orco does not count, and it resets next turn', async () => {
+  it('gains +2 Atk each time an "Orco" is sacrificed and keeps it; a destroyed one or a non-Orco does not count', async () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
     const gigante = await onField(state, 0, 'Orco Gigante');
     const base = monster(state, gigante).baseAtk;
-    const atk = () => { recomputeContinuous(state); const m = monster(state, gigante); return m.baseAtk + m.tempBuff.atk; };
+    const atk = () => { recomputeContinuous(state); return require('../../game/effectEngine').getEffectiveStats(monster(state, gigante)).atk; };
     const sacrifice = async (name) => {
       const gladiador = await onField(state, 0, 'Orco Gladiador');
       const fodder = await onField(state, 0, name);
@@ -406,7 +406,7 @@ describe('Orco Gigante', () => {
     passAll(state);
     expect(atk()).toBe(base + 2);
     toPhase(state, 'main1', 1);
-    expect(atk()).toBe(base);
+    expect(atk()).toBe(base + 2);
   });
 });
 
@@ -1071,7 +1071,7 @@ describe('Araña de Fase', () => {
 });
 
 describe('Camino de la Reina', () => {
-  it('each "Safira" its controller summons draws 1 card and generates 1 pixel; other monsters do not', async () => {
+  it('each "Safira" its controller summons draws 1 card (no pixel since the nerf); other monsters do not', async () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
     placeSupport(state, await instance(0, 'Camino de la Reina'), 0, { faceDown: false });
@@ -1081,9 +1081,10 @@ describe('Camino de la Reina', () => {
     expect(applyAction(state, 0, { type: 'NORMAL_SUMMON', instanceId: safira }).ok).toBe(true);
     passAll(state);
     expect(state.players[0].hand).toHaveLength(hand - 1 + 1); // Safira left the hand, one card drawn
-    expect(state.players[0].pixelcoins).toBe(4);
+    expect(state.players[0].pixelcoins).toBe(3);
 
+    const handBefore = state.players[0].hand.length;
     await onField(state, 1, 'Slime'); // a rival's monster: nothing
-    expect(state.players[0].pixelcoins).toBe(4);
+    expect(state.players[0].hand).toHaveLength(handBefore);
   });
 });

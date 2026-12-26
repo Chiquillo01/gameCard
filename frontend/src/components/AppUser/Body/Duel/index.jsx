@@ -9,7 +9,7 @@ import { fetchCards } from '../../../../lib/utils/apiCard';
 import CardFace from '../CreateNewDeck/CardModal/CardFace';
 import { getSocket } from '../../../../lib/socket';
 import { isDeckPlayable } from '../../../../lib/utils/deckRules';
-import { PHASE_LABELS, STATUS_ICONS, PhaseTracker, GuideBar, guideFor, forecastBattle, ChainBar, WindowBar, DetailsPanel, LastBattlePanel, trend, advanceLabel } from './DuelInfo';
+import { PHASE_LABELS, STATUS_ICONS, PhaseTracker, GuideBar, guideFor, forecastBattle, ChainBar, WindowBar, DetailsPanel, LastBattlePanel, trend, PHASES } from './DuelInfo';
 import { ChoiceOptionList } from './ChoiceOptions';
 import CompileModal from './CompileModal';
 import { PIXELCOIN_ICON, PIXELGEM_ICON } from '../../../../lib/utils/storeConstants';
@@ -65,6 +65,13 @@ const DuelPage = () => {
   // the card the cursor last rested on.
   const [cardsById, setCardsById] = useState({});
   const [hovered, setHovered] = useState(null);
+  // Wide screens: one column left of the board shows either the enlarged card or the info panel
+  // (guide, details, log). The player's pick is remembered between duels.
+  const [leftView, setLeftViewState] = useState(() => localStorage.getItem('duelLeftView') || 'card');
+  const setLeftView = (v) => {
+    setLeftViewState(v);
+    localStorage.setItem('duelLeftView', v);
+  };
 
   useEffect(() => {
     fetchCards()
@@ -86,7 +93,14 @@ const DuelPage = () => {
   const boardRef = useRef(null);
   const fieldsRef = useRef(null);
   const handCount = view ? view.players[view.you].hand.length : 0;
-  const boardWidth = useBoardWidth(boardRef, fieldsRef, [!!view, handCount]);
+  const { width: boardWidth, side: sideWidth, slotHeight } = useBoardWidth(boardRef, fieldsRef, [!!view, handCount]);
+
+  // A response window waiting on the player shows up in the info panel: switch to it
+  // (just for now; the remembered pick is left as it was).
+  const pendingResponse = !!(view && view.window);
+  useEffect(() => {
+    if (pendingResponse) setLeftViewState('info');
+  }, [pendingResponse]);
 
   // A short banner when the turn passes from one player to the other.
   const [turnBanner, setTurnBanner] = useState(null);
@@ -180,6 +194,34 @@ const DuelPage = () => {
       return { ok: false };
     }
   };
+
+  // A phase picked on the tracker: the turn steps forward one phase at a time until it gets there,
+  // pausing while a response window, the Pila or a pick is open (each phase change can open one).
+  // "Final" goes on to pass the turn once the End Phase's own effects have been dealt with.
+  const [phaseTarget, setPhaseTarget] = useState(null); // { phase, turn }
+  const advancingRef = useRef(false);
+  const goToPhase = (phase) => {
+    if (!view) return;
+    setPhaseTarget({ phase, turn: view.turnNumber, passTurn: phase === 'end' });
+  };
+  useEffect(() => {
+    if (!phaseTarget || !view || advancingRef.current) return;
+    const order = PHASES.map((p) => p.id);
+    const gone = view.status !== 'active' || view.turnPlayer !== view.you || view.turnNumber !== phaseTarget.turn;
+    const reached = order.indexOf(view.phase) >= order.indexOf(phaseTarget.phase);
+    if (gone || (reached && !phaseTarget.passTurn)) {
+      setPhaseTarget(null);
+      return;
+    }
+    // Wait for whatever the last step opened (End Phase triggers included) to be answered.
+    if (view.chain || view.window || view.pendingTriggerChoice || pendingChoice) return;
+    advancingRef.current = true;
+    act({ type: 'ADVANCE_PHASE' }).then((r) => {
+      advancingRef.current = false;
+      if (!r || !r.ok) setPhaseTarget(null);
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [view, phaseTarget, pendingChoice]);
 
   const cancelPendingChoices = () => {
     setPendingSummon(null);
@@ -366,14 +408,14 @@ const DuelPage = () => {
     );
   };
 
-  // What the preview panel shows: the hovered card's full data, with the on-board Atk/Vida when it
-  // is a monster that has been buffed or debuffed. Tokens have no card data, so they get a stub.
+  // What the preview panel shows: the hovered card as printed (base Atk/Vida; the current ones are on
+  // the stat bar over the card and in Detalles). Tokens have no card data, so they get a stub.
   const previewCard = (() => {
     if (!hovered) return null;
     if (hovered.isToken) return { name: hovered.name, category: 'monster', atk: hovered.atk, def: hovered.def, effect: 'Ficha de monstruo.' };
     const card = cardsById[hovered.cardId];
     if (!card) return null;
-    return hovered.atk != null ? { ...card, atk: hovered.atk, def: hovered.def } : card;
+    return card;
   })();
 
   // Clicking one of your own face-down supports in a main phase activates it (Veloz/Contraefecto
@@ -545,8 +587,9 @@ const DuelPage = () => {
     }
     if (pendingPosition) {
       const options = [];
-      if (pendingPosition.faceDown || pendingPosition.position !== 'attack') options.push({ label: 'Ataque', onClick: () => confirmPositionChange('attack') });
-      if (pendingPosition.faceDown || pendingPosition.position !== 'defense') options.push({ label: 'Defensa', onClick: () => confirmPositionChange('defense') });
+      // Defense (face up or down) can only go to attack; attack only to defense.
+      if (pendingPosition.position !== 'attack') options.push({ label: 'Ataque', onClick: () => confirmPositionChange('attack') });
+      if (pendingPosition.position === 'attack') options.push({ label: 'Defensa', onClick: () => confirmPositionChange('defense') });
       return {
         card: pendingPosition.faceDown ? null : cardInPlay(pendingPosition.instanceId),
         prompt: pendingPosition.faceDown ? 'Voltear boca arriba en:' : 'Cambiar posición a:',
@@ -579,7 +622,7 @@ const DuelPage = () => {
   const isMyBattle = isMyTurn && view.phase === 'battle';
 
   return (
-    <div className={styles.duelPage} style={{ "--board-w": `${boardWidth}px` }}>
+    <div className={styles.duelPage} style={{ '--board-w': `${boardWidth}px`, '--side-w': `${sideWidth}px`, ...(slotHeight ? { '--slot-h': `${slotHeight}px` } : {}) }}>
       {view.status === 'finished' && (
         <div className={styles.gameOverOverlay}>
           <div className={styles.gameOverPlaque}>
@@ -681,15 +724,15 @@ const DuelPage = () => {
         <Link to='/' className={styles.backLink}>
           ← Volver a la taberna
         </Link>
-        <PhaseTracker phase={view.phase} isMyTurn={isMyTurn} turnNumber={view.turnNumber} turnPlayerName={view.players[view.turnPlayer].name} />
+        <PhaseTracker
+          phase={view.phase}
+          isMyTurn={isMyTurn}
+          turnNumber={view.turnNumber}
+          turnPlayerName={view.players[view.turnPlayer].name}
+          canAct={view.status === 'active' && !view.chain && !view.window && !view.pendingTriggerChoice && !pendingChoice && !phaseTarget}
+          onPick={goToPhase}
+        />
         <div className={styles.topBarActions}>
-          <button
-            className={styles.actionButton}
-            disabled={!isMyTurn || view.status !== 'active' || !!view.chain}
-            onClick={() => act({ type: 'ADVANCE_PHASE' })}
-          >
-            {advanceLabel(view.phase, view.turnNumber)}
-          </button>
           <button className={styles.surrenderButton} onClick={() => act({ type: 'SURRENDER' })}>
             Rendirse
           </button>
@@ -700,30 +743,56 @@ const DuelPage = () => {
 
       {/* On wide screens these two move into the column beside the board (sidePanel), leaving the
           height above the board to the board itself. */}
-      {view.chain && <ChainBar className={styles.topOnly} chain={view.chain} you={you} names={names} onPass={() => act({ type: 'PASS_CHAIN' })} />}
+      {/* The Pila floats in the middle of the screen while it's open (the board stays usable under it,
+          to answer with a card). */}
+      {view.chain && <ChainBar className={styles.chainPopup} chain={view.chain} you={you} names={names} onPass={() => act({ type: 'PASS_CHAIN' })} />}
       {view.window && <WindowBar className={styles.topOnly} window={view.window} you={you} onPass={() => act({ type: 'PASS_CHAIN' })} />}
       <GuideBar className={styles.topOnly} guide={guide} forecast={forecast} />
 
       <div className={styles.board} ref={boardRef}>
+        {/* Both players' data on one line above the board: yours on the left, the rival's on the right. */}
         <div className={styles.playerHeader}>
-          <span className={styles.playerName}>{enemy.name}</span>
-          {/* A direct attack hits the rival's VP, so their VP is where the player clicks for it —
-              lit up only while the selected attacker can legally attack directly. */}
-          <VpBadge vp={enemy.vp} max={view.startingVp} flash={flashes[`vp${opp}`]} onDirectAttack={canAttackDirectly ? onDirectAttack : null} />
-          <span className={styles.handCountBadge} title='Cartas en la Mano del rival'>
-            <span className={styles.handBackIcon} aria-hidden='true' /> {enemy.handCount}
-          </span>
-          <span className={styles.handCountBadge} title='Píxeles del rival: sirven para pagar las activaciones de los apoyos'>
-            <img src={PIXELCOIN_ICON} alt='Pixeles' className={styles.pixelIcon} /> {enemy.pixelcoins}
-          </span>
-          {view.turnPlayer === opp && (
-            <span className={`${styles.handCountBadge} ${enemy.normalSummonUsed ? styles.badgeMuted : ''}`}>{enemy.normalSummonUsed ? 'Invocación normal usada' : 'Invocación normal disponible'}</span>
-          )}
+          <div className={styles.headerGroup}>
+            <span className={styles.playerName}>{me.name} (tú)</span>
+            <VpBadge vp={me.vp} max={view.startingVp} flash={flashes[`vp${you}`]} />
+            <span className={styles.pixelBadge} title='Sirven para pagar las activaciones de los apoyos'>
+              <img src={PIXELCOIN_ICON} alt='Pixeles' className={styles.pixelIcon} /> {me.pixelcoins}
+            </span>
+            {isMyTurn && (
+              <span className={`${styles.handCountBadge} ${me.normalSummonUsed ? styles.badgeMuted : ''}`}>{me.normalSummonUsed ? 'Invocación normal usada' : 'Invocación normal disponible'}</span>
+            )}
+          </div>
+          <div className={styles.headerGroup}>
+            <span className={styles.playerName}>{enemy.name}</span>
+            {/* A direct attack hits the rival's VP, so their VP is where the player clicks for it —
+                lit up only while the selected attacker can legally attack directly. */}
+            <VpBadge vp={enemy.vp} max={view.startingVp} flash={flashes[`vp${opp}`]} onDirectAttack={canAttackDirectly ? onDirectAttack : null} />
+            <span className={styles.handCountBadge} title='Cartas en la Mano del rival'>
+              <span className={styles.handBackIcon} aria-hidden='true' /> {enemy.handCount}
+            </span>
+            <span className={styles.handCountBadge} title='Píxeles del rival: sirven para pagar las activaciones de los apoyos'>
+              <img src={PIXELCOIN_ICON} alt='Pixeles' className={styles.pixelIcon} /> {enemy.pixelcoins}
+            </span>
+            {view.turnPlayer === opp && (
+              <span className={`${styles.handCountBadge} ${enemy.normalSummonUsed ? styles.badgeMuted : ''}`}>{enemy.normalSummonUsed ? 'Invocación normal usada' : 'Invocación normal disponible'}</span>
+            )}
+          </div>
         </div>
         <div className={styles.fieldsRow} ref={fieldsRef}>
-        <CardPreview card={previewCard} boardWidth={boardWidth} />
+        <div className={`${styles.leftTabs} ${styles.sideOnly}`}>
+          <button className={leftView === 'card' ? styles.leftTabActive : styles.leftTab} onClick={() => setLeftView('card')}>
+            Carta
+          </button>
+          <button className={leftView === 'info' ? styles.leftTabActive : styles.leftTab} onClick={() => setLeftView('info')}>
+            Información{view.window ? ' !' : ''}
+          </button>
+        </div>
+        {leftView === 'card' && <CardPreview card={previewCard} sideWidth={sideWidth} />}
+        {/* The two fields as one tabletop, tilted away from the player (wide screens). */}
+        <div className={styles.tabletop}>
         <PlayerField
           player={enemy}
+          cardsById={cardsById}
           isOwner={false}
           flipped
           selectedAttacker={selectedAttacker}
@@ -740,6 +809,7 @@ const DuelPage = () => {
 
         <PlayerField
           player={me}
+          cardsById={cardsById}
           isOwner
           flipped={false}
           selectedAttacker={selectedAttacker}
@@ -756,9 +826,9 @@ const DuelPage = () => {
           flashes={flashes}
           isMyBattle={isMyBattle && !view.chain}
         />
+        </div>
 
-        <div className={styles.sidePanel}>
-          {view.chain && <ChainBar className={styles.sideOnly} chain={view.chain} you={you} names={names} onPass={() => act({ type: 'PASS_CHAIN' })} />}
+        <div className={`${styles.sidePanel} ${leftView === 'card' ? styles.sidePanelCollapsed : ''}`}>
           {view.window && <WindowBar className={styles.sideOnly} window={view.window} you={you} onPass={() => act({ type: 'PASS_CHAIN' })} />}
           <GuideBar className={styles.sideOnly} guide={guide} forecast={forecast} />
           <DetailsPanel hovered={hovered} isMyBattle={isMyBattle} />
@@ -784,17 +854,6 @@ const DuelPage = () => {
         </div>
         </div>
 
-        <div className={styles.playerHeader}>
-          <span className={styles.playerName}>{me.name} (tú)</span>
-          <VpBadge vp={me.vp} max={view.startingVp} flash={flashes[`vp${you}`]} />
-          <span className={styles.pixelBadge} title='Sirven para pagar las activaciones de los apoyos'>
-            <img src={PIXELCOIN_ICON} alt='Pixeles' className={styles.pixelIcon} /> {me.pixelcoins}
-          </span>
-          {isMyTurn && (
-            <span className={`${styles.handCountBadge} ${me.normalSummonUsed ? styles.badgeMuted : ''}`}>{me.normalSummonUsed ? 'Invocación normal usada' : 'Invocación normal disponible'}</span>
-          )}
-        </div>
-
         <div className={styles.hand}>
           {me.hand.map((card) => (
             <div
@@ -808,7 +867,7 @@ const DuelPage = () => {
               onMouseEnter={() => setHovered({ cardId: card.cardId, owner: 'me', kind: 'hand' })}
               title={card.name}
             >
-              <img src={card.image} alt={card.name} />
+              <FieldCardFace card={cardsById[card.cardId]} image={card.image} name={card.name} />
               {!fusion && renderEffectButtons(card)}
             </div>
           ))}
@@ -819,13 +878,44 @@ const DuelPage = () => {
   );
 };
 
+// A card on the field drawn whole (name, art, text, Atk/Vida), scaled down from its natural 480x700
+// to fit its zone and centred in it. Without the card's data yet, just its picture.
+function FieldCardFace({ card, image, name }) {
+  const ref = useRef(null);
+  const [fit, setFit] = useState(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    const measure = () => {
+      const w = el.clientWidth;
+      const h = el.clientHeight;
+      const scale = Math.min(w / FACE_WIDTH, h / FACE_HEIGHT);
+      setFit({ scale, x: (w - FACE_WIDTH * scale) / 2, y: (h - FACE_HEIGHT * scale) / 2 });
+    };
+    measure();
+    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null;
+    if (observer) observer.observe(el);
+    return () => observer && observer.disconnect();
+  }, [!!card]); // the frame only exists once the card data is there
+  if (!card) return <img src={image} alt={name} title={name} />;
+  return (
+    <div ref={ref} className={styles.fieldFace} title={name}>
+      {fit && (
+        <div style={{ width: FACE_WIDTH, height: FACE_HEIGHT, transform: `translate(${fit.x}px, ${fit.y}px) scale(${fit.scale})`, transformOrigin: 'top left' }}>
+          <CardFace card={card} />
+        </div>
+      )}
+    </div>
+  );
+}
+
 // Renders one player's side of the board as a 7-column grid, from its owner's point of view:
 //   row 1: 5 Monster zones, Cementerio, Exilio
 //   row 2: Territorio, 4 Apoyo zones, Mazo, Mazo-C
 // `flipped` (the opponent) turns it 180°, as if they sat across the table: rows and columns
 // both reversed, so their monsters sit next to the battle line and their Mazo is on THEIR right
 // (our left), like ours is on ours.
-function PlayerField({ player, isOwner, flipped, selectedAttacker, fusion, canDecompile, onDecompile, onMonsterClick, onOpenPile, renderEffectButtons, onHover, onSupportClick, slotPicker, onPickSlot, flashes, isMyBattle, attackTargetMode }) {
+function PlayerField({ player, cardsById, isOwner, flipped, selectedAttacker, fusion, canDecompile, onDecompile, onMonsterClick, onOpenPile, renderEffectButtons, onHover, onSupportClick, slotPicker, onPickSlot, flashes, isMyBattle, attackTargetMode }) {
   const row = (r) => (flipped ? 3 - r : r);
   const col = (c) => (flipped ? 8 - c : c);
   // In your Battle Phase your monsters that can still attack glow and the spent ones fade; once an
@@ -870,7 +960,11 @@ function PlayerField({ player, isOwner, flipped, selectedAttacker, fusion, canDe
           {m && m.faceDown && isOwner && m.atk != null && <StatBar m={m} />}
           {m && !m.faceDown && (
             <>
-              {m.isToken ? <div className={styles.tokenFace}>{m.name}</div> : <img src={m.image} alt={m.name} title={m.name} />}
+              {m.isToken ? (
+                <div className={styles.tokenFace}>{m.name}</div>
+              ) : (
+                <FieldCardFace card={cardsById[m.cardId]} image={m.image} name={m.name} />
+              )}
               <StatBar m={m} />
               <SlotTags m={m} onMaterials={() => onOpenPile('materials', m.instanceId)} />
               {((m.statuses && m.statuses.length > 0) || m.negated) && (
@@ -912,19 +1006,27 @@ function PlayerField({ player, isOwner, flipped, selectedAttacker, fusion, canDe
         style={{ gridRow: row(1), gridColumn: col(6) }}
         label='Cementerio'
         count={player.graveyard.length}
+        top={player.graveyard[player.graveyard.length - 1]}
+        cardsById={cardsById}
+        onHover={onHover}
+        owner={isOwner ? 'me' : 'enemy'}
         onClick={() => onOpenPile('graveyard')}
       />
       <PileSlot
         style={{ gridRow: row(1), gridColumn: col(7) }}
         label='Exilio'
         count={player.banished.length}
+        top={player.banished[player.banished.length - 1]}
+        cardsById={cardsById}
+        onHover={onHover}
+        owner={isOwner ? 'me' : 'enemy'}
         onClick={() => onOpenPile('banished')}
       />
 
       <div style={{ gridRow: row(2), gridColumn: col(1) }} className={`${styles.slot} ${styles.territorySlot}`} title='Territorio' onMouseEnter={() => player.field.territory && onHover({ cardId: player.field.territory.cardId, entry: player.field.territory, owner: isOwner ? 'me' : 'enemy', kind: 'support' })}>
         {player.field.territory && (
           <>
-            <img src={player.field.territory.image} alt={player.field.territory.name} title={player.field.territory.name} />
+            <FieldCardFace card={cardsById[player.field.territory.cardId]} image={player.field.territory.image} name={player.field.territory.name} />
             {isOwner && renderEffectButtons(player.field.territory)}
           </>
         )}
@@ -939,7 +1041,7 @@ function PlayerField({ player, isOwner, flipped, selectedAttacker, fusion, canDe
           onClick={() => (isPickable('support', s, i) ? onPickSlot(i) : s && isOwner && onSupportClick && onSupportClick(s))}
           onMouseEnter={() => s && onHover({ cardId: s.cardId, entry: s, owner: isOwner ? 'me' : 'enemy', kind: 'support' })}
         >
-          {s && !s.faceDown && <img src={s.image} alt={s.name} title={s.name} />}
+          {s && !s.faceDown && <FieldCardFace card={cardsById[s.cardId]} image={s.image} name={s.name} />}
           {s && s.faceDown && <div className={styles.faceDown} />}
           {s && s.equippedToName && (
             <span className={styles.slotTag} title={`Equipada a ${s.equippedToName}`}>
@@ -1079,15 +1181,22 @@ function ChoicePanel({ panel }) {
   );
 }
 
-function PileSlot({ style, label, count, onClick }) {
+// `top`: for the public piles (Cementerio, Exilio), the last card that went in, shown face up.
+function PileSlot({ style, label, count, onClick, top, cardsById, onHover, owner }) {
   return (
     <div
       style={style}
-      className={`${styles.slot} ${styles.pileSlot} ${onClick ? styles.pileSlotClickable : ''}`}
+      className={`${styles.slot} ${styles.pileSlot} ${count ? '' : styles.pileSlotEmpty} ${onClick ? styles.pileSlotClickable : ''}`}
       title={label}
       onClick={onClick}
     >
-      <div className={styles.faceDown} />
+      {/* An empty pile shows no card back: a back would read as face-down cards waiting there. */}
+      {count > 0 && !top && <div className={styles.faceDown} />}
+      {top && (
+        <div className={styles.pileTop} onMouseEnter={() => onHover && onHover({ cardId: top.cardId, owner, kind: 'pile' })}>
+          <FieldCardFace card={cardsById && cardsById[top.cardId]} image={top.image} name={top.name} />
+        </div>
+      )}
       <span className={styles.pileLabel}>{label}</span>
       <span className={styles.pileCount}>{count}</span>
     </div>
@@ -1194,68 +1303,80 @@ function PileModal({ title, cards, onClose, renderCardExtra }) {
   );
 }
 
-// Wide screens (the preview and the log hang beside the board): the board grows into the room the
-// window leaves — as wide as fits between the two side columns and as tall as fits without
-// scrolling (the two fields are ~0.85 times as tall as the board is wide). Narrower: 700px, as before.
+// Wide screens: the side column (enlarged card or info panel, one at a time) takes a share of the
+// window at its left edge, and the board fills the width to the right of it. Its rows
+// then take the height that fits without scrolling: portrait like a card at most. Narrower: 700px, as before.
 const WIDE_LAYOUT = 1421; // keep in sync with the media query in duel.module.css
 const BASE_BOARD = 700;
-const MAX_BOARD = 1100;
-const SIDE_COLUMN_MIN = 320;
+const MIN_ZONE_RATIO = 1.1; // zone height / width
+const SIDE_GAP = 16; // between a side column and the board (margin in duel.module.css)
+const sideColumnWidth = () => Math.round(Math.min(380, Math.max(300, window.innerWidth * 0.19)));
 
 function useBoardWidth(boardRef, fieldsRef, deps) {
-  const [width, setWidth] = useState(BASE_BOARD);
+  const [layout, setLayout] = useState({ width: BASE_BOARD, side: 0, slotHeight: 0 });
   useLayoutEffect(() => {
     const fit = () => {
       const board = boardRef.current;
       const fields = fieldsRef.current;
       if (!board || !fields) return;
       if (window.innerWidth < WIDE_LAYOUT) {
-        setWidth(BASE_BOARD);
+        setLayout((l) => (l.width === BASE_BOARD && !l.slotHeight ? l : { width: BASE_BOARD, side: 0, slotHeight: 0 }));
         return;
       }
+      const side = sideColumnWidth();
+      const pageStyle = getComputedStyle(board.parentElement);
+      const pagePadX = (parseFloat(pageStyle.paddingLeft) || 0) + (parseFloat(pageStyle.paddingRight) || 0);
+      const room = window.innerWidth - pagePadX - (side + SIDE_GAP);
+
+      // The fields hold 4 rows of 7 zones; whatever else they hold (padding, gaps, the divider)
+      // keeps its height, so the rows share what the window leaves.
       const b = board.getBoundingClientRect();
       const f = fields.getBoundingClientRect();
-      const ratio = f.height / b.width;
-      // Everything on the page that isn't the two fields: above them, and below them to the page end.
-      const pagePadding = parseFloat(getComputedStyle(board.parentElement).paddingBottom) || 0;
-      const other = f.top + window.scrollY + (b.bottom - f.bottom) + pagePadding;
-      const byHeight = (window.innerHeight - other) / ratio;
-      const byWidth = window.innerWidth - 2 * (SIDE_COLUMN_MIN + 48);
-      const next = Math.round(Math.max(BASE_BOARD, Math.min(byHeight, byWidth, MAX_BOARD)));
-      setWidth((w) => (Math.abs(w - next) > 4 ? next : w));
+      const slot = fields.querySelector(`.${styles.slot}`);
+      const rowsNow = slot ? 4 * slot.offsetHeight : 0; // layout size: the tabletop's tilt doesn't count
+      const pagePadBottom = parseFloat(pageStyle.paddingBottom) || 0;
+      const other = f.top + window.scrollY + (b.bottom - f.bottom) + pagePadBottom;
+      const fixed = f.height - rowsNow;
+      const GRID_EXTRA = 26 + 6 * 6.4; // grid padding + borders + 6 gaps
+      const byHeight = (window.innerHeight - other - fixed) / 4;
+      // Zones a bit taller than wide at least (MIN_ZONE_RATIO), like an upright card: when the height
+      // runs short the board stops before the right edge rather than flattening them.
+      const width = Math.round(Math.max(BASE_BOARD, Math.min(room, 7 * (byHeight / MIN_ZONE_RATIO) + GRID_EXTRA)));
+      const slotWidth = (width - GRID_EXTRA) / 7;
+      const slotHeight = Math.round(Math.max(slotWidth * MIN_ZONE_RATIO, Math.min(slotWidth * 1.4, byHeight)));
+      setLayout((l) =>
+        Math.abs(l.width - width) > 4 || l.side !== side || Math.abs(l.slotHeight - slotHeight) > 2 ? { width, side, slotHeight } : l,
+      );
     };
     fit();
     window.addEventListener('resize', fit);
-    return () => window.removeEventListener('resize', fit);
+    // Fonts, images and banners settle after the first paint and move the board: measure again then
+    // (a change the fit itself causes lands on the same numbers, so this doesn't loop).
+    const observer = typeof ResizeObserver !== 'undefined' && boardRef.current ? new ResizeObserver(fit) : null;
+    if (observer) {
+      observer.observe(boardRef.current);
+      observer.observe(boardRef.current.parentElement);
+    }
+    return () => {
+      window.removeEventListener('resize', fit);
+      if (observer) observer.disconnect();
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps);
-  return width;
+  return layout;
 }
 
-// The card face is drawn at its natural 480x700 and scaled down (never up) to whatever room the
-// viewport leaves to the left of the board.
+// The card face is drawn at its natural 480x700 and scaled down (never up) to the left column.
 const FACE_WIDTH = 480;
 const FACE_HEIGHT = 700;
 
-function usePreviewScale(boardWidth) {
-  const compute = () => {
-    const room = (window.innerWidth - boardWidth) / 2 - 20 - 16; // page padding + gap to the board
-    return Math.max(0, Math.min(1, room / FACE_WIDTH, (window.innerHeight - 150) / FACE_HEIGHT));
-  };
-  const [scale, setScale] = useState(compute);
-  useEffect(() => {
-    const onResize = () => setScale(compute());
-    onResize();
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [boardWidth]);
-  return scale;
+function previewScale(sideWidth) {
+  return Math.max(0, Math.min(1, sideWidth / FACE_WIDTH, (window.innerHeight - 150) / FACE_HEIGHT));
 }
 
 // Enlarged card shown to the left of the board for whatever the cursor last rested on.
-function CardPreview({ card, boardWidth }) {
-  const scale = usePreviewScale(boardWidth);
+function CardPreview({ card, sideWidth }) {
+  const scale = previewScale(sideWidth);
   if (scale < 0.45) return null; // not enough room at this window size
   return (
     <div className={styles.cardPreview} style={{ width: FACE_WIDTH * scale, height: FACE_HEIGHT * scale }}>
@@ -1365,6 +1486,7 @@ function humanizeReason(reason) {
     'summon-requirement': 'No cumples lo que esa carta necesita para ser invocada (mira su método de invocación).',
     'cannot-set-territory': 'Un Territorio no se puede colocar boca abajo.',
     'not-set-support': 'Ese apoyo no está colocado boca abajo.',
+    'flip-locked': 'Un efecto del rival impide voltear ese apoyo.',
     'use-its-effect': 'Ese apoyo se activa con su efecto.',
     'no-legal-equip-target': 'No tienes ningún monstruo válido para equipar esta carta.',
     'too-slow': 'Esa carta no es lo bastante rápida para responder ahora mismo.',

@@ -179,6 +179,7 @@ function exileTarget(ctx, args, targets) {
   const untilStandby = args.duration === 'untilOwnerStandby';
   const temporary = nextTurn || untilStandby || END_OF_TURN.includes(args.duration);
   ctx.lastTargetsAtk = 0;
+  let exiled = 0;
   const picked = args.target === 'self' ? [ctx.sourceInstanceId]
     : args.target === 'allMonsters' ? allFieldMonsters(ctx.state).map((m) => m.instanceId)
       : targets || [];
@@ -194,6 +195,7 @@ function exileTarget(ctx, args, targets) {
     const isMonster = loc.zone === 'field:monster';
     if (isMonster) ctx.lastTargetsAtk += getEffectiveStats(entry).atk;
     moveToZone(ctx.state, instanceId, 'banished');
+    exiled += 1;
     if (isMonster) {
       const owner = ownerOfInstance(instanceId) ?? loc.ownerIndex;
       require('../effectEngine').answerLoss(ctx.state, 'banishedByOpponent', owner, ctx.controllerIndex);
@@ -208,6 +210,8 @@ function exileTarget(ctx, args, targets) {
     const until = untilStandby ? ' hasta la próxima Fase de Espera de su dueño' : nextTurn ? ' hasta el final del siguiente turno' : ' hasta la Fase Final';
     log(ctx.state, `${sourceName(ctx.state, instanceId)} es exiliada${temporary && isMonster ? until : ''} (por ${ctxSource(ctx)}).`);
   });
+  // "Exilia esta carta..., y si lo haces, X" (Ba-o la diosa del Inframundo).
+  ctx.previousSucceeded = exiled > 0;
 }
 
 function changePosition(ctx, args, targets) {
@@ -363,6 +367,8 @@ function negateActivation(ctx) {
 // Trampa de Madera: "Niega el ataque" — the attack waiting at the bottom of the Pila never happens.
 function negateAttack(ctx) {
   const attack = [...ctx.state.chain].reverse().find((l) => l.kind === 'attack');
+  // "Niega el ataque, y si lo haces, X" (Emboscada en el Callejón).
+  ctx.previousSucceeded = !!attack;
   if (!attack) return;
   attack.negated = true;
   log(ctx.state, 'Se niega un ataque.');
@@ -412,9 +418,12 @@ function grantBuff(ctx, args, targets) {
   } else if (!isContinuous(ctx) && !(ctx.effect && ctx.effect.trigger && ctx.effect.trigger.fn === 'whileEquipped')) {
     // A one-off "gana +X" (Acechador Invisible, Orco Gladiador) stays with the card while it's on
     // the field, instead of vanishing at the next board recompute.
+    // "Gana +1 Atk, máximo 6" (Acechador Invisible): its own Atk stops growing there (`maxAtk`);
+    // what Equipos and other cards lend it doesn't count towards the limit.
     matched.forEach((m) => {
-      addPermanentMod(m, buff, ctxSource(ctx));
-      logStatChange(ctx, m.instanceId, buff);
+      const gain = args.maxAtk == null ? buff : { ...buff, atk: Math.max(0, Math.min(buff.atk || 0, args.maxAtk - m.baseAtk)) };
+      addPermanentMod(m, gain, ctxSource(ctx));
+      logStatChange(ctx, m.instanceId, gain);
     });
     return;
   }
@@ -727,10 +736,15 @@ function returnCardToHand(ctx, args, targets) {
   ctx.previousSucceeded = done > 0;
 }
 
-// Serpiente de Muelle: "Sube a la Mano esta carta y al defensor del ataque" — `args.targets`
-// names them ("self", "opponentBattlingMonster").
+// Serpiente de Muelle: "Devuelve a la Mano de su dueño esta carta y el monstruo con el que batalla"
+// — `args.targets` names them ("self", "opponentBattlingMonster": the other monster in the battle,
+// whether this card attacks or defends).
 function bounceToHand(ctx, args, targets) {
-  const named = (args.targets || []).map((t) => (t === 'self' ? ctx.sourceInstanceId : t === 'opponentBattlingMonster' ? ctx.event && ctx.event.defenderInstanceId : null)).filter(Boolean);
+  const other = () => {
+    const ev = ctx.event || {};
+    return ev.attackerInstanceId === ctx.sourceInstanceId ? ev.defenderInstanceId : ev.attackerInstanceId;
+  };
+  const named = (args.targets || []).map((t) => (t === 'self' ? ctx.sourceInstanceId : t === 'opponentBattlingMonster' ? other() : null)).filter(Boolean);
   returnCardToHand(ctx, args, [...named, ...(targets || [])]);
 }
 
@@ -766,10 +780,17 @@ function relocateSelfFromChoice(state, pending, slot) {
   return moveMonsterToSlot(state, pending.sourceInstanceId, slot);
 }
 
+// Mimeto: "ponlo boca abajo; no puede voltearse mientras esta carta esté en el Campo"
+// (`lockWhileSource`). An Equipo turned face-down is no longer equipped to anything.
 function setCardFaceDown(ctx, args, targets) {
   (targets || []).forEach((id) => {
     const s = ctx.state.players.flatMap((p) => p.field.support).find((x) => x && x.instanceId === id);
-    if (s) s.faceDown = true;
+    if (s) {
+      s.faceDown = true;
+      delete s.equippedTo;
+      if (args.lockWhileSource) s.flipLockedBy = ctx.sourceInstanceId;
+      log(ctx.state, `${sourceName(ctx.state, id)} queda boca abajo (por ${ctxSource(ctx)}).`);
+    }
     const m = getFieldMonster(ctx.state, id);
     if (m) { m.faceDown = true; m.position = 'defense'; }
   });
@@ -849,7 +870,8 @@ function grantAbility(ctx, args, targets) {
   const filter = args.filter || { attribute: args.attribute || args.atribute, breed: args.breed, name: args.name };
   const list = targets && targets.length ? targets.map((id) => getFieldMonster(ctx.state, id)).filter(Boolean)
     : args.target === 'self' ? [getFieldMonster(ctx.state, ctx.sourceInstanceId)].filter(Boolean)
-      : allOwnedMonsters(ctx.state, ctx.controllerIndex).filter((m) => monsterMatches(m, filter));
+      // "Los OTROS monstruos Bestia que controles" (Huargo): `excludeSelf` leaves the source out.
+      : allOwnedMonsters(ctx.state, ctx.controllerIndex).filter((m) => monsterMatches(m, filter) && !(args.excludeSelf && m.instanceId === ctx.sourceInstanceId));
   // From a continuous effect (Ciudadela, Grover Guardián): only while it lasts, rebuilt every recompute.
   if (isContinuous(ctx)) {
     list.forEach((m) => { m.continuousAbilities = [...(m.continuousAbilities || []), args.ability]; });

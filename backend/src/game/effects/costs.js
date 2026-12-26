@@ -91,19 +91,20 @@ function payFromPool(ctx, pool, count, picks, toZone, { destroyed = false } = {}
   // Cementerio" (Aboleth), and a "destruye" cost as destroyed by an effect (Pez Leviatán).
   const moved = chosen
     .map((id) => ({ id, loc: findInstanceLocation(ctx.state, id) }))
-    .filter(({ id, loc }) => loc && !String(id).startsWith('token:'));
+    .filter(({ id, loc }) => loc && !String(id).startsWith('token:'))
+    .map((m) => ({ ...m, victim: m.loc.zone === 'field:monster' ? require('./fieldActions').entrySnapshot(ctx.state.players[m.loc.ownerIndex].field.monsters[m.loc.slot]) : null }));
   chosen.forEach((id) => moveToZone(ctx.state, id, toZone));
   record(ctx, chosen);
   // A monster of the field paid into the Cementerio is a sacrifice (unless the cost destroys it).
   if (toZone === 'graveyard' && !destroyed) moved.filter(({ loc }) => loc.zone === 'field:monster').forEach(({ id }) => require('../zones').markSacrificed(ctx.state, cardIdFromInstance(id)));
   if (toZone === 'graveyard') {
     const { fireTrigger } = require('../effectEngine');
-    moved.forEach(({ id, loc }) => {
+    moved.forEach(({ id, loc, victim }) => {
       const from = loc.zone.startsWith('field') ? 'field' : loc.zone;
       const by = ctx.sourceInstanceId && !String(ctx.sourceInstanceId).startsWith('token:') ? cardIdFromInstance(ctx.sourceInstanceId) : null;
       const event = { instanceId: id, cardId: cardIdFromInstance(id), ownerIndex: loc.ownerIndex, from, reason: 'cost', bySourceCardId: by, sacrificed: !destroyed && loc.zone === 'field:monster' };
       fireTrigger(ctx.state, 'sentToGraveyard', event);
-      if (destroyed && loc.zone === 'field:monster') fireTrigger(ctx.state, 'onMonsterDestroyed', { ...event, reason: 'effect' });
+      if (destroyed && loc.zone === 'field:monster') fireTrigger(ctx.state, 'onMonsterDestroyed', { ...event, reason: 'effect', controlledBy: loc.ownerIndex, victim });
     });
   }
   return true;

@@ -118,7 +118,7 @@ function performBattle(state, link) {
     return;
   }
 
-  let defender = oppPl.field.monsters.find((m) => m && m.instanceId === link.targetInstanceId);
+  const defender = oppPl.field.monsters.find((m) => m && m.instanceId === link.targetInstanceId);
   if (!defender) {
     log(state, 'El monstruo atacado ya no está en el Campo: el ataque no llega.');
     return;
@@ -127,11 +127,25 @@ function performBattle(state, link) {
   fireTrigger(state, 'involvedInBattle', { attackerInstanceId: attacker.instanceId, defenderInstanceId: defender.instanceId });
   // "Antes de la fase de daño" (Serpiente de Muelle: sube a la Mano esta carta y al defensor).
   fireTrigger(state, 'beforeDamageCalculation', { instanceId: attacker.instanceId, attackerInstanceId: attacker.instanceId, defenderInstanceId: defender.instanceId });
-  if (!getFieldMonster(state, attacker.instanceId) || !getFieldMonster(state, defender.instanceId)) {
-    log(state, 'Uno de los monstruos dejó el Campo antes del daño: no hay batalla.');
+  // The rival may answer that effect (effectEngine.stackTriggered): it has to resolve before the
+  // battle goes on — Perro de la Muerte destroys its target before any damage. finishChain resumes.
+  if (state.chain.some((l) => l.awaitingResponse)) {
+    state.pausedBattle = { ...link, beforeReveal: true };
     return;
   }
-  defender = getFieldMonster(state, defender.instanceId);
+  return revealStep(state, link);
+}
+
+// From the attacker's "antes de la fase de daño" effects on: the defender turns over, then damage.
+function revealStep(state, link) {
+  const attacker = getFieldMonster(state, link.attackerInstanceId);
+  const defender = getFieldMonster(state, link.targetInstanceId);
+  if (!attacker || !defender) {
+    log(state, 'Uno de los monstruos dejó el Campo antes del daño: no hay batalla.');
+    recomputeContinuous(state);
+    checkWin(state);
+    return;
+  }
   if (attackStopped(state, attacker)) return;
 
   // Rulebook, Rotación: a face-down defender is turned face-up so its Vida can be read, and its
@@ -173,6 +187,15 @@ function damageStep(state, link) {
   const attacker = getFieldMonster(state, link.attackerInstanceId);
   const defender = getFieldMonster(state, link.targetInstanceId);
   if (!attacker || !defender || !attackerPl.field.monsters.includes(attacker) || !oppPl.field.monsters.includes(defender)) {
+    log(state, 'Uno de los monstruos dejó el Campo antes del daño: no hay batalla.');
+    recomputeContinuous(state);
+    checkWin(state);
+    return;
+  }
+  // "Al inicio de la Fase de Daño, si esta carta batalla" (Serpiente de Muelle) when it is the one
+  // attacked: already face-up by now (the attacker's own fired before the rotation).
+  fireTrigger(state, 'beforeDamageCalculation', { instanceId: defender.instanceId, attackerInstanceId: attacker.instanceId, defenderInstanceId: defender.instanceId });
+  if (!getFieldMonster(state, attacker.instanceId) || !getFieldMonster(state, defender.instanceId)) {
     log(state, 'Uno de los monstruos dejó el Campo antes del daño: no hay batalla.');
     recomputeContinuous(state);
     checkWin(state);
@@ -275,10 +298,12 @@ function damageStep(state, link) {
 // Carries on a battle a flip effect's pick had paused, once nothing is left to answer.
 function resumeBattle(state) {
   if (!state.pausedBattle || (state.pendingTriggerChoices && state.pendingTriggerChoices.length)) return;
+  if (state.chain.length) return; // chain.finishChain carries on with it
   const link = state.pausedBattle;
   delete state.pausedBattle;
   if (state.status !== 'active') return;
-  damageStep(state, link);
+  if (link.beforeReveal) revealStep(state, { ...link, beforeReveal: false });
+  else damageStep(state, link);
 }
 
 function monsterName(m) {
@@ -320,12 +345,18 @@ function destroyInBattle(state, ownerIndex, victim, destroyer) {
     // moveToZone also releases the materials under a compiled monster and ends its burning.
     moveToZone(state, victim.instanceId, 'graveyard');
     const bySourceCardId = destroyer && !destroyer.isToken ? destroyer.cardId : null;
-    const event = { instanceId: victim.instanceId, cardId: cardIdFromInstance(victim.instanceId), ownerIndex: require('./zones').ownerOfInstance(victim.instanceId) ?? ownerIndex, reason: 'battle', from: 'field', byPlayer: ownerIndex === 0 ? 1 : 0, atk, bySourceCardId };
+    const event = { instanceId: victim.instanceId, cardId: cardIdFromInstance(victim.instanceId), ownerIndex: require('./zones').ownerOfInstance(victim.instanceId) ?? ownerIndex, reason: 'battle', from: 'field', byPlayer: ownerIndex === 0 ? 1 : 0, atk, bySourceCardId, controlledBy: ownerIndex, victim: require('./effects/fieldActions').entrySnapshot(victim) };
     fireTrigger(state, 'sentToGraveyard', event);
     fireTrigger(state, 'onMonsterDestroyed', event);
   }
   if (destroyer && getFieldMonster(state, destroyer.instanceId)) {
     fireTrigger(state, 'destroysMonsterInBattle', { instanceId: destroyer.instanceId, victimInstanceId: victim.instanceId });
+  }
+  // "Cuando un monstruo Bestia que controles destruya en batalla un monstruo del oponente" (Huargo):
+  // for the destroyer's controller's cards. The destroyer as it was (it may have fallen too).
+  if (destroyer) {
+    const { cardId, isToken, tokenDef, breedOverride, familyOverride, nameOverride, gainsAllTypes } = destroyer;
+    fireTrigger(state, 'allyDestroysMonsterInBattle', { controllerIndex: opponentIndex(ownerIndex), destroyerInstanceId: destroyer.instanceId, victimInstanceId: victim.instanceId, destroyer: { instanceId: destroyer.instanceId, cardId, isToken, tokenDef, breedOverride, familyOverride, nameOverride, gainsAllTypes } });
   }
 }
 

@@ -276,7 +276,7 @@ describe('Raiz Asfixiante', () => {
 });
 
 describe('Extensor de Vida / El poder de las plantas', () => {
-  it('Extensor de Vida: +30 VP; from the Cementerio, +30 more only while the rival has more VP', async () => {
+  it('Extensor de Vida: +10 VP; from the Cementerio, +10 more only while the rival has more VP', async () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
     const card = await toHand(state, 0, 'Extensor de Vida');
@@ -284,13 +284,13 @@ describe('Extensor de Vida / El poder de las plantas', () => {
     const vp = state.players[0].vp;
     expect(applyAction(state, 0, { type: 'ACTIVATE_SUPPORT', instanceId: card }).ok).toBe(true);
     passAll(state);
-    expect(state.players[0].vp).toBe(vp + 30);
+    expect(state.players[0].vp).toBe(vp + 10);
     state.graveyardTurn = {};
     expect(effect(state, 0, 'EXTENSOR_VIDA_GY', card).ok).toBe(false);
     state.players[1].vp = state.players[0].vp + 1;
     expect(effect(state, 0, 'EXTENSOR_VIDA_GY', card).ok).toBe(true);
     passAll(state);
-    expect(state.players[0].vp).toBe(vp + 60);
+    expect(state.players[0].vp).toBe(vp + 20);
   });
 
   it('El poder de las plantas: sacrifice a Planta, 1 Píxel per its level', async () => {
@@ -315,11 +315,14 @@ describe('Otyugh / Tarasca', () => {
     fireTrigger(state, 'phase', { timing: 'endPhase' });
     recomputeContinuous(state);
     expect(def(state, ent)).toBe(3);
-    expect(def(state, otyugh)).toBe(1);
+    expect(def(state, otyugh)).toBe(1); // it weakens itself too
     fireTrigger(state, 'phase', { timing: 'endPhase' });
     recomputeContinuous(state);
     expect(def(state, ent)).toBe(1);
-    expect(monster(state, otyugh)).toBeUndefined(); // 1 - 2: at 0, destroyed
+    expect(monster(state, otyugh)).toBeUndefined(); // 1 - 2: at 0 or less, destroyed
+    fireTrigger(state, 'phase', { timing: 'endPhase' });
+    recomputeContinuous(state);
+    expect(def(state, ent)).toBe(1); // Otyugh is gone: nothing more
   });
 
   it('Tarasca destroys every monster with less Atk and gains 2 Atk per one, for good', async () => {

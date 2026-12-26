@@ -119,3 +119,59 @@ A juego con la taberna del menú: cuero marrón, metal dorado y el escudo rojo c
 ```text
 Detailed pixel art design of the BACK of a fantasy trading card, 16-bit style, fine retro pixels, rich textures, warm candle-like lighting. Portrait 5:7 (480x700), the design fills the whole image edge to edge. No text, no letters, no numbers. Perfectly symmetrical both vertically and horizontally, so it looks the same when the card is turned upside down. Design: dark brown tooled leather background with a subtle stitched diamond pattern, framed by a thick border of worn brass and gold with riveted corners and a small red gem in each corner; in the exact centre, a large emblem: a red heraldic shield with a golden rim, two crossed swords behind it and a glowing golden pixel-gem in the middle of the shield, surrounded by a thin golden ring of tiny stars; faint golden filigree lines curl from the emblem towards the corners. Cozy medieval tavern feel, readable even when shown small.
 ```
+
+## Cofre de la tienda · Majestuosidad de Bestias (MDB)
+
+El cofre de la primera expansión. Mismo formato que los demás cofres de la tienda (`ChestCdG.png`, `ChestPAO.png`...): **cuadrado 1:1 (750x750)**, cofre cerrado visto de frente y **fondo transparente**. El tema sale del nombre de la edición: bestias y dragones majestuosos (Safira, los Dragones de X, Roc, Huargo, Grifo, Hidra).
+
+```text
+Detailed pixel art of a closed fantasy treasure chest seen straight from the front, 16-bit style, fine retro pixels, rich textures, crisp outlines, same style as a set of shop chests for a trading card game. Square 1:1 (750x750), the chest large and centred, filling most of the image, on a fully transparent background (PNG, no shadow on the ground, no scenery). No text, no letters, no numbers. Theme "Majesty of Beasts": a regal chest of dark polished wood banded with gold and bronze, its curved lid covered in overlapping emerald-green dragon scales; the lock is a golden dragon head holding a glowing red gem in its jaws; on each side of the lock, carved golden beast heads — a roaring griffin on the left and a snarling wolf on the right; the four feet are bronze dragon claws gripping the ground; the corners are capped with curved horns and small feathers in relief, and a pair of folded golden wings is engraved across the front panel. Majestic, royal and wild at the same time, readable even when shown small in a shop grid.
+```
+
+## Cofre de la tienda · Introducción de Leyendas (LDL)
+
+El cofre de la segunda expansión. Mismo formato que los demás cofres de la tienda: **cuadrado 1:1 (750x750)**, cofre cerrado visto de frente y **fondo transparente**. El tema sale de sus cartas: las Hadas celestiales (Seraphine, Valkiria, Pegaso, Solar, Planetar) y los cinco Gigantes elementales.
+
+```text
+Detailed pixel art of a closed fantasy treasure chest seen straight from the front, 16-bit style, fine retro pixels, rich textures, crisp outlines, same style as a set of shop chests for a trading card game. Square 1:1 (750x750), the chest large and centred, filling most of the image, on a fully transparent background (PNG, no shadow on the ground, no scenery). No text, no letters, no numbers. Theme "Introduction of Legends": a heavenly, legendary chest of white marble and pale ivory, banded with polished gold and engraved with ancient runes; its domed lid is covered by a pair of large folded angelic wings of white and golden feathers, with a small golden halo floating just above the top; the lock is a radiant golden sun emblem with a glowing light-blue gem in its centre, soft rays of light leaking from the seam of the lid; across the front panel, five small inlaid elemental gems in a row — ice blue, cloud white, earth brown, lightning yellow and fire red — each set in a tiny stone frame, honouring the elemental giants; the corners are capped with carved stone pillars and little feather motifs, and the feet are gilded stone blocks. Sacred, luminous and ancient, readable even when shown small in a shop grid.
+```
+
+## 51 · Cambio de Elemento
+
+```text
+Detailed pixel art illustration for a fantasy trading card game, same style as the rest of the set: fine retro pixels, rich textures, dramatic atmospheric lighting, a full detailed background scene, the subject large and centred. No text, no letters, no border, no card frame. Landscape 4:3 (423x308). Subject: a small elemental spirit made of ice dissolving into glittering frost on a runed stone altar, while from the same altar a huge giant of living stone and fire rises in its place; around the altar, five glowing orbs (ice blue, cloud white, earth brown, lightning yellow, fire red) orbit in a ring of light, one of them flaring as the elements swap. Setting: an ancient circle of standing stones on a mountain top at dusk, wind and sparks swirling.
+```
+
+## 50 · Reina Arpía
+
+```text
+Detailed pixel art illustration for a fantasy trading card game, same style as the rest of the set: fine retro pixels, rich textures, dramatic atmospheric lighting, a full detailed background scene, the subject large and centred. No text, no letters, no border, no card frame. Landscape 4:3 (423x308). Subject: the queen of the harpies, a regal and fierce winged woman with huge golden-feathered wings spread wide, eagle talons for feet gripping a rock, long flowing auburn hair, a golden crown with a shining blue gem, ornate golden armour over a white silk dress, a long golden spear in one hand; a flock of smaller harpies circles behind her, and golden feathers drift in the wind. Setting: the peak of a sheer cliff above a sea of clouds at sunset, warm golden light and long shadows, majestic and commanding.
+```
+
+## 60 · Extensor de Vida (rediseño angelical)
+
+```text
+Detailed pixel art illustration for a fantasy trading card game, same style as the rest of the set: fine retro pixels, rich textures, dramatic atmospheric lighting, a full detailed background scene, the subject large and centred. No text, no letters, no border, no card frame. Landscape 4:3 (423x308). Subject: a glowing crystal vial of golden healing light held up between the open hands of a serene angel with large white feathered wings and a soft golden halo; warm beams of light pour from the vial, and small white feathers and sparkles of life energy float upward around it, a gentle healing aura. Setting: a heavenly sanctuary of white marble columns above a sea of clouds, with golden sunlight shining down from above, peaceful and divine.
+```
+
+## 97 · Contenedor sospechoso
+
+Ya tiene imagen propia (la de cuando estaba aparcada, un cofre con cadenas). Prompt por si se quiere otra.
+
+```text
+Detailed pixel art illustration for a fantasy trading card game, same style as the rest of the set: fine retro pixels, rich textures, dramatic atmospheric lighting, a full detailed background scene, the subject large and centred. No text, no letters, no border, no card frame. Landscape 4:3 (423x308). Subject: a suspicious old wooden barrel bound with rusty iron hoops, its lid lifted just a crack; from the dark gap two glowing yellow demonic eyes peek out and a long clawed shadowy hand reaches over the rim, purple smoke curling around it as if about to snatch someone and hurl them away; a dropped torch and an abandoned adventurer's boot lie beside it. Setting: a forgotten dungeon storeroom full of ordinary crates and barrels, damp stone walls, cobwebs, a single cold beam of light falling on the barrel, tense and mischievous.
+```
+
+# Prompts para cartas que aún no están en la BD (Orcos)
+
+## Rabia de Sangre Verde
+
+```text
+Detailed pixel art illustration for a fantasy trading card game, same style as the rest of the set: fine retro pixels, rich textures, dramatic atmospheric lighting, a full detailed background scene, the subject large and centred. No text, no letters, no border, no card frame. Landscape 4:3 (423x308). Subject: an enraged green-skinned orc warrior roaring with veins glowing bright green, splashes of green blood swirling around him like flames, smashing a huge spiked axe down onto an enemy's magical stone altar covered in runes, which cracks and shatters into glowing fragments; behind him, the body of a fallen orc comrade lies on a sacrificial slab. Setting: a war camp at dusk with torches and tattered banners, red sky, sparks and dust in the air, brutal and furious.
+```
+
+## Furia de la Horda
+
+```text
+Detailed pixel art illustration for a fantasy trading card game, same style as the rest of the set: fine retro pixels, rich textures, dramatic atmospheric lighting, a full detailed background scene, the subject large and centred. No text, no letters, no border, no card frame. Landscape 4:3 (423x308). Subject: a horde of green-skinned orc warriors charging forward together, weapons raised, eyes glowing red with battle rage and a red war aura around them; in front, an orc chieftain with a horned helmet bellows a war cry, while huge war drums are pounded behind them. Setting: a wide battlefield under a stormy red sky, smoke and banners of the horde, dust kicked up by the charge, overwhelming and powerful.
+```

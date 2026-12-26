@@ -79,14 +79,14 @@ describe('Orco Traicionero / Orcos del primer Batallón', () => {
 });
 
 describe('Ciudadela de los Verdes', () => {
-  it('once per turn summons a Grokkar from the Mazo, and "Orco" monsters deal piercing damage', async () => {
+  it('once per turn summons a Grokkar from the Mano, and "Orco" monsters deal piercing damage', async () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
     const ciudadela = await toHand(state, 0, 'Ciudadela de los Verdes');
     state.players[0].pixelcoins = 8;
     expect(applyAction(state, 0, { type: 'ACTIVATE_SUPPORT', instanceId: ciudadela }).ok).toBe(true);
     passAll(state);
-    const grokkar = await toDeckTop(state, 0, 'Goblin Guardián');
+    const grokkar = await toHand(state, 0, 'Goblin Guardián');
     expect(activate(state, 0, 'CIUDADELA_SUMMON_GROKKAR', ciudadela, [grokkar]).ok).toBe(true);
     passAll(state);
     placePending(state);

@@ -60,7 +60,7 @@ describe('Safira', () => {
     recomputeContinuous(state);
     const offered = (source) => selectRows({ state, controllerIndex: 0, sourceInstanceId: source }, { target: 'selected', zone: 'monster', side: 'opponent' }).map((r) => r.entry.instanceId);
     expect(offered(await onField(state, 0, 'Cactus Violento'))).not.toContain(bebe);
-    expect(offered(await onField(state, 0, 'Dragón de Fuego Bebe'))).toContain(bebe);
+    expect(offered(await onField(state, 0, 'Dragón de Fuego Bebé'))).toContain(bebe);
     expect(offered(await toHand(state, 0, 'Relámpago'))).toContain(bebe);
   });
 
@@ -70,9 +70,9 @@ describe('Safira', () => {
     const rival = [await onField(state, 1, 'Slime'), await onField(state, 1, 'Kraken')];
     toPhase(state, 'main1', 0);
     const reina = await toDeckTop(state, 0, 'Safira, la Reina Dragón');
-    const real = await onField(state, 0, 'Safira, la Dragóna Real');
+    const real = await onField(state, 0, 'Safira, la Dragona Real');
     monster(state, real).summonedTurn = state.turnNumber - 2;
-    // Through the Dragóna Real's own evolution, so it's an effect's special summon.
+    // Through the Dragona Real's own evolution, so it's an effect's special summon.
     toPhase(state, 'main1', 1);
     let guard = 0;
     while (!(state.turnPlayer === 0 && state.phase === 'main1') && guard++ < 20) {
@@ -83,7 +83,7 @@ describe('Safira', () => {
     rival.forEach((id) => expect(monster(state, id)).toMatchObject({ position: 'defense', faceDown: true, positionLocked: true }));
     toPhase(state, 'main1', 1);
     expect(applyAction(state, 1, { type: 'CHANGE_POSITION', instanceId: rival[0], position: 'attack' })).toMatchObject({ ok: false, reason: 'position-locked' });
-    const baby = await onField(state, 1, 'Dragón de Fuego Bebe');
+    const baby = await onField(state, 1, 'Dragón de Fuego Bebé');
     recomputeContinuous(state);
     const card = getCard(monster(state, baby).cardId);
     expect(getEffectiveStats(monster(state, baby))).toEqual({ atk: card.atk + 2, def: card.def + 2 });
@@ -96,8 +96,8 @@ describe('El Jinete Original, Draco', () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
     const draco = await onField(state, 0, 'El Jinete Original, Draco');
-    const baby = await onField(state, 0, 'Dragón de Fuego Bebe');
-    await onField(state, 1, 'Dragón de Tierra Bebe');
+    const baby = await onField(state, 0, 'Dragón de Fuego Bebé');
+    await onField(state, 1, 'Dragón de Tierra Bebé');
     recomputeContinuous(state);
     // 3 Dragones on the field (Draco is one): +6 each to the player's own.
     expect(monster(state, baby).tempBuff.atk).toBe(6);
@@ -110,7 +110,7 @@ describe('Grifo / Hipogrifo', () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
     const grifo = await toHand(state, 0, 'Grifo');
-    const beast = await toHand(state, 0, 'Dragón de Fuego Bebe');
+    const beast = await toHand(state, 0, 'Dragón de Fuego Bebé');
     expect(applyAction(state, 0, { type: 'NORMAL_SUMMON', instanceId: grifo }).ok).toBe(true);
     resolveChoices(state, 0, (pending) => (pending.options.find((o) => o.instanceId === beast) || {}).instanceId);
     passAll(state);
@@ -125,7 +125,7 @@ describe('Grifo / Hipogrifo', () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
     const hipo = await toHand(state, 0, 'Hipogrifo');
-    const beast = await toGraveyard(state, 0, 'Dragón de Tierra Bebe');
+    const beast = await toGraveyard(state, 0, 'Dragón de Tierra Bebé');
     expect(applyAction(state, 0, { type: 'NORMAL_SUMMON', instanceId: hipo }).ok).toBe(true);
     resolveChoices(state, 0, (pending) => (pending.options.find((o) => o.instanceId === beast) || {}).instanceId);
     passAll(state);
@@ -153,7 +153,7 @@ describe('Mantícora', () => {
     const state2 = await makeDuel();
     toPhase(state2, 'main1', 1);
     const m2 = await onField(state2, 1, 'Mantícora');
-    const baby = await onField(state2, 1, 'Dragón de Fuego Bebe'); // a Bestia (Dragón)
+    const baby = await onField(state2, 1, 'Dragón de Fuego Bebé'); // a Bestia (Dragón)
     placeSupport(state2, await instance(1, 'Templo del Dragón'), 1, { faceDown: false });
     recomputeContinuous(state2);
     expect(monster(state2, baby).tempBuff).toEqual({ atk: 2, def: 2 }); // Templo's +1/+1, doubled
@@ -174,7 +174,7 @@ describe('Viaje de Unión', () => {
     const before = state.players[0].hand.length;
     // The rival searches; Viaje de Unión answers it, so it resolves first.
     const maestro = await toHand(state, 1, 'Maestro de Dragones');
-    const dragon = await toDeckTop(state, 1, 'Dragón de Fuego Bebe');
+    const dragon = await toDeckTop(state, 1, 'Dragón de Fuego Bebé');
     let res = applyAction(state, 1, { type: 'ACTIVATE_EFFECT', effectId: 'MASTER_DRAGONS_SEARCH', sourceInstanceId: maestro });
     if (res.reason === 'choose-target') res = applyAction(state, 1, { type: 'ACTIVATE_EFFECT', effectId: 'MASTER_DRAGONS_SEARCH', sourceInstanceId: maestro, targets: [dragon] });
     expect(res.ok).toBe(true);
@@ -240,8 +240,8 @@ describe('El Primer Ginete', () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
     await onField(state, 0, 'El Primer Ginete');
-    const mine = await onField(state, 0, 'Dragón de Fuego Bebe');
-    const theirs = await onField(state, 1, 'Dragón de Tierra Bebe');
+    const mine = await onField(state, 0, 'Dragón de Fuego Bebé');
+    const theirs = await onField(state, 1, 'Dragón de Tierra Bebé');
     recomputeContinuous(state);
     expect(monster(state, mine).tempBuff.atk).toBe(2);
     expect(monster(state, theirs).tempBuff.atk).toBe(2);
@@ -253,9 +253,9 @@ describe('The four big dragons: "puedes activar el siguiente efecto"', () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
     const sky = await toHand(state, 0, 'Sky, el Dragón de Viento');
-    await toHand(state, 0, 'Dragón de Fuego Bebe');
-    await toHand(state, 0, 'Dragón de Tierra Bebe');
-    await toDeckTop(state, 0, 'Dragón de Viento Bebe');
+    await toHand(state, 0, 'Dragón de Fuego Bebé');
+    await toHand(state, 0, 'Dragón de Tierra Bebé');
+    await toDeckTop(state, 0, 'Dragón de Viento Bebé');
     const hand = () => state.players[0].hand.length;
     let res = applyAction(state, 0, { type: 'SPECIAL_SUMMON', instanceId: sky });
     let guard = 0;
@@ -276,7 +276,7 @@ describe('The four big dragons: "desde la Mano o Cementerio"', () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
     const oscuro = await toGraveyard(state, 0, 'Oscuro, el Dragón de Oscuridad');
-    const payers = [await toHand(state, 0, 'Dragón de Fuego Bebe'), await toHand(state, 0, 'Dragón de Tierra Bebe')];
+    const payers = [await toHand(state, 0, 'Dragón de Fuego Bebé'), await toHand(state, 0, 'Dragón de Tierra Bebé')];
     expect(viewFor(state, 0).players[0].graveyard.find((c) => c.instanceId === oscuro)).toMatchObject({ specialSummonAvailable: true });
     let res = applyAction(state, 0, { type: 'SPECIAL_SUMMON', instanceId: oscuro });
     if (res.reason === 'choose-target') res = applyAction(state, 0, { type: 'SPECIAL_SUMMON', instanceId: oscuro, targets: payers });
@@ -292,7 +292,7 @@ describe('Safira: "solo puede ser invocada especial por el efecto de Safira"', (
     toPhase(state, 'main1', 0);
     const hipo = await toHand(state, 0, 'Hipogrifo');
     const reina = await toGraveyard(state, 0, 'Safira, la Reina Dragón');
-    const beast = await toGraveyard(state, 0, 'Dragón de Tierra Bebe');
+    const beast = await toGraveyard(state, 0, 'Dragón de Tierra Bebé');
     expect(applyAction(state, 0, { type: 'NORMAL_SUMMON', instanceId: hipo }).ok).toBe(true);
     let offered = [];
     resolveChoices(state, 0, (pending) => { offered = pending.options.map((o) => o.instanceId); return null; });

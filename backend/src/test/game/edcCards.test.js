@@ -42,13 +42,15 @@ const fieldEntry = (state, p, id) => state.players[p].field.monsters.find((m) =>
 const destroyBy = (state, by, p, id, sourceId = null) => sendToGraveyard({ state, controllerIndex: by, sourceInstanceId: sourceId }, { entry: fieldEntry(state, p, id), ownerIndex: p });
 
 describe('Beholder', () => {
-  it('can only be summoned while its controller has a Demonio', async () => {
+  it('can only be special summoned, while its controller has a Demonio', async () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
     const beholder = await toHand(state, 0, 'Beholder');
-    expect(applyAction(state, 0, { type: 'NORMAL_SUMMON', instanceId: beholder })).toMatchObject({ ok: false, reason: 'summon-requirement' });
+    expect(applyAction(state, 0, { type: 'NORMAL_SUMMON', instanceId: beholder })).toMatchObject({ ok: false, reason: 'special-summon-only' });
+    expect(applyAction(state, 0, { type: 'SPECIAL_SUMMON', instanceId: beholder }).ok).toBe(false);
     await onField(state, 0, 'Rey Demonio');
-    expect(applyAction(state, 0, { type: 'NORMAL_SUMMON', instanceId: beholder }).ok).toBe(true);
+    expect(applyAction(state, 0, { type: 'NORMAL_SUMMON', instanceId: beholder }).ok).toBe(false);
+    expect(applyAction(state, 0, { type: 'SPECIAL_SUMMON', instanceId: beholder }).ok).toBe(true);
   });
 
   it('the rival picks the penalty — sacrifice, exile from the Cementerio or discard — and the card', async () => {
@@ -61,9 +63,10 @@ describe('Beholder', () => {
     state.players[1].hand = [];
     await toHand(state, 1, 'Slime');
     const beholder = await toHand(state, 0, 'Beholder');
-    expect(applyAction(state, 0, { type: 'NORMAL_SUMMON', instanceId: beholder }).ok).toBe(true);
+    expect(applyAction(state, 0, { type: 'SPECIAL_SUMMON', instanceId: beholder }).ok).toBe(true);
+    expect(applyAction(state, 0, { type: 'RESOLVE_TRIGGER_CHOICE', targets: ['position:attack'] }).ok).toBe(true);
     const pending = viewFor(state, 1).pendingTriggerChoice;
-    expect(pending.options.map((o) => o.name)).toEqual(['Sacrifica 1 monstruo que controles.', 'Exilia 1 carta de tu Cementerio.', 'Descarta 1 carta de tu Mano.']);
+    expect(pending.options.map((o) => o.name)).toEqual(['Sacrifica 1 monstruo.', 'Exilia 1 carta de su Cementerio.', 'Descarta 1 carta.']);
     expect(viewFor(state, 0).pendingTriggerChoice).toBeNull();
     expect(applyAction(state, 1, { type: 'RESOLVE_TRIGGER_CHOICE', targets: ['choice:0'] }).ok).toBe(true);
     expect(viewFor(state, 1).pendingTriggerChoice.options.map((o) => o.instanceId).sort()).toEqual([a, b].sort());
@@ -79,7 +82,8 @@ describe('Beholder', () => {
     state.players[1].hand = [];
     const only = await toHand(state, 1, 'Slime');
     const beholder = await toHand(state, 0, 'Beholder');
-    expect(applyAction(state, 0, { type: 'NORMAL_SUMMON', instanceId: beholder }).ok).toBe(true);
+    expect(applyAction(state, 0, { type: 'SPECIAL_SUMMON', instanceId: beholder }).ok).toBe(true);
+    expect(applyAction(state, 0, { type: 'RESOLVE_TRIGGER_CHOICE', targets: ['position:attack'] }).ok).toBe(true);
     expect(state.players[1].graveyard).toContain(only);
   });
 });

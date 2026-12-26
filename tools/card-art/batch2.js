@@ -44,7 +44,8 @@ module.exports = {
   43: (bg, fg) => { A.meadow(bg, 43); A.building(fg, ...at(fg, 0.5, 0.58), fg.h * 0.42, { tones: t3('#4a5a3a', '#7a8a5a', '#a8b880'), banner: P.green }); },
   44: (bg, fg) => { A.plain(bg, ['#3a2a1a', '#6a4a2a', '#a87a4a']); A.scroll(fg, ...at(fg, 0.46, 0.52), fg.h * 0.6, { map: true }); A.magnifier(fg, ...at(fg, 0.7, 0.4), fg.h * 0.3); },
   45: (bg, fg) => { A.night(bg, 45, { moon: false }); A.building(fg, ...at(fg, 0.5, 0.6), fg.h * 0.45, { kind: 'cathedral', tones: t3('#3a4a2a', '#5a6a3a', '#8a9a5a') }); },
-  50: (bg, fg) => { require('./make').stoneWall(bg, { light: '#ff7040' }); figure(fg, ...at(fg, 0.5, 0.5), fg.h * 0.44, { head: 'orc', skin: P.orc, cloth: P.red, build: 'stocky', hat: 'crown', item: 'axe', cape: P.purple, armor: true, emblem: P.red }); },
+  // Reina Arpía (LDL): the harpy queen, golden wings spread, over a cliff at sunset. (Was Orco Jefe's slot before LDL took 31-60; Orco Jefe has its own art.)
+  50: (bg, fg) => { A.sky(bg, 50); softGlow(bg, bg.w * 0.5, bg.h * 0.4, bg.h * 0.55, '#ffd080', 110); figure(fg, ...at(fg, 0.5, 0.5), fg.h * 0.44, { skin: P.pale, cloth: P.gold, robe: P.gold, wings: 'feather', wingTones: P.gold, hair: t3('#5a1a0a', '#a83a1a', '#e87a4a'), hairStyle: 'long', hat: 'crown', item: 'spear', aura: '#ffe080' }); },
   52: (bg, fg) => {
     A.plain(bg, ['#1a0e2a', '#3a1a4a', '#6a2a5a']);
     softGlow(bg, bg.w * 0.5, bg.h * 0.4, bg.h * 0.6, '#c860ff', 110);
@@ -73,12 +74,12 @@ module.exports = {
   },
 
   // ---------- DsF ----------
-  101: (bg, fg) => {
+  365: (bg, fg) => {
     A.swamp(bg, 101);
     figure(fg, ...at(fg, 0.48, 0.5), fg.h * 0.42, { head: 'skull', skin: P.bone, cloth: P.bone, ribs: true, pants: P.bone, eye: '#80ff40', aura: '#60ff40' });
     for (let k = 0; k < 4; k++) A.roots(fg, fg.w * (0.35 + k * 0.1), fg.h * 0.5, fg.h * 0.25, t3('#2a4a1a', '#4a7a2a', '#8ac04a'), k + 3);
   },
-  109: (bg, fg) => { require('./make').stoneWall(bg, { light: '#80c0ff' }); figure(fg, ...at(fg, 0.5, 0.5), fg.h * 0.42, { head: 'helm', armor: true, eye: '#80f0ff', item: 'sword', shield: P.steel, aura: '#4080c0' }); },
+  370: (bg, fg) => { require('./make').stoneWall(bg, { light: '#80c0ff' }); figure(fg, ...at(fg, 0.5, 0.5), fg.h * 0.42, { head: 'helm', armor: true, eye: '#80f0ff', item: 'sword', shield: P.steel, aura: '#4080c0' }); },
 
   // ---------- EdC ----------
   136: (bg, fg) => { A.plain(bg, ['#0a0204', '#1a0408', '#3a0a10']); A.claws(fg, ...at(fg, 0.5, 0.5), fg.h * 0.6); },
@@ -127,6 +128,17 @@ module.exports = {
   251: (bg, fg) => { A.swamp(bg, 251); A.hydra(fg, ...at(fg, 0.55, 0.55), fg.h * 0.45, { tones: P.teal }); },
   252: (bg, fg) => { A.plain(bg, ['#2a1a10', '#5a3a20', '#8a6a3a']); A.fishbowl(fg, ...at(fg, 0.5, 0.5), fg.h * 0.6); },
 
+  // ---------- LDL ----------
+  // Cambio de Elemento: the five elements of the Gigantes in a ring, swapping places.
+  51: (bg, fg) => {
+    A.plain(bg, ['#0a0a1a', '#1a1a3a', '#2a2a5a']);
+    softGlow(bg, bg.w * 0.5, bg.h * 0.5, bg.h * 0.55, '#c0c0ff', 90);
+    const elements = [['#1a5a8a', '#5ab0e8', '#c8f0ff'], ['#7a7a8a', '#c8c8d8', '#ffffff'], ['#4a2a10', '#8a5a2a', '#c89a5a'], ['#8a7a10', '#e8d020', '#fff8a0'], ['#8a1a0a', '#e84a1a', '#ffc060']];
+    const pos = elements.map((_, k) => { const a = -Math.PI / 2 + (k * 2 * Math.PI) / 5; return [fg.w * 0.5 + Math.cos(a) * fg.h * 0.32, fg.h * 0.5 + Math.sin(a) * fg.h * 0.32]; });
+    pos.forEach(([x, y], k) => { const [nx, ny] = pos[(k + 1) % 5]; fg.line(x, y, nx, ny, hex('#e0e0ff', 120)); });
+    elements.forEach((c, k) => { const [x, y] = pos[k]; softGlow(fg, x, y, fg.h * 0.13, c[1], 130); fg.ball(x, y, fg.h * 0.08, fg.h * 0.08, t3(...c)); });
+  },
+
   // ---------- SBE: Bosque Oscuro ----------
   261: (bg, fg) => { A.darkForest(bg, 261); A.owl(fg, ...at(fg, 0.5, 0.48), fg.h * 0.38, { tones: t3('#2a1e2a', '#4a3a4a', '#7a6a7a'), eyes: '#c0ff60', spread: true }); },
   263: (bg, fg) => { A.darkForest(bg, 263); A.serpent(fg, ...at(fg, 0.5, 0.5), fg.h * 0.45, { tones: P.green, wings: true, crest: hex('#d8203a') }); },
@@ -154,4 +166,15 @@ module.exports = {
   306: (bg, fg) => { A.night(bg, 306); figure(fg, ...at(fg, 0.5, 0.5), fg.h * 0.42, { head: 'wolf', skin: P.grey, cloth: P.steel, armor: true, emblem: P.grey, build: 'stocky', shield: P.steel, shieldBoss: P.gold, item: 'axe', eye: '#f8d040' }); },
   311: (bg, fg) => { A.meadow(bg, 311); A.horn(fg, ...at(fg, 0.45, 0.5), fg.h * 0.55, P.gold); },
   312: (bg, fg) => { A.plain(bg, ['#2a1a1a', '#5a2a2a', '#8a4a3a']); A.horn(fg, ...at(fg, 0.45, 0.5), fg.h * 0.55, P.bone); },
+  81: (bg, fg) => {
+    A.plain(bg, ['#1a0a0a', '#4a1010', '#8a2a1a']);
+    softGlow(bg, bg.w * 0.5, bg.h * 0.45, bg.h * 0.6, '#60ff40', 120);
+    figure(fg, ...at(fg, 0.5, 0.5), fg.h * 0.44, { head: 'orc', skin: P.orc, cloth: P.brown, build: 'stocky', item: 'axe', aura: '#80ff40', eye: '#ff3020' });
+  },
+  82: (bg, fg) => {
+    A.plain(bg, ['#1a0e08', '#4a2a10', '#a04a1a']);
+    softGlow(bg, bg.w * 0.5, bg.h * 0.5, bg.h * 0.6, '#ff8030', 110);
+    [[0.25, 0.56, 0.3], [0.75, 0.56, 0.3]].forEach(([x, y, h]) => figure(fg, ...at(fg, x, y), fg.h * h, { head: 'orc', skin: P.orc, cloth: P.brown, build: 'stocky', item: 'axe' }));
+    figure(fg, ...at(fg, 0.5, 0.5), fg.h * 0.42, { head: 'orc', skin: P.orc, cloth: P.steel, armor: true, build: 'stocky', item: 'axe', aura: '#ff6020', eye: '#ff3020' });
+  },
 };

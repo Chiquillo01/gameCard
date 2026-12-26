@@ -136,6 +136,8 @@ describe('Game engine', () => {
   it('lets the turn player normal-summon a free monster from hand, once per turn', async () => {
     const state = await makeTestMatch();
     const instanceId = state.players[0].hand[0];
+    expect(applyAction(state, 0, { type: 'NORMAL_SUMMON', instanceId, position: 'attack' }).reason).toBe('not-main-phase'); // still the draw phase
+    advanceUntil(state, 1, 'main1');
     const result = applyAction(state, 0, { type: 'NORMAL_SUMMON', instanceId, position: 'attack' });
     expect(result.ok).toBe(true);
     expect(state.players[0].field.monsters.some((m) => m && m.instanceId === instanceId)).toBe(true);
@@ -151,18 +153,22 @@ describe('Game engine', () => {
     // Face-up attack, face-up defense, and face-down ("set") defense are legal; a face-down
     // monster in attack position is not a real state a card can be in.
     const attackState = await makeTestMatch();
+    advanceUntil(attackState, 1, 'main1');
     const attackResult = applyAction(attackState, 0, { type: 'NORMAL_SUMMON', instanceId: attackState.players[0].hand[0], position: 'attack' });
     expect(attackResult.ok).toBe(true);
 
     const defenseState = await makeTestMatch();
+    advanceUntil(defenseState, 1, 'main1');
     const defenseResult = applyAction(defenseState, 0, { type: 'NORMAL_SUMMON', instanceId: defenseState.players[0].hand[0], position: 'defense' });
     expect(defenseResult.ok).toBe(true);
 
     const setState = await makeTestMatch();
+    advanceUntil(setState, 1, 'main1');
     const setResult = applyAction(setState, 0, { type: 'NORMAL_SUMMON', instanceId: setState.players[0].hand[0], position: 'defense', faceDown: true });
     expect(setResult.ok).toBe(true);
 
     const illegalState = await makeTestMatch();
+    advanceUntil(illegalState, 1, 'main1');
     const illegalResult = applyAction(illegalState, 0, { type: 'NORMAL_SUMMON', instanceId: illegalState.players[0].hand[0], position: 'attack', faceDown: true });
     expect(illegalResult.ok).toBe(false);
     expect(illegalResult.reason).toBe('invalid-position');
@@ -191,6 +197,7 @@ describe('Game engine', () => {
     const state = await makeTestMatch();
     const instanceId = state.players[0].hand[0];
     const monsterCard = await Card.findById(instanceId.split(':')[1]).lean();
+    advanceUntil(state, 1, 'main1');
     applyAction(state, 0, { type: 'NORMAL_SUMMON', instanceId, position: 'attack' });
     advanceUntil(state, 3, 'battle'); // play out the rest of turn 1, all of turn 2, into turn 3's battle phase
 

@@ -24,6 +24,8 @@ const cards = require('./cards_final.json');
 const effects = require('./effects_final.json');
 const gameRules = require('./game_rules_final.json');
 const renames = require('./card_renames_final.json');
+const expansions = require('./expansions_final.json');
+const { Expansion } = require('../Schema/expansion');
 const { GameRules } = require('../Schema/gameRules');
 const { Deck } = require('../Schema/deck');
 const { UserCollection } = require('../Schema/userCollection');
@@ -104,6 +106,10 @@ async function seed() {
   if (new Set(numbers).size !== numbers.length) {
     throw new Error('cards_final.json has duplicate `number` values — fix the source spreadsheet.');
   }
+  // A card whose edition is not in expansions_final.json would show up with its bare code.
+  const codes = new Set(expansions.map((e) => e.code));
+  const unknown = [...new Set(cards.map((c) => c.expansion))].filter((code) => !codes.has(code));
+  if (unknown.length) throw new Error(`cards_final.json uses editions missing from expansions_final.json: ${unknown.join(', ')}`);
 
   await renumberByName(cards, renames, { prune: PRUNE });
 
@@ -112,6 +118,11 @@ async function seed() {
     // eslint-disable-next-line no-await-in-loop
     await Card.replaceOne({ number: card.number }, withDefaults(Card, card), { upsert: true });
   }
+
+  // The editions' names and order (codes checked against the cards above).
+  console.log(`Seeding ${expansions.length} expansions...`);
+  await Promise.all(expansions.map((e) => Expansion.replaceOne({ code: e.code }, e, { upsert: true })));
+  await Expansion.deleteMany({ code: { $nin: [...codes] } });
 
   console.log('Seeding game rules...');
   await GameRules.replaceOne({ _id: 'rules' }, { _id: 'rules', ...gameRules }, { upsert: true });

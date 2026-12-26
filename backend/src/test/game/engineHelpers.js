@@ -4,7 +4,9 @@
 const { Card } = require('../../data/Schema/card');
 const { Effect } = require('../../data/Schema/effect');
 const { User } = require('../../data/Schema/user');
-const cards = require('../../data/seed/cards_final.json');
+// Parked cards (out of the game for now, cards_parked.json) keep their rules tested: they come back
+// as they are.
+const cards = [...require('../../data/seed/cards_final.json'), ...require('../../data/seed/cards_parked.json').cards];
 const effects = require('../../data/seed/effects_final.json');
 const { createMatch, applyAction } = require('../../game/engine');
 const { loadCardIndex } = require('../../game/cardIndex');

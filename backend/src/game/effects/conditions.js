@@ -88,7 +88,7 @@ function controlsAnotherOfFamily(ctx, args) {
 // `side: 'any'`: on either side ("si \"Hada del Bosque Oscuro\" está en el Campo").
 function controlsCard(ctx, args) {
   const players = args.side === 'any' ? ctx.state.players : [player(ctx.state, ctx.controllerIndex)];
-  const fits = (card) => (args.name ? card.name === args.name : matchesCardFilter(card, { nameContains: args.nameContains }));
+  const fits = (card) => (args.name ? matchesCardFilter(card, { name: args.name }) : matchesCardFilter(card, { nameContains: args.nameContains }));
   return players.some((pl) => [...pl.field.monsters, ...pl.field.support, pl.field.territory].some((e) => e && !e.faceDown && !e.isToken && fits(getCard(e.cardId))));
 }
 
@@ -291,7 +291,16 @@ function onFieldSinceLastTurn(ctx) {
   return !!m && m.summonedTurn < ctx.state.turnNumber;
 }
 
+// "Si este turno un \"Orco\" es sacrificado" (Rabia de Sangre Verde, Furia de la Horda): any card
+// sacrificed this turn, by either player, that fits the filter.
+function sacrificedThisTurn(ctx, args) {
+  const log = ctx.state.sacrificedThisTurn;
+  if (!log || log.turn !== ctx.state.turnNumber) return false;
+  return log.cardIds.filter((id) => matchesCardFilter(getCard(id), args.filter || {})).length >= (args.count || 1);
+}
+
 const registry = {
+  sacrificedThisTurn,
   notSummonedThisTurn,
   usedThisTurn,
   countInZones,

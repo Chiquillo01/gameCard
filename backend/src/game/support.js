@@ -51,6 +51,8 @@ function activateSetSupport(state, controllerIndex, instanceId, { targets = [] }
   const pl = player(state, controllerIndex);
   const entry = pl.field.support.find((s) => s && s.instanceId === instanceId);
   if (!entry || !entry.faceDown) return { ok: false, reason: 'not-set-support' };
+  // Mimeto: "no puede voltearse mientras esta carta esté en el Campo".
+  if (entry.flipLockedBy) return { ok: false, reason: 'flip-locked' };
   const card = getCard(entry.cardId);
   const fast = card.subtype === 'instant' || card.subtype === 'counter';
   if (!fast && state.phase !== 'main1' && state.phase !== 'main2') return { ok: false, reason: 'not-main-phase' };
@@ -112,7 +114,8 @@ function resolveActivation(state, controllerIndex, instanceId, card, targets, se
   if (costChoice) return { ok: false, reason: 'choose-target', options: [...costChoice], prompt: costChoice.prompt };
   const costTaken = [...costPicks(ctx, cost, targets), ...runningEffects.flatMap((effect) => costPicks({ ...ctx, effect }, effect.cost, targets))];
   const effectTargets = targets.filter((t) => t !== equipTarget);
-  const effectChoice = runningEffects.map((effect) => pendingEffectChoice({ ...ctx, effect }, effect, effectTargets, costTaken)).find(Boolean);
+  // costPaid: what the cost picks are, so a pool can depend on it (Cambio de Elemento).
+  const effectChoice = runningEffects.map((effect) => pendingEffectChoice({ ...ctx, effect, costPaid: costTaken }, effect, effectTargets, costTaken)).find(Boolean);
   if (effectChoice) {
     // Nothing is asked about an activation that couldn't be paid anyway (tried out, then undone).
     const probe = snapshot(state);

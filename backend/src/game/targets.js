@@ -107,11 +107,17 @@ function summonZonePool(ctx, zones, args) {
   const wantsCompile = /^(compilado|compilaci[oó]n|fusion)$/i.test(String((args.filter && args.filter.category) || ''));
   // "De cualquier Cementerio" (Deva): the rival's too.
   const rivalGY = args.scope === 'anyGY' && zones.includes('graveyard') ? player(ctx.state, opponentIndex(ctx.controllerIndex)).graveyard : [];
+  // "De distinto Atributo al monstruo sacrificado" (Cambio de Elemento): the attributes of the
+  // cost that was paid for this effect.
+  const costAttributes = args.excludeCostAttribute
+    ? [...(ctx.costPaid || []), ...(ctx.paidCards || [])].map((id) => cardOf(id).attribute).filter(Boolean)
+    : [];
   return [...zones.flatMap((z) => pl[z] || []), ...rivalGY].filter((id) => {
     const card = cardOf(id);
     if (!['monster', 'fusion'].includes(card.category)) return false;
     if (card.category === 'fusion' && !wantsCompile) return false;
     if (excludedName && card.name === excludedName) return false;
+    if (costAttributes.some((a) => matchesCardFilter(card, { attribute: a }))) return false;
     if (!require('./cardIndex').maySummon(card, ctx.sourceInstanceId)) return false;
     if (!require('./summon').summonRequirementsMet(ctx.state, ctx.controllerIndex, id, card)) return false;
     return matchesCardFilter(card, filter);
@@ -216,6 +222,16 @@ function stepPool(ctx, step) {
     case 'equipMonsterToSelf': {
       const side = args.filter && args.filter.controller === 'opponent' ? 'opponent' : 'any';
       return ids(selectRows(ctx, { ...args, side, target: 'fieldMonsterInAttackPosition', filter: undefined }).filter((r) => !r.entry.isToken));
+    }
+    // Mimeto: "selecciona 1 Soporte boca arriba de tu oponente" — not a Territorio (it can't be set
+    // face-down) nor a monster equipped as an Equipo.
+    case 'setCardFaceDown':
+      return ids(selectRows(ctx, args).filter((r) => r.kind === 'support' && !r.entry.isMonsterEquip && !protectedFromRemoval(ctx, r) && getCard(r.entry.cardId).subtype !== 'field'));
+    // Señora del Gremio: with several cards added at once, which one; a single one isn't shown
+    // beforehand (it's in the rival's hand).
+    case 'takeAddedCard': {
+      const added = require('./effects/extraActions').addedCards(ctx);
+      return added.length > 1 ? added : null;
     }
     case 'setFaceDownDefense':
       return isSelect(args) ? ids(selectRows(ctx, { ...args, zone: 'monster' })) : null;
@@ -333,6 +349,8 @@ const STEP_PROMPTS = {
   excavate: 'Elige la carta excavada que añades a tu Mano',
   excavateOpponentToGY: 'Elige la carta excavada que envías al Cementerio',
   equipSelfTo: 'Elige el monstruo al que se equipa',
+  setCardFaceDown: 'Elige el Soporte que pones boca abajo',
+  takeAddedCard: 'Elige la carta que añades a tu Mano',
   setAtk: 'Elige el monstruo cuyo Atk cambia',
   destroyAndGainVP: 'Elige la carta que se destruye',
   setFaceDownDefense: 'Elige el monstruo que pasa a defensa boca abajo',

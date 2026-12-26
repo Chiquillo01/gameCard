@@ -3,7 +3,8 @@ const { Card } = require('../../data/Schema/card');
 const { Effect } = require('../../data/Schema/effect');
 const { Deck } = require('../../data/Schema/deck');
 const { User } = require('../../data/Schema/user');
-const cards = require('../../data/seed/cards_final.json');
+// Parked cards (cards_parked.json) keep their rules tested too.
+const cards = [...require('../../data/seed/cards_final.json'), ...require('../../data/seed/cards_parked.json').cards];
 const effects = require('../../data/seed/effects_final.json');
 const { createMatch, applyAction, viewFor } = require('../../game/engine');
 const { passChain, placePending, actPicking, resolveAll } = require('./chainHelpers');
@@ -287,11 +288,11 @@ describe('Effects rewritten to match the new descriptions', () => {
   });
 
   it('El Primer Ginete brings back 2 Dragones when it is destroyed', async () => {
-    const { state, inHand } = await makeMatch(['El Primer Ginete', 'Dragón de Oscuridad Bebe', 'Dragón de Tierra Bebe', 'Kraken']);
+    const { state, inHand } = await makeMatch(['El Primer Ginete', 'Dragón de Oscuridad Bebé', 'Dragón de Tierra Bebé', 'Kraken']);
     toMain1(state);
     const ginete = inHand('El Primer Ginete');
     placeMonster(state, ginete, 0, { position: 'attack' });
-    ['Dragón de Oscuridad Bebe', 'Dragón de Tierra Bebe'].forEach((n) => {
+    ['Dragón de Oscuridad Bebé', 'Dragón de Tierra Bebé'].forEach((n) => {
       const id = inHand(n);
       state.players[0].hand = state.players[0].hand.filter((i) => i !== id);
       state.players[0].graveyard.push(id);
@@ -300,7 +301,7 @@ describe('Effects rewritten to match the new descriptions', () => {
     registry.destroy({ state, controllerIndex: 1, sourceInstanceId: 'x', effect: {} }, { side: 'opponent', zone: 'monster', count: 1 }, []);
     resolveAll(state);
     expect(state.players[0].graveyard).toContain(ginete);
-    expect(state.players[0].hand.filter((id) => /Bebe/.test(getCard(id.split(':')[1]).name)).length).toBe(2);
+    expect(state.players[0].hand.filter((id) => /Bebé/.test(getCard(id.split(':')[1]).name)).length).toBe(2);
   });
 
   it('Rey Demonio destroys a Demonio and grows +2/+2, and ignores the rival\'s destroy effects', async () => {

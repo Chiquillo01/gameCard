@@ -66,6 +66,7 @@ const monsterOf = (state, playerIndex, instanceId) => state.players[playerIndex]
 async function battleSetup({ atk, def, defenderOpts }) {
   const state = await makeMatch();
   const attackerId = state.players[0].hand[0];
+  advanceUntil(state, 1, 'main1'); // summons are a Main Phase action
   applyAction(state, 0, { type: 'NORMAL_SUMMON', instanceId: attackerId, position: 'attack' });
   advanceUntil(state, 2, 'main1');
   const defenderId = state.players[1].hand[0];
@@ -133,6 +134,7 @@ describe('CHANGE_POSITION', () => {
   it('rejects the same position, and any change outside a main phase', async () => {
     const state = await makeMatch();
     const id = state.players[0].hand[0];
+    advanceUntil(state, 1, 'main1');
     applyAction(state, 0, { type: 'NORMAL_SUMMON', instanceId: id, position: 'attack' });
     advanceUntil(state, 3, 'main1');
     expect(applyAction(state, 0, { type: 'CHANGE_POSITION', instanceId: id, position: 'attack' }).reason).toBe('same-position');
@@ -140,9 +142,21 @@ describe('CHANGE_POSITION', () => {
     expect(applyAction(state, 0, { type: 'CHANGE_POSITION', instanceId: id, position: 'defense' }).reason).toBe('not-main-phase');
   });
 
+  it('a monster in defense, face up or face down, can only go to attack', async () => {
+    const state = await makeMatch();
+    const id = state.players[0].hand[0];
+    advanceUntil(state, 1, 'main1');
+    applyAction(state, 0, { type: 'NORMAL_SUMMON', instanceId: id, position: 'defense', faceDown: true });
+    advanceUntil(state, 3, 'main1');
+    expect(applyAction(state, 0, { type: 'CHANGE_POSITION', instanceId: id, position: 'defense' }).reason).toBe('same-position');
+    expect(monsterOf(state, 0, id).faceDown).toBe(true);
+    expect(applyAction(state, 0, { type: 'CHANGE_POSITION', instanceId: id, position: 'attack' }).ok).toBe(true);
+  });
+
   it('flips a face-down monster face-up in the position you choose', async () => {
     const state = await makeMatch();
     const id = state.players[0].hand[0];
+    advanceUntil(state, 1, 'main1');
     applyAction(state, 0, { type: 'NORMAL_SUMMON', instanceId: id, position: 'defense', faceDown: true });
     advanceUntil(state, 3, 'main1');
     const result = applyAction(state, 0, { type: 'CHANGE_POSITION', instanceId: id, position: 'attack' });

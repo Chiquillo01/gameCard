@@ -1,0 +1,15 @@
+[
+  { "code": "AdB", "name": "Majestuosidad de Bestias", "order": 1, "special": false },
+  { "code": "IdL", "name": "Introducción de Leyendas", "order": 2, "special": false },
+  { "code": "CdG", "name": "Rugido de la Horda", "order": 3, "special": false },
+  { "code": "DAI", "name": "DAI", "order": 4, "special": false },
+  { "code": "EdC", "name": "Esperanza del Caos", "order": 5, "special": false },
+  { "code": "SBE", "name": "Sombras del Bosque Encantado", "order": 6, "special": false },
+  { "code": "PAO", "name": "Profundidades del Arrecife Oculto", "order": 7, "special": false },
+  { "code": "NdM", "name": "Nacimiento de la Magia", "order": 8, "special": false },
+  { "code": "DsF", "name": "Descomposición Eterna", "order": 9, "special": false },
+  { "code": "CE", "name": "Colmena Infinita", "order": 10, "special": false },
+  { "code": "TP", "name": "Tiempo Primitivo", "order": 11, "special": false },
+  { "code": "GyH", "name": "Ganancia y Honor", "order": 12, "special": true },
+  { "code": "EET", "name": "Edición Especial: Tokens", "order": 13, "special": true }
+]

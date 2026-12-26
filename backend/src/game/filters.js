@@ -1,4 +1,4 @@
-const { getCard, isEffectless, extraAttributesOf, extraBreedsOf } = require('./cardIndex');
+const { getCard, isEffectless, extraAttributesOf, extraBreedsOf, extraNamesOf } = require('./cardIndex');
 
 // Card text has drifted slightly across data-entry passes (accents dropped/added, e.g. "Marino"
 // vs "Maríno"), while meaning the same thing. Effect/fusion filters compare accent-insensitively
@@ -66,10 +66,10 @@ function matchesCardFilter(card, filter = {}) {
   if (!card) return false;
   // A card off the field (or an Apoyo) has no current Atk to compare.
   if (filter.atkDiffersFromOriginal) return false;
-  if (filter.name && !sameText(card.name, filter.name)) return false;
+  if (filter.name && !sameText(card.name, filter.name) && !extraNamesOf(card).some((n) => sameText(n, filter.name))) return false;
   // `nameIncludes` is the older spelling of `nameContains` some effect data still uses.
   const contains = filter.nameContains || filter.nameIncludes;
-  if (contains && !normalize(card.name).includes(normalize(contains))) return false;
+  if (contains && ![card.name, ...extraNamesOf(card)].some((n) => normalize(n).includes(normalize(contains)))) return false;
   if (filter.excludeName && sameText(card.name, filter.excludeName)) return false;
   const breeds = [card.breed, ...extraBreedsOf(card)];
   if (filter.breed && !breeds.some((b) => sameText(b, filter.breed))) return false;

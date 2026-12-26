@@ -230,12 +230,12 @@ describe('Materials count as what they are on the field', () => {
 });
 
 describe('Balance changes', () => {
-  it('Otyugh 5/3, Goblin Ardiente 3/2 with no material effect', async () => {
+  it('Otyugh 2/3 (MDB), Goblin Ardiente 2/3 (RDLA) with no material effect', async () => {
     const state = await makeDuel();
     const o = await onField(state, 0, 'Otyugh');
     const g = await onField(state, 0, 'Goblin Ardiente');
-    expect(getEffectiveStats(monster(state, o))).toEqual({ atk: 5, def: 3 });
-    expect(getEffectiveStats(monster(state, g))).toEqual({ atk: 3, def: 2 });
+    expect(getEffectiveStats(monster(state, o))).toEqual({ atk: 2, def: 3 });
+    expect(getEffectiveStats(monster(state, g))).toEqual({ atk: 2, def: 3 });
     expect(STARTING_VP).toBeGreaterThan(0);
     expect(fireTrigger).toBeDefined();
   });
@@ -266,15 +266,15 @@ describe('Correcciones: Cucaracha, Goblin Astuto, Catedral', () => {
     expect(applyAction(state, 0, { type: 'SPECIAL_SUMMON', instanceId: inGY }).ok).toBe(false);
   });
 
-  it('Catedral de los Goblins goes back to the Mano from the Cementerio at the end of its player turn, controlling Grover', async () => {
+  it('Catedral de los Goblins: its Activación 2 brings it back from the Cementerio to the Mano, controlling Grover', async () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
     const catedral = await toGraveyard(state, 0, 'Catedral de los Goblins');
-    toPhase(state, 'end', 0);
-    expect(state.players[0].graveyard).toContain(catedral); // no Grover
-    toPhase(state, 'main1', 0);
+    const back = () => applyAction(state, 0, { type: 'ACTIVATE_EFFECT', effectId: 'CATEDRAL_BACK_FROM_GY', sourceInstanceId: catedral });
+    expect(back().ok).toBe(false); // no Grover
     await onField(state, 0, 'Grover, el Goblin');
-    toPhase(state, 'end', 0);
+    expect(back().ok).toBe(true);
+    passAll(state);
     expect(state.players[0].hand).toContain(catedral);
   });
 });
@@ -346,23 +346,23 @@ describe('Capitán Bandido', () => {
   });
 });
 
-describe('Diana, diosa del Inframundo', () => {
-  it('is compiled from 3 Inframundo monsters and brings back an Inframundo monster (not a Compilación) when it exiles itself', async () => {
+describe('Ba-o la diosa del Inframundo', () => {
+  it('is compiled from a Compilación and 2 monsters of Nivel 4 or more, brings back a Compilación (nothing else) when it exiles itself, and returns in the Fase Final', async () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
-    const diana = await instance(0, 'Diana, diosa del Inframundo');
+    const diana = await instance(0, 'Ba-o la diosa del Inframundo');
     state.players[0].extra.push(diana);
-    const mats = [await onField(state, 0, 'Slime'), await onField(state, 0, 'Murciélago')];
-    const other = await onField(state, 0, 'Goblin Solitario');
+    const mats = [await onField(state, 0, 'Héroe del Caos'), await onField(state, 0, 'Beholder')];
+    const other = await onField(state, 0, 'Slime'); // Nivel 2
     expect(applyAction(state, 0, { type: 'COMPILE_SUMMON', instanceId: diana, materialInstanceIds: [...mats, other] }).ok).toBe(false);
-    mats.push(await onField(state, 0, 'Banshee'));
+    mats.push(await onField(state, 0, 'Ladrón de Tumbas'));
     expect(applyAction(state, 0, { type: 'COMPILE_SUMMON', instanceId: diana, materialInstanceIds: mats }).ok).toBe(true);
     resolveAll(state);
     passAll(state);
     expect(monster(state, diana)).toBeDefined();
 
     state.players[0].graveyard = [];
-    // The Compilación is first in the Cementerio: it must not be the one offered.
+    // Only the Compilación is offered.
     const caos = await toGraveyard(state, 0, 'Héroe del Caos');
     const vampiro = await toGraveyard(state, 0, 'Vampiro');
     state.players[0].hand = [];
@@ -372,8 +372,10 @@ describe('Diana, diosa del Inframundo', () => {
     passAll(state);
     resolveAll(state);
     expect(state.players[0].banished).toContain(diana);
-    expect(monster(state, vampiro)).toBeDefined();
-    expect(state.players[0].graveyard).toContain(caos);
+    expect(monster(state, caos)).toBeDefined();
+    expect(state.players[0].graveyard).toContain(vampiro);
+    toPhase(state, 'end', 0);
+    expect(monster(state, diana)).toBeDefined();
   });
 });
 

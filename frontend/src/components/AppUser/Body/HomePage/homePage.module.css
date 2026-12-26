@@ -715,10 +715,12 @@
 
 /* ============ fixed UI chrome: player icon, title, contextual panel (rem-based, not scaled by the room) ============ */
 
+/* Next to the room's title (not stuck to the window's edge on wide screens): a fixed distance
+   from the centre, but never past where it used to sit on narrow ones. */
 .playerWrap {
   position: fixed;
   top: 2.5rem;
-  right: 3.125rem;
+  left: min(calc(50% + 17rem), calc(100% - 8.5rem));
   z-index: 10;
 }
 
@@ -851,5 +853,6 @@
 /* The news bell, just left of the player icon (Layout/NewsBell). */
 button.homeNewsBell {
   top: 3.8rem;
-  right: 9.25rem;
+  right: auto;
+  left: min(calc(50% + 13.25rem), calc(100% - 12rem));
 }

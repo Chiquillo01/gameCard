@@ -7,7 +7,8 @@ const { Card } = require('../../data/Schema/card');
 const { Effect } = require('../../data/Schema/effect');
 const { Deck } = require('../../data/Schema/deck');
 const { User } = require('../../data/Schema/user');
-const cards = require('../../data/seed/cards_final.json');
+// Parked cards (cards_parked.json) keep their rules tested too.
+const cards = [...require('../../data/seed/cards_final.json'), ...require('../../data/seed/cards_parked.json').cards];
 const effects = require('../../data/seed/effects_final.json');
 const { createMatch, applyAction } = require('../../game/engine');
 const { placeMonster } = require('../../game/zones');

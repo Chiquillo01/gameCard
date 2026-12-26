@@ -202,22 +202,29 @@
     "source": "Efecto(monster)"
   },
   {
-    "_id": "PERRO_MUERTE_DESTROY",
-    "type": "trigger",
     "oncePerTurn": false,
-    "trigger": {
-      "fn": "onBattlePhase"
-    },
     "conditions": [],
+    "trigger": {
+      "fn": "beforeDamageCalculation",
+      "args": {
+        "requiresDefender": true,
+        "role": "attacker",
+        "defenderFilter": {
+          "maxLevel": 5
+        }
+      }
+    },
     "actions": [
       {
-        "fn": "destroyTarget",
+        "fn": "destroy",
         "args": {
           "target": "defender"
         }
       }
     ],
-    "source": "Efecto(monster)"
+    "_id": "PERRO_MUERTE_DESTROY",
+    "type": "triggered",
+    "source": "authored"
   },
   {
     "_id": "DEVA_RESURRECT",
@@ -348,7 +355,6 @@
     "trigger": {
       "fn": "card_effect_activated",
       "args": {
-        "phase": "main",
         "source": "any",
         "from": "hand"
       }
@@ -476,20 +482,25 @@
     }
   },
   {
-    "_id": "MIMETO_FLIP_SUPPORT",
-    "type": "ignition",
     "oncePerTurn": true,
     "conditions": [],
     "actions": [
       {
         "fn": "setCardFaceDown",
         "args": {
-          "target": "opponentSupport",
-          "count": 1
+          "target": "support",
+          "side": "opponent",
+          "filter": {
+            "faceUp": true
+          },
+          "lockWhileSource": true,
+          "prompt": "Elige el Soporte que pones boca abajo"
         }
       }
     ],
-    "source": "Efecto(monster)"
+    "_id": "MIMETO_FLIP_SUPPORT",
+    "type": "ignition",
+    "source": "authored"
   },
   {
     "_id": "CUBO_GELATINOSO_NEGATE",
@@ -500,7 +511,7 @@
       {
         "fn": "negateEffect",
         "args": {
-          "target": "anyCard",
+          "target": "Monstruo",
           "count": 1,
           "duration": "endOfTurn"
         }
@@ -1329,7 +1340,7 @@
         "fn": "modifyStatsPerMonsterOnField",
         "args": {
           "atk": 1,
-          "scope": "opponentField"
+          "scope": "field"
         }
       }
     ],
@@ -1839,6 +1850,14 @@
     "type": "ignition",
     "oncePerTurn": true,
     "conditions": [],
+    "requiresTarget": false,
+    "source": "authored",
+    "trigger": {
+      "fn": "onActivation",
+      "args": {
+        "from": "hand"
+      }
+    },
     "cost": {
       "fn": "discardSelfAndCard",
       "args": {
@@ -1848,26 +1867,17 @@
         "count": 1
       }
     },
-    "requiresTarget": false,
     "actions": [
       {
         "fn": "summonFromDeck",
         "args": {
           "filter": {
             "nameContains": "Dragón de Tierra",
-            "minLevel": 3
-          },
-          "destination": "field",
-          "sendCard": false
+            "excludeName": "Dragón de Tierra Bebé"
+          }
         }
       }
-    ],
-    "trigger": {
-      "fn": "onActivation",
-      "args": {
-        "from": "hand"
-      }
-    }
+    ]
   },
   {
     "_id": "SERPIENTE_MUELLE_BOUNCE",
@@ -2112,8 +2122,9 @@
         "args": {
           "target": "self",
           "buff": {
-            "atk": 2
-          }
+            "atk": 1
+          },
+          "maxAtk": 6
         }
       }
     ]
@@ -2331,7 +2342,7 @@
       {
         "fn": "limitPerTurn",
         "args": {
-          "name": "Diana, diosa del Inframundo",
+          "name": "Ba-o la diosa del Inframundo",
           "max": 1
         }
       }
@@ -2361,7 +2372,7 @@
       {
         "fn": "limitPerTurn",
         "args": {
-          "name": "Diana, diosa del Inframundo",
+          "name": "Ba-o la diosa del Inframundo",
           "max": 1
         }
       }
@@ -2374,9 +2385,9 @@
     },
     "actions": [
       {
-        "fn": "banishSelf",
+        "fn": "exileTarget",
         "args": {
-          "from": "field",
+          "target": "self",
           "duration": "endOfTurn"
         }
       },
@@ -2385,9 +2396,10 @@
         "args": {
           "player": "self",
           "filter": {
-            "family": "Inframundo"
+            "category": "Compilado"
           },
-          "scope": "ownGY"
+          "scope": "ownGY",
+          "conditionalOn": "previousActionSucceeded"
         }
       }
     ]
@@ -2745,34 +2757,34 @@
     "type": "ignition",
     "oncePerTurn": true,
     "conditions": [],
-    "cost": {
-      "fn": "discardCards",
-      "args": {
-        "count": 2,
-        "filter": {
-          "includeSelf": true,
-          "breed": "Dragón"
-        }
-      }
-    },
     "requiresTarget": false,
-    "actions": [
-      {
-        "fn": "specialSummonFromDeck",
-        "args": {
-          "filter": {
-            "nameContains": "Dragón de Viento",
-            "minLevel": 3
-          }
-        }
-      }
-    ],
+    "source": "authored",
     "trigger": {
       "fn": "onActivation",
       "args": {
         "from": "hand"
       }
-    }
+    },
+    "cost": {
+      "fn": "discardSelfAndCard",
+      "args": {
+        "filter": {
+          "breed": "Dragón"
+        },
+        "count": 1
+      }
+    },
+    "actions": [
+      {
+        "fn": "summonFromDeck",
+        "args": {
+          "filter": {
+            "nameContains": "Dragón de Viento",
+            "excludeName": "Dragón de Viento Bebé"
+          }
+        }
+      }
+    ]
   },
   {
     "_id": "SHADOW_DRAGON_ONSUMMON_ADD",
@@ -3025,7 +3037,7 @@
       {
         "fn": "damageOpponentByDiceRoll",
         "args": {
-          "multiplier": 10
+          "multiplier": 1
         }
       }
     ]
@@ -3629,13 +3641,13 @@
           "heads": {
             "fn": "gainVP",
             "args": {
-              "amount": 5
+              "amount": 8
             }
           },
           "tails": {
             "fn": "damageSelf",
             "args": {
-              "amount": 3
+              "amount": 2
             }
           }
         }
@@ -3837,35 +3849,34 @@
     "type": "ignition",
     "oncePerTurn": true,
     "conditions": [],
-    "cost": {
-      "fn": "discardCards",
+    "requiresTarget": false,
+    "source": "authored",
+    "trigger": {
+      "fn": "onActivation",
       "args": {
-        "count": 2,
-        "breed": "Dragón",
-        "zone": "hand",
-        "includesSelf": true
+        "from": "hand"
       }
     },
-    "requiresTarget": false,
+    "cost": {
+      "fn": "discardSelfAndCard",
+      "args": {
+        "filter": {
+          "breed": "Dragón"
+        },
+        "count": 1
+      }
+    },
     "actions": [
       {
         "fn": "summonFromDeck",
         "args": {
           "filter": {
             "nameContains": "Dragón de Oscuridad",
-            "minLevel": 3
-          },
-          "destination": "field",
-          "sendCard": false
+            "excludeName": "Dragón de Oscuridad Bebé"
+          }
         }
       }
-    ],
-    "trigger": {
-      "fn": "onActivation",
-      "args": {
-        "from": "hand"
-      }
-    }
+    ]
   },
   {
     "_id": "AVISPA_GIGANTE_BUFF",
@@ -4805,6 +4816,14 @@
     "type": "ignition",
     "oncePerTurn": true,
     "conditions": [],
+    "requiresTarget": false,
+    "source": "authored",
+    "trigger": {
+      "fn": "onActivation",
+      "args": {
+        "from": "hand"
+      }
+    },
     "cost": {
       "fn": "discardSelfAndCard",
       "args": {
@@ -4820,19 +4839,11 @@
         "args": {
           "filter": {
             "nameContains": "Dragón de Fuego",
-            "minLevel": 3
-          },
-          "sendCard": false,
-          "destination": "field"
+            "excludeName": "Dragón de Fuego Bebé"
+          }
         }
       }
-    ],
-    "trigger": {
-      "fn": "onActivation",
-      "args": {
-        "from": "hand"
-      }
-    }
+    ]
   },
   {
     "_id": "SKY_DRAGON_VIENTO_ONSUMMON_SEARCH",
@@ -6377,7 +6388,7 @@
       {
         "fn": "controlsMonster",
         "args": {
-          "breed": "Goblin",
+          "family": "Grokkar",
           "count": 2
         }
       }
@@ -7206,12 +7217,6 @@
           "player": "self",
           "amount": 1
         }
-      },
-      {
-        "fn": "generatePixels",
-        "args": {
-          "amount": 1
-        }
       }
     ],
     "source": "authored"
@@ -7280,7 +7285,7 @@
         "fn": "summonFromZones",
         "args": {
           "filter": {
-            "name": "Safira, la Dragóna Real"
+            "name": "Safira, la Dragona Real"
           },
           "zones": [
             "deck",
@@ -7661,23 +7666,6 @@
     "source": "authored"
   },
   {
-    "_id": "SAFIRA_ONLY_BY_SAFIRA",
-    "type": "rule",
-    "oncePerTurn": false,
-    "conditions": [],
-    "actions": [
-      {
-        "fn": "onlySummonedBy",
-        "args": {
-          "filter": {
-            "nameContains": "Safira"
-          }
-        }
-      }
-    ],
-    "source": "authored"
-  },
-  {
     "oncePerTurn": false,
     "conditions": [
       {
@@ -7933,14 +7921,12 @@
     },
     "actions": [
       {
-        "fn": "summonFromDeck",
+        "fn": "summonFromHand",
         "args": {
           "filter": {
             "family": "Grokkar",
             "category": "monster"
-          },
-          "destination": "field",
-          "sendCard": false
+          }
         }
       }
     ]
@@ -8022,14 +8008,11 @@
           "from": "graveyard",
           "count": 3,
           "filter": {
-            "breedIn": [
-              "Orco",
-              "Goblin"
-            ],
+            "breed": "Goblin",
             "category": "monster"
           },
           "required": true,
-          "prompt": "Elige los 3 Orcos y/o Goblins del Cementerio que devuelves al Mazo"
+          "prompt": "Elige los 3 Goblins del Cementerio que barajas en el Mazo"
         }
       }
     ]
@@ -8062,9 +8045,6 @@
     "oncePerTurn": false,
     "conditions": [
       {
-        "fn": "ownTurn"
-      },
-      {
         "fn": "controlsCard",
         "args": {
           "name": "Grover, el Goblin"
@@ -8073,11 +8053,11 @@
     ],
     "source": "authored",
     "_id": "CATEDRAL_BACK_FROM_GY",
-    "type": "trigger",
+    "type": "activated",
     "trigger": {
-      "fn": "phase",
+      "fn": "onActivation",
       "args": {
-        "timing": "endPhase",
+        "phase": "main",
         "from": "graveyard"
       }
     },
@@ -8379,28 +8359,6 @@
         "fn": "negateDestroyAndBan"
       }
     ]
-  },
-  {
-    "_id": "BEHOLDER_NEEDS_DEMON",
-    "type": "rule",
-    "oncePerTurn": false,
-    "conditions": [],
-    "actions": [
-      {
-        "fn": "summonRequires",
-        "args": {
-          "conditions": [
-            {
-              "fn": "controlsMonster",
-              "args": {
-                "breed": "Demonio"
-              }
-            }
-          ]
-        }
-      }
-    ],
-    "source": "authored"
   },
   {
     "_id": "HERIDA_SANGRANTE_DESTROY",
@@ -8859,7 +8817,7 @@
       {
         "fn": "damageOpponent",
         "args": {
-          "amount": 5
+          "amount": 3
         }
       },
       {
@@ -9469,7 +9427,7 @@
       {
         "fn": "gainVP",
         "args": {
-          "amount": 30
+          "amount": 10
         }
       }
     ],
@@ -9501,7 +9459,7 @@
       {
         "fn": "gainVP",
         "args": {
-          "amount": 30
+          "amount": 10
         }
       }
     ],
@@ -9926,7 +9884,8 @@
             "breed": "Reptil",
             "level": 2,
             "atk": 0,
-            "def": 0
+            "def": 0,
+            "attribute": "Agua"
           }
         }
       }
@@ -11627,6 +11586,848 @@
         }
       }
     ],
+    "source": "authored"
+  },
+  {
+    "_id": "SAFIRA_JOVEN_ONLY_BY_BEBE",
+    "type": "rule",
+    "oncePerTurn": false,
+    "conditions": [],
+    "source": "authored",
+    "actions": [
+      {
+        "fn": "onlySummonedBy",
+        "args": {
+          "filter": {
+            "name": "Safira, Bebé Dragón"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "_id": "SAFIRA_REAL_ONLY_BY_JOVEN",
+    "type": "rule",
+    "oncePerTurn": false,
+    "conditions": [],
+    "source": "authored",
+    "actions": [
+      {
+        "fn": "onlySummonedBy",
+        "args": {
+          "filter": {
+            "name": "Safira, la Joven Heredera"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "_id": "SAFIRA_REINA_ONLY_BY_REAL",
+    "type": "rule",
+    "oncePerTurn": false,
+    "conditions": [],
+    "source": "authored",
+    "actions": [
+      {
+        "fn": "onlySummonedBy",
+        "args": {
+          "filter": {
+            "name": "Safira, la Dragona Real"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "_id": "ROC_SEARCH_ON_SUMMON",
+    "type": "triggered",
+    "oncePerTurn": false,
+    "conditions": [],
+    "source": "authored",
+    "trigger": {
+      "fn": "onSummon"
+    },
+    "actions": [
+      {
+        "fn": "addCardToHandFromDeck",
+        "args": {
+          "count": 1,
+          "filter": {
+            "breed": "Bestia Alada",
+            "isMonster": true,
+            "excludeName": "Roc, Explorador de los Cielos"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "_id": "ROC_GY_RECOVER",
+    "type": "triggered",
+    "oncePerTurn": false,
+    "conditions": [],
+    "source": "authored",
+    "trigger": {
+      "fn": "sentToGraveyard",
+      "args": {
+        "from": "field"
+      }
+    },
+    "actions": [
+      {
+        "fn": "recoverCardsToHand",
+        "args": {
+          "count": 1,
+          "scope": [
+            "graveyard"
+          ],
+          "filter": {
+            "breed": "Bestia Alada",
+            "isMonster": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "_id": "HUARGO_SPECIAL_SUMMON",
+    "type": "summon_rule",
+    "oncePerTurn": false,
+    "conditions": [],
+    "source": "authored",
+    "cost": {
+      "fn": "tributeMonster",
+      "args": {
+        "count": 2,
+        "filter": {
+          "family": "Bestia"
+        }
+      }
+    },
+    "actions": [
+      {
+        "fn": "specialSummon",
+        "args": {
+          "card": "self",
+          "zone": "field"
+        }
+      }
+    ]
+  },
+  {
+    "_id": "HUARGO_ONSUMMON_REVIVE",
+    "type": "triggered",
+    "oncePerTurn": false,
+    "conditions": [],
+    "source": "authored",
+    "trigger": {
+      "fn": "onSummon",
+      "args": {
+        "kind": "special"
+      }
+    },
+    "actions": [
+      {
+        "fn": "specialSummonFromGY",
+        "args": {
+          "player": "self",
+          "scope": "ownGY",
+          "filter": {
+            "family": "Bestia",
+            "maxLevel": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "_id": "HUARGO_BEAST_BUFF",
+    "type": "continuous",
+    "oncePerTurn": false,
+    "conditions": [
+      {
+        "fn": "faceUp"
+      }
+    ],
+    "source": "authored",
+    "actions": [
+      {
+        "fn": "grantBuff",
+        "args": {
+          "filter": {
+            "family": "Bestia"
+          },
+          "buff": {
+            "atk": 1,
+            "def": 1
+          },
+          "excludeSelf": true
+        }
+      },
+      {
+        "fn": "grantAbility",
+        "args": {
+          "filter": {
+            "family": "Bestia"
+          },
+          "ability": "piercing",
+          "excludeSelf": true
+        }
+      }
+    ]
+  },
+  {
+    "_id": "HUARGO_BATTLE_DRAW",
+    "type": "triggered",
+    "oncePerTurn": true,
+    "conditions": [
+      {
+        "fn": "faceUp"
+      }
+    ],
+    "source": "authored",
+    "trigger": {
+      "fn": "allyDestroysMonsterInBattle",
+      "args": {
+        "filter": {
+          "family": "Bestia"
+        }
+      }
+    },
+    "actions": [
+      {
+        "fn": "drawCards",
+        "args": {
+          "player": "self",
+          "amount": 1
+        }
+      }
+    ]
+  },
+  {
+    "_id": "CAMBIO_ELEMENTO_SWAP",
+    "type": "activated",
+    "oncePerTurn": false,
+    "cost": {
+      "fn": "sacrificeFiltered",
+      "args": {
+        "family": "Elemental"
+      }
+    },
+    "conditions": [],
+    "requiresTarget": false,
+    "actions": [
+      {
+        "fn": "summonFromHand",
+        "args": {
+          "filter": {
+            "nameContains": "Gigante",
+            "category": "monster"
+          },
+          "excludeCostAttribute": true,
+          "ignoreCost": true
+        }
+      }
+    ],
+    "source": "authored",
+    "trigger": {
+      "fn": "onActivation",
+      "args": {
+        "phase": "main",
+        "from": "hand"
+      }
+    }
+  },
+  {
+    "_id": "REINA_ARPIA_SEARCH",
+    "type": "triggered",
+    "oncePerTurn": false,
+    "trigger": {
+      "fn": "onSummon"
+    },
+    "conditions": [],
+    "requiresTarget": false,
+    "actions": [
+      {
+        "fn": "addCardToHandFromDeck",
+        "args": {
+          "filter": {
+            "nameContains": "Arpía"
+          },
+          "count": 2
+        }
+      },
+      {
+        "fn": "discart",
+        "args": {
+          "player": "self",
+          "count": 1,
+          "conditionalOn": "previousActionSucceeded"
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "_id": "REINA_ARPIA_SUMMON",
+    "type": "ignition",
+    "oncePerTurn": true,
+    "conditions": [],
+    "actions": [
+      {
+        "fn": "summonFromZones",
+        "args": {
+          "filter": {
+            "nameContains": "Arpía"
+          },
+          "zones": [
+            "hand",
+            "graveyard"
+          ],
+          "destination": "field",
+          "position": "attack"
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "_id": "REINA_ARPIA_PROTECT",
+    "type": "continuous",
+    "oncePerTurn": false,
+    "conditions": [
+      {
+        "fn": "faceUp"
+      }
+    ],
+    "actions": [
+      {
+        "fn": "preventBattleDestruction",
+        "args": {
+          "filter": {
+            "nameContains": "Arpía"
+          },
+          "excludeSelf": true
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "_id": "ORCO_GIGANTE_GROWS_ON_ORCO_SACRIFICED",
+    "type": "triggered",
+    "oncePerTurn": false,
+    "trigger": {
+      "fn": "monsterSacrificed",
+      "args": {
+        "filter": {
+          "nameContains": "Orco"
+        }
+      }
+    },
+    "conditions": [
+      {
+        "fn": "faceUp"
+      }
+    ],
+    "actions": [
+      {
+        "fn": "growSelf",
+        "args": {
+          "atk": 2
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "_id": "RABIA_SANGRE_VERDE_DESTROY",
+    "type": "activated",
+    "oncePerTurn": false,
+    "trigger": {
+      "fn": "onActivation",
+      "args": {
+        "phase": "all",
+        "from": "hand"
+      }
+    },
+    "conditions": [
+      {
+        "fn": "sacrificedThisTurn",
+        "args": {
+          "filter": {
+            "nameContains": "Orco"
+          }
+        }
+      }
+    ],
+    "requiresTarget": true,
+    "actions": [
+      {
+        "fn": "destroy",
+        "args": {
+          "target": "support",
+          "side": "opponent",
+          "zone": "field",
+          "prompt": "Elige el Soporte del oponente que se destruye"
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "_id": "FURIA_HORDA_BUFF",
+    "type": "activated",
+    "oncePerTurn": false,
+    "trigger": {
+      "fn": "onActivation",
+      "args": {
+        "phase": "all",
+        "from": "hand"
+      }
+    },
+    "conditions": [
+      {
+        "fn": "sacrificedThisTurn",
+        "args": {
+          "filter": {
+            "nameContains": "Orco"
+          }
+        }
+      }
+    ],
+    "requiresTarget": false,
+    "actions": [
+      {
+        "fn": "grantBuff",
+        "args": {
+          "filter": {
+            "nameContains": "Orco"
+          },
+          "buff": {
+            "atk": 2
+          },
+          "duration": "endOfTurn",
+          "scope": "field"
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [
+      {
+        "fn": "controlsMonster",
+        "args": {
+          "breed": "Demonio"
+        }
+      }
+    ],
+    "actions": [
+      {
+        "fn": "specialSummon",
+        "args": {
+          "card": "self",
+          "zone": "field"
+        }
+      }
+    ],
+    "_id": "BEHOLDER_SPECIAL_SUMMON",
+    "type": "summon_rule",
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": true,
+    "conditions": [],
+    "requiresTarget": true,
+    "actions": [
+      {
+        "fn": "takeControl",
+        "args": {
+          "changeBreed": "Ladrón"
+        }
+      }
+    ],
+    "_id": "JEFE_MATONES_STEAL",
+    "type": "ignition",
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [
+      {
+        "fn": "faceUp"
+      }
+    ],
+    "actions": [
+      {
+        "fn": "preventBattleDestruction",
+        "args": {
+          "target": "self"
+        }
+      }
+    ],
+    "_id": "JEFE_MATONES_BATTLE_IMMUNE",
+    "type": "continuous",
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [
+      {
+        "fn": "faceUp"
+      }
+    ],
+    "actions": [
+      {
+        "fn": "grantBuff",
+        "args": {
+          "filter": {
+            "name": "Matón"
+          },
+          "buff": {
+            "atk": 3,
+            "def": 3
+          }
+        }
+      }
+    ],
+    "_id": "JEFE_MATONES_MATON_BUFF",
+    "type": "continuous",
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [
+      {
+        "fn": "countInZones",
+        "args": {
+          "filter": {
+            "name": "Matón"
+          },
+          "zones": [
+            "field",
+            "graveyard"
+          ],
+          "min": 5
+        }
+      }
+    ],
+    "actions": [
+      {
+        "fn": "specialSummon",
+        "args": {
+          "card": "self",
+          "zone": "field"
+        }
+      }
+    ],
+    "_id": "JEFE_MATONES_SPECIAL_SUMMON",
+    "type": "summon_rule",
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [],
+    "trigger": {
+      "fn": "onSummon"
+    },
+    "actions": [
+      {
+        "fn": "addCardToHandFromDeck",
+        "args": {
+          "count": 1,
+          "filter": {
+            "category": "monster",
+            "breed": "Ladrón",
+            "maxLevel": 4
+          }
+        }
+      }
+    ],
+    "_id": "INFORMANTE_GREMIO_SEARCH",
+    "type": "triggered",
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [],
+    "actions": [
+      {
+        "fn": "gainName",
+        "args": {
+          "name": "Matón"
+        }
+      }
+    ],
+    "_id": "LADRON_TUMBAS_COUNTS_AS_MATON",
+    "type": "rule",
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": true,
+    "conditions": [],
+    "actions": [
+      {
+        "fn": "sendFromDeckToGY",
+        "args": {
+          "filter": {
+            "name": "Matón"
+          }
+        }
+      }
+    ],
+    "_id": "LADRON_TUMBAS_MILL",
+    "type": "ignition",
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [
+      {
+        "fn": "controlsMonster",
+        "args": {
+          "name": "Matón",
+          "count": 2
+        }
+      }
+    ],
+    "actions": [
+      {
+        "fn": "specialSummon",
+        "args": {
+          "card": "self",
+          "zone": "field"
+        }
+      }
+    ],
+    "_id": "LADRON_TUMBAS_SPECIAL_SUMMON",
+    "type": "summon_rule",
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [
+      {
+        "fn": "controlsMonster",
+        "args": {
+          "breed": "Ladrón"
+        }
+      }
+    ],
+    "trigger": {
+      "fn": "onActivation"
+    },
+    "actions": [
+      {
+        "fn": "stealPixels",
+        "args": {
+          "amount": 2
+        }
+      }
+    ],
+    "_id": "BOTIN_ROBADO_STEAL",
+    "type": "activated",
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [
+      {
+        "fn": "controlsMonster",
+        "args": {
+          "breed": "Ladrón"
+        }
+      }
+    ],
+    "trigger": {
+      "fn": "attackDeclared",
+      "args": {
+        "phase": "battle"
+      }
+    },
+    "actions": [
+      {
+        "fn": "negateAttack",
+        "args": {}
+      },
+      {
+        "fn": "summonFromZones",
+        "args": {
+          "zones": [
+            "hand",
+            "graveyard"
+          ],
+          "filter": {
+            "name": "Matón"
+          },
+          "conditionalOn": "previousActionSucceeded"
+        }
+      }
+    ],
+    "_id": "EMBOSCADA_CALLEJON",
+    "type": "activated",
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [],
+    "trigger": {
+      "fn": "whileEquipped",
+      "args": {
+        "breed": "Ladrón"
+      }
+    },
+    "actions": [
+      {
+        "fn": "grantBuff",
+        "args": {
+          "buff": {
+            "atk": 2
+          }
+        }
+      }
+    ],
+    "_id": "DAGA_GREMIO_BUFF",
+    "type": "continuous",
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [],
+    "trigger": {
+      "fn": "allyDestroysMonsterInBattle",
+      "args": {
+        "equipped": true
+      }
+    },
+    "actions": [
+      {
+        "fn": "drawCards",
+        "args": {
+          "player": "self",
+          "amount": 1
+        }
+      }
+    ],
+    "_id": "DAGA_GREMIO_DRAW",
+    "type": "triggered",
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [],
+    "actions": [
+      {
+        "fn": "grantBuff",
+        "args": {
+          "filter": {
+            "breed": "Ladrón"
+          },
+          "buff": {
+            "atk": 1
+          }
+        }
+      }
+    ],
+    "_id": "GUARIDA_GREMIO_BUFF",
+    "type": "continuous",
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": true,
+    "conditions": [],
+    "trigger": {
+      "fn": "onMonsterDestroyed",
+      "args": {
+        "controlled": true,
+        "filter": {
+          "breed": "Ladrón"
+        }
+      }
+    },
+    "actions": [
+      {
+        "fn": "addCardToHandFromDeck",
+        "args": {
+          "count": 1,
+          "filter": {
+            "category": "monster",
+            "breed": "Ladrón",
+            "maxLevel": 4
+          },
+          "notNamedLikeEvent": true
+        }
+      }
+    ],
+    "_id": "GUARIDA_GREMIO_SEARCH",
+    "type": "triggered",
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [],
+    "trigger": {
+      "fn": "battleDamageDealt",
+      "args": {
+        "actor": "self"
+      }
+    },
+    "actions": [
+      {
+        "fn": "takeRandomCardFromHand",
+        "args": {}
+      }
+    ],
+    "_id": "CORTABOLSAS_STEAL",
+    "type": "triggered",
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": true,
+    "conditions": [],
+    "optional": true,
+    "trigger": {
+      "fn": "cardsAddedToHand",
+      "args": {
+        "by": "opponent",
+        "exceptPhase": "draw"
+      }
+    },
+    "actions": [
+      {
+        "fn": "takeAddedCard",
+        "args": {}
+      }
+    ],
+    "_id": "SENORA_GREMIO_INTERCEPT",
+    "type": "triggered",
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [
+      {
+        "fn": "controlsMonster",
+        "args": {
+          "breed": "Ladrón",
+          "count": 2
+        }
+      }
+    ],
+    "actions": [
+      {
+        "fn": "specialSummon",
+        "args": {
+          "card": "self",
+          "zone": "field"
+        }
+      }
+    ],
+    "_id": "SENORA_GREMIO_SPECIAL_SUMMON",
+    "type": "summon_rule",
     "source": "authored"
   }
 ]
