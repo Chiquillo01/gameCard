@@ -7,6 +7,7 @@ const { Expansion } = require('../../data/Schema/expansion');
 const expansions = require('../../data/seed/expansions_final.json');
 const cards = require('../../data/seed/cards_final.json');
 const products = require('../../data/seed/store_products_final.json');
+const { StoreProduct } = require('../../data/Schema/storeProducts');
 const { catalog } = require('../../data/seed/seedStoreProducts');
 
 const fakeRequest = supertest(bootstrapApp());
@@ -26,7 +27,35 @@ describe('GET /card/expansions', () => {
     const res = await fakeRequest.get('/card/expansions');
     expect(res.status).toBe(200);
     expect(res.body.map((e) => e.code)).toEqual([...expansions].sort((a, b) => a.order - b.order).map((e) => e.code));
-    expect(res.body[0]).toEqual({ code: 'AdB', name: 'Majestuosidad de Bestias', order: 1, special: false });
+    expect(res.body[0]).toEqual({ code: 'AdB', name: 'Majestuosidad de Bestias', order: 1, special: false, visible: true });
+  });
+});
+
+describe('visible editions', () => {
+  const VISIBLE = ['AdB', 'IdL', 'CdG', 'DAI', 'EdC', 'SBE'];
+
+  it('are these six, in this order', () => {
+    expect([...expansions].sort((a, b) => a.order - b.order).filter((e) => e.visible).map((e) => e.code)).toEqual(VISIBLE);
+  });
+
+  it('are the only ones whose chest the store lists and sells; other products stay', async () => {
+    await StoreProduct.insertMany(catalog());
+    const listed = (await fakeRequest.get('/store/products')).body;
+    const chests = listed.filter((p) => ['chest', 'spEdition'].includes(p.category));
+    expect(chests.map((p) => p.expansion).sort()).toEqual([...VISIBLE].sort());
+    chests.forEach((p) => {
+      expect(p.price).toEqual({ pixelcoins: 100, pixelgems: 10 });
+      expect(p.reward.cards).toBe(6);
+      expect(p.dropTable.map((d) => [d.count, d.odds.legendary])).toEqual([[3, 0], [2, 0], [1, 0.02]]);
+    });
+    expect(listed.length - chests.length).toBe(catalog().filter((p) => !['chest', 'spEdition'].includes(p.category)).length);
+
+    const user = await fakeRequest.post('/auth/register').send({ userName: 'Chest Buyer', email: 'chest.buyer@example.com', password: '123456Ab!' });
+    const hidden = await StoreProduct.findOne({ expansion: 'PAO' });
+    const res = await fakeRequest.post(`/store/products/${hidden._id}/buy-chest`).set('Authorization', `Bearer ${user.body.token}`).send({ paymentMethod: 'pixelcoins' });
+    expect(res.status).toBe(404);
+    expect(res.body.error).toMatch(/no está disponible/);
+    await StoreProduct.deleteMany({});
   });
 });
 

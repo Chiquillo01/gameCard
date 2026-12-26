@@ -11,6 +11,7 @@ import CardsCollectedDisplay from './CardsCollectedDisplay';
 import CardsSelectedDisplay from './CardsSelectedDisplay';
 import TokenSelector from './TokenSelector';
 import { useGameRules, maxCopiesOf } from '../../../../lib/utils/gameRules';
+import { useExpansions, isVisibleCard } from '../../../../lib/utils/expansions';
 
 const TOAST_OPTIONS = {
   autoClose: 3000,
@@ -27,6 +28,7 @@ const showToast = (type, message) => toast[type](message, TOAST_OPTIONS);
 const CreateNewDeck = () => {
   // Deck sizes and copy limits, as the server's rules say.
   const gameRules = useGameRules();
+  const expansions = useExpansions();
   const { minDeckSize: MIN_DECK_SIZE, maxDeckSize: MAX_DECK_SIZE, maxFusionCards: MAX_FUSION_CARDS } = gameRules;
   const { deckId } = useParams();
   const navigate = useNavigate();
@@ -42,7 +44,8 @@ const CreateNewDeck = () => {
   // Tokens are never drawn from a deck — an effect conjures them outright — so they don't belong
   // in the buildable card pool; they get their own selector fed only by the ones the user owns.
   const deckableCards = userCards.filter((c) => c.category !== 'token');
-  const ownedTokens = userCards.filter((c) => c.category === 'token');
+  // Tokens of a hidden edition are only listed if the deck already has them.
+  const ownedTokens = userCards.filter((c) => c.category === 'token' && (isVisibleCard(c, expansions) || selectedTokens.some((t) => t.id === c.id)));
   const totalMainCards = selectedCards.reduce((sum, c) => sum + c.amount, 0);
   const totalFusionCards = selectedFusionCards.reduce((sum, c) => sum + c.amount, 0);
 

@@ -6,6 +6,7 @@ import { useUser } from '../../../../context/userContext';
 import { successToast, errorToast } from '../../../../lib/toastify/toast';
 import { PIXELCOIN_ICON } from '../../../../lib/utils/storeConstants';
 import { getSocket } from '../../../../lib/socket';
+import { useExpansions, isVisibleCard } from '../../../../lib/utils/expansions';
 import {
   getMarketSummary,
   getCardListings,
@@ -47,8 +48,12 @@ const MiniCard = ({ card, width = 120 }) => {
 const MarketPage = () => {
   const { data: user, updateUser } = useUser();
   const [tab, setTab] = useState('buy');
-  const [summary, setSummary] = useState(null);
-  const [sellable, setSellable] = useState(null);
+  const [allSummary, setSummary] = useState(null);
+  const [allSellable, setSellable] = useState(null);
+  // Cards of hidden editions aren't offered; "Mis ventas" keeps them, so they can be withdrawn.
+  const expansions = useExpansions();
+  const summary = useMemo(() => allSummary && allSummary.filter((row) => isVisibleCard(row.card, expansions)), [allSummary, expansions]);
+  const sellable = useMemo(() => allSellable && allSellable.filter((row) => isVisibleCard(row.card, expansions)), [allSellable, expansions]);
   const [mine, setMine] = useState(null);
   const [search, setSearch] = useState('');
   const [openCard, setOpenCard] = useState(null);

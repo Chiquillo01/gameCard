@@ -56,7 +56,8 @@ editar se mantiene la fecha de publicación y se muestra la de edición).
 - **Cofres SBE, PAO y NdM:** ya dan sus cartas (30 de SBE, 30 de PAO y 30 de NdM). Después de
   cambiar cartas o efectos hay que volver a cargar la semilla (`node src/data/seed/seedCardsAndEffects.js`
   en backend/) para que el servidor los vea. Esa carga también da a Admin1 las cartas
-  que le falten, con el máximo de copias de su rareza (`services/fullCollection.js`).
+  que le falten, con el máximo de copias de su rareza, y completa hasta ese máximo las de las
+  ediciones visibles (`services/fullCollection.js`).
 - **Nacimiento de la Magia, por revisar:**
   - Duérgar ya no está en la lista de NdM: está apartado en cards_parked.json.
   - Sunna invoca la Armadura de su Mazo-C sin materiales (el texto dice «invoca», no «compila»).
@@ -85,8 +86,8 @@ edición es cambiar una línea y volver a cargar las dos semillas. Queda:
   Infinita, `EET` = Edición Especial: Tokens). El código se ve en la carta. Cambiarlos es tocar
   `cards_final.json`, la tienda y los nombres de los tests (`adbCards.test.js`…); las colecciones
   de los usuarios no se ven afectadas (guardan el id de la carta).
-- **Descenso al Inframundo (DAI, cartas 91-120):** su cofre usa la imagen genérica `Chest.png`, la misma que el de
-  Esperanza del Caos, y Contenedor sospechoso (97) sigue con su imagen antigua (el prompt nuevo
+- **Descenso al Inframundo (DAI, cartas 91-120):** su cofre usa la imagen de Rugido de la Horda
+  (`ChestCdG.png`) hasta que tenga la suya, y Contenedor sospechoso (97) sigue con su imagen antigua (el prompt nuevo
   está en `PROMPTS_IMAGENES.md`). Cómo se han leído los textos que admitían dudas:
   - Señora del Gremio: cuentan las búsquedas, las excavaciones, los robos por efecto y las cartas
     quitadas de la Mano; no las que "vuelven" a la Mano. Es opcional, y decir que no, no gasta el uso.
@@ -108,6 +109,19 @@ edición es cambiar una línea y volver a cargar las dos semillas. Queda:
     como sacrificio.
   - **Falta:** Héroe Frío Polar dice "una carta en el Campo", pero solo congela monstruos: los estados
     (Congelado, Veneno…) no existen para los Soportes. Haría falta esa mecánica.
+- **Sombras del Bosque Encantado (SBE, cartas 151-180):** Elección de Vida está aparcada, y las cartas
+  de Insecto que estaban en `CE` son ahora de SBE. Cómo se han leído los textos que admitían dudas:
+  - Nuberu puede traer a otro Nuberu (no a sí mismo) y no tiene límite por turno: así lo decidió
+    Edgar (26-12-2026). Dos Nuberu se reviven uno a otro cada vez, pero paso a paso: no cuelga.
+  - "Si Hada del Bosque Oscuro está en el Campo" cuenta la de cualquiera de los dos; Xana dice "tu Campo".
+  - El poder de las plantas: nivel ÷ 2 se redondea hacia abajo.
+  - Espora Venenosa: los 2 VP los pierde el dueño de la carta, aunque la controle el rival.
+  - Ankheg: la zona intoxicada (de Monstruo o de Soporte, de cualquiera) no se puede usar mientras
+    Ankheg siga boca arriba en el Campo. **Falta:** que el tablero la pinte.
+- **Ediciones visibles:** solo se ven MDB, LDL, RDLH, DAI, EDC y SBE. Para mostrar otra, `visible: true`
+  en `expansions_final.json` y volver a cargar la semilla. Ocultar no borra nada: sus cartas siguen en
+  las colecciones y en los mazos. Los cofres de las ocultas no se listan ni se venden; los mazos de
+  estructura (Tiempo Primitivo y Colmena Infinita) sí.
 - **Cartas en varias ediciones** (p. ej. `"expansion": ["LS", "PAO"]`): se hará cuando Edgar pase el
   nuevo Excel de cartas. Hoy `expansion` es un texto. Hará falta: pasarlo a lista en
   `Schema/card.js` (Mongoose convierte `"PAO"` en `["PAO"]`, así que las cartas de un solo set no

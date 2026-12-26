@@ -2,6 +2,7 @@ const { StoreProduct } = require('../data/Schema/storeProducts');
 const { User } = require('../data/Schema/user');
 const { Order } = require('../data/Schema/order');
 const { Card } = require('../data/Schema/card');
+const { Expansion } = require('../data/Schema/expansion');
 const { drawChest, addCardsToCollection, charge, refund } = require('../services/storeRewards');
 
 const PAYMENT_METHODS = ['pixelcoins', 'pixelgems'];
@@ -26,9 +27,16 @@ const canAfford = (user, product, paymentMethod, quantity = 1) => {
   return user[paymentMethod] >= unitCost * quantity;
 };
 
+// Products sold as chests: what they give is drawn from their edition's cards.
+const CHEST_CATEGORIES = ['chest', 'spEdition'];
+
+// The editions hidden for now (`visible: false`): their chests aren't listed nor sold. Structure
+// decks and currency packs aren't affected.
+const hiddenEditions = () => Expansion.distinct('code', { visible: false });
+
 const getProducts = async (req, res) => {
   try {
-    const products = await StoreProduct.find();
+    const products = await StoreProduct.find({ $nor: [{ category: { $in: CHEST_CATEGORIES }, expansion: { $in: await hiddenEditions() } }] });
     res.status(200).json(products);
   } catch (error) {
     res.status(500).send();
@@ -133,8 +141,6 @@ const productFor = async (req, categories) => {
   return { product };
 };
 
-const CHEST_CATEGORIES = ['chest', 'spEdition'];
-
 const buyChest = async (req, res) => {
   try {
     const userId = req.jwtPayload.id;
@@ -144,6 +150,7 @@ const buyChest = async (req, res) => {
 
     const { product, status, error } = await productFor(req, CHEST_CATEGORIES);
     if (!product) return res.status(status).json({ error });
+    if ((await hiddenEditions()).includes(product.expansion)) return res.status(404).json({ error: 'Este cofre no está disponible por el momento.' });
 
     const user = await User.findById(userId);
     if (!user) return res.status(404).json({ error: 'Usuario no encontrado' });

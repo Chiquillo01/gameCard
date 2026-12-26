@@ -3,6 +3,7 @@ const { connectDB, disconnectDB } = require('../../mongo/connection');
 const { Card } = require('../../data/Schema/card');
 const { User } = require('../../data/Schema/user');
 const { UserCollection } = require('../../data/Schema/userCollection');
+const { Expansion } = require('../../data/Schema/expansion');
 const { giveMissingCards } = require('../../services/fullCollection');
 const { completeCollections } = require('../../data/seed/seedCardsAndEffects');
 const { maxCopiesByRarity } = require('../../data/seed/game_rules_final.json');
@@ -40,6 +41,17 @@ describe('giveMissingCards', () => {
     expect((await giveMissingCards('Admin1', maxCopiesByRarity)).map((x) => x.name)).toEqual(['Nueva']);
     expect((await copies(admin))[added._id.toString()]).toBe(4);
     expect(await giveMissingCards('Admin1', maxCopiesByRarity)).toEqual([]);
+  });
+
+  it('tops up the cards of the visible editions to the copies of their rarity, never taking any', async () => {
+    await Expansion.create({ code: 'X', name: 'X', visible: true });
+    const admin = await user('Admin1', true);
+    const [c, r, e, l] = cards.map((x) => x._id.toString());
+    await UserCollection.create({ userId: admin._id, cards: [{ cardId: c, amount: 1 }, { cardId: r, amount: 7 }, { cardId: e, amount: 2 }] });
+    await completeCollections();
+    expect(await copies(admin)).toEqual({ [c]: 4, [r]: 7, [e]: 2, [l]: 1 });
+    expect(await giveMissingCards('Admin1', maxCopiesByRarity)).toEqual([]);
+    await Expansion.deleteMany({});
   });
 
   it('creates the collection when the account has none', async () => {

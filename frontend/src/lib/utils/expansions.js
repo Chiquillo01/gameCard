@@ -14,7 +14,8 @@ export function loadExpansions() {
     loading = axios
       .get(`${import.meta.env.VITE_BACKEND_API_URL}/card/expansions`)
       .then((res) => {
-        if (Array.isArray(res.data) && res.data.length) current = res.data;
+        // A server that doesn't say yet which editions are visible: what the file says.
+        if (Array.isArray(res.data) && res.data.length) current = res.data.map((e) => ({ visible: defaults.find((d) => d.code === e.code)?.visible, ...e }));
         listeners.forEach((notify) => notify(current));
         return current;
       })
@@ -36,6 +37,12 @@ export function useExpansions() {
   }, []);
   return expansions;
 }
+
+// Whether a card is shown for now: only those of an edition marked `visible` (expansions_final.json),
+// and not the ones taken out of their edition (kept aside on a negative number).
+// Hidden cards are still owned and still work in the decks that have them.
+export const isVisibleCard = (card, expansions = current) =>
+  !!card && !(card.number < 0) && expansions.some((e) => e.visible && e.code === card.expansion);
 
 // An edition's name from its code, or the code itself if it is unknown.
 export const expansionName = (code, expansions = current) => expansions.find((e) => e.code === code)?.name || code;

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import styles from './userFriendsManagement.module.css';
 import { fetchTradeableCards, proposeTrade, tradeError } from '../../../../lib/utils/apiTrade';
 import { successToast, errorToast } from '../../../../lib/toastify/toast';
+import { useExpansions, isVisibleCard } from '../../../../lib/utils/expansions';
 
 // One side of the swap: the spare copies someone has, each with a - / + to pick how many.
 const CardPicker = ({ title, rows, picked, onChange, emptyText }) => (
@@ -52,6 +53,8 @@ const TradeModal = ({ friend, onClose, onSent }) => {
   const [offer, setOffer] = useState({});
   const [request, setRequest] = useState({});
   const [sending, setSending] = useState(false);
+  const expansions = useExpansions();
+  const visible = (rows) => rows && rows.filter((row) => isVisibleCard(row.card, expansions));
 
   useEffect(() => {
     fetchTradeableCards('me').then(setMine).catch(() => setMine([]));
@@ -83,14 +86,14 @@ const TradeModal = ({ friend, onClose, onSent }) => {
         <div className={styles.tradeColumns}>
           <CardPicker
             title='Tú das'
-            rows={mine}
+            rows={visible(mine)}
             picked={offer}
             onChange={(id, n) => setOffer((o) => ({ ...o, [id]: n }))}
             emptyText='No tienes cartas repetidas para dar.'
           />
           <CardPicker
             title={`Pides a ${friend.userName}`}
-            rows={theirs}
+            rows={visible(theirs)}
             picked={request}
             onChange={(id, n) => setRequest((r) => ({ ...r, [id]: n }))}
             emptyText={`${friend.userName} no tiene cartas repetidas.`}

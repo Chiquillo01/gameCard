@@ -95,7 +95,7 @@ async function completeCollections() {
   for (const userName of FULL_COLLECTION_USERS) {
     // eslint-disable-next-line no-await-in-loop
     const given = await giveMissingCards(userName, gameRules.maxCopiesByRarity);
-    console.log(given ? `${userName}: ${given.length} missing card(s) added to the collection.` : `${userName} doesn't exist: no collection to complete.`);
+    console.log(given ? `${userName}: ${given.length} card(s) added or topped up in the collection.` : `${userName} doesn't exist: no collection to complete.`);
   }
 }
 

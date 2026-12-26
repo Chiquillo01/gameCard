@@ -3,12 +3,12 @@ import { FaFilter, FaSortAmountDown } from 'react-icons/fa';
 import SearchBar from '../SearchBar';
 import FilterMenu from '../FilterMenu';
 import CardItem from '../CardItem';
-import { useExpansions, expansionName } from '../../../../../lib/utils/expansions';
+import { useExpansions, expansionName, isVisibleCard } from '../../../../../lib/utils/expansions';
 import styles from './cardscollecteddisplay.module.css';
 
 const RARITY_RANK = { common: 0, rare: 1, epic: 2, legendary: 3 };
 
-const CardsCollectedDisplay = ({ cards, addCard, onAddCard }) => {
+const CardsCollectedDisplay = ({ cards: ownedCards, addCard, onAddCard }) => {
   const [searchTerm, setSearchTerm] = useState('');
   const [filtersVisible, setFiltersVisible] = useState(false);
   const [sortVisible, setSortVisible] = useState(false);
@@ -25,6 +25,7 @@ const CardsCollectedDisplay = ({ cards, addCard, onAddCard }) => {
   });
   // The editions (name and order) come from the database; the card itself only carries the code.
   const expansions = useExpansions();
+  const cards = ownedCards.filter((c) => isVisibleCard(c, expansions));
 
   const [sortOption, setSortOption] = useState('');
 

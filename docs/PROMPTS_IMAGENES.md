@@ -128,7 +128,7 @@ El cofre de la primera expansión. Mismo formato que los demás cofres de la tie
 Detailed pixel art of a closed fantasy treasure chest seen straight from the front, 16-bit style, fine retro pixels, rich textures, crisp outlines, same style as a set of shop chests for a trading card game. Square 1:1 (750x750), the chest large and centred, filling most of the image, on a fully transparent background (PNG, no shadow on the ground, no scenery). No text, no letters, no numbers. Theme "Majesty of Beasts": a regal chest of dark polished wood banded with gold and bronze, its curved lid covered in overlapping emerald-green dragon scales; the lock is a golden dragon head holding a glowing red gem in its jaws; on each side of the lock, carved golden beast heads — a roaring griffin on the left and a snarling wolf on the right; the four feet are bronze dragon claws gripping the ground; the corners are capped with curved horns and small feathers in relief, and a pair of folded golden wings is engraved across the front panel. Majestic, royal and wild at the same time, readable even when shown small in a shop grid.
 ```
 
-## Cofre de la tienda · Introducción de Leyendas (LDL)
+## Cofre de la tienda · Llegada de Leyendas (LDL)
 
 El cofre de la segunda expansión. Mismo formato que los demás cofres de la tienda: **cuadrado 1:1 (750x750)**, cofre cerrado visto de frente y **fondo transparente**. El tema sale de sus cartas: las Hadas celestiales (Seraphine, Valkiria, Pegaso, Solar, Planetar) y los cinco Gigantes elementales.
 

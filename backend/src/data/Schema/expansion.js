@@ -10,6 +10,9 @@ const expansionSchema = new Schema(
     order: { type: Number, default: 0 },
     // Ediciones Especiales (sold apart from the regular chests).
     special: { type: Boolean, default: false },
+    // Whether players see it for now: its cards in the collection, deck builder, market and trades,
+    // and its chest in the store. Hiding one deletes nothing: decks with its cards keep working.
+    visible: { type: Boolean, default: false },
   },
   { timestamps: true },
 );
