@@ -7076,32 +7076,6 @@
     "source": "authored"
   },
   {
-    "_id": "RENOVACION_VIDA_SUMMON",
-    "type": "activated",
-    "oncePerTurn": false,
-    "trigger": {
-      "fn": "onActivation",
-      "args": {
-        "phase": "main",
-        "from": "hand"
-      }
-    },
-    "conditions": [],
-    "actions": [
-      {
-        "fn": "summonFromHand",
-        "args": {
-          "filter": {
-            "family": "Planta",
-            "category": "monster"
-          },
-          "ignoreCost": true
-        }
-      }
-    ],
-    "source": "authored"
-  },
-  {
     "_id": "GROOK_PLANT_GROW",
     "type": "ignition",
     "oncePerTurn": true,

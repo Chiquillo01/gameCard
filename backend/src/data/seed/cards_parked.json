@@ -362,31 +362,6 @@
         "PODER_PLANTAS_STRONGEST_ONLY"
       ],
       "obtainable": true
-    },
-    {
-      "name": "Renovación de Vida",
-      "image": "/assets/CardImg/generated/renovacion-de-vida.png",
-      "attribute": "none",
-      "type": "normal",
-      "description": "-",
-      "rarity": "common",
-      "category": "support",
-      "subtype": "normal",
-      "expansion": "SBE",
-      "effect": "Activación 1: \n• Invoca especial un monstruo Planta de tu Mano.",
-      "invocationText": "Activación - 2 Píxel",
-      "state": 4,
-      "number": 157,
-      "activationCost": {
-        "fn": "payPixels",
-        "args": {
-          "amount": 2
-        }
-      },
-      "effectCodes": [
-        "RENOVACION_VIDA_SUMMON"
-      ],
-      "obtainable": true
     }
   ],
   "effects": [

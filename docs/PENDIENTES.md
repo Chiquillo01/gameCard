@@ -122,7 +122,7 @@ edición es cambiar una línea y volver a cargar las dos semillas. Queda:
   en `expansions_final.json` y volver a cargar la semilla. Ocultar no borra nada: sus cartas siguen en
   las colecciones y en los mazos. Los cofres y mazos de estructura de las ocultas no se listan ni
   se venden.
-- **Lamprea del Bosque Oscuro (SBE, 157):** ocupa el sitio de Renovación de Vida, que queda aparcada.
+- **Lamprea del Bosque Oscuro (SBE, 157):** ocupa el sitio de Renovación de Vida, eliminada.
   Su familia, raza, atributo, Atk, Vida, Nivel y efecto son provisionales: falta que Edgar los confirme.
 - **Cartas en varias ediciones** (p. ej. `"expansion": ["LS", "PAO"]`): se hará cuando Edgar pase el
   nuevo Excel de cartas. Hoy `expansion` es un texto. Hará falta: pasarlo a lista en

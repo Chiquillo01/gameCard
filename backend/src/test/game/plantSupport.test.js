@@ -84,18 +84,3 @@ describe('Elección de Vida', () => {
     expect(declare(tough).ok).toBe(true);
   });
 });
-
-describe('Renovación de Vida', () => {
-  it('summons a Planta from the hand, and needs one there', async () => {
-    const state = await makeDuel();
-    toPhase(state, 'main1', 0);
-    const card = await toHand(state, 0, 'Renovación de Vida');
-    expect(applyAction(state, 0, { type: 'ACTIVATE_SUPPORT', instanceId: card })).toMatchObject({ ok: false, reason: 'no-legal-target' });
-    const ent = await toHand(state, 0, 'Ent');
-    expect(applyAction(state, 0, { type: 'ACTIVATE_SUPPORT', instanceId: card, targets: [ent] }).ok).toBe(true);
-    passAll(state);
-    placePending(state);
-    expect(monster(state, ent)).toBeDefined();
-    expect(state.players[0].graveyard).toContain(card);
-  });
-});
