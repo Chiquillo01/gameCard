@@ -94,6 +94,19 @@ edición es cambiar una línea y volver a cargar las dos semillas. Queda:
   - Mimeto no puede elegir Reinos ni monstruos equipados; el Soporte que vuelve a voltearse paga
     otra vez su coste.
   - Cortabolsas y Señora del Gremio: la carta robada va al Cementerio de su dueño al usarse.
+- **Esperanza del Caos (EDC, código `EdC`, cartas 121-150):** su cofre usa la imagen genérica
+  `Chest.png`. Caballo de Paja está aparcada y Sacrificio memorable pasa a `CE` (374), porque el mazo
+  de estructura de esa edición trae 2 copias. Cómo se han leído los textos que admitían dudas:
+  - "Gana VP" no tiene tope y "recupera VP" sí (los VP iniciales): Herida Sangrante, Drácula y Noche
+    Eterna ahora dicen "gana".
+  - "Carta Inmortal" es la de raza Inmortal: no cuenta Soportes ni Murciélago (Bestia Alada).
+  - "Una vez por Match" (Strigoi Desenterrado, Héroe Fénix) es por jugador y nombre de carta, no por copia.
+    Decir que no a Strigoi no gasta el uso.
+  - Cáliz de Sangre: "no se pueden usar los 2 efectos en el mismo turno" se mira por copia.
+  - Festín de Medianoche: enviar el Murciélago es parte del coste (además de 1 Píxel) y no cuenta
+    como sacrificio.
+  - **Falta:** Héroe Frío Polar dice "una carta en el Campo", pero solo congela monstruos: los estados
+    (Congelado, Veneno…) no existen para los Soportes. Haría falta esa mecánica.
 - **Cartas en varias ediciones** (p. ej. `"expansion": ["LS", "PAO"]`): se hará cuando Edgar pase el
   nuevo Excel de cartas. Hoy `expansion` es un texto. Hará falta: pasarlo a lista en
   `Schema/card.js` (Mongoose convierte `"PAO"` en `["PAO"]`, así que las cartas de un solo set no

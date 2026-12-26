@@ -207,24 +207,25 @@ describe('Actions and flags that used to do nothing', () => {
     expect(state.players[1].vp).toBe(STARTING_VP - 5);
   });
 
-  it('Héroe Corrupto: the rival\'s monsters lose the same as it does', async () => {
+  it('Héroe Corrupto: -1/-1 per OTHER Héroe, and the rival\'s monsters lose the same', async () => {
     const state = await makeDuel();
     const corrupto = await onField(state, 0, 'Héroe Corrupto');
-    await onField(state, 0, 'Héroe Silencioso');
     const slime = await onField(state, 1, 'Slime');
     recomputeContinuous(state);
-    expect(monster(state, corrupto).tempBuff).toEqual({ atk: -2, def: -2 });
-    expect(monster(state, slime).tempBuff).toEqual({ atk: -2, def: -2 });
+    expect(monster(state, corrupto).tempBuff).toEqual({ atk: 0, def: 0 }); // it doesn't count itself
+    await onField(state, 0, 'Héroe Silencioso');
+    recomputeContinuous(state);
+    expect(monster(state, corrupto).tempBuff).toEqual({ atk: -1, def: -1 });
+    expect(monster(state, slime).tempBuff).toEqual({ atk: -1, def: -1 });
   });
 
-  it('Héroe Berserker: the rival\'s monsters lose Atk equal to its materials\' combined Atk', async () => {
+  it('Héroe Berserker: the rival\'s monsters lose 3 Atk, whatever its materials', async () => {
     const state = await makeDuel();
     const berserker = await onField(state, 0, 'Héroe Berserker');
     monster(state, berserker).materials = [await instance(0, 'Héroe Silencioso'), await instance(0, 'Héroe Corrupto')];
     const valkiria = await onField(state, 1, 'Valkiria');
     recomputeContinuous(state);
-    const printedAtk = async (name) => getCard(await idOf(name)).atk;
-    expect(monster(state, valkiria).tempBuff.atk).toBe(-((await printedAtk('Héroe Silencioso')) + (await printedAtk('Héroe Corrupto'))));
+    expect(monster(state, valkiria).tempBuff.atk).toBe(-3);
   });
 
   it('Gigante Elemental is immune to effects of monsters sharing an attribute with its materials', async () => {
@@ -330,7 +331,7 @@ describe('Optional effects ("Puedes...")', () => {
     const viento = await onField(state, 0, 'Héroe del Viento');
     fireTrigger(state, 'onSummon', { instanceId: viento, cardId: viento.split(':')[1], controllerIndex: 0 });
     const pending = viewFor(state, 0).pendingTriggerChoice;
-    expect(pending.options.map((o) => o.name)).toEqual(['Destruye 1 carta de Apoyo en el Campo.', 'Añade a la Mano un monstruo "Héroe" del Mazo.', 'No usar el efecto']);
+    expect(pending.options.map((o) => o.name)).toEqual(['Destruye 1 carta de Soporte en el Campo.', 'Añade a tu Mano un monstruo "Héroe" del Mazo.', 'No usar el efecto']);
     const hand = state.players[0].hand.length;
     expect(applyAction(state, 0, { type: 'RESOLVE_TRIGGER_CHOICE', targets: ['choice:skip'] }).ok).toBe(true);
     expect(state.pendingTriggerChoices).toHaveLength(0);
@@ -832,7 +833,7 @@ describe('Guarida del Ser Oscuro', () => {
 });
 
 describe('Guarida del Ser Oscuro on the field', () => {
-  it('+4 Atk/Vida to every Demonio, Inmortal, Pecador and Cambiaformas monster on the field', async () => {
+  it('+2 Atk/Vida to every Demonio, Inmortal, Pecador and Cambiaformas monster on the field', async () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
     const guarida = await toHand(state, 0, 'Guarida del Ser Oscuro');
@@ -841,8 +842,8 @@ describe('Guarida del Ser Oscuro on the field', () => {
     const incubo = await onField(state, 1, 'Íncubo'); // Pecador, on the rival's side
     expect(applyAction(state, 0, { type: 'ACTIVATE_SUPPORT', instanceId: guarida }).ok).toBe(true);
     passAll(state);
-    expect(monster(state, vampiro).tempBuff).toEqual({ atk: 4, def: 4 });
-    expect(monster(state, incubo).tempBuff).toEqual({ atk: 4, def: 4 });
+    expect(monster(state, vampiro).tempBuff).toEqual({ atk: 2, def: 2 });
+    expect(monster(state, incubo).tempBuff).toEqual({ atk: 2, def: 2 });
     expect(monster(state, kraken).tempBuff).toEqual({ atk: 0, def: 0 });
   });
 });

@@ -2840,51 +2840,54 @@
     ]
   },
   {
-    "name": "Héroe Montado",
-    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792173796/heroemontadotcg.png",
-    "attribute": "Tierra",
-    "type": "Héroe",
-    "breed": "Héroe",
-    "family": "Humano",
-    "description": "El Héroe Montado, líder militar de renombre, se lanza con valentía al corazón de la batalla. Con su armadura ornamentada y su capa ondeando al viento, porta una lanza brillante y un estandarte que simboliza esperanza y liderazgo. Montado en un poderoso caballo de guerra con armadura, su carga inspira a sus aliados y aterroriza a sus enemigos. Este Héroe no solo domina el combate físico; su conexión mágica con su montura y su capacidad para inspirar lealtad entre sus tropas lo convierten en una figura legendaria. Sus hazañas incluyen la defensa de reinos en peligro y la unión de facciones divididas bajo un solo estandarte.",
-    "rarity": "common",
-    "category": "monster",
-    "expansion": "EdC",
-    "effect": "Cuando esta carta es enviada al Cementerio: \n• Añade a tu Mano una carta \"Héroe\" de Apoyo de tu Mazo.",
-    "atk": 4,
-    "def": 2,
-    "level": 5,
-    "state": 4,
-    "number": 131,
-    "effectCodes": [
-      "HEROE_MONTADO_GY_SEARCH"
-    ]
-  },
-  {
     "name": "Héroe Silencioso",
-    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792173795/heroesilenciosotcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798288552/121.png",
     "attribute": "Oscuridad",
     "type": "Héroe",
     "breed": "Héroe",
     "family": "Humano",
-    "description": "En los rincones más oscuros de la ciudad el Héroe Silencioso observa en silencio. Vestido con una armadura ligera y una capa desgastada por el tiempo, su rostro cubierto oculta las cicatrices de un pasado desconocido. Una daga discreta descansa en su costado, lista para actuar con precisión mortal.\nSe dice que nadie ha visto sus acciones, pero todos han sentido su impacto. Protector de los inocentes y enemigo de la injusticia, su propósito es restaurar el equilibrio donde la corrupción reina. En la penumbra de los callejones, su figura es un susurro de esperanza y un eco de misterio.",
+    "description": "\"En los rincones más oscuros de la ciudad el Héroe Silencioso observa en silencio. Vestido con una armadura ligera y una capa desgastada por el tiempo, su rostro cubierto oculta las cicatrices de un pasado desconocido. Una daga discreta descansa en su costado, lista para actuar con precisión mortal.\nSe dice que nadie ha visto sus acciones, pero todos han sentido su impacto. Protector de los inocentes y enemigo de la injusticia, su propósito es restaurar el equilibrio donde la corrupción reina. En la penumbra de los callejones, su figura es un susurro de esperanza y un eco de misterio.\"",
     "rarity": "common",
     "category": "monster",
     "expansion": "EdC",
-    "effect": "Monstruo sin efecto.",
-    "invocationText": "Si controlas un \"Héroe\", puede ser invocada de forma especial.",
+    "effect": "Gana 2 de Atk si controlas otro \"Héroe\" en tu Campo.",
+    "invocationText": "Invocación especial: si controlas un \"Héroe\" en tu Campo.",
     "atk": 1,
     "def": 0,
     "level": 3,
     "state": 4,
-    "number": 132,
+    "number": 121,
     "effectCodes": [
+      "HEROE_SILENCIOSO_BUFF",
       "HEROE_SILENCIOSO_SPECIAL_SUMMON"
     ]
   },
   {
+    "name": "Héroe Corrupto",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798288554/122.png",
+    "attribute": "Oscuridad",
+    "type": "Héroe",
+    "breed": "Héroe",
+    "family": "Humano",
+    "description": "\"En un Campo de batalla envuelto en sombras, Kael, el Héroe Corrupto, permanece con la mirada perdida, atrapado entre su antiguo propósito y el poder oscuro que ahora lo consume. Su armadura, antaño símbolo de esperanza, está marcada por la corrupción, y sus ojos brillan con la energía maldita que lo domina. Su espada, forjada en sacrificios y sangre, murmura tentaciones de poder absoluto.\nKael, que una vez luchó contra las fuerzas del mal, cayó víctima de su propia avaricia. En su deseo de proteger su reino, aceptó un pacto oscuro que lo transformó en aquello que juró destruir. Ahora, su figura inspira tanto miedo como lástima.\"",
+    "rarity": "common",
+    "category": "monster",
+    "expansion": "EdC",
+    "effect": "Esta carta pierde 1 Atk y 1 Vida por cada otro Héroe que controles.\nLos monstruos de tu oponente pierden la misma cantidad de Atk y Vida.",
+    "invocationText": "Invocación especial: si controlas 1 \"Héroe\".",
+    "atk": 3,
+    "def": 2,
+    "level": 4,
+    "state": 4,
+    "number": 122,
+    "effectCodes": [
+      "HEROE_CORRUPTO_SELF_DEBUFF",
+      "HEROE_CORRUPTO_SPECIAL_SUMMON"
+    ]
+  },
+  {
     "name": "Murciélago",
-    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792173843/murcielagotcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798288555/123.png",
     "attribute": "Oscuridad",
     "type": "Bestia Alada",
     "breed": "Bestia Alada",
@@ -2893,21 +2896,45 @@
     "rarity": "common",
     "category": "monster",
     "expansion": "EdC",
-    "effect": "Al ser enviado al Cementerio:\n• Añade a tu Mano 1 \"Murciélago\" de tu Mazo.",
-    "invocationText": "Esta carta solo puede ser Invocada de forma especial pagando 2 VP.",
+    "effect": "Al ser enviada al Cementerio:\n• Añade a tu Mano 1 \"Murciélago\" de tu Mazo.",
+    "invocationText": "Solo invocación especial: Coste: paga 2 VP.",
     "atk": 1,
     "def": 1,
     "level": 1,
     "state": 4,
-    "number": 133,
+    "number": 123,
     "effectCodes": [
       "MURCIELAGO_GY_SEARCH",
       "MURCIELAGO_SPECIAL_SUMMON"
     ]
   },
   {
+    "name": "Apoyo del Héroe",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798288557/124.png",
+    "attribute": "none",
+    "type": "normal",
+    "description": "Un aliado se yergue fielmente al lado del héroe mientras se preparan para enfrentar la inminente amenaza. Este aliado protege con valentía al héroe, dispuesto a enfrentar cualquier peligro juntos. Su postura refleja la hermandad y el vínculo inquebrantable que los une en la batalla. Este momento captura la esencia de la camaradería, un recordatorio de que incluso los héroes más grandes necesitan apoyo.",
+    "rarity": "common",
+    "category": "support",
+    "subtype": "normal",
+    "expansion": "EdC",
+    "effect": "Activación 1: \n• Invoca especial un monstruo \"Héroe\" de tu Cementerio.\n! Solo puede ser activada si controlas un monstruo \"Héroe\" en el Campo.",
+    "invocationText": "Activación - 5 VP",
+    "state": 4,
+    "number": 124,
+    "activationCost": {
+      "fn": "payVP",
+      "args": {
+        "amount": 5
+      }
+    },
+    "effectCodes": [
+      "APOYO_HEROE_REVIVE"
+    ]
+  },
+  {
     "name": "Llanuras para el Heroísmo",
-    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792341768/134.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798288558/125.png",
     "attribute": "none",
     "type": "field",
     "description": "Un majestuoso puente de piedra se alza sobre un abismo infinito, sus extremos guardados por estatuas colosales de héroes y heroínas legendarios. Cada figura, esculpida con detalles impecables, sostiene armas, estandartes o escudos, símbolos de su valentía inmortal. El entorno está envuelto en una atmósfera solemne, invitando a los valientes a cruzar y probar su valía. Este terreno, diseñado para inspirar heroísmo, no solo cuenta historias de glorias pasadas, sino que también llama a los nuevos campeones a forjar su propia leyenda. Es un lugar donde el coraje y el destino convergen.",
@@ -2915,10 +2942,10 @@
     "category": "support",
     "subtype": "field",
     "expansion": "EdC",
-    "effect": "Los monstruos Héroe en el Campo ganan +3 Atk en la fase de batalla.",
+    "effect": "Los monstruos Héroe en el Campo ganan +2 Atk en la Fase de Batalla.",
     "invocationText": "Activación - 1 Píxel",
     "state": 4,
-    "number": 134,
+    "number": 125,
     "activationCost": {
       "fn": "payPixels",
       "args": {
@@ -2930,8 +2957,113 @@
     ]
   },
   {
-    "name": "Herida Sangrante",
-    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792315959/136.jpg",
+    "name": "Héroe de las Brasas",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798288559/126.jpg",
+    "attribute": "Fuego",
+    "type": "Héroe",
+    "breed": "Héroe",
+    "family": "Humano",
+    "description": "-",
+    "rarity": "common",
+    "category": "monster",
+    "expansion": "EdC",
+    "effect": "Al ser usada como material de una Compilación:\n• Inflige 3 de daño.",
+    "atk": 3,
+    "def": 2,
+    "level": 4,
+    "state": 4,
+    "number": 126,
+    "effectCodes": [
+      "HEROE_BRASAS_MATERIAL_DAMAGE"
+    ]
+  },
+  {
+    "name": "Héroe de las Mareas",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798288561/127.jpg",
+    "attribute": "Agua",
+    "type": "Héroe",
+    "breed": "Héroe",
+    "family": "Humano",
+    "description": "-",
+    "rarity": "common",
+    "category": "monster",
+    "expansion": "EdC",
+    "effect": "Al ser usada como material de una Compilación:\n• Ganas 4 VP.",
+    "atk": 2,
+    "def": 4,
+    "level": 4,
+    "state": 4,
+    "number": 127,
+    "effectCodes": [
+      "HEROE_MAREAS_MATERIAL_VP"
+    ]
+  },
+  {
+    "name": "Siervo de Sangre",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798288562/128.jpg",
+    "attribute": "Oscuridad",
+    "type": "Inmortal",
+    "breed": "Inmortal",
+    "family": "Inframundo",
+    "description": "-",
+    "rarity": "common",
+    "category": "monster",
+    "expansion": "EdC",
+    "effect": "Al ser invocada:\n• Envía 1 \"Murciélago\" del Mazo al Cementerio.",
+    "atk": 2,
+    "def": 2,
+    "level": 3,
+    "state": 4,
+    "number": 128,
+    "effectCodes": [
+      "SIERVO_SANGRE_SEND_MURCIELAGO"
+    ]
+  },
+  {
+    "name": "Neófito Sediento",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798288564/129.jpg",
+    "attribute": "Oscuridad",
+    "type": "Inmortal",
+    "breed": "Inmortal",
+    "family": "Inframundo",
+    "description": "-",
+    "rarity": "common",
+    "category": "monster",
+    "expansion": "EdC",
+    "effect": "Al destruir un monstruo en batalla:\n• Ganas 4 VP.",
+    "atk": 4,
+    "def": 2,
+    "level": 4,
+    "state": 4,
+    "number": 129,
+    "effectCodes": [
+      "NEOFITO_SEDIENTO_VP"
+    ]
+  },
+  {
+    "name": "Strigoi Desenterrado",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798288565/130.jpg",
+    "attribute": "Oscuridad",
+    "type": "Inmortal",
+    "breed": "Inmortal",
+    "family": "Inframundo",
+    "description": "-",
+    "rarity": "common",
+    "category": "monster",
+    "expansion": "EdC",
+    "effect": "Al ser destruida en batalla, puedes pagar 4 VP:\n• Vuelve al Campo en posición de defensa.\n! Solo puedes usar este efecto una vez por Match.",
+    "atk": 2,
+    "def": 3,
+    "level": 3,
+    "state": 4,
+    "number": 130,
+    "effectCodes": [
+      "STRIGOI_RETURN"
+    ]
+  },
+  {
+    "name": "Festín de Medianoche",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798288567/131.jpg",
     "attribute": "none",
     "type": "normal",
     "description": "-",
@@ -2939,14 +3071,38 @@
     "category": "support",
     "subtype": "normal",
     "expansion": "EdC",
-    "effect": "En activación:\n• Destruye un monstruo en el Campo y recupera una cantidad de VP igual a su Atk.",
-    "invocationText": "Activación - 5 Píxel",
+    "effect": "Envía 1 \"Murciélago\" de tu Mano o Campo al Cementerio:\n• Gana 6 VP.",
+    "invocationText": "Activación - 1 Píxel",
     "state": 4,
-    "number": 136,
+    "number": 131,
     "activationCost": {
       "fn": "payPixels",
       "args": {
-        "amount": 5
+        "amount": 1
+      }
+    },
+    "effectCodes": [
+      "FESTIN_MEDIANOCHE_VP"
+    ]
+  },
+  {
+    "name": "Herida Sangrante",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798288568/132.jpg",
+    "attribute": "none",
+    "type": "normal",
+    "description": "-",
+    "rarity": "common",
+    "category": "support",
+    "subtype": "normal",
+    "expansion": "EdC",
+    "effect": "Activación 1:\n• Destruye un monstruo en el Campo y gana una cantidad de VP igual a su Atk.",
+    "invocationText": "Activación - 3 Píxel",
+    "state": 4,
+    "number": 132,
+    "activationCost": {
+      "fn": "payPixels",
+      "args": {
+        "amount": 3
       }
     },
     "effectCodes": [
@@ -2954,112 +3110,30 @@
     ]
   },
   {
-    "name": "Héroe Corrupto",
-    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792173789/heroecorruptotcg.png",
-    "attribute": "Oscuridad",
+    "name": "Héroe del Viento",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798288570/133.png",
+    "attribute": "Viento",
     "type": "Héroe",
     "breed": "Héroe",
     "family": "Humano",
-    "description": "En un Campo de batalla envuelto en sombras, Kael, el Héroe Corrupto, permanece con la mirada perdida, atrapado entre su antiguo propósito y el poder oscuro que ahora lo consume. Su armadura, antaño símbolo de esperanza, está marcada por la corrupción, y sus ojos brillan con la energía maldita que lo domina. Su espada, forjada en sacrificios y sangre, murmura tentaciones de poder absoluto.\nKael, que una vez luchó contra las fuerzas del mal, cayó víctima de su propia avaricia. En su deseo de proteger su reino, aceptó un pacto oscuro que lo transformó en aquello que juró destruir. Ahora, su figura inspira tanto miedo como lástima.",
-    "rarity": "common",
+    "description": "Mitad humano y mitad viento, nacido del corazón de una tormenta ancestral. Su cuerpo fluye entre lo tangible y lo etéreo, con ráfagas de aire que se arremolinan en lugar de extremidades completas. Porta el Bastón del Céfiro, un artefacto antiguo capaz de desatar vientos que pueden desgarrar montañas o susurrar secretos a través de los valles.",
+    "rarity": "epic",
     "category": "monster",
     "expansion": "EdC",
-    "effect": "Esta carta pierde -1 Atk/Vida por cada monstruo Héroe que controlas. \nLos monstruos de tu oponente pierden el mismo Atk/Vida que esta carta.",
-    "invocationText": "Si controlas un \"Héroe\", puede ser invocada de forma especial.",
-    "atk": 3,
-    "def": 2,
+    "effect": "Al ser invocada, puedes elegir activar 1 de los efectos:\n• Destruye 1 carta de Soporte en el Campo.\n• Añade a tu Mano un monstruo \"Héroe\" del Mazo.\nAl ser usada como material de una Compilación:\n• Roba 1 carta.",
+    "atk": 5,
+    "def": 3,
     "level": 4,
-    "state": 4,
-    "number": 137,
-    "effectCodes": [
-      "HEROE_CORRUPTO_SELF_DEBUFF",
-      "HEROE_CORRUPTO_SPECIAL_SUMMON"
-    ]
-  },
-  {
-    "name": "Caballo de Paja",
-    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792173674/caballopajatcg.png",
-    "attribute": "none",
-    "type": "normal",
-    "description": "El Caballo de Paja es una creación artesanal sencilla, elaborada completamente con tallos de paja entrelazados y asegurados con cuerdas. Este objeto decorativo simboliza la nostalgia y la tranquilidad de la vida rural. Su diseño humilde pero detallado refleja el ingenio de los granjeros y artesanos que lo construyen, no para la magia ni el combate, sino como un recordatorio de tiempos más simples. En muchas aldeas, los caballos de paja son símbolos de prosperidad y tradición, colocados en Campos o granjas para atraer buenas cosechas y espantar malos augurios.",
-    "rarity": "common",
-    "category": "support",
-    "subtype": "normal",
-    "expansion": "EdC",
-    "effect": "En activación:\n• Dale a tu oponente esta carta como un monstruo (Planta / Tierra / Nivel 2 / 0 / 0).",
-    "invocationText": "Activación - 1 Píxel",
-    "state": 4,
-    "number": 138,
-    "activationCost": {
-      "fn": "payPixels",
-      "args": {
-        "amount": 1
-      }
-    },
-    "effectCodes": [
-      "CABALLO_PAJA_GIFT"
-    ]
-  },
-  {
-    "name": "Sacrificio memorable",
-    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792173875/sacrificiomemorabletcg.png",
-    "attribute": "none",
-    "type": "normal",
-    "description": "Un elegido se prepara para su último acto de honor. Arrodillado frente a un pedestal desgastado por el tiempo, con una daga sencilla pero afilada sostenida firmemente en sus manos, realiza un sacrificio memorable. Su expresión transmite determinación y serenidad, consciente de que este acto salvará a quienes dejó atrás. Este acto heroico será recordado como un símbolo de abnegación y lealtad, un gesto que trascenderá durante generaciones.",
-    "rarity": "common",
-    "category": "support",
-    "subtype": "normal",
-    "expansion": "EdC",
-    "effect": "En activación, selecciona un monstruo en tu Campo y otro en el del oponente:\n• Destruye ambos.",
-    "invocationText": "Activación - 1 Píxel",
-    "state": 4,
-    "number": 140,
-    "activationCost": {
-      "fn": "payPixels",
-      "args": {
-        "amount": 1
-      }
-    },
-    "effectCodes": [
-      "SACRIFICIO_MEMORABLE_EXILE_GAIN"
-    ]
-  },
-  {
-    "name": "Drácula, El primer Inmortal",
-    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792173728/draculaprimerinmortaltcg.png",
-    "attribute": "Oscuridad",
-    "type": "Inmortal",
-    "breed": "Inmortal",
-    "family": "Inframundo",
-    "description": "En el corazón de un castillo gótico, rodeado de sombras danzantes, Drácula se alza junto a su ataúd, símbolo de su eterna maldición. Su presencia es imponente, vestido con ropajes oscuros y elegantes, una capa que parece fluir como la noche misma y un medallón brillante en su pecho. Sus ojos, rojos como brasas, reflejan la soberbia de un ser que domina la oscuridad. Es el epítome de la elegancia vampírica, un maestro del terror y la noche.",
-    "rarity": "epic",
-    "category": "fusion",
-    "expansion": "EdC",
-    "effect": "Una vez por turno, como efecto rápido puedes activar uno de estos efectos pagando 10 VP:\n• Genera 2 píxel.\n• Destruye una carta en el Campo y recupera VP igual a su Atk.",
-    "invocationText": "Compilación - 2 Inmortal",
-    "atk": 10,
-    "def": 5,
-    "level": 8,
     "state": 2,
-    "number": 141,
-    "activationCost": {
-      "fn": "compileFrom",
-      "args": {
-        "materials": [
-          {
-            "breed": "Inmortal",
-            "count": 2
-          }
-        ]
-      }
-    },
+    "number": 133,
     "effectCodes": [
-      "DRACULA_CHOICE"
+      "HEROE_VIENTO_ONSUMMON_CHOICE",
+      "HEROE_VIENTO_MATERIAL_DRAW"
     ]
   },
   {
     "name": "Héroe del Caos",
-    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792173792/heroecaostcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798288571/134.png",
     "attribute": "Oscuridad",
     "type": "Héroe",
     "breed": "Héroe",
@@ -3068,13 +3142,13 @@
     "rarity": "epic",
     "category": "fusion",
     "expansion": "EdC",
-    "effect": "Esta carta también es de atributo Luz.\nEsta carta puede pegar dos veces en la fase de batalla.\nNiega los efectos de los monstruos boca arriba en el Campo del oponente.",
+    "effect": "Esta carta también es de atributo Luz.\nNiega los efectos de los monstruos boca arriba en el Campo del oponente.",
     "invocationText": "Compilación - \"Héroe Berserker\" + \"Héroe de Marfil\"",
     "atk": 6,
     "def": 3,
     "level": 8,
     "state": 2,
-    "number": 142,
+    "number": 134,
     "activationCost": {
       "fn": "compileFrom",
       "args": {
@@ -3092,59 +3166,36 @@
     },
     "effectCodes": [
       "HEROE_CAOS_LIGHT_ATTRIBUTE",
-      "HEROE_CAOS_DOUBLE_ATTACK",
       "HEROE_CAOS_NEGATE_OPPONENT_MONSTERS"
     ]
   },
   {
-    "name": "Héroe del Viento",
-    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792173800/heroevientotcg.png",
-    "attribute": "Viento",
-    "type": "Héroe",
-    "breed": "Héroe",
-    "family": "Humano",
-    "description": "Mitad humano y mitad viento, nacido del corazón de una tormenta ancestral. Su cuerpo fluye entre lo tangible y lo etéreo, con ráfagas de aire que se arremolinan en lugar de extremidades completas. Porta el Bastón del Céfiro, un artefacto antiguo capaz de desatar vientos que pueden desgarrar montañas o susurrar secretos a través de los valles.",
+    "name": "Venganza de los Héroes",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798288572/135.jpg",
+    "attribute": "none",
+    "type": "counter",
+    "description": "-",
     "rarity": "epic",
-    "category": "monster",
+    "category": "support",
+    "subtype": "counter",
     "expansion": "EdC",
-    "effect": "En invocación, puedes elegir activar 1 de los efectos:\n• Destruye 1 carta de Apoyo en el Campo.\n• Añade a la Mano un monstruo \"Héroe\" del Mazo.\nSi es usado como un material de un monstruo Compilación:\n• Roba 1 carta.",
-    "atk": 5,
-    "def": 3,
-    "level": 4,
+    "effect": "Activación 1: \nSi tu oponente activa el efecto de una carta: \n• Invoca una compilación Héroe usando monstruos en tu Mano, Campo, Cementerio y/o Exilio.",
+    "invocationText": "Activación - 3 Píxel",
     "state": 2,
-    "number": 143,
+    "number": 135,
+    "activationCost": {
+      "fn": "payPixels",
+      "args": {
+        "amount": 3
+      }
+    },
     "effectCodes": [
-      "HEROE_VIENTO_ONSUMMON_CHOICE",
-      "HEROE_VIENTO_MATERIAL_DRAW"
-    ]
-  },
-  {
-    "name": "Vampiro",
-    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792173919/vampirotcg.png",
-    "attribute": "Oscuridad",
-    "type": "Inmortal",
-    "breed": "Inmortal",
-    "family": "Inframundo",
-    "description": "Antaño un noble influyente en los círculos más altos de la sociedad, Lord Dreyvan encontró la inmortalidad en un oscuro pacto con la enigmática Lady Aisha, una vampiresa conocida por su belleza mortal y su astucia sin igual. Unidos por un vínculo de sangre y ambición, Dreyvan ascendió a convertirse en un maestro de intrigas, manipulando desde las sombras a reyes y mercaderes. Los susurros de su nombre provocan terror, pues pocos sobreviven a la mirada de estos inmortales aliados.",
-    "rarity": "epic",
-    "category": "monster",
-    "expansion": "EdC",
-    "effect": "Una vez por turno, como efecto rápido puedes activar 1 de estos 2 efectos:\n• Genera 1 Píxel.\n• Destruye una carta en el Campo, que su Atk actual sea diferente a su Atk original.",
-    "invocationText": "Esta carta solo puede ser Invocada de forma especial pagando 5 VP y controlando a \"Murciélago\" en Campo o Cementerio.",
-    "atk": 5,
-    "def": 4,
-    "level": 6,
-    "state": 2,
-    "number": 144,
-    "effectCodes": [
-      "VAMPIRO_GENERATE_PIXEL",
-      "VAMPIRO_DESTROY_MODIFIED_ATK",
-      "VAMPIRO_SPECIAL_SUMMON"
+      "VENGANZA_HEROES_COMPILE"
     ]
   },
   {
     "name": "Llamada al Héroe",
-    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792173830/llamadaheroetcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798288574/136.png",
     "attribute": "none",
     "type": "normal",
     "description": "Con un amuleto místico sobrenatural, aquél que sea digno puede llamar e invocar al exótico héroe. Los símbolos arcanos y las luces danzan en el aire, reflejando la importancia de su misión. Este guerrero, destinado a grandes hazañas, acepta el desafío con determinación, sabiendo que el destino del reino depende de su valentía. La atmósfera está cargada de energía mágica, mientras el templo se convierte en el epicentro de un evento que cambiará el curso de la historia.",
@@ -3152,14 +3203,14 @@
     "category": "support",
     "subtype": "normal",
     "expansion": "EdC",
-    "effect": "En activación:\n• Invoca un monstruo \"Héroe\" de nivel 4 o menor desde tu Mazo.\nExilia esta carta del Cementerio si tus VP son 40 o menos:\n• Agrega a tu Mano un Héroe del Cementerio.",
-    "invocationText": "Activación - 4 VP",
+    "effect": "Activación 1:\n• Invoca especial un monstruo \"Héroe\" de nivel 4 o menor de tu Mazo.\nActivación 2, si tus VP son 20 o menos:\nExiliar esta carta del Cementerio:\n• Añade a tu Mano un Héroe del Cementerio.",
+    "invocationText": "Activación - 5 VP",
     "state": 2,
-    "number": 145,
+    "number": 136,
     "activationCost": {
       "fn": "payVP",
       "args": {
-        "amount": 4
+        "amount": 5
       }
     },
     "effectCodes": [
@@ -3168,55 +3219,66 @@
     ]
   },
   {
-    "name": "Héroe de Marfil",
-    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792173798/heroemarfiltcg.png",
-    "attribute": "Luz",
-    "type": "Héroe",
-    "breed": "Héroe",
-    "family": "Humano",
-    "description": "En las sagradas estancias de un templo brillante, Elinor, la Heroína de Marfil, se erige como la protectora de una reliquia divina. Su armadura, tallada con los intrincados motivos del marfil más puro, brilla con la luz dorada que llena el santuario. Armada con una lanza de marfil bendito, sus hazañas incluyen la defensa de su reino contra hordas de invasores y la purificación de tierras corruptas. Se dice que su conexión con lo divino le otorga fuerza y serenidad en la batalla, convirtiéndola en un faro de esperanza y justicia. Su leyenda vive en los cantos de bardos y en los corazones de los fieles.",
-    "rarity": "epic",
-    "category": "monster",
-    "expansion": "EdC",
-    "effect": "En invocación:\n• Envía al Cementerio un monstruo Héroe de tu Mazo.\nUna vez por turno: \n• Añade a tu Mano una carta de Apoyo Contraefecto que menciona \"Héroe\" en su texto de tu Mazo.",
-    "atk": 3,
-    "def": 5,
-    "level": 4,
-    "state": 2,
-    "number": 147,
-    "effectCodes": [
-      "HEROE_MARFIL_SEND_HERO",
-      "HEROE_MARFIL_SEARCH_COUNTER"
-    ]
-  },
-  {
-    "name": "Cáliz de Sangre",
-    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792175175/calizSangreTCG.jpg",
+    "name": "Noche Eterna",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798288575/137.jpg",
     "attribute": "none",
-    "type": "normal",
+    "type": "continuous",
     "description": "-",
     "rarity": "epic",
     "category": "support",
-    "subtype": "normal",
+    "subtype": "continuous",
     "expansion": "EdC",
-    "effect": "En activación:\n• Añade a tu Mano 1 carta Inmortal de tu Mazo.\nNo puedes activar el siguiente efecto el mismo turno en que esta carta fue enviada al Cementerio.\nExilia esta carta del Cementerio:\n• Gana 5 VP por cada Inmortal que controles en el Campo.",
-    "invocationText": "Activación - 15 VP",
+    "effect": "Una vez por turno:\n• Añade a tu Mano 1 carta Inmortal de tu Cementerio o Exilio, y si lo haces, roba 1 carta.\nCuando un monstruo sea destruido en batalla o por el efecto de una carta Inmortal:\n• Gana VP igual al Atk del monstruo destruido.",
+    "invocationText": "Activación - 20 VP",
     "state": 2,
-    "number": 148,
+    "number": 137,
     "activationCost": {
       "fn": "payVP",
       "args": {
-        "amount": 15
+        "amount": 20
       }
     },
     "effectCodes": [
-      "CALIZ_SANGRE_SEARCH",
-      "CALIZ_SANGRE_GY_VP"
+      "NOCHE_ETERNA_RECYCLE",
+      "NOCHE_ETERNA_VP"
+    ]
+  },
+  {
+    "name": "Drácula, El primer Inmortal",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798288577/138.png",
+    "attribute": "Oscuridad",
+    "type": "Inmortal",
+    "breed": "Inmortal",
+    "family": "Inframundo",
+    "description": "En el corazón de un castillo gótico, rodeado de sombras danzantes, Drácula se alza junto a su ataúd, símbolo de su eterna maldición. Su presencia es imponente, vestido con ropajes oscuros y elegantes, una capa que parece fluir como la noche misma y un medallón brillante en su pecho. Sus ojos, rojos como brasas, reflejan la soberbia de un ser que domina la oscuridad. Es el epítome de la elegancia vampírica, un maestro del terror y la noche.",
+    "rarity": "epic",
+    "category": "fusion",
+    "expansion": "EdC",
+    "effect": "Una vez por turno (Rápido). Coste: paga 10 VP. Elige 1:\n• Genera 2 Píxel.\n• Destruye 1 carta en el Campo y gana VP igual a su Atk.",
+    "invocationText": "Compilación - 2 Inmortal",
+    "atk": 10,
+    "def": 5,
+    "level": 8,
+    "state": 2,
+    "number": 138,
+    "activationCost": {
+      "fn": "compileFrom",
+      "args": {
+        "materials": [
+          {
+            "breed": "Inmortal",
+            "count": 2
+          }
+        ]
+      }
+    },
+    "effectCodes": [
+      "DRACULA_CHOICE"
     ]
   },
   {
     "name": "Héroe de la Esperanza",
-    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792173794/heroeesperanzatcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798288578/139.png",
     "attribute": "Luz",
     "type": "Héroe",
     "breed": "Héroe",
@@ -3225,13 +3287,13 @@
     "rarity": "legendary",
     "category": "fusion",
     "expansion": "EdC",
-    "effect": "Al ser Invocado:\n• Puedes destruir cartas que controle tu oponente hasta el número de monstruos Héroe con diferente nombre en el Campo, y si lo haces, roba 1 carta por cada carta destruida.\nEn la fase de batalla si se involucra a un monstruo Héroe en una batalla, que no sea esta carta:\n• Destruye una carta en el Campo, y si lo haces, genera 1 Píxel.\nNo puede ser Destruido ni Exiliado por efectos de cartas.",
+    "effect": "Al ser invocada:\n• Puedes destruir cartas que controle tu oponente hasta el número de monstruos Héroe con diferente nombre en el Campo, y si lo haces, roba 1 carta por cada carta destruida.\nEn la fase de batalla si se involucra a un monstruo Héroe en una batalla, que no sea esa carta:\n• Destruye una carta en el Campo, y si lo haces, genera 1 pixel.\nNo puede ser Destruido ni Exiliado por efectos de cartas.",
     "invocationText": "Compilación - \"Héroe Berserker\" + 2 Héroe",
     "atk": 10,
     "def": 6,
     "level": 8,
     "state": 1,
-    "number": 149,
+    "number": 139,
     "activationCost": {
       "fn": "compileFrom",
       "args": {
@@ -3255,7 +3317,7 @@
   },
   {
     "name": "Guarida del Ser Oscuro",
-    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792173782/guaridaoscurotcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798288579/140.png",
     "attribute": "none",
     "type": "field",
     "description": "En las profundidades de una caverna tenebrosa y amenazante, esta guarida se alza como un lugar de terror y poder habitado por criaturas oscuras. Las paredes de la caverna están decoradas con estatuas demoníacas que parecen vigilar cada movimiento de los incautos. La atmósfera está impregnada de un aura opresiva, con sombras que parecen cobrar vida entre los brillos mágicos que se filtran por las grietas de la roca.",
@@ -3263,14 +3325,14 @@
     "category": "support",
     "subtype": "field",
     "expansion": "EdC",
-    "effect": "Una vez por turno: \n• Agrega a tu mano dos monstruos que sean Demonio, Inmortal, Pecador y/o Cambiaformas de tu Mazo, y si lo haces, descarta una carta.\nLos monstruos Demonio, Inmortal, Pecador y Cambiaformas ganan +4 Atk y Vida.",
-    "invocationText": "Activación - 3 Píxel",
+    "effect": "Una vez por turno:\n• Añade a tu Mano dos monstruos que sean Demonio, Inmortal, Pecador y/o Cambiaformas de tu Mazo, y si lo haces, descarta una carta.\nLos monstruos Demonio, Inmortal, Pecador y Cambiaformas ganan +2 Atk y Vida.",
+    "invocationText": "Activación - 4 Píxel",
     "state": 1,
-    "number": 150,
+    "number": 140,
     "activationCost": {
       "fn": "payPixels",
       "args": {
-        "amount": 3
+        "amount": 4
       }
     },
     "effectCodes": [
@@ -3279,8 +3341,122 @@
     ]
   },
   {
+    "name": "Héroe de Marfil",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798288580/141.png",
+    "attribute": "Luz",
+    "type": "Héroe",
+    "breed": "Héroe",
+    "family": "Humano",
+    "description": "En las sagradas estancias de un templo brillante, Elinor, la Heroína de Marfil, se erige como la protectora de una reliquia divina. Su armadura, tallada con los intrincados motivos del marfil más puro, brilla con la luz dorada que llena el santuario. Armada con una lanza de marfil bendito, sus hazañas incluyen la defensa de su reino contra hordas de invasores y la purificación de tierras corruptas. Se dice que su conexión con lo divino le otorga fuerza y serenidad en la batalla, convirtiéndola en un faro de esperanza y justicia. Su leyenda vive en los cantos de bardos y en los corazones de los fieles.",
+    "rarity": "rare",
+    "category": "monster",
+    "expansion": "EdC",
+    "effect": "Al ser invocada:\n• Envía al Cementerio un monstruo Héroe de tu Mazo.\nSi es enviada al Cementerio:\n• Añade a tu Mano una carta de Soporte Contraefecto que menciona \"Héroe\" en su texto de tu Mazo.",
+    "atk": 3,
+    "def": 5,
+    "level": 4,
+    "state": 3,
+    "number": 141,
+    "effectCodes": [
+      "HEROE_MARFIL_SEND_HERO",
+      "HEROE_MARFIL_SEARCH_COUNTER"
+    ]
+  },
+  {
+    "name": "Cáliz de Sangre",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798288582/142.jpg",
+    "attribute": "none",
+    "type": "normal",
+    "description": "-",
+    "rarity": "rare",
+    "category": "support",
+    "subtype": "normal",
+    "expansion": "EdC",
+    "effect": "Activación 1: \n• Añade a tu Mano 1 carta Inmortal de tu Mazo.\nActivación 2: \nExilia esta carta en el Cementerio:\n• Gana 5 VP por cada Inmortal que controles en el Campo.\n! No se pueden usar los 2 efectos en el mismo turno.",
+    "invocationText": "Activación - 10 VP",
+    "state": 3,
+    "number": 142,
+    "activationCost": {
+      "fn": "payVP",
+      "args": {
+        "amount": 10
+      }
+    },
+    "effectCodes": [
+      "CALIZ_SANGRE_SEARCH",
+      "CALIZ_SANGRE_GY_VP"
+    ]
+  },
+  {
+    "name": "Vampiro",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798288583/143.png",
+    "attribute": "Oscuridad",
+    "type": "Inmortal",
+    "breed": "Inmortal",
+    "family": "Inframundo",
+    "description": "Antaño un noble influyente en los círculos más altos de la sociedad, Lord Dreyvan encontró la inmortalidad en un oscuro pacto con la enigmática Lady Aisha, una vampiresa conocida por su belleza mortal y su astucia sin igual. Unidos por un vínculo de sangre y ambición, Dreyvan ascendió a convertirse en un maestro de intrigas, manipulando desde las sombras a reyes y mercaderes. Los susurros de su nombre provocan terror, pues pocos sobreviven a la mirada de estos inmortales aliados.",
+    "rarity": "rare",
+    "category": "monster",
+    "expansion": "EdC",
+    "effect": "Una vez por turno (Rápido), elige 1:\n• Genera 1 Píxel.\n• Destruye 1 carta en el Campo cuyo Atk actual sea distinto de su Atk original.",
+    "invocationText": "Solo invocación especial: Coste: paga 5 VP, si \"Murciélago\" está en tu Campo o Cementerio.",
+    "atk": 5,
+    "def": 4,
+    "level": 6,
+    "state": 3,
+    "number": 143,
+    "effectCodes": [
+      "VAMPIRO_GENERATE_PIXEL",
+      "VAMPIRO_DESTROY_MODIFIED_ATK",
+      "VAMPIRO_SPECIAL_SUMMON"
+    ]
+  },
+  {
+    "name": "Héroe de Escarcha",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798288584/144.png",
+    "attribute": "Hielo",
+    "type": "Héroe",
+    "breed": "Héroe",
+    "family": "Humano",
+    "description": "El Héroe de Escarcha, protector de las tierras heladas, se alza como un símbolo de valentía y poder en las vastas regiones gélidas. Su armadura, tallada con cristales de hielo y escarcha, refleja la luz del sol como un faro de esperanza. Empuña un martillo de hielo que emana una luz mística y fría, capaz de invocar tormentas y esculpir el hielo a su voluntad. Forjado en un pasado de glaciares y tormentas invernales, este Héroe dedica su existencia a proteger su tierra de amenazas externas. Su conexión con el invierno le otorga habilidades únicas, como moldear la nieve y el hielo para crear defensas impenetrables o lanzar ataques devastadores.",
+    "rarity": "rare",
+    "category": "monster",
+    "expansion": "EdC",
+    "effect": "Al ser invocada:\n• Invoca un monstruo \"Héroe\" desde la Mano.\nAl ser usada como material de una Compilación:\n• Aplica {{Congelación}} a un monstruo del Campo de tu oponente.",
+    "atk": 2,
+    "def": 2,
+    "level": 4,
+    "state": 3,
+    "number": 144,
+    "effectCodes": [
+      "HEROE_ESCARCHA_ONSUMMON",
+      "HEROE_ESCARCHA_MATERIAL_FREEZE"
+    ]
+  },
+  {
+    "name": "Héroe Montado",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798288585/145.png",
+    "attribute": "Tierra",
+    "type": "Héroe",
+    "breed": "Héroe",
+    "family": "Humano",
+    "description": "El Héroe Montado, líder militar de renombre, se lanza con valentía al corazón de la batalla. Con su armadura ornamentada y su capa ondeando al viento, porta una lanza brillante y un estandarte que simboliza esperanza y liderazgo. Montado en un poderoso caballo de guerra con armadura, su carga inspira a sus aliados y aterroriza a sus enemigos. Este Héroe no solo domina el combate físico; su conexión mágica con su montura y su capacidad para inspirar lealtad entre sus tropas lo convierten en una figura legendaria. Sus hazañas incluyen la defensa de reinos en peligro y la unión de facciones divididas bajo un solo estandarte.",
+    "rarity": "rare",
+    "category": "monster",
+    "expansion": "EdC",
+    "effect": "Al ser enviada al Cementerio:\n• Añade a tu Mano una carta \"Héroe\" de Soporte de tu Mazo.",
+    "atk": 4,
+    "def": 2,
+    "level": 5,
+    "state": 3,
+    "number": 145,
+    "effectCodes": [
+      "HEROE_MONTADO_GY_SEARCH"
+    ]
+  },
+  {
     "name": "Héroe Fénix",
-    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792173817/heroefenixtcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798288587/146.png",
     "attribute": "Fuego",
     "type": "Héroe",
     "breed": "Héroe",
@@ -3289,13 +3465,13 @@
     "rarity": "rare",
     "category": "fusion",
     "expansion": "EdC",
-    "effect": "Al ser enviada al Cementerio:\n• Destruye una carta en el Campo, y si lo haces, Invoca especial esta carta del Cementerio.",
+    "effect": "Al ser enviada al Cementerio:\n• Destruye una carta en el Campo, y si lo haces, Invoca especial esta carta del Cementerio.\n! Solo puede ser usado este efecto una vez por Mach.",
     "invocationText": "Compilación - 1 Héroe + un monstruo de Fuego en Campo",
     "atk": 5,
     "def": 2,
     "level": 6,
     "state": 3,
-    "number": 151,
+    "number": 146,
     "activationCost": {
       "fn": "compileFrom",
       "args": {
@@ -3318,7 +3494,7 @@
   },
   {
     "name": "Héroe Frío Polar",
-    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792261139/heroeFrioPolarTCG.jpg",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798288588/147.jpg",
     "attribute": "Hielo",
     "type": "Héroe",
     "breed": "Héroe",
@@ -3327,13 +3503,13 @@
     "rarity": "rare",
     "category": "fusion",
     "expansion": "EdC",
-    "effect": "En invocación, selecciona una carta en el Campo: \n• Aplica el efecto de CONGELADO a la carta seleccionada.\nSi es enviado del Campo al Cementerio, selecciona un monstruo en el Campo: \n• Aplica el efecto de CONGELADO al monstruo seleccionado.",
+    "effect": "Al ser invocada, selecciona una carta en el Campo:\n• Aplica {{Congelación}} a la carta seleccionada.\nAl ser enviada del Campo al Cementerio, selecciona un monstruo en el Campo:\n• Aplica {{Congelación}} al monstruo seleccionado.",
     "invocationText": "Compilación - 1 Héroe + un monstruo de Agua en Campo",
     "atk": 6,
     "def": 2,
     "level": 6,
     "state": 3,
-    "number": 152,
+    "number": 147,
     "activationCost": {
       "fn": "compileFrom",
       "args": {
@@ -3357,7 +3533,7 @@
   },
   {
     "name": "Héroe Berserker",
-    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792173788/heroeberserkertcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798288589/148.png",
     "attribute": "Oscuridad",
     "type": "Héroe",
     "breed": "Héroe",
@@ -3366,13 +3542,13 @@
     "rarity": "rare",
     "category": "fusion",
     "expansion": "EdC",
-    "effect": "Si es usado como Material de una Compilación:\n• Invoca de forma especial un monstruo Héroe del Cementerio en posición de Defensa.\nTodos los monstruos oponentes pierden Atk igual al combinado de los materiales usados para la invocación de este monstruo.",
+    "effect": "Al ser usada como material de una Compilación:\n• Invoca especial un monstruo Héroe del Cementerio en posición de Defensa.\nTodos los monstruos del oponente pierden -3 Atk.",
     "invocationText": "Compilación - 2 Héroe",
     "atk": 5,
     "def": 2,
     "level": 6,
     "state": 3,
-    "number": 153,
+    "number": 148,
     "activationCost": {
       "fn": "compileFrom",
       "args": {
@@ -3390,121 +3566,50 @@
     ]
   },
   {
-    "name": "Héroe de Escarcha",
-    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792173791/heroeescarchatcg.png",
-    "attribute": "Hielo",
-    "type": "Héroe",
-    "breed": "Héroe",
-    "family": "Humano",
-    "description": "El Héroe de Escarcha, protector de las tierras heladas, se alza como un símbolo de valentía y poder en las vastas regiones gélidas. Su armadura, tallada con cristales de hielo y escarcha, refleja la luz del sol como un faro de esperanza. Empuña un martillo de hielo que emana una luz mística y fría, capaz de invocar tormentas y esculpir el hielo a su voluntad. Forjado en un pasado de glaciares y tormentas invernales, este Héroe dedica su existencia a proteger su tierra de amenazas externas. Su conexión con el invierno le otorga habilidades únicas, como moldear la nieve y el hielo para crear defensas impenetrables o lanzar ataques devastadores.",
-    "rarity": "rare",
-    "category": "monster",
-    "expansion": "EdC",
-    "effect": "En invocación: \n• Invoca un monstruo \"Héroe\" desde la Mano.\nSi es usado como material de un monstruo Compilación:\n• Aplica el efecto de CONGELAR a un monstruo del Campo oponente.",
-    "atk": 2,
-    "def": 2,
-    "level": 4,
-    "state": 3,
-    "number": 154,
-    "effectCodes": [
-      "HEROE_ESCARCHA_ONSUMMON",
-      "HEROE_ESCARCHA_MATERIAL_FREEZE"
-    ]
-  },
-  {
     "name": "Vampiresa",
-    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792173917/vampiresatcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798288590/149.png",
     "attribute": "Oscuridad",
     "type": "Inmortal",
     "breed": "Inmortal",
     "family": "Inframundo",
-    "description": "La oscura señora de la noche, Lady Aisha, es una guerrera de blanca piel, largos colmillos, regia apariencia y ojos de mirada lobuna. Se alimenta de sangre y tal es su maldad que el mismo sol la aborrece tanto que hace que su piel arda, por lo que solo actúa bajo el manto nocturno.",
+    "description": "La oscura señora de la noche, Lady Aisha, es una guerrera de blanca piel, largos colmillos, regia apariencia y ojos de mirada lobuna. Se alimenta de sangre y tal es su maldad que el mismo sol la aborrece tanto que hace que su piel arda, por lo que solo actua bajo el manto nocturno.",
     "rarity": "rare",
     "category": "monster",
     "expansion": "EdC",
-    "effect": "Una vez por turno, puedes activar 1 de estos 2 efectos:\n• Genera 1 Píxel.\n• Resta -3 puntos de Atk a un monstruo enemigo hasta el final del turno.",
-    "invocationText": "Esta carta solo puede ser Invocada de forma especial pagando 4 VP y controlando a \"Murciélago\" en Campo o Cementerio.",
+    "effect": "Una vez por turno (Rápido), elige 1:\n• Genera 1 Píxel.\n• Selecciona 1 monstruo de tu oponente: pierde 3 Atk hasta el final del turno.",
+    "invocationText": "Solo invocación especial: Coste: paga 4 VP, si \"Murciélago\" está en tu Campo o Cementerio.",
     "atk": 4,
     "def": 5,
     "level": 5,
     "state": 3,
-    "number": 157,
+    "number": 149,
     "effectCodes": [
       "VAMPIRESA_CHOICE",
       "VAMPIRESA_SPECIAL_SUMMON"
     ]
   },
   {
-    "name": "Apoyo de Héroe",
-    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792173386/apoyoHeroetcg.png",
+    "name": "Des - Compilación",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798288592/150.jpg",
     "attribute": "none",
-    "type": "normal",
-    "description": "Un aliado se yergue fielmente al lado del héroe mientras se preparan para enfrentar la inminente amenaza. Este aliado protege con valentía al héroe, dispuesto a enfrentar cualquier peligro juntos. Su postura refleja la hermandad y el vínculo inquebrantable que los une en la batalla. Este momento captura la esencia de la camaradería, un recordatorio de que incluso los héroes más grandes necesitan apoyo.",
-    "rarity": "rare",
-    "category": "support",
-    "subtype": "normal",
-    "expansion": "EdC",
-    "effect": "En activación:\n• Invoca un monstruo \"Héroe\" de tu Cementerio.\nSolo puede ser activada si controlas un monstruo \"Héroe\".",
-    "invocationText": "Activación - 4 VP",
-    "state": 3,
-    "number": 158,
-    "activationCost": {
-      "fn": "payVP",
-      "args": {
-        "amount": 4
-      }
-    },
-    "effectCodes": [
-      "APOYO_HEROE_REVIVE"
-    ]
-  },
-  {
-    "name": "Venganza de los Héroes",
-    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792313861/venganzaHeroesTCG.jpg",
-    "attribute": "none",
-    "type": "counter",
+    "type": "instant",
     "description": "-",
     "rarity": "rare",
     "category": "support",
-    "subtype": "counter",
+    "subtype": "instant",
     "expansion": "EdC",
-    "effect": "Si tu oponente activa el efecto de una carta: \n• Invoca una compilación Héroe usando monstruos en tu Mano, Campo, Cementerio y/o Exilio.",
-    "invocationText": "Activación - 2 Píxel",
+    "effect": "Activación 1, selecciona una compilación en el Campo:\n• Descompila la compilación, y si lo haces, niega los efectos de los materiales invocados.",
+    "invocationText": "Activación - 3 Píxel",
     "state": 3,
-    "number": 159,
+    "number": 150,
     "activationCost": {
       "fn": "payPixels",
       "args": {
-        "amount": 2
+        "amount": 3
       }
     },
     "effectCodes": [
-      "VENGANZA_HEROES_COMPILE"
-    ]
-  },
-  {
-    "name": "Noche Eterna",
-    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792318072/160.jpg",
-    "attribute": "none",
-    "type": "continuous",
-    "description": "-",
-    "rarity": "rare",
-    "category": "support",
-    "subtype": "continuous",
-    "expansion": "EdC",
-    "effect": "Una vez por turno:\n• Baraja a tu Mano una carta Inmortal desde el Cementerio o Exilio y, si lo haces, roba 1 carta.\nSi un monstruo es destruido en batalla o por efecto de una carta Inmortal:\n• Recupera VP igual al Atk del monstruo destruido.",
-    "invocationText": "Activación - 20 VP",
-    "state": 3,
-    "number": 160,
-    "activationCost": {
-      "fn": "payVP",
-      "args": {
-        "amount": 20
-      }
-    },
-    "effectCodes": [
-      "NOCHE_ETERNA_RECYCLE",
-      "NOCHE_ETERNA_VP"
+      "DES_COMPILACION_DECOMPILE"
     ]
   },
   {
@@ -6917,6 +7022,30 @@
     "number": 373,
     "effectCodes": [
       "ESQUELETO_RELAMPAGO_DISCARD"
+    ]
+  },
+  {
+    "name": "Sacrificio memorable",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792173875/sacrificiomemorabletcg.png",
+    "attribute": "none",
+    "type": "normal",
+    "description": "Un elegido se prepara para su último acto de honor. Arrodillado frente a un pedestal desgastado por el tiempo, con una daga sencilla pero afilada sostenida firmemente en sus manos, realiza un sacrificio memorable. Su expresión transmite determinación y serenidad, consciente de que este acto salvará a quienes dejó atrás. Este acto heroico será recordado como un símbolo de abnegación y lealtad, un gesto que trascenderá durante generaciones.",
+    "rarity": "common",
+    "category": "support",
+    "subtype": "normal",
+    "expansion": "CE",
+    "effect": "En activación, selecciona un monstruo en tu Campo y otro en el del oponente:\n• Destruye ambos.",
+    "invocationText": "Activación - 1 Píxel",
+    "state": 4,
+    "number": 374,
+    "activationCost": {
+      "fn": "payPixels",
+      "args": {
+        "amount": 1
+      }
+    },
+    "effectCodes": [
+      "SACRIFICIO_MEMORABLE_EXILE_GAIN"
     ]
   }
 ]

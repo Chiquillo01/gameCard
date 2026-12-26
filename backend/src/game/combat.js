@@ -15,7 +15,7 @@ function isWater(entry) {
 const hasAbility = (m, name) => (m.abilities || []).some((a) => a.name === name) || (m.continuousAbilities || []).includes(name);
 
 // How many attacks a monster gets this turn: 1, plus a turn's extra (Bálor, Orco Gladiador) and a
-// standing one (Héroe del Caos "puede pegar dos veces", Damarco one per material).
+// standing one (Damarco one per material, Hidra one per token).
 function allowedAttacks(state, m) {
   const turnExtra = m.extraAttacksTurn && m.extraAttacksTurn.turn === state.turnNumber ? m.extraAttacksTurn.count : 0;
   return 1 + turnExtra + (m.extraAttacksContinuous || 0);

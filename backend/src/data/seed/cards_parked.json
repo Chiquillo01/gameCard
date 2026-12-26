@@ -142,30 +142,6 @@
       ]
     },
     {
-      "name": "Des - Compilación",
-      "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792185318/descompilacionTCG.jpg",
-      "attribute": "none",
-      "type": "instant",
-      "description": "-",
-      "rarity": "common",
-      "category": "support",
-      "subtype": "instant",
-      "expansion": "IdL",
-      "effect": "En activación, selecciona una Compilación en el Campo:\n• Descompilala, y si lo haces, niega los efectos de los materiales invocados.",
-      "invocationText": "Activación - 2 Píxel",
-      "state": 4,
-      "number": 177,
-      "activationCost": {
-        "fn": "payPixels",
-        "args": {
-          "amount": 2
-        }
-      },
-      "effectCodes": [
-        "DES_COMPILACION_DECOMPILE"
-      ]
-    },
-    {
       "name": "La Virtud del Más Débil",
       "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792332162/179.jpg",
       "attribute": "none",
@@ -336,6 +312,30 @@
         "CAPITAN_BANDIDO_BATTLE_IMMUNE",
         "CAPITAN_BANDIDO_MATON_BUFF",
         "CAPITAN_BANDIDO_SPECIAL_SUMMON"
+      ]
+    },
+    {
+      "name": "Caballo de Paja",
+      "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792173674/caballopajatcg.png",
+      "attribute": "none",
+      "type": "normal",
+      "description": "El Caballo de Paja es una creación artesanal sencilla, elaborada completamente con tallos de paja entrelazados y asegurados con cuerdas. Este objeto decorativo simboliza la nostalgia y la tranquilidad de la vida rural. Su diseño humilde pero detallado refleja el ingenio de los granjeros y artesanos que lo construyen, no para la magia ni el combate, sino como un recordatorio de tiempos más simples. En muchas aldeas, los caballos de paja son símbolos de prosperidad y tradición, colocados en Campos o granjas para atraer buenas cosechas y espantar malos augurios.",
+      "rarity": "common",
+      "category": "support",
+      "subtype": "normal",
+      "expansion": "EdC",
+      "effect": "En activación:\n• Dale a tu oponente esta carta como un monstruo (Planta / Tierra / Nivel 2 / 0 / 0).",
+      "invocationText": "Activación - 1 Píxel",
+      "state": 4,
+      "number": 138,
+      "activationCost": {
+        "fn": "payPixels",
+        "args": {
+          "amount": 1
+        }
+      },
+      "effectCodes": [
+        "CABALLO_PAJA_GIFT"
       ]
     }
   ],

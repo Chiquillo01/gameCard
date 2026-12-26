@@ -332,7 +332,7 @@ function gainStatsOfSummoned(ctx) {
 }
 function allowDecompileSameTurn() {}
 
-// Drácula: "Destruye una carta en el Campo y recupera VP igual a su Atk".
+// Drácula: "Destruye 1 carta en el Campo y gana VP igual a su Atk".
 function destroyAndGainVP(ctx, args, targets) {
   const id = (targets || [])[0];
   if (!id) return;

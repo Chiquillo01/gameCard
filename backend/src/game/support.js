@@ -164,7 +164,7 @@ function resolveActivation(state, controllerIndex, instanceId, card, targets, se
   log(state, `${pl.userId} coloca ${card.name} en el Campo.`);
   // "Por cada \"Libro de hechizos\" usado en este turno" (Bibliotecaria).
   if (!state.activationsThisTurn || state.activationsThisTurn.turn !== state.turnNumber) state.activationsThisTurn = { turn: state.turnNumber, list: [] };
-  state.activationsThisTurn.list.push({ controllerIndex, cardId: cardIdFromInstance(instanceId) });
+  state.activationsThisTurn.list.push({ controllerIndex, instanceId, cardId: cardIdFromInstance(instanceId) });
   if (card.subtype === 'equipment' && equipTarget) log(state, `${card.name} se equipa a ${require('./statMods').sourceName(state, equipTarget)}.`);
 
   const oneShot = card.subtype === 'normal' || card.subtype === 'instant' || card.subtype === 'counter';

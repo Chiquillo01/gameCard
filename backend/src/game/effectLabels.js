@@ -99,6 +99,7 @@ const COSTS = {
   banishSelf: () => 'Exilia esta carta',
   banishSelfAndFromGraveyard: (a) => `Exilia esta carta y ${count(a.count, what(a))}`,
   revealCards: () => 'Revela cartas',
+  sendToGraveyard: (a) => `Envía ${f1(a)} al Cementerio`,
   payVP: (a) => `Paga ${n(a.amount, 0)} VP`,
 };
 

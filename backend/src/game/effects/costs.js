@@ -83,7 +83,7 @@ function fillChoice(picked, pool, count) {
 }
 
 // Pays by moving `count` cards out of `pool` into `toZone`: the player's picks first.
-function payFromPool(ctx, pool, count, picks, toZone, { destroyed = false } = {}) {
+function payFromPool(ctx, pool, count, picks, toZone, { destroyed = false, sacrifice = !destroyed } = {}) {
   const picked = (picks || []).filter((id) => pool.includes(id));
   const chosen = fillChoice(picked, pool, count);
   if (chosen.length < count) return false;
@@ -95,14 +95,15 @@ function payFromPool(ctx, pool, count, picks, toZone, { destroyed = false } = {}
     .map((m) => ({ ...m, victim: m.loc.zone === 'field:monster' ? require('./fieldActions').entrySnapshot(ctx.state.players[m.loc.ownerIndex].field.monsters[m.loc.slot]) : null }));
   chosen.forEach((id) => moveToZone(ctx.state, id, toZone));
   record(ctx, chosen);
-  // A monster of the field paid into the Cementerio is a sacrifice (unless the cost destroys it).
-  if (toZone === 'graveyard' && !destroyed) moved.filter(({ loc }) => loc.zone === 'field:monster').forEach(({ id }) => require('../zones').markSacrificed(ctx.state, cardIdFromInstance(id)));
+  // A monster of the field paid into the Cementerio is a sacrifice (unless the cost destroys it, or
+  // only "sends" it there: Festín de Medianoche).
+  if (toZone === 'graveyard' && sacrifice) moved.filter(({ loc }) => loc.zone === 'field:monster').forEach(({ id }) => require('../zones').markSacrificed(ctx.state, cardIdFromInstance(id)));
   if (toZone === 'graveyard') {
     const { fireTrigger } = require('../effectEngine');
     moved.forEach(({ id, loc, victim }) => {
       const from = loc.zone.startsWith('field') ? 'field' : loc.zone;
       const by = ctx.sourceInstanceId && !String(ctx.sourceInstanceId).startsWith('token:') ? cardIdFromInstance(ctx.sourceInstanceId) : null;
-      const event = { instanceId: id, cardId: cardIdFromInstance(id), ownerIndex: loc.ownerIndex, from, reason: 'cost', bySourceCardId: by, sacrificed: !destroyed && loc.zone === 'field:monster' };
+      const event = { instanceId: id, cardId: cardIdFromInstance(id), ownerIndex: loc.ownerIndex, from, reason: 'cost', bySourceCardId: by, sacrificed: sacrifice && loc.zone === 'field:monster' };
       fireTrigger(ctx.state, 'sentToGraveyard', event);
       if (destroyed && loc.zone === 'field:monster') fireTrigger(ctx.state, 'onMonsterDestroyed', { ...event, reason: 'effect', controlledBy: loc.ownerIndex, victim });
     });
@@ -153,6 +154,16 @@ function graveyardPool(ctx, args) {
   const pl = player(ctx.state, ctx.controllerIndex);
   const filter = cleanFilter(filterOf(args));
   return pl.graveyard.filter((id) => id !== ctx.sourceInstanceId && matchesCardFilter(cardOf(id), filter));
+}
+
+// "Envía [count] [filter] de tu Mano o Campo al Cementerio" (Festín de Medianoche).
+function handAndFieldPool(ctx, args) {
+  const zones = args.zones || ['hand', 'field'];
+  return [...(zones.includes('hand') ? handPool(ctx, args) : []), ...(zones.includes('field') ? ownMonsterPool(ctx, args) : [])];
+}
+
+function sendToGraveyard(ctx, args, picks) {
+  return payFromPool(ctx, handAndFieldPool(ctx, args), args.count || 1, picks, 'graveyard', { sacrifice: false });
 }
 
 function banishSelfAndFromGraveyard(ctx, args, picks) {
@@ -266,6 +277,7 @@ const registry = {
   spendCounter,
   destroyMonster,
   destroyOwnMonster,
+  sendToGraveyard,
 };
 
 // Returns true if the cost could be (and was) paid; false means activation fails. A cost the
@@ -296,6 +308,7 @@ const CHOICE_COST_POOLS = {
   exileFiltered: (ctx, args) => exilePool(ctx, args),
   banishSelfAndFromGraveyard: (ctx, args) => graveyardPool(ctx, args),
   millSpecific: (ctx, args) => deckPool(ctx, args),
+  sendToGraveyard: (ctx, args) => handAndFieldPool(ctx, args),
 };
 
 function costPickCount(cost) {
@@ -336,6 +349,7 @@ const COST_PROMPTS = {
   discardFromHand: 'Elige la carta que descartas',
   discardCards: 'Elige las cartas que descartas',
   discardSelfAndCard: 'Elige la carta que descartas',
+  sendToGraveyard: 'Elige la carta que envías al Cementerio',
 };
 
 // Used right before payCost by anything that pays a cost off a player pick: null once there's

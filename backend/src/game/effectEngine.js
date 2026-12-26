@@ -1,5 +1,5 @@
 const { getEffect, getCard, effectCodesOf } = require('./cardIndex');
-const { checkConditions, markLimitUsed, markCardEffectUsed } = require('./effects/conditions');
+const { checkConditions, markLimitUsed, markCardEffectUsed, markDuelLimitUsed } = require('./effects/conditions');
 const { matchesCardFilter, matchesFilter } = require('./filters');
 const { payCost, pendingCostChoice, costPicks } = require('./effects/costs');
 const { runAction } = require('./effects/actions');
@@ -398,10 +398,18 @@ function fireTrigger(state, eventName, eventArgs = {}) {
   checkWin(state);
 }
 
+const duelLimitOf = (effect) => (effect.conditions || []).filter((c) => c.fn === 'onceDuelLimit');
+
 // An automatic effect still leaves every real choice to its player (which card its cost takes,
 // which alternative, what it searches or targets): with one to make it waits in
 // state.pendingTriggerChoices — nothing else can happen until RESOLVE_TRIGGER_CHOICE answers it.
 function runTriggered(state, ctx, effect, card, targets) {
+  // "Una vez por Match" (Héroe Fénix, Strigoi Desenterrado): with nothing it could act on it isn't
+  // used up, and one that waited while another copy used it doesn't happen.
+  const duelLimit = duelLimitOf(effect);
+  if (duelLimit.length && (!checkConditions(ctx, duelLimit) || hasNoLegalTarget(ctx, effect))) return false;
+  // An optional effect whose VP cost can't be paid isn't offered (Strigoi Desenterrado).
+  if (effect.optional && effect.cost && effect.cost.fn === 'payVP' && player(state, ctx.controllerIndex).vp <= effect.cost.args.amount) return false;
   if (declined(targets)) {
     log(state, `${player(state, ctx.controllerIndex).userId} decide no usar el efecto de ${card.name}.`);
     // Not using it isn't using it up: "una vez por turno" stays available.
@@ -422,6 +430,7 @@ function runTriggered(state, ctx, effect, card, targets) {
     log(state, `No se puede pagar el coste de ${card.name}.`);
     return false;
   }
+  markDuelLimitUsed(state, ctx.controllerIndex, duelLimit);
   if (stackTriggered(state, ctx, effect, card, targets.filter((t) => !costTaken.includes(t)))) return true;
   log(state, `Se activa el efecto de ${card.name}.`);
   announceEffectActivated(state, ctx.sourceInstanceId, ctx.controllerIndex, [effect]);
@@ -584,6 +593,14 @@ function resolveTriggerChoice(state, controllerIndex, targets, slot = null) {
     return { ok: true };
   }
   const ctx = { ...makeCtx(state, pending.controllerIndex, effect, pending.sourceInstanceId), event: pending.event };
+  // "Una vez por Match", used by another copy while this one waited.
+  if (!checkConditions(ctx, duelLimitOf(effect))) {
+    state.pendingTriggerChoices.shift();
+    log(state, `El efecto de ${card.name} ya se usó en esta partida.`);
+    require('./placement').settlePlacements(state);
+    require('./combat').resumeBattle(state);
+    return { ok: true };
+  }
   const costChoice = !declined(picks) && effect.cost && pendingCostChoice(ctx, effect.cost, picks);
   const costTaken = costPicks(ctx, effect.cost, picks);
   const choice = !declined(picks) && (pendingOptionalChoice(ctx, effect, picks) || costChoice || pendingEffectChoice(ctx, effect, picks, costTaken));

@@ -299,7 +299,15 @@ function sacrificedThisTurn(ctx, args) {
   return log.cardIds.filter((id) => matchesCardFilter(getCard(id), args.filter || {})).length >= (args.count || 1);
 }
 
+// "No se pueden usar los 2 efectos en el mismo turno" (Cáliz de Sangre): this very card wasn't
+// activated this turn (support.resolveActivation keeps the list).
+function notActivatedThisTurn(ctx) {
+  const log = ctx.state.activationsThisTurn;
+  return !log || log.turn !== ctx.state.turnNumber || !log.list.some((a) => a.instanceId === ctx.sourceInstanceId);
+}
+
 const registry = {
+  notActivatedThisTurn,
   sacrificedThisTurn,
   notSummonedThisTurn,
   usedThisTurn,

@@ -50,8 +50,8 @@ function gainVP(ctx, args) {
     : args.amountFrom === 'eventAtk' ? (ctx.event && ctx.event.atk) || 0
       : args.amount || 0;
   if (args.perControlled) amount *= player(ctx.state, ctx.controllerIndex).field.monsters.filter((m) => m && !m.faceDown && matchesFilter(m, args.perControlled)).length;
-  // "Recupera" (Sátiro Vengador, Herida Sangrante, Drácula, Noche Eterna) heals up to the player's
-  // maximum VP — the VP the duel starts with; "gana" has no ceiling.
+  // "Recupera" (Sátiro Vengador) heals up to the player's maximum VP — the VP the duel starts with;
+  // "gana" (Herida Sangrante, Drácula, Noche Eterna) has no ceiling.
   if (args.recover) {
     const max = ctx.state.startingVp ?? require('../rules').rules().startingVp;
     amount = Math.max(0, Math.min(amount, max - pl.vp));
@@ -544,7 +544,7 @@ function millDeck(ctx, args) {
 }
 
 // "Gana un ataque extra": for this turn when it's an activated effect (Bálor, Orco Gladiador), for
-// as long as it stays when it's continuous (Héroe del Caos "puede pegar dos veces"). Damarco's
+// as long as it stays when it's continuous (Hidra). Damarco's
 // "gana ataques igual a la cantidad de materiales" (`perMaterial`) counts its materials.
 function grantExtraAttack(ctx, args) {
   const m = getFieldMonster(ctx.state, ctx.sourceInstanceId);
@@ -605,7 +605,7 @@ function applyScaledBuff(ctx, args, targets) {
   } else {
     const pool = args.scope === 'field' ? allFieldMonsters(ctx.state) : args.scope === 'opponentField' ? enemyMonsters : controllerMonsters;
     const counted = pool.filter((m) => monsterMatches(m, filter) && !(args.excludeSelf && m.instanceId === ctx.sourceInstanceId));
-    scaleBy = args.scope === 'field' || args.scope === 'opponentField' ? counted.length : counted.length || 1;
+    scaleBy = args.scope === 'field' || args.scope === 'opponentField' ? counted.length : counted.length || (args.excludeSelf ? 0 : 1);
   }
   // Explicit targets (an equipped monster, a picked one) always win over the filter-based default.
   let targetSet = targets && targets.length ? allFieldMonsters(ctx.state).filter((m) => targets.includes(m.instanceId)) : hasFilter ? controllerMonsters.filter((m) => monsterMatches(m, filter)) : controllerMonsters;

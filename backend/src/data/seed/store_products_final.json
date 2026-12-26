@@ -140,21 +140,21 @@
     ]
   },
   {
-    "description": "Contiene 2 cartas comunes y 2 carta raras y 1 épica. Probabilidad del 2% de obtener una carta legendaria.",
+    "description": "Contiene 3 cartas comunes y 2 carta raras y 1 épica. Probabilidad del 2% de obtener una carta legendaria.",
     "imageUrl": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792098371/Chest.png",
     "price": {
       "pixelcoins": 100,
       "pixelgems": 10
     },
     "reward": {
-      "cards": 5,
+      "cards": 6,
       "pixelgems": 0
     },
     "category": "chest",
     "expansion": "EdC",
     "dropTable": [
       {
-        "count": 2,
+        "count": 3,
         "odds": {
           "common": 1
         }

@@ -1095,7 +1095,8 @@
       {
         "fn": "discart",
         "args": {
-          "count": 1
+          "count": 1,
+          "conditionalOn": "previousActionSucceeded"
         }
       }
     ],
@@ -1484,8 +1485,8 @@
             ]
           },
           "buff": {
-            "atk": 4,
-            "def": 4
+            "atk": 2,
+            "def": 2
           },
           "scope": "field"
         }
@@ -1509,7 +1510,7 @@
             "breed": "Héroe"
           },
           "buff": {
-            "atk": 3
+            "atk": 2
           },
           "phase": "batalla",
           "scope": "field"
@@ -2004,8 +2005,8 @@
   },
   {
     "_id": "HEROE_MARFIL_SEARCH_COUNTER",
-    "type": "ignition",
-    "oncePerTurn": true,
+    "type": "triggered",
+    "oncePerTurn": false,
     "conditions": [],
     "actions": [
       {
@@ -2019,7 +2020,10 @@
           }
         }
       }
-    ]
+    ],
+    "trigger": {
+      "fn": "sentToGraveyard"
+    }
   },
   {
     "_id": "TRASGO_ASTUTO_SACRIFICE_SUMMON",
@@ -2495,7 +2499,15 @@
     "trigger": {
       "fn": "sentToGraveyard"
     },
-    "conditions": [],
+    "conditions": [
+      {
+        "fn": "onceDuelLimit",
+        "args": {
+          "name": "Héroe Fénix",
+          "max": 1
+        }
+      }
+    ],
     "requiresTarget": true,
     "actions": [
       {
@@ -3382,10 +3394,9 @@
     "requiresTarget": false,
     "actions": [
       {
-        "fn": "cannotBeDestroyedOrExiled",
+        "fn": "protectFromRemoval",
         "args": {
-          "protection": "self",
-          "source": "cardEffect"
+          "target": "self"
         }
       }
     ]
@@ -4481,14 +4492,20 @@
     "_id": "HEROE_BERSERKER_GLOBAL_DEBUFF",
     "type": "continuous",
     "oncePerTurn": false,
-    "conditions": [],
+    "conditions": [
+      {
+        "fn": "faceUp"
+      }
+    ],
     "requiresTarget": false,
     "actions": [
       {
-        "fn": "debuffAllByMaterialsAtk",
+        "fn": "grantBuff",
         "args": {
-          "scope": "opponentMonsters",
-          "statSource": "fusionMaterials"
+          "target": "opponentMonsters",
+          "buff": {
+            "atk": -3
+          }
         }
       }
     ]
@@ -4652,18 +4669,12 @@
       {
         "fn": "ownVPBelowOrEqual",
         "args": {
-          "amount": 40
+          "amount": 20
         }
       }
     ],
     "requiresTarget": false,
     "actions": [
-      {
-        "fn": "banishSelf",
-        "args": {
-          "from": "graveyard"
-        }
-      },
       {
         "fn": "recoverCardsToHand",
         "args": {
@@ -4674,7 +4685,13 @@
           ]
         }
       }
-    ]
+    ],
+    "cost": {
+      "fn": "banishSelf",
+      "args": {
+        "from": "graveyard"
+      }
+    }
   },
   {
     "_id": "SACRIFICIO_MEMORABLE_EXILE_GAIN",
@@ -4958,7 +4975,7 @@
         "fn": "destroy",
         "args": {
           "target": "support",
-          "prompt": "Elige la carta de Apoyo que se destruye"
+          "prompt": "Elige la carta de Soporte que se destruye"
         }
       },
       {
@@ -5009,7 +5026,8 @@
           "target": "self",
           "breed": "Héroe",
           "atk": -1,
-          "def": -1
+          "def": -1,
+          "excludeSelf": true
         }
       },
       {
@@ -5106,7 +5124,7 @@
   },
   {
     "_id": "VAMPIRESA_CHOICE",
-    "type": "ignition",
+    "type": "quick",
     "oncePerTurn": true,
     "conditions": [],
     "choice": true,
@@ -5323,25 +5341,6 @@
     ]
   },
   {
-    "_id": "HEROE_CAOS_DOUBLE_ATTACK",
-    "type": "continuous",
-    "oncePerTurn": false,
-    "conditions": [
-      {
-        "fn": "faceUp"
-      }
-    ],
-    "actions": [
-      {
-        "fn": "grantExtraAttack",
-        "args": {
-          "amount": 1,
-          "targetRestriction": "monstersOnly"
-        }
-      }
-    ]
-  },
-  {
     "_id": "HEROE_CAOS_NEGATE_OPPONENT_MONSTERS",
     "type": "continuous",
     "oncePerTurn": false,
@@ -5413,8 +5412,7 @@
         "fn": "destroyAndGainVP",
         "args": {
           "target": "selected",
-          "vpEqualToAtk": true,
-          "recover": true
+          "vpEqualToAtk": true
         }
       }
     ]
@@ -8378,8 +8376,7 @@
         "args": {
           "target": "selected",
           "zone": "monster",
-          "prompt": "Elige el monstruo que se destruye",
-          "recover": true
+          "prompt": "Elige el monstruo que se destruye"
         }
       }
     ],
@@ -8453,7 +8450,7 @@
     },
     "conditions": [
       {
-        "fn": "notSameTurnSentToGraveyard"
+        "fn": "notActivatedThisTurn"
       }
     ],
     "cost": {
@@ -8561,18 +8558,15 @@
     "conditions": [],
     "actions": [
       {
-        "fn": "returnToDeck",
+        "fn": "recoverCardsToHand",
         "args": {
-          "from": [
+          "breed": "Inmortal",
+          "count": 1,
+          "scope": [
             "graveyard",
             "banished"
           ],
-          "count": 1,
-          "filter": {
-            "breed": "Inmortal"
-          },
-          "required": true,
-          "prompt": "Elige la carta Inmortal que barajas en el Mazo"
+          "prompt": "Elige la carta Inmortal que añades a tu Mano"
         }
       },
       {
@@ -8610,8 +8604,7 @@
       {
         "fn": "gainVP",
         "args": {
-          "amountFrom": "eventAtk",
-          "recover": true
+          "amountFrom": "eventAtk"
         }
       }
     ],
@@ -12428,6 +12421,183 @@
     ],
     "_id": "SENORA_GREMIO_SPECIAL_SUMMON",
     "type": "summon_rule",
+    "source": "authored"
+  },
+  {
+    "_id": "HEROE_SILENCIOSO_BUFF",
+    "type": "continuous",
+    "oncePerTurn": false,
+    "conditions": [
+      {
+        "fn": "faceUp"
+      },
+      {
+        "fn": "controlsMonster",
+        "args": {
+          "breed": "Héroe",
+          "excludeSelf": true
+        }
+      }
+    ],
+    "actions": [
+      {
+        "fn": "grantBuff",
+        "args": {
+          "target": "self",
+          "buff": {
+            "atk": 2
+          }
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "_id": "HEROE_BRASAS_MATERIAL_DAMAGE",
+    "type": "triggered",
+    "oncePerTurn": false,
+    "trigger": {
+      "fn": "usedAsMaterial"
+    },
+    "conditions": [],
+    "actions": [
+      {
+        "fn": "damageOpponent",
+        "args": {
+          "amount": 3
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "_id": "HEROE_MAREAS_MATERIAL_VP",
+    "type": "triggered",
+    "oncePerTurn": false,
+    "trigger": {
+      "fn": "usedAsMaterial"
+    },
+    "conditions": [],
+    "actions": [
+      {
+        "fn": "gainVP",
+        "args": {
+          "amount": 4
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "_id": "SIERVO_SANGRE_SEND_MURCIELAGO",
+    "type": "triggered",
+    "oncePerTurn": false,
+    "trigger": {
+      "fn": "onSummon"
+    },
+    "conditions": [],
+    "actions": [
+      {
+        "fn": "sendFromDeckToGY",
+        "args": {
+          "count": 1,
+          "filter": {
+            "name": "Murciélago"
+          }
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "_id": "NEOFITO_SEDIENTO_VP",
+    "type": "triggered",
+    "oncePerTurn": false,
+    "trigger": {
+      "fn": "destroysMonsterInBattle"
+    },
+    "conditions": [],
+    "actions": [
+      {
+        "fn": "gainVP",
+        "args": {
+          "amount": 4
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "_id": "STRIGOI_RETURN",
+    "type": "triggered",
+    "oncePerTurn": false,
+    "trigger": {
+      "fn": "sentToGraveyard",
+      "args": {
+        "from": "field",
+        "reason": "battle"
+      }
+    },
+    "conditions": [
+      {
+        "fn": "onceDuelLimit",
+        "args": {
+          "name": "Strigoi Desenterrado",
+          "max": 1
+        }
+      }
+    ],
+    "optional": true,
+    "cost": {
+      "fn": "payVP",
+      "args": {
+        "amount": 4
+      }
+    },
+    "actions": [
+      {
+        "fn": "specialSummonFromGY",
+        "args": {
+          "target": "self",
+          "position": "defense"
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "_id": "FESTIN_MEDIANOCHE_VP",
+    "type": "activated",
+    "oncePerTurn": false,
+    "trigger": {
+      "fn": "onActivation",
+      "args": {
+        "phase": "main",
+        "from": "hand"
+      }
+    },
+    "conditions": [],
+    "cost": {
+      "fn": "sendToGraveyard",
+      "args": {
+        "zones": [
+          "hand",
+          "field"
+        ],
+        "count": 1,
+        "filter": {
+          "name": "Murciélago"
+        }
+      }
+    },
+    "actions": [
+      {
+        "fn": "gainVP",
+        "args": {
+          "amount": 6
+        }
+      }
+    ],
     "source": "authored"
   }
 ]
