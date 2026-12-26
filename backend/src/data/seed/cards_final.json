@@ -65,7 +65,7 @@
     "expansion": "AdB",
     "effect": "Los efectos de tus \"Safira\" que se activan en tu Fase de Espera se activan en cada Fase de Espera.",
     "invocationText": "Activación - 2 Píxel",
-    "state": 3,
+    "state": 4,
     "number": 3,
     "activationCost": {
       "fn": "payPixels",
@@ -445,7 +445,7 @@
     "atk": 2,
     "def": 3,
     "level": 3,
-    "state": 4,
+    "state": 3,
     "number": 19,
     "effectCodes": [
       "OTYUGH_END_WEAKEN"
@@ -510,7 +510,7 @@
     "effect": "No puede ser seleccionada por efectos de monstruos, excepto Dragón.\nAl inicio de tu siguiente Fase de Espera. Coste: sacrifica esta carta:\n• Invoca especial \"Safira, la Reina Dragón\" de tu Mazo, Cementerio o Mano.\nAl ser invocada especial. Selecciona 1 monstruo de tu oponente:\n• Ponlo en Defensa boca abajo; no puede cambiar su posición de batalla.",
     "invocationText": "Solo por el efecto de \"Safira, la Joven Heredera\".",
     "atk": 6,
-    "def": 4,
+    "def": 3,
     "level": 6,
     "state": 2,
     "number": 22,
@@ -559,8 +559,8 @@
     "expansion": "AdB",
     "effect": "No puede ser seleccionada por efectos de cartas, excepto monstruos Dragón.\nLos monstruos Dragón en el Campo ganan +2 Atk y +2 Vida.\nAl ser invocada especial:\n• Pon en Defensa boca abajo todos los monstruos de tu oponente; no pueden cambiar su posición de batalla.",
     "invocationText": "Solo por el efecto de \"Safira, la Dragona Real\".",
-    "atk": 12,
-    "def": 6,
+    "atk": 10,
+    "def": 4,
     "level": 8,
     "state": 1,
     "number": 24,
