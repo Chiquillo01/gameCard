@@ -1,4 +1,4 @@
-// MDB (the AdB edition as the card sheet has it now): Roc and Huargo, which are new, and the cards
+// MDB (the AdB edition as the card sheet has it now): Avís and Huargo, which are new, and the cards
 // whose rules changed with the new text (the baby Dragones, Serpiente de Muelle defending, the
 // Safira line summoned only by the previous Safira, Hidra's token).
 const { connectDB, disconnectDB } = require('../../mongo/connection');
@@ -48,12 +48,12 @@ describe('The MDB list', () => {
   });
 });
 
-describe('Roc, Explorador de los Cielos', () => {
-  it('summoned, adds a Bestia Alada from the Mazo (not another Roc); sent from the field to the Cementerio, gets one back', async () => {
+describe('Avís, Explorador de los Cielos', () => {
+  it('summoned, adds a Bestia Alada from the Mazo (not another Avís); sent from the field to the Cementerio, gets one back', async () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
-    const roc = await toHand(state, 0, 'Roc, Explorador de los Cielos');
-    const otherRoc = await toDeckTop(state, 0, 'Roc, Explorador de los Cielos');
+    const roc = await toHand(state, 0, 'Avís, Explorador de los Cielos');
+    const otherRoc = await toDeckTop(state, 0, 'Avís, Explorador de los Cielos');
     const grifo = await toDeckTop(state, 0, 'Grifo');
     let offered = [];
     expect(applyAction(state, 0, { type: 'NORMAL_SUMMON', instanceId: roc }).ok).toBe(true);

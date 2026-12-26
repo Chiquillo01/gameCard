@@ -11598,7 +11598,7 @@
           "filter": {
             "breed": "Bestia Alada",
             "isMonster": true,
-            "excludeName": "Roc, Explorador de los Cielos"
+            "excludeName": "Avís, Explorador de los Cielos"
           }
         }
       }
