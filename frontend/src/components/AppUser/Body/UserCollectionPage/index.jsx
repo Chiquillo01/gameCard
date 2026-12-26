@@ -15,7 +15,9 @@ const UserCollectionPage = () => {
   const getUserCards = async () => {
     try {
       const response = await fetchUserCollection();
-      setUserCards(response.map(({ cardId, amount }) => ({ ...cardId, id: cardId._id, amount: amount })));
+      const cards = response.map(({ cardId, amount }) => ({ ...cardId, id: cardId._id, amount: amount }));
+      // First view: by card number, the order the cards were created in (not the order they were obtained).
+      setUserCards(cards.sort((a, b) => a.number - b.number));
     } catch (e) {
       if (e.status === 404) {
         errorToast('Recurso no existe');
