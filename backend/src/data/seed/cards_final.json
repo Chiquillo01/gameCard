@@ -3304,7 +3304,7 @@
     "category": "support",
     "subtype": "normal",
     "expansion": "EdC",
-    "effect": "Activación 1:\n• Invoca especial un monstruo \"Héroe\" de nivel 4 o menor de tu Mazo.\nActivación 2, si tus VP son 20 o menos:\nExiliar esta carta del Cementerio:\n• Añade a tu Mano un Héroe del Cementerio.",
+    "effect": "Activación 1:\n• Invoca especial un monstruo \"Héroe\" de nivel 4 o menor de tu Mazo.\nActivación 2, si tus VP son 20 o menos, exilia esta carta del Cementerio:\n• Añade a tu Mano un Héroe del Cementerio.",
     "invocationText": "Activación - 5 VP",
     "state": 2,
     "number": 136,
