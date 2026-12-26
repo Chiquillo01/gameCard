@@ -101,7 +101,9 @@ function summonZonePool(ctx, zones, args) {
   const filter = { ...(args.filter || {}), zone: undefined, exclude: undefined, level: args.filter?.level ?? args.level };
   if (args.levelOrLower) filter.maxLevel = args.levelOrLower;
   const exclude = args.exclude || (args.filter && args.filter.exclude);
-  const excludedName = exclude === 'self' ? cardOf(ctx.sourceInstanceId).name : exclude;
+  // 'self' leaves out every copy of the card (by name); 'thisCard', only the very card whose effect
+  // it is (Nuberu del Bosque Oscuro may bring back another Nuberu).
+  const excludedName = exclude === 'self' ? cardOf(ctx.sourceInstanceId).name : exclude === 'thisCard' ? null : exclude;
   // "Invoca un monstruo" brings out monsters, not Compilaciones — only a card that says so does
   // ("invoca una Compilación de tu Cementerio").
   const wantsCompile = /^(compilado|compilaci[oó]n|fusion)$/i.test(String((args.filter && args.filter.category) || ''));
@@ -116,12 +118,28 @@ function summonZonePool(ctx, zones, args) {
     const card = cardOf(id);
     if (!['monster', 'fusion'].includes(card.category)) return false;
     if (card.category === 'fusion' && !wantsCompile) return false;
+    if (exclude === 'thisCard' && id === ctx.sourceInstanceId) return false;
     if (excludedName && card.name === excludedName) return false;
     if (costAttributes.some((a) => matchesCardFilter(card, { attribute: a }))) return false;
     if (!require('./cardIndex').maySummon(card, ctx.sourceInstanceId)) return false;
     if (!require('./summon').summonRequirementsMet(ctx.state, ctx.controllerIndex, id, card)) return false;
     return matchesCardFilter(card, filter);
   });
+}
+
+// Zones travel in `targets` as `zone:<player>:<monsters|support>:<slot>` (Ankheg: "una zona del
+// Campo"): every one that can still be used, on both sides, empty or not.
+function zoneTokens(state) {
+  const { corrodedSlots } = require('./zones');
+  return state.players.flatMap((pl, p) => ['monsters', 'support'].flatMap((zone) => pl.field[zone]
+    .map((_, slot) => slot)
+    .filter((slot) => !corrodedSlots(pl, zone).includes(slot))
+    .map((slot) => `zone:${p}:${zone}:${slot}`)));
+}
+const isZoneToken = (t) => typeof t === 'string' && t.startsWith('zone:');
+function parseZoneToken(token) {
+  const [, owner, zone, slot] = token.split(':');
+  return { ownerIndex: Number(owner), zone, slot: Number(slot) };
 }
 
 // The pool of one action step, or null when that step doesn't involve a choice.
@@ -206,8 +224,9 @@ function stepPool(ctx, step) {
     case 'returnCardToHand':
     case 'bounceToHand':
       return isSelect(args) ? ids(selectRows(ctx, args).filter((r) => !r.entry.isToken)) : null;
-    case 'corrodeZone':
     case 'poisonZone':
+      return zoneTokens(ctx.state);
+    case 'corrodeZone':
       return isSelect(args) ? ids(selectRows(ctx, { ...args, side: 'opponent', zone: 'monster' })) : null;
     case 'addCounter':
       return isSelect(args) ? ids(selectRows(ctx, { ...args, side: 'self', excludeSelf: false }).filter((r) => !r.entry.isToken)) : null;
@@ -221,7 +240,7 @@ function stepPool(ctx, step) {
     case 'equipMonster':
     case 'equipMonsterToSelf': {
       const side = args.filter && args.filter.controller === 'opponent' ? 'opponent' : 'any';
-      return ids(selectRows(ctx, { ...args, side, target: 'fieldMonsterInAttackPosition', filter: undefined }).filter((r) => !r.entry.isToken));
+      return ids(selectRows(ctx, { ...args, side, target: 'fieldMonsterInAttackPosition', filter: args.filter && args.filter.maxLevel ? { maxLevel: args.filter.maxLevel } : undefined }).filter((r) => !r.entry.isToken));
     }
     // Mimeto: "selecciona 1 Soporte boca arriba de tu oponente" — not a Territorio (it can't be set
     // face-down) nor a monster equipped as an Equipo.
@@ -373,7 +392,7 @@ const STEP_PROMPTS = {
   bounceToHand: 'Elige la carta que vuelve a la mano',
   addCounter: 'Elige la carta que recibe los contadores',
   corrodeZone: 'Elige la zona que se corroe',
-  poisonZone: 'Elige la zona que se corroe',
+  poisonZone: 'Elige la zona que se intoxica',
   sendFromDeckToGY: 'Elige la carta de tu Mazo que envías al Cementerio',
   summonFromDeck: 'Elige el monstruo que invocas',
   specialSummonFromDeck: 'Elige el monstruo que invocas',
@@ -383,7 +402,11 @@ const STEP_PROMPTS = {
   summon: 'Elige el monstruo que invocas',
 };
 
-function describeCandidate(state, id) {
+function describeCandidate(state, id, viewerIndex = null) {
+  if (isZoneToken(id)) {
+    const { ownerIndex, zone, slot } = parseZoneToken(id);
+    return { instanceId: id, name: `Zona de ${zone === 'support' ? 'Soporte' : 'Monstruo'} ${slot + 1} ${ownerIndex === viewerIndex ? 'tuya' : 'del rival'}`, image: null };
+  }
   const { getFieldMonster } = require('./zones');
   const m = getFieldMonster(state, id);
   if (m && m.isToken) return { instanceId: id, name: m.tokenDef.name, image: null };
@@ -410,7 +433,7 @@ function pendingEffectChoice(ctx, effect, targets = [], exclude = []) {
       if (done || remaining.length === 0) continue;
       return {
         prompt: `${(step.args && step.args.prompt) || STEP_PROMPTS[step.fn] || 'Elige un objetivo'} (hasta ${count}; llevas ${picks.length})`,
-        options: [...remaining.map((id) => describeCandidate(ctx.state, id)), { instanceId: `done:${index}`, name: picks.length ? 'Terminar' : 'No elegir ninguna', image: null }],
+        options: [...remaining.map((id) => describeCandidate(ctx.state, id, ctx.controllerIndex)), { instanceId: `done:${index}`, name: picks.length ? 'Terminar' : 'No elegir ninguna', image: null }],
       };
     }
     // Rulebook: the player always makes the pick, even with a single candidate (only an empty pool
@@ -418,7 +441,7 @@ function pendingEffectChoice(ctx, effect, targets = [], exclude = []) {
     if (remaining.length === 0) continue;
     return {
       prompt: (step.args && step.args.prompt) || STEP_PROMPTS[step.fn] || 'Elige un objetivo',
-      options: remaining.map((id) => describeCandidate(ctx.state, id)),
+      options: remaining.map((id) => describeCandidate(ctx.state, id, ctx.controllerIndex)),
     };
   }
   return null;
@@ -440,4 +463,4 @@ function hasNoLegalTarget(ctx, effect) {
 }
 const TARGET_REQUIRED = new Set(['equipSelfTo', 'negateEffect', 'negateEffects', 'target', 'changeBeed', 'equipMonster', 'equipMonsterToSelf', 'destroyAndCopyEffect', 'destroyAndGainVP']);
 
-module.exports = { choiceLabels, stepPool, stepCount, assignPicks, activeSteps, chosenIndex, pendingEffectChoice, pendingOptionalChoice, declined, isToken, isUpTo, hasNoLegalTarget, canAffect, selectRows, fieldRows, describeCandidate, getEffect };
+module.exports = { parseZoneToken, choiceLabels, stepPool, stepCount, assignPicks, activeSteps, chosenIndex, pendingEffectChoice, pendingOptionalChoice, declined, isToken, isUpTo, hasNoLegalTarget, canAffect, selectRows, fieldRows, describeCandidate, getEffect };

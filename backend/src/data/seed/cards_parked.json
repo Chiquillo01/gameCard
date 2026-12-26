@@ -337,6 +337,31 @@
       "effectCodes": [
         "CABALLO_PAJA_GIFT"
       ]
+    },
+    {
+      "name": "Elección de Vida",
+      "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792256847/poderPlantasTCG.jpg",
+      "attribute": "none",
+      "type": "continuous",
+      "description": "-",
+      "rarity": "common",
+      "category": "support",
+      "subtype": "continuous",
+      "expansion": "SBE",
+      "effect": "Tu oponente solo puede elegir para ataques al monstruo con más Vida que controles.",
+      "invocationText": "Activación - 2 Píxel",
+      "state": 4,
+      "number": 268,
+      "activationCost": {
+        "fn": "payPixels",
+        "args": {
+          "amount": 2
+        }
+      },
+      "effectCodes": [
+        "PODER_PLANTAS_STRONGEST_ONLY"
+      ],
+      "obtainable": true
     }
   ],
   "effects": [

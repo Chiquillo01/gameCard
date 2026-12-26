@@ -1828,8 +1828,8 @@
   },
   {
     "_id": "CACTUS_VIOLENTO_DESTROY_SUPPORT",
-    "type": "ignition",
-    "oncePerTurn": true,
+    "type": "triggered",
+    "oncePerTurn": false,
     "conditions": [],
     "requiresTarget": true,
     "actions": [
@@ -1844,7 +1844,10 @@
           "zone": "field"
         }
       }
-    ]
+    ],
+    "trigger": {
+      "fn": "onSummon"
+    }
   },
   {
     "_id": "DRAGON_TIERRA_BEBE_SUMMON",
@@ -1930,8 +1933,9 @@
         }
       },
       {
-        "fn": "burnOpponent",
+        "fn": "ownerLosesVP",
         "args": {
+          "target": "previous",
           "amount": 2
         }
       }
@@ -2705,19 +2709,16 @@
   },
   {
     "_id": "ANKHEG_INTOXICATE_ZONE",
-    "type": "quick",
+    "type": "ignition",
     "oncePerTurn": true,
     "conditions": [],
-    "requiresTarget": true,
     "actions": [
       {
         "fn": "poisonZone",
-        "args": {
-          "target": "selected",
-          "status": "Veneno"
-        }
+        "args": {}
       }
-    ]
+    ],
+    "source": "authored"
   },
   {
     "_id": "CARNIVORA_EQUIP_BUFF",
@@ -2757,7 +2758,8 @@
         "fn": "equipMonster",
         "args": {
           "filter": {
-            "position": "attack"
+            "position": "attack",
+            "maxLevel": 4
           },
           "to": "self"
         }
@@ -5460,7 +5462,7 @@
         "fn": "buffPerCount",
         "args": {
           "scope": "equippedToSelf",
-          "atk": 4
+          "atk": 2
         }
       },
       {
@@ -9077,7 +9079,8 @@
       {
         "fn": "controlsCard",
         "args": {
-          "name": "Hada del Bosque Oscuro"
+          "name": "Hada del Bosque Oscuro",
+          "side": "any"
         }
       }
     ],
@@ -9110,7 +9113,7 @@
             "isMonster": true,
             "nameContains": "Bosque Oscuro"
           },
-          "exclude": "self"
+          "exclude": "thisCard"
         }
       }
     ],
@@ -9122,7 +9125,8 @@
       {
         "fn": "controlsCard",
         "args": {
-          "name": "Hada del Bosque Oscuro"
+          "name": "Hada del Bosque Oscuro",
+          "side": "any"
         }
       }
     ],
@@ -9165,13 +9169,6 @@
           },
           "required": true,
           "prompt": "Elige el monstruo \"Bosque Oscuro\" que barajas en el Mazo"
-        }
-      },
-      {
-        "fn": "drawCards",
-        "args": {
-          "amount": 1,
-          "conditionalOn": "previousActionSucceeded"
         }
       }
     ],
@@ -9287,7 +9284,8 @@
       {
         "fn": "controlsCard",
         "args": {
-          "name": "Hada del Bosque Oscuro"
+          "name": "Hada del Bosque Oscuro",
+          "side": "any"
         }
       }
     ],
@@ -9334,7 +9332,8 @@
       {
         "fn": "controlsCard",
         "args": {
-          "name": "Hada del Bosque Oscuro"
+          "name": "Hada del Bosque Oscuro",
+          "side": "any"
         }
       }
     ],
@@ -9520,7 +9519,8 @@
       {
         "fn": "controlsCard",
         "args": {
-          "name": "Hada del Bosque Oscuro"
+          "name": "Hada del Bosque Oscuro",
+          "side": "any"
         }
       }
     ],
@@ -9550,7 +9550,8 @@
       {
         "fn": "controlsCard",
         "args": {
-          "name": "Hada del Bosque Oscuro"
+          "name": "Hada del Bosque Oscuro",
+          "side": "any"
         }
       }
     ],
@@ -9616,7 +9617,6 @@
           "buff": {
             "atk": 2
           },
-          "scope": "field",
           "excludeSelf": true
         }
       }
@@ -9633,8 +9633,7 @@
       "args": {
         "filter": {
           "breed": "Hada"
-        },
-        "ownOnly": true
+        }
       }
     },
     "actions": [
@@ -9689,15 +9688,13 @@
     },
     "cost": {
       "fn": "sacrificeFiltered",
-      "args": {
-        "family": "Planta"
-      }
+      "args": {}
     },
     "actions": [
       {
         "fn": "generatePixels",
         "args": {
-          "amount": 1,
+          "amount": 0.5,
           "perCostLevel": true
         }
       }
@@ -12595,6 +12592,55 @@
         "fn": "gainVP",
         "args": {
           "amount": 6
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "_id": "ANKHEG_SPECIAL_SUMMON",
+    "type": "summon_rule",
+    "oncePerTurn": false,
+    "conditions": [],
+    "cost": {
+      "fn": "tributeMonster",
+      "args": {
+        "family": "Insecto",
+        "count": 3
+      }
+    },
+    "actions": [
+      {
+        "fn": "specialSummon",
+        "args": {
+          "card": "self",
+          "zone": "field"
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "_id": "INSECTO_BUSCADOR_SEARCH",
+    "type": "triggered",
+    "oncePerTurn": false,
+    "trigger": {
+      "fn": "sentToGraveyard",
+      "args": {
+        "from": "field"
+      }
+    },
+    "conditions": [],
+    "actions": [
+      {
+        "fn": "addCardToHandFromDeck",
+        "args": {
+          "count": 1,
+          "filter": {
+            "category": "monster",
+            "family": "Insecto",
+            "maxLevel": 5
+          }
         }
       }
     ],

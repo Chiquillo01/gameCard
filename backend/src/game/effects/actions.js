@@ -29,6 +29,19 @@ function damageOpponent(ctx, args) {
   checkWin(ctx.state);
 }
 
+// "Su dueño pierde N VP" (Espora Venenosa): the owner of each picked monster, whoever that is.
+function ownerLosesVP(ctx, args, targets) {
+  (targets || []).forEach((id) => {
+    const loc = findInstanceLocation(ctx.state, id);
+    const owner = require('../zones').ownerOfInstance(id) ?? (loc && loc.ownerIndex);
+    if (owner === null || owner === undefined) return;
+    const pl = player(ctx.state, owner);
+    pl.vp = Math.max(0, pl.vp - (args.amount || 0));
+    log(ctx.state, `${pl.userId} pierde ${args.amount} VP (VP: ${pl.vp}).`);
+  });
+  checkWin(ctx.state);
+}
+
 function burnOpponent(ctx, args) {
   damageOpponent(ctx, args);
 }
@@ -66,12 +79,14 @@ function gainVP(ctx, args) {
   checkWin(ctx.state);
 }
 
-// `perCostLevel`: N per level of the monster the cost took (El poder de las plantas);
+// `perCostLevel`: N per level of the monster the cost took, rounded down (El poder de las plantas:
+// half its level);
 // `perMovedCard`: N per card an earlier step moved (Guardián del Bosque Oscuro).
 function generatePixels(ctx, args) {
   const pl = player(ctx.state, ctx.controllerIndex);
   let amount = args.amount || 0;
   if (args.perCostLevel) amount *= [...(ctx.costPaid || []), ...(ctx.paidCards || [])].reduce((s, id) => s + (getCard(cardIdFromInstance(id)).level || 0), 0);
+  amount = Math.floor(amount);
   if (args.perMovedCard) amount *= (ctx.movedCards || []).length;
   pl.pixelcoins += amount;
   log(ctx.state, `${pl.userId} genera ${amount} pixel(es).`);
@@ -288,6 +303,18 @@ function corrodeZone(ctx, args, targets) {
   if (slot === -1) return;
   pl.corrosion.push({ zone, slot, sourceInstanceId: ctx.sourceInstanceId });
   log(ctx.state, 'Una zona del rival queda corroída.');
+}
+
+// Intoxicación (Ankheg): the zone its player picked, on either side (targets.zoneTokens), can't be
+// used while Ankheg stays face-up on the field, same as a corroded one.
+function poisonZone(ctx, args, targets) {
+  (targets || []).forEach((token) => {
+    const { ownerIndex, zone, slot } = require('../targets').parseZoneToken(token);
+    const pl = player(ctx.state, ownerIndex);
+    pl.corrosion = pl.corrosion || [];
+    pl.corrosion.push({ zone, slot, sourceInstanceId: ctx.sourceInstanceId });
+    log(ctx.state, `La zona de ${zone === 'support' ? 'Soporte' : 'Monstruo'} ${slot + 1} de ${pl.userId} queda intoxicada (por ${ctxSource(ctx)}).`);
+  });
 }
 
 // "Descompílala" — the picked Compilación, by its owner, whatever the phase or turn. With
@@ -981,6 +1008,7 @@ const registry = {
   drawCards,
   damageOpponent,
   burnOpponent,
+  ownerLosesVP,
   damageSelf,
   gainVP,
   generatePixels,
@@ -992,7 +1020,7 @@ const registry = {
   changePosition,
   applyStatus,
   corrodeZone,
-  poisonZone: corrodeZone,
+  poisonZone,
   decompileMonster,
   negateEffect,
   negateEffects: negateEffect,

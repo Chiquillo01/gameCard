@@ -1,4 +1,4 @@
-// Second edition (LDL, "Introducción de Leyendas"): the cards added for it.
+// Second edition (LDL, "Llegada de Leyendas"): the cards added for it.
 const { connectDB, disconnectDB } = require('../../mongo/connection');
 const { applyAction, viewFor } = require('../../game/engine');
 const { fireTrigger, recomputeContinuous } = require('../../game/effectEngine');

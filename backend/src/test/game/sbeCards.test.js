@@ -6,6 +6,14 @@ const { placeSupport, placeMonster } = require('../../game/zones');
 const { sendToGraveyard } = require('../../game/effects/fieldActions');
 const { seedCatalog, makeDuel, instance, toHand, toDeckTop, toGraveyard, onField, toPhase, passAll, monster } = require('./engineHelpers');
 const { placePending, actPicking } = require('./chainHelpers');
+const { runBotTurn } = require('../../game/botAI');
+const { isSpecialSummonOnly } = require('../../game/summonRules');
+const cards = require('../../data/seed/cards_final.json');
+const effects = require('../../data/seed/effects_final.json');
+const products = require('../../data/seed/store_products_final.json');
+const { registry: actions } = require('../../game/effects/actions');
+const { registry: costs } = require('../../game/effects/costs');
+const { registry: conditions } = require('../../game/effects/conditions');
 
 beforeAll(async () => {
   await connectDB();
@@ -45,22 +53,24 @@ const effect = (state, p, effectId, source, targets) => applyAction(state, p, { 
 const destroy = (state, by, p, id) => sendToGraveyard({ state, controllerIndex: by, sourceInstanceId: null }, { entry: monster(state, id), ownerIndex: p });
 
 describe('Hada del Bosque Oscuro and the cards that need her', () => {
-  it('other "Bosque Oscuro" monsters +2 Atk; Nuberu and Busgosu can be special summoned only while she is on the field', async () => {
+  it('her player\'s other "Bosque Oscuro" monsters +2 Atk; Nuberu and Busgosu can be special summoned only while a Hada is on the field, whoever\'s', async () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
     const nuberu = await toHand(state, 0, 'Nuberu del Bosque Oscuro');
     expect(applyAction(state, 0, { type: 'SPECIAL_SUMMON', instanceId: nuberu }).ok).toBe(false);
-    await onField(state, 1, 'Hada del Bosque Oscuro'); // the rival's doesn't count
-    expect(applyAction(state, 0, { type: 'SPECIAL_SUMMON', instanceId: nuberu }).ok).toBe(false);
-    const hada = await onField(state, 0, 'Hada del Bosque Oscuro');
+    const theirs = await onField(state, 1, 'Hada del Bosque Oscuro'); // "en el Campo": the rival's counts
     expect(applyAction(state, 0, { type: 'SPECIAL_SUMMON', instanceId: nuberu }).ok).toBe(true);
     placePending(state);
     recomputeContinuous(state);
-    expect(atk(state, nuberu)).toBe(3 + 2 + 2); // both Hadas buff every "Bosque Oscuro" on the field
-    expect(atk(state, hada)).toBe(12 + 2);
+    expect(atk(state, nuberu)).toBe(3); // "tus otros monstruos": the rival's Hada gives it nothing
+    const hada = await onField(state, 0, 'Hada del Bosque Oscuro');
+    recomputeContinuous(state);
+    expect(atk(state, nuberu)).toBe(3 + 2);
+    expect(atk(state, hada)).toBe(10);
+    expect(atk(state, theirs)).toBe(10);
   });
 
-  it('when an Hada of its controller leaves the field: draw 1 and 2 Píxel, twice per turn at most; rival Hadas do not count', async () => {
+  it('when an Hada of either side leaves the field: draw 1 and 2 Píxel, twice per turn at most', async () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
     await onField(state, 0, 'Hada del Bosque Oscuro');
@@ -69,8 +79,8 @@ describe('Hada del Bosque Oscuro and the cards that need her', () => {
     const theirs = await onField(state, 1, 'Xana del Bosque Oscuro');
     destroy(state, 0, 1, theirs);
     recomputeContinuous(state);
-    expect(pl.hand.length).toBe(h);
-    for (let i = 0; i < 3; i++) {
+    expect(pl.hand.length).toBe(h + 1);
+    for (let i = 0; i < 2; i++) {
       const xana = await onField(state, 0, 'Xana del Bosque Oscuro'); // an Hada
       destroy(state, 1, 0, xana);
       recomputeContinuous(state);
@@ -224,7 +234,7 @@ describe('Búho / Sabio / Guardián', () => {
 });
 
 describe('Pantano / Pétalos de Rosa / Raíz Centenaria', () => {
-  it('Pantano shuffles a "Bosque Oscuro" from the Exilio into the Mazo and draws', async () => {
+  it('Pantano shuffles a "Bosque Oscuro" from the Exilio into the Mazo, once per turn, and draws nothing', async () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
     const pantano = await instance(0, 'Pantano del Bosque Oscuro');
@@ -235,7 +245,8 @@ describe('Pantano / Pétalos de Rosa / Raíz Centenaria', () => {
     expect(effect(state, 0, 'PANTANO_BO_RECYCLE', pantano, [xana]).ok).toBe(true);
     passAll(state);
     expect(state.players[0].banished).not.toContain(xana);
-    expect(state.players[0].hand.length).toBe(hand + 1);
+    expect(state.players[0].deck).toContain(xana);
+    expect(state.players[0].hand.length).toBe(hand);
   });
 
   it('Pétalos de Rosa: a petal per rival summon, +1 Atk each to the equipped monster; Raíz Centenaria: +1 Vida per root', async () => {
@@ -293,7 +304,7 @@ describe('Extensor de Vida / El poder de las plantas', () => {
     expect(state.players[0].vp).toBe(vp + 20);
   });
 
-  it('El poder de las plantas: sacrifice a Planta, 1 Píxel per its level', async () => {
+  it('El poder de las plantas: sacrifice any monster, Píxel = half its level, rounded down', async () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
     const ent = await onField(state, 0, 'Ent'); // Nivel 5
@@ -302,7 +313,10 @@ describe('Extensor de Vida / El poder de las plantas', () => {
     expect(applyAction(state, 0, { type: 'ACTIVATE_SUPPORT', instanceId: card, targets: [ent] }).ok).toBe(true);
     passAll(state);
     expect(state.players[0].graveyard).toContain(ent);
-    expect(state.players[0].pixelcoins).toBe(px + 5);
+    expect(state.players[0].pixelcoins).toBe(px + 2);
+    const orco = await onField(state, 0, 'Orco Guerrero'); // not a Planta
+    const again = await toHand(state, 0, 'El poder de las plantas');
+    expect(applyAction(state, 0, { type: 'ACTIVATE_SUPPORT', instanceId: again, targets: [orco] }).ok).toBe(true);
   });
 });
 
@@ -311,18 +325,19 @@ describe('Otyugh / Tarasca', () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
     const otyugh = await onField(state, 0, 'Otyugh'); // Vida 3
-    const ent = await onField(state, 1, 'Ent'); // Vida 5
+    const ent = await onField(state, 1, 'Ent'); // Vida 4
     fireTrigger(state, 'phase', { timing: 'endPhase' });
     recomputeContinuous(state);
-    expect(def(state, ent)).toBe(3);
+    expect(def(state, ent)).toBe(2);
     expect(def(state, otyugh)).toBe(1); // it weakens itself too
+    monster(state, ent).baseDef = 9;
     fireTrigger(state, 'phase', { timing: 'endPhase' });
     recomputeContinuous(state);
-    expect(def(state, ent)).toBe(1);
+    expect(def(state, ent)).toBe(7);
     expect(monster(state, otyugh)).toBeUndefined(); // 1 - 2: at 0 or less, destroyed
     fireTrigger(state, 'phase', { timing: 'endPhase' });
     recomputeContinuous(state);
-    expect(def(state, ent)).toBe(1); // Otyugh is gone: nothing more
+    expect(def(state, ent)).toBe(7); // Otyugh is gone: nothing more
   });
 
   it('Tarasca destroys every monster with less Atk and gains 2 Atk per one, for good', async () => {
@@ -331,7 +346,7 @@ describe('Otyugh / Tarasca', () => {
     const tarasca = await fusionOnField(state, 0, 'Tarasca, el Titán del Reino');
     const a = await onField(state, 1, 'Slime');
     const b = await onField(state, 0, 'Ent');
-    const strong = await onField(state, 1, 'Hada del Bosque Oscuro'); // Atk 12
+    const strong = await onField(state, 1, 'Hada del Bosque Oscuro'); // Atk 10
     const base = atk(state, tarasca);
     expect(effect(state, 0, 'TARASCA_DESTROY_WEAKER', tarasca).ok).toBe(true);
     passAll(state);
@@ -340,5 +355,165 @@ describe('Otyugh / Tarasca', () => {
     expect(monster(state, b)).toBeUndefined();
     expect(monster(state, strong)).toBeDefined();
     expect(atk(state, tarasca)).toBe(base + 4);
+  });
+});
+
+describe('The SBE edition', () => {
+  const sbe = cards.filter((c) => c.expansion === 'SBE').sort((a, b) => a.number - b.number);
+
+  it('has its 30 cards, 151 to 180, 12/10/6/2 by rarity, and a 6-card chest', () => {
+    expect(sbe.map((c) => c.number)).toEqual(Array.from({ length: 30 }, (_, i) => 151 + i));
+    expect(['common', 'rare', 'epic', 'legendary'].map((r) => sbe.filter((c) => c.rarity === r).length)).toEqual([12, 10, 6, 2]);
+    const chest = products.find((p) => p.expansion === 'SBE');
+    expect(chest.reward.cards).toBe(6);
+    expect(chest.dropTable.map((d) => d.count)).toEqual([3, 2, 1]);
+  });
+
+  it('every card has effects, made only of steps the engine knows; only Ankheg is "solo invocación especial"', () => {
+    sbe.forEach((c) => {
+      expect([c.name, c.effectCodes.length > 0]).toEqual([c.name, true]);
+      c.effectCodes.forEach((id) => {
+        const e = effects.find((x) => x._id === id);
+        expect([id, !!e]).toEqual([id, true]);
+        if (e.type !== 'summon_rule') e.actions.forEach((a) => expect([id, a.fn, typeof actions[a.fn]]).toEqual([id, a.fn, 'function']));
+        (e.conditions || []).forEach((x) => expect([id, x.fn, typeof conditions[x.fn]]).toEqual([id, x.fn, 'function']));
+        if (e.cost) expect([id, typeof costs[e.cost.fn]]).toEqual([id, 'function']);
+      });
+    });
+    expect(sbe.filter((c) => c.category === 'monster' && isSpecialSummonOnly(c)).map((c) => c.name)).toEqual(['Ankheg']);
+  });
+});
+
+describe('Nuberu del Bosque Oscuro, with no limit per turn', () => {
+  it('two of them bring each other back every time, one step per destruction, never itself', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const a = await onField(state, 0, 'Nuberu del Bosque Oscuro');
+    const b = await toGraveyard(state, 0, 'Nuberu del Bosque Oscuro');
+    let [up, down] = [a, b];
+    for (let i = 0; i < 30; i++) {
+      destroy(state, 1, 0, up);
+      answer(state);
+      expect(state.pendingTriggerChoices || []).toHaveLength(0);
+      expect(monster(state, down)).toBeDefined();
+      expect(state.players[0].graveyard).toContain(up);
+      [up, down] = [down, up];
+    }
+  });
+
+  it('alone in the Cementerio, it summons nothing', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const a = await onField(state, 0, 'Nuberu del Bosque Oscuro');
+    destroy(state, 1, 0, a);
+    answer(state);
+    expect(state.players[0].graveyard).toContain(a);
+  });
+
+  it('the bot ends its turn with two of them and a way to destroy its own cards', async () => {
+    const state = await makeDuel();
+    await onField(state, 1, 'Nuberu del Bosque Oscuro');
+    await toGraveyard(state, 1, 'Nuberu del Bosque Oscuro');
+    await fusionOnField(state, 1, 'Guardián del Bosque Oscuro');
+    await toHand(state, 1, 'El poder de las plantas');
+    await toHand(state, 1, 'El poder de las plantas');
+    toPhase(state, 'main1', 1);
+    let turns = 0;
+    while (state.status === 'active' && (state.turnPlayer === 1 || state.chain.length) && turns++ < 40) {
+      runBotTurn(state, 1);
+      if (state.chain.length && state.priorityPlayer === 0) applyAction(state, 0, { type: 'PASS_CHAIN' });
+    }
+    expect(turns).toBeLessThan(40);
+  }, 60000);
+});
+
+describe('Ankheg', () => {
+  it('is special summoned sacrificing 3 Insectos, and only so', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const ankheg = await toHand(state, 0, 'Ankheg');
+    await onField(state, 0, 'Cucaracha de Combate');
+    await onField(state, 0, 'Araña de Fase');
+    await onField(state, 0, 'Ent');
+    expect(applyAction(state, 0, { type: 'NORMAL_SUMMON', instanceId: ankheg }).ok).toBe(false);
+    expect(applyAction(state, 0, { type: 'SPECIAL_SUMMON', instanceId: ankheg }).ok).toBe(false);
+    expect(state.players[0].graveyard).toHaveLength(0);
+    await onField(state, 0, 'Cucaracha de Combate');
+    expect(applyAction(state, 0, { type: 'SPECIAL_SUMMON', instanceId: ankheg }).ok).toBe(true);
+    placePending(state);
+    expect(monster(state, ankheg)).toBeDefined();
+    expect(state.players[0].graveyard).toHaveLength(3);
+  });
+
+  it('once per turn makes the zone its player picks unusable, for as long as it stays on the field', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const ankheg = await onField(state, 0, 'Ankheg');
+    const ask = effect(state, 0, 'ANKHEG_INTOXICATE_ZONE', ankheg);
+    expect(ask).toMatchObject({ ok: false, reason: 'choose-target' });
+    expect(ask.options.map((o) => o.name)).toEqual(expect.arrayContaining(['Zona de Monstruo 1 tuya', 'Zona de Soporte 1 del rival']));
+    expect(effect(state, 0, 'ANKHEG_INTOXICATE_ZONE', ankheg, ['zone:1:monsters:2']).ok).toBe(true);
+    passAll(state);
+    expect(effect(state, 0, 'ANKHEG_INTOXICATE_ZONE', ankheg, ['zone:1:monsters:3']).ok).toBe(false);
+    toPhase(state, 'main1', 1);
+    const slime = await toHand(state, 1, 'Slime');
+    const summon = () => applyAction(state, 1, { type: 'NORMAL_SUMMON', instanceId: slime, position: 'attack', slot: 2 });
+    summon();
+    expect(state.players[1].field.monsters[2]).toBeNull();
+    destroy(state, 1, 0, ankheg);
+    recomputeContinuous(state);
+    expect(state.players[1].corrosion).toHaveLength(0);
+  });
+});
+
+describe('Insecto Buscador / Cactus Violento / Espora Venenosa / Carnívoras', () => {
+  it('Insecto Buscador, sent from the Campo, searches an Insecto of Nivel 5 or less', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const buscador = await onField(state, 0, 'Insecto Buscador');
+    await toDeckTop(state, 0, 'Ankheg'); // Nivel 7
+    const cucaracha = await toDeckTop(state, 0, 'Cucaracha de Combate');
+    destroy(state, 1, 0, buscador);
+    answer(state);
+    expect(state.players[0].hand).toEqual([cucaracha]);
+  });
+
+  it('Cactus Violento destroys a Soporte when summoned, not once per turn', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const pantano = await instance(1, 'Pantano del Bosque Oscuro');
+    placeSupport(state, pantano, 1, { faceDown: false });
+    const cactus = await toHand(state, 0, 'Cactus Violento');
+    expect(applyAction(state, 0, { type: 'NORMAL_SUMMON', instanceId: cactus, position: 'attack' }).ok).toBe(true);
+    answer(state, [pantano]);
+    expect(state.players[1].graveyard).toContain(pantano);
+    expect(effect(state, 0, 'CACTUS_VIOLENTO_DESTROY_SUPPORT', cactus).ok).toBe(false);
+  });
+
+  it('Espora Venenosa: the owner of the poisoned monster loses the 2 VP, even its own player', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const espora = await onField(state, 0, 'Espora Venenosa');
+    const ent = await onField(state, 0, 'Ent');
+    const [mine, theirs] = state.players.map((p) => p.vp);
+    fireTrigger(state, 'flipped', { instanceId: espora, cardId: espora.split(':')[1], controllerIndex: 0 });
+    answer(state, [ent]);
+    expect(state.players.map((p) => p.vp)).toEqual([mine - 2, theirs]);
+  });
+
+  it('Carnívora Come Hombres only equips monsters of Nivel 4 or less; Bestia-Moss gains +2 Atk per equip', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const carnivora = await onField(state, 0, 'Carnívora Come Hombres');
+    const slime = await onField(state, 1, 'Slime');
+    const hada = await onField(state, 1, 'Hada del Bosque Oscuro'); // Nivel 8
+    expect(effect(state, 0, 'CARNIVORA_STEAL_EQUIP', carnivora).options.map((o) => o.instanceId)).toEqual([slime]);
+    const moss = await fusionOnField(state, 0, 'Carnívora Bestia-Moss');
+    expect(effect(state, 0, 'CARNIVORA_BESTIAMOSS_EQUIP_MONSTER', moss, [hada]).ok).toBe(true);
+    passAll(state);
+    answer(state);
+    recomputeContinuous(state);
+    expect(monster(state, hada)).toBeUndefined();
+    expect(atk(state, moss)).toBe(4 + 2);
   });
 });

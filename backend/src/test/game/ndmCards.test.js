@@ -53,7 +53,7 @@ describe('Expansion chests', () => {
     // Otyugh and Tarasca (SBE) and Hidra (PAO) moved to the first edition (MDB); Extensor de Vida
     // (SBE), the Gigantes, their elementals and Xorn and Bulette (PAO) to the second (LDL); Homúnculo and Sello
     // Temporal came to NdM from it. Rakshasa and Sacrificio Innecesario (SBE) are in the fourth (DAI).
-    expect(count('SBE').length).toBe(25);
+    expect(count('SBE').length).toBe(30);
     expect(count('PAO').length).toBe(16);
     expect(count('NdM').length).toBe(32);
     ['SBE', 'PAO', 'NdM'].forEach((ex) => expect(count(ex).filter((c) => c.obtainable === false).map((c) => c.name)).toEqual([]));
