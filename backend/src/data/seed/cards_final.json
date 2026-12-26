@@ -3473,7 +3473,7 @@
     "category": "support",
     "subtype": "normal",
     "expansion": "EdC",
-    "effect": "Activación 1: \n• Añade a tu Mano 1 carta Inmortal de tu Mazo.\nActivación 2: \nExilia esta carta en el Cementerio:\n• Gana 5 VP por cada Inmortal que controles en el Campo.\n! No se pueden usar los 2 efectos en el mismo turno.",
+    "effect": "Activación 1:\n• Añade a tu Mano 1 carta Inmortal de tu Mazo.\nActivación 2, exilia esta carta en el Cementerio:\n• Gana 5 VP por cada Inmortal que controles en el Campo.\n! No se pueden usar los 2 efectos en el mismo turno.",
     "invocationText": "Activación - 10 VP",
     "state": 3,
     "number": 142,
