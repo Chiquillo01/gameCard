@@ -30,6 +30,7 @@ const { GameRules } = require('../Schema/gameRules');
 const { Deck } = require('../Schema/deck');
 const { UserCollection } = require('../Schema/userCollection');
 const { Market } = require('../Schema/market');
+const { giveMissingCards, FULL_COLLECTION_USERS } = require('../../services/fullCollection');
 
 const PRUNE = process.argv.includes('--prune');
 
@@ -89,6 +90,15 @@ async function renumberByName(cards, renames, { prune = false } = {}) {
   console.log(`Deleted ${gone.length} card(s) no longer in cards_final.json: ${gone.map((d) => d.name).join(', ')}`);
 }
 
+// The accounts that own every card get the new ones; one that doesn't exist is skipped.
+async function completeCollections() {
+  for (const userName of FULL_COLLECTION_USERS) {
+    // eslint-disable-next-line no-await-in-loop
+    const given = await giveMissingCards(userName, gameRules.maxCopiesByRarity);
+    console.log(given ? `${userName}: ${given.length} missing card(s) added to the collection.` : `${userName} doesn't exist: no collection to complete.`);
+  }
+}
+
 async function seed() {
   await connectDB();
 
@@ -127,6 +137,8 @@ async function seed() {
   console.log('Seeding game rules...');
   await GameRules.replaceOne({ _id: 'rules' }, { _id: 'rules', ...gameRules }, { upsert: true });
 
+  await completeCollections();
+
   const cardCount = await Card.countDocuments();
   const effectCount = await Effect.countDocuments();
   console.log(`Done. Card collection now has ${cardCount} documents, Effect collection has ${effectCount}.`);
@@ -141,4 +153,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { renumberByName };
+module.exports = { renumberByName, completeCollections };

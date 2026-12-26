@@ -55,7 +55,8 @@ editar se mantiene la fecha de publicación y se muestra la de edición).
   y quizá un límite diario o un bonus por la primera victoria del día.
 - **Cofres SBE, PAO y NdM:** ya dan sus cartas (30 de SBE, 30 de PAO y 30 de NdM). Después de
   cambiar cartas o efectos hay que volver a cargar la semilla (`node src/data/seed/seedCardsAndEffects.js`
-  en backend/) para que el servidor los vea.
+  en backend/) para que el servidor los vea. Esa carga también da a Admin1 las cartas
+  que le falten, con el máximo de copias de su rareza (`services/fullCollection.js`).
 - **Nacimiento de la Magia, por revisar:**
   - Duérgar ya no está en la lista de NdM: está apartado en cards_parked.json.
   - Sunna invoca la Armadura de su Mazo-C sin materiales (el texto dice «invoca», no «compila»).
