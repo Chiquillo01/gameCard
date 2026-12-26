@@ -396,15 +396,15 @@
     "rarity": "epic",
     "category": "monster",
     "expansion": "AdB",
-    "effect": "Las ganancias de Atk y Vida de tus otros monstruos Bestia se duplican.\nMientras controles otra Bestia, esta carta no puede ser destruida en batalla ni por efectos de cartas.",
-    "atk": 6,
+    "effect": "Las ganancias de Atk y Vida de tus otros monstruos Bestia se duplican.\nLa disminución de Atk y Vida de los monstruos de tu oponente se duplica.",
+    "atk": 5,
     "def": 4,
     "level": 6,
     "state": 2,
     "number": 17,
     "effectCodes": [
       "MANTICORA_DOUBLES_BEAST_GAINS",
-      "MANTICORA_PROTECTED"
+      "MANTICORA_DOUBLES_RIVAL_LOSSES"
     ]
   },
   {
@@ -441,7 +441,7 @@
     "rarity": "rare",
     "category": "monster",
     "expansion": "AdB",
-    "effect": "Al final del turno:\n• Todos los monstruos en el Campo pierden 2 Vida. Si un monstruo queda con 0 Vida o menos por este efecto, es destruido.",
+    "effect": "Al final del turno:\n• Los monstruos en el Campo de tu oponente pierden 1 Vida. Si un monstruo queda con -1 Vida es destruido.",
     "atk": 2,
     "def": 3,
     "level": 3,

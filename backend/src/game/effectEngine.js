@@ -670,6 +670,7 @@ function recomputeContinuous(state) {
       m.immuneAttributes = null;
       m.untargetableBy = null;
       m.doublesPositiveMods = false;
+      m.doublesNegativeMods = false;
       m.effectsLost = false;
       m.continuousAbilities = [];
       m.forcedAttack = false;
@@ -713,12 +714,15 @@ function recomputeContinuous(state) {
       });
     });
   }));
-  // "Duplica los cambios positivos" (Mantícora): every gain the monster carries counts twice.
+  // Mantícora: every gain (its side's Bestias) or loss (the rival's monsters) the monster carries
+  // counts twice.
   state.players.forEach((pl) => pl.field.monsters.filter(Boolean).forEach((m) => {
-    if (!m.doublesPositiveMods) return;
-    const gains = [...(m.statMods || []), ...(m.permanentMods || [])];
-    const sum = (k) => gains.reduce((s, mod) => s + Math.max(0, mod[k] || 0), 0);
-    addTempMod(m, { atk: sum('atk'), def: sum('def') }, 'Mantícora (doble)');
+    if (!m.doublesPositiveMods && !m.doublesNegativeMods) return;
+    const mods = [...(m.statMods || []), ...(m.permanentMods || [])];
+    const sum = (k, keep) => mods.reduce((s, mod) => s + (keep(mod[k] || 0) ? mod[k] : 0), 0);
+    const double = (keep) => addTempMod(m, { atk: sum('atk', keep), def: sum('def', keep) }, 'Mantícora (doble)');
+    if (m.doublesPositiveMods) double((v) => v > 0);
+    if (m.doublesNegativeMods) double((v) => v < 0);
   }));
   // "El Atk de esta carta se convierte en X hasta el final del turno" wins over every other change.
   state.players.forEach((pl) => pl.field.monsters.filter(Boolean).forEach((m) => {

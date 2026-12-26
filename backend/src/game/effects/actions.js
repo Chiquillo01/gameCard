@@ -95,13 +95,17 @@ function generatePixels(ctx, args) {
 // Otyugh: "Aplica -N de Vida a todos los monstruos en el Campo" — for good; one left at 0 Vida is
 // destroyed.
 function weakenAllMonsters(ctx, args) {
-  const { getEffectiveStats } = require('../effectEngine');
-  const all = allFieldMonsters(ctx.state);
+  const all = args.side === 'opponent'
+    ? player(ctx.state, opponentIndex(ctx.controllerIndex)).field.monsters.filter(Boolean)
+    : allFieldMonsters(ctx.state);
   all.forEach((m) => addPermanentMod(m, { atk: 0, def: -(args.amount || 0) }, ctxSource(ctx)));
-  log(ctx.state, `Todos los monstruos pierden ${args.amount} de Vida (por ${ctxSource(ctx)}).`);
+  log(ctx.state, `${args.side === 'opponent' ? 'Los monstruos del oponente' : 'Todos los monstruos'} pierden ${args.amount} de Vida (por ${ctxSource(ctx)}).`);
   require('../effectEngine').recomputeContinuous(ctx.state);
-  const dead = all.filter((m) => getFieldMonster(ctx.state, m.instanceId) && getEffectiveStats(m).def <= 0).map((m) => m.instanceId);
-  if (args.destroyAtZero && dead.length) require('./fieldActions').destroy(ctx, { target: 'selected' }, dead);
+  if (args.destroyAt == null) return;
+  // The real Vida, which goes below 0 (the board shows 0): "si queda con -1 Vida" is not the same as 0.
+  const vida = (m) => m.baseDef + ((m.tempBuff || {}).def || 0);
+  const dead = all.filter((m) => getFieldMonster(ctx.state, m.instanceId) && vida(m) <= args.destroyAt).map((m) => m.instanceId);
+  if (dead.length) require('./fieldActions').destroy(ctx, { target: 'selected' }, dead);
 }
 
 // Koi Mágico: the matching monsters (both sides with `scope: 'field'`) can't be picked by card

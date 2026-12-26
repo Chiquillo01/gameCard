@@ -142,31 +142,49 @@ describe('Grifo / Hipogrifo', () => {
 });
 
 describe('Mantícora', () => {
-  it('doubles the gains of the Bestias on its side, and while there is another Bestia it can\'t be destroyed', async () => {
+  it('doubles the gains of the Bestias on its side', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 1);
+    await onField(state, 1, 'Mantícora');
+    const baby = await onField(state, 1, 'Dragón de Fuego Bebé'); // a Bestia (Dragón)
+    placeSupport(state, await instance(1, 'Templo del Dragón'), 1, { faceDown: false });
+    recomputeContinuous(state);
+    expect(monster(state, baby).tempBuff).toEqual({ atk: 2, def: 2 }); // Templo's +1/+1, doubled
+  });
+
+  it('doubles what the rival\'s monsters lose, for good or not, only while it is on the field; never its own side\'s', async () => {
+    const { addPermanentMod } = require('../../game/statMods');
+    const { moveToZone } = require('../../game/zones');
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const manticora = await onField(state, 0, 'Mantícora');
+    const mine = await onField(state, 0, 'Ent');
+    const theirs = await onField(state, 1, 'Ent');
+    [mine, theirs].forEach((id) => {
+      addPermanentMod(monster(state, id), { atk: -1, def: -1 }, 'x');
+      addPermanentMod(monster(state, id), { atk: 3, def: 0 }, 'x'); // a gain is not touched
+    });
+    await onField(state, 0, 'Héroe Berserker'); // the rival's monsters lose 3 Atk
+    recomputeContinuous(state);
+    expect(monster(state, theirs).tempBuff).toEqual({ atk: -3 - 3 - 1, def: -1 });
+    expect(monster(state, mine).tempBuff).toEqual({ atk: 0, def: 0 });
+    moveToZone(state, manticora, 'graveyard');
+    recomputeContinuous(state);
+    expect(monster(state, theirs).tempBuff).toEqual({ atk: -3, def: 0 });
+  });
+
+  it('5/4, and it is no longer protected with another Bestia', async () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 1);
     const manticora = await onField(state, 1, 'Mantícora');
-    const relampago = async () => {
-      const card = await toHand(state, 0, 'Relámpago');
-      return applyAction(state, 0, { type: 'ACTIVATE_SUPPORT', instanceId: card, targets: [manticora] });
-    };
+    await onField(state, 1, 'Dragón de Fuego Bebé');
+    recomputeContinuous(state);
+    expect([monster(state, manticora).baseAtk, monster(state, manticora).baseDef]).toEqual([5, 4]);
     toPhase(state, 'main1', 0);
-    expect((await relampago()).ok).toBe(true);
+    const card = await toHand(state, 0, 'Relámpago');
+    expect(applyAction(state, 0, { type: 'ACTIVATE_SUPPORT', instanceId: card, targets: [manticora] }).ok).toBe(true);
     passAll(state);
-    expect(monster(state, manticora)).toBeUndefined(); // alone: no protection
-
-    const state2 = await makeDuel();
-    toPhase(state2, 'main1', 1);
-    const m2 = await onField(state2, 1, 'Mantícora');
-    const baby = await onField(state2, 1, 'Dragón de Fuego Bebé'); // a Bestia (Dragón)
-    placeSupport(state2, await instance(1, 'Templo del Dragón'), 1, { faceDown: false });
-    recomputeContinuous(state2);
-    expect(monster(state2, baby).tempBuff).toEqual({ atk: 2, def: 2 }); // Templo's +1/+1, doubled
-    toPhase(state2, 'main1', 0);
-    const card = await toHand(state2, 0, 'Relámpago');
-    expect(applyAction(state2, 0, { type: 'ACTIVATE_SUPPORT', instanceId: card, targets: [m2] }).ok).toBe(true);
-    passAll(state2);
-    expect(monster(state2, m2)).toBeDefined();
+    expect(monster(state, manticora)).toBeUndefined();
   });
 });
 

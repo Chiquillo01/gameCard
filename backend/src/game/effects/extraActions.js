@@ -304,6 +304,16 @@ function doublePositiveMods(ctx, args) {
     .forEach((m) => { m.doublesPositiveMods = true; });
 }
 
+// "La disminución de Atk y Vida de los monstruos de tu oponente se duplica" (Mantícora): the same,
+// for what the monsters of that side lose.
+function doubleNegativeMods(ctx, args) {
+  const { matchesFilter } = require('../filters');
+  const side = args.side === 'opponent' ? opponentIndex(ctx.controllerIndex) : ctx.controllerIndex;
+  player(ctx.state, side).field.monsters
+    .filter((m) => m && matchesFilter(m, args.filter || {}))
+    .forEach((m) => { m.doublesNegativeMods = true; });
+}
+
 // "Pon al monstruo en defensa boca abajo (y este no puede cambiar su posición de batalla)" — the
 // picked monsters, or all of the rival's with `target: 'allEnemyMonsters'` (Safira, la Reina Dragón).
 function setFaceDownDefense(ctx, args, targets) {
@@ -553,6 +563,7 @@ module.exports = {
   forceAttackPosition,
   negateDestroyAndBan,
   doublePositiveMods,
+  doubleNegativeMods,
   setFaceDownDefense,
   gainStatsOfSummoned,
   copyNameAndLevel,

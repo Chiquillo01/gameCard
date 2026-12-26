@@ -7560,28 +7560,16 @@
     "conditions": [
       {
         "fn": "faceUp"
-      },
-      {
-        "fn": "controlsAnotherOfFamily",
-        "args": {
-          "family": "Bestia"
-        }
       }
     ],
     "source": "authored",
-    "_id": "MANTICORA_PROTECTED",
+    "_id": "MANTICORA_DOUBLES_RIVAL_LOSSES",
     "type": "continuous",
     "actions": [
       {
-        "fn": "preventBattleDestruction",
+        "fn": "doubleNegativeMods",
         "args": {
-          "target": "self"
-        }
-      },
-      {
-        "fn": "protectFromEffectDestruction",
-        "args": {
-          "target": "self"
+          "side": "opponent"
         }
       }
     ]
@@ -9774,8 +9762,9 @@
       {
         "fn": "weakenAllMonsters",
         "args": {
-          "amount": 2,
-          "destroyAtZero": true
+          "amount": 1,
+          "side": "opponent",
+          "destroyAt": -1
         }
       }
     ],

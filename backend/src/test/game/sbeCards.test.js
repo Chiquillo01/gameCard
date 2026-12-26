@@ -321,23 +321,35 @@ describe('Extensor de Vida / El poder de las plantas', () => {
 });
 
 describe('Otyugh / Tarasca', () => {
-  it('Otyugh: at the end of the turn every monster loses 2 Vida for good; one left at 0 is destroyed', async () => {
+  it('Otyugh: at the end of the turn the rival\'s monsters lose 1 Vida for good; at 0 they stay, at -1 they are destroyed', async () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
-    const otyugh = await onField(state, 0, 'Otyugh'); // Vida 3
-    const ent = await onField(state, 1, 'Ent'); // Vida 4
-    fireTrigger(state, 'phase', { timing: 'endPhase' });
-    recomputeContinuous(state);
-    expect(def(state, ent)).toBe(2);
-    expect(def(state, otyugh)).toBe(1); // it weakens itself too
-    monster(state, ent).baseDef = 9;
-    fireTrigger(state, 'phase', { timing: 'endPhase' });
-    recomputeContinuous(state);
-    expect(def(state, ent)).toBe(7);
-    expect(monster(state, otyugh)).toBeUndefined(); // 1 - 2: at 0 or less, destroyed
-    fireTrigger(state, 'phase', { timing: 'endPhase' });
-    recomputeContinuous(state);
-    expect(def(state, ent)).toBe(7); // Otyugh is gone: nothing more
+    const end = () => { fireTrigger(state, 'phase', { timing: 'endPhase' }); recomputeContinuous(state); };
+    const otyugh = await onField(state, 0, 'Otyugh');
+    const mine = await onField(state, 0, 'Ent');
+    const theirs = await onField(state, 1, 'Ent');
+    monster(state, theirs).baseDef = 1;
+    end();
+    expect(def(state, theirs)).toBe(0);
+    expect(monster(state, theirs)).toBeDefined();
+    expect([def(state, otyugh), def(state, mine)]).toEqual([3, 4]); // its own side loses nothing
+    end();
+    expect(monster(state, theirs)).toBeUndefined();
+  });
+
+  it('Otyugh with Mantícora: the Vida lost counts twice', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    await onField(state, 0, 'Otyugh');
+    await onField(state, 0, 'Mantícora');
+    const theirs = await onField(state, 1, 'Ent'); // Vida 4
+    const end = () => { fireTrigger(state, 'phase', { timing: 'endPhase' }); recomputeContinuous(state); };
+    end();
+    expect(def(state, theirs)).toBe(2);
+    end();
+    expect(def(state, theirs)).toBe(0);
+    end();
+    expect(monster(state, theirs)).toBeUndefined();
   });
 
   it('Tarasca destroys every monster with less Atk and gains 2 Atk per one, for good', async () => {
