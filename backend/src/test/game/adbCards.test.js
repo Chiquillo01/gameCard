@@ -91,8 +91,13 @@ describe('Safira', () => {
 });
 
 describe('El Jinete Original, Draco', () => {
-  it('counts as a Dragón anywhere, and gives your Dragones +2 Atk per Dragón on the field', async () => {
-    expect(matchesCardFilter(getCard(await idOf('El Jinete Original, Draco')), { breed: 'Dragón' })).toBe(true);
+  it('counts as a Dragón on the field and in the Cementerio, not in the other zones', async () => {
+    const draco = getCard(await idOf('El Jinete Original, Draco'));
+    ['field', 'graveyard'].forEach((zone) => expect(matchesCardFilter(draco, { breed: 'Dragón' }, zone)).toBe(true));
+    ['hand', 'deck', 'extra', 'banished'].forEach((zone) => expect(matchesCardFilter(draco, { breed: 'Dragón' }, zone)).toBe(false));
+  });
+
+  it('gives your Dragones +2 Atk per Dragón on the field', async () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
     const draco = await onField(state, 0, 'El Jinete Original, Draco');

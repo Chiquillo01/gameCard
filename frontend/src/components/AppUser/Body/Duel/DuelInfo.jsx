@@ -359,7 +359,7 @@ export function DetailsPanel({ hovered, isMyBattle }) {
         </p>
       ))}
       {entry.equips && entry.equips.length > 0 && <p className={styles.detailsLine}>Equipos: {entry.equips.join(', ')}</p>}
-      {entry.materialCount > 0 && <p className={styles.detailsLine}>Compilado con {entry.materialCount} material(es)</p>}
+      {entry.materials && entry.materials.length > 0 && <p className={styles.detailsLine}>◆ Materiales: {entry.materials.map((card) => card.name).join(', ')}</p>}
       <Counters counters={entry.counters} />
     </div>
   );

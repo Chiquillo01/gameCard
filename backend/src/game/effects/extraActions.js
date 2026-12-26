@@ -254,6 +254,7 @@ function imposeActivationCost(ctx, args) {
 function gainAttribute() {}
 function gainBreed() {}
 function gainName() {}
+function ownStandbyEveryTurn() {}
 function onlySummonedBy() {}
 function summonRequires() {}
 
@@ -362,7 +363,7 @@ function compilableFromExtra(ctx, args) {
   const { matchesCardFilter } = require('../filters');
   const { compileInfo } = require('../compileInfo');
   const pl = player(ctx.state, ctx.controllerIndex);
-  return pl.extra.filter((id) => matchesCardFilter(getCard(cardIdFromInstance(id)), args.filter || {}) && compileInfo(ctx.state, ctx.controllerIndex, id, { defaultZones: args.zones }).ready);
+  return pl.extra.filter((id) => matchesCardFilter(getCard(cardIdFromInstance(id)), args.filter || {}, 'extra') && compileInfo(ctx.state, ctx.controllerIndex, id, { defaultZones: args.zones }).ready);
 }
 
 // Compiles the picked one (the only one, if there's no choice) with the materials it suggests —
@@ -530,6 +531,7 @@ function takeAddedCard(ctx, args, targets) {
 
 module.exports = {
   gainName,
+  ownStandbyEveryTurn,
   stealPixels,
   takeRandomCardFromHand,
   takeAddedCard,

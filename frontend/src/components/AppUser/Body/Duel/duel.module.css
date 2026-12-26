@@ -1759,14 +1759,61 @@
 
 /* --- Pile viewer: Tú / Rival and the Cementerio / Exilio / Materiales tabs --- */
 
-.slotTagButton {
-  font-family: inherit;
+/* The materials under a Compilación, just above its Atk/Vida bar. */
+.materialStrip {
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: 1.375rem;
+  height: 26%;
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  padding: 2px;
+  box-sizing: border-box;
+  background: rgba(18, 9, 2, 0.85);
+  border: 1px solid #ffd76a;
   cursor: pointer;
-  pointer-events: auto;
+  z-index: 3;
 }
 
-.slotTagButton:hover {
-  border-color: #ffd76a;
+.materialStrip:hover {
+  background: #4a2a10;
+}
+
+.materialStripPassive {
+  pointer-events: none;
+}
+
+.materialThumb {
+  flex: 0 1 auto;
+  height: 100%;
+  aspect-ratio: 1;
+  min-width: 0;
+  background: #241305 center / cover no-repeat;
+  image-rendering: pixelated;
+}
+
+.materialThumb:hover {
+  outline: 2px solid #ffd76a;
+}
+
+.materialInfo {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  color: #4a2a10;
+}
+
+.materialStats {
+  color: #6b3d16;
+}
+
+.materialEffect {
+  white-space: pre-line;
+  font-size: 0.95rem;
 }
 
 .pileSides,

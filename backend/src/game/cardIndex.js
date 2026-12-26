@@ -61,13 +61,14 @@ function extraAttributesOf(card) {
 }
 
 // Breeds a card counts as on top of its own (Draco: "siempre es tratada como un Dragón"), read from
-// its `rule` effects' gainBreed actions.
-function extraBreedsOf(card) {
+// its `rule` effects' gainBreed actions. One can be limited to some zones (`zones`: "en Campo y
+// Cementerio"): it doesn't count when the card is known to be in another one.
+function extraBreedsOf(card, zone = null) {
   const breeds = [];
   (card && card.effectCodes ? card.effectCodes : []).forEach((id) => {
     const effect = getEffect(id);
     if (!effect || effect.type !== 'rule') return;
-    (effect.actions || []).forEach((a) => { if (a.fn === 'gainBreed' && a.args && a.args.breed) breeds.push(a.args.breed); });
+    (effect.actions || []).forEach((a) => { if (a.fn === 'gainBreed' && a.args && a.args.breed && (!zone || !a.args.zones || a.args.zones.includes(zone))) breeds.push(a.args.breed); });
   });
   return breeds;
 }

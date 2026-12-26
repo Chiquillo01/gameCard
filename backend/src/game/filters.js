@@ -61,8 +61,9 @@ function attributeMatches(cardAttribute, wantedSpanish) {
 
 // Cards a deck-search style effect ("agrega a tu mano un monstruo X de tu mazo") can find,
 // searching a face-down zone (deck) by card definition rather than by field state. Also used to
-// validate fusion/Compilación material requirements against a candidate card.
-function matchesCardFilter(card, filter = {}) {
+// validate fusion/Compilación material requirements against a candidate card. `zone` is where the
+// card is, for what it only counts as in some zones (Draco); leave it out when that isn't known.
+function matchesCardFilter(card, filter = {}, zone = null) {
   if (!card) return false;
   // A card off the field (or an Apoyo) has no current Atk to compare.
   if (filter.atkDiffersFromOriginal) return false;
@@ -71,7 +72,7 @@ function matchesCardFilter(card, filter = {}) {
   const contains = filter.nameContains || filter.nameIncludes;
   if (contains && ![card.name, ...extraNamesOf(card)].some((n) => normalize(n).includes(normalize(contains)))) return false;
   if (filter.excludeName && sameText(card.name, filter.excludeName)) return false;
-  const breeds = [card.breed, ...extraBreedsOf(card)];
+  const breeds = [card.breed, ...extraBreedsOf(card, zone)];
   if (filter.breed && !breeds.some((b) => sameText(b, filter.breed))) return false;
   if (filter.breedIn && !filter.breedIn.some((b) => breeds.some((own) => sameText(own, b)))) return false;
   if (filter.family && !sameText(card.family, filter.family)) return false;

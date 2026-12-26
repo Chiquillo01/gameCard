@@ -114,6 +114,7 @@ function summonZonePool(ctx, zones, args) {
   const costAttributes = args.excludeCostAttribute
     ? [...(ctx.costPaid || []), ...(ctx.paidCards || [])].map((id) => cardOf(id).attribute).filter(Boolean)
     : [];
+  const zoneOf = (id) => zones.find((z) => (pl[z] || []).includes(id)) || 'graveyard';
   return [...zones.flatMap((z) => pl[z] || []), ...rivalGY].filter((id) => {
     const card = cardOf(id);
     if (!['monster', 'fusion'].includes(card.category)) return false;
@@ -123,7 +124,7 @@ function summonZonePool(ctx, zones, args) {
     if (costAttributes.some((a) => matchesCardFilter(card, { attribute: a }))) return false;
     if (!require('./cardIndex').maySummon(card, ctx.sourceInstanceId)) return false;
     if (!require('./summon').summonRequirementsMet(ctx.state, ctx.controllerIndex, id, card)) return false;
-    return matchesCardFilter(card, filter);
+    return matchesCardFilter(card, filter, zoneOf(id));
   });
 }
 

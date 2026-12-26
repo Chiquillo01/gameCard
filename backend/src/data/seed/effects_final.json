@@ -7170,27 +7170,13 @@
     "source": "authored"
   },
   {
-    "_id": "CAMINO_REINA_SAFIRA_DRAW_PIXEL",
-    "type": "triggered",
+    "_id": "CAMINO_REINA_EVERY_STANDBY",
+    "type": "rule",
     "oncePerTurn": false,
-    "trigger": {
-      "fn": "allySummoned",
-      "args": {
-        "filter": {
-          "nameContains": "Safira",
-          "category": "monster"
-        }
-      }
-    },
     "conditions": [],
-    "requiresTarget": false,
     "actions": [
       {
-        "fn": "drawCards",
-        "args": {
-          "player": "self",
-          "amount": 1
-        }
+        "fn": "ownStandbyEveryTurn"
       }
     ],
     "source": "authored"
@@ -7455,7 +7441,11 @@
       {
         "fn": "gainBreed",
         "args": {
-          "breed": "Dragón"
+          "breed": "Dragón",
+          "zones": [
+            "field",
+            "graveyard"
+          ]
         }
       }
     ]
@@ -9375,7 +9365,7 @@
       {
         "fn": "gainVP",
         "args": {
-          "amount": 10
+          "amount": 8
         }
       }
     ],
@@ -9407,7 +9397,7 @@
       {
         "fn": "gainVP",
         "args": {
-          "amount": 10
+          "amount": 8
         }
       }
     ],

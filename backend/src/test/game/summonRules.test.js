@@ -68,6 +68,26 @@ describe('Normal Summon and the invocation method', () => {
     expect(res).toMatchObject({ ok: false, reason: 'special-summon-only' });
   });
 
+  it('the elemental Gigantes of the main deck only come out by a special summon', async () => {
+    const giants = ['Gigante de Hielo', 'Gigante de las Nubes', 'Gigante de Rocas', 'Gigante del Trueno', 'Gigante de Fuego'];
+    // Every main-deck monster named "Gigante de..." is one of them.
+    expect(cards.filter((c) => c.category === 'monster' && /^Gigante /.test(c.name)).map((c) => c.name).sort()).toEqual([...giants].sort());
+    const { state, inHand } = await makeMatch([...giants, 'Salamandra de Brasas']);
+    toMain1(state);
+    // All of them in hand at once (more than an opening hand holds).
+    const pl = state.players[0];
+    pl.hand = [...pl.hand, ...pl.deck];
+    pl.deck = [];
+    giants.forEach((name) => {
+      ['attack', 'defense'].forEach((position) => {
+        const faceDown = position === 'defense';
+        expect(applyAction(state, 0, { type: 'NORMAL_SUMMON', instanceId: inHand(name), position, faceDown })).toMatchObject({ ok: false, reason: 'special-summon-only' });
+      });
+    });
+    placeMonster(state, `0:${(await Card.findOne({ name: 'Salamandra de Brasas' }).lean())._id}:fuel`, 0, { position: 'attack' });
+    expect(applyAction(state, 0, { type: 'SPECIAL_SUMMON', instanceId: inHand('Gigante de Fuego') }).ok).toBe(true);
+  });
+
   it('lets a card whose method says "puedes / se puede" be Normal Summoned too (optional special summon)', async () => {
     const { state, inHand } = await makeMatch(['Avispa gigante', 'Pegaso', 'Kraken']);
     toMain1(state);

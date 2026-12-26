@@ -241,7 +241,7 @@ function materialMatches(state, id, req) {
   // breed or family (Pegaso: "convierte al objetivo en Celestial"), or that took another name.
   const loc = findInstanceLocation(state, id);
   if (loc && loc.zone === 'field:monster') return require('./filters').matchesFilter(state.players[loc.ownerIndex].field.monsters[loc.slot], req);
-  return matchesCardFilter(card, req);
+  return matchesCardFilter(card, req, loc && loc.zone);
 }
 
 // What a material is for a recipe's filter: its card — or, for a token (Catapulta's "2 Tokens

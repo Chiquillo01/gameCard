@@ -287,7 +287,7 @@ describe('Raiz Asfixiante', () => {
 });
 
 describe('Extensor de Vida / El poder de las plantas', () => {
-  it('Extensor de Vida: +10 VP; from the Cementerio, +10 more only while the rival has more VP', async () => {
+  it('Extensor de Vida: +8 VP; from the Cementerio, +8 more only while the rival has more VP', async () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
     const card = await toHand(state, 0, 'Extensor de Vida');
@@ -295,13 +295,13 @@ describe('Extensor de Vida / El poder de las plantas', () => {
     const vp = state.players[0].vp;
     expect(applyAction(state, 0, { type: 'ACTIVATE_SUPPORT', instanceId: card }).ok).toBe(true);
     passAll(state);
-    expect(state.players[0].vp).toBe(vp + 10);
+    expect(state.players[0].vp).toBe(vp + 8);
     state.graveyardTurn = {};
     expect(effect(state, 0, 'EXTENSOR_VIDA_GY', card).ok).toBe(false);
     state.players[1].vp = state.players[0].vp + 1;
     expect(effect(state, 0, 'EXTENSOR_VIDA_GY', card).ok).toBe(true);
     passAll(state);
-    expect(state.players[0].vp).toBe(vp + 20);
+    expect(state.players[0].vp).toBe(vp + 16);
   });
 
   it('El poder de las plantas: sacrifice any monster, Píxel = half its level, rounded down', async () => {

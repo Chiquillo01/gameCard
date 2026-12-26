@@ -1072,20 +1072,37 @@ describe('Araña de Fase', () => {
 });
 
 describe('Camino de la Reina', () => {
-  it('each "Safira" its controller summons draws 1 card (no pixel since the nerf); other monsters do not', async () => {
+  // Plays on to player 1's Principal 1 with a Safira summoned on player 0's turn.
+  const throughRivalStandby = async (opts) => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
-    placeSupport(state, await instance(0, 'Camino de la Reina'), 0, { faceDown: false });
-    state.players[0].pixelcoins = 3;
-    const safira = await toHand(state, 0, 'Safira, Bebé Dragón');
+    if (opts) placeSupport(state, await instance(0, 'Camino de la Reina'), 0, opts);
+    const bebe = await onField(state, 0, 'Safira, Bebé Dragón');
+    const rivalBebe = await onField(state, 1, 'Safira, Bebé Dragón');
+    const joven = await toDeckTop(state, 0, 'Safira, la Joven Heredera');
     const hand = state.players[0].hand.length;
-    expect(applyAction(state, 0, { type: 'NORMAL_SUMMON', instanceId: safira }).ok).toBe(true);
-    passAll(state);
-    expect(state.players[0].hand).toHaveLength(hand - 1 + 1); // Safira left the hand, one card drawn
-    expect(state.players[0].pixelcoins).toBe(3);
+    toPhase(state, 'standby', 1);
+    let guard = 0;
+    while (viewFor(state, 0).pendingTriggerChoice && guard++ < 5) {
+      const pending = viewFor(state, 0).pendingTriggerChoice;
+      applyAction(state, 0, pending.kind === 'slot' ? { type: 'RESOLVE_TRIGGER_CHOICE', slot: pending.slots[0] } : { type: 'RESOLVE_TRIGGER_CHOICE', targets: [pending.options[0].instanceId] });
+    }
+    return { state, bebe, rivalBebe, joven, hand };
+  };
 
-    const handBefore = state.players[0].hand.length;
-    await onField(state, 1, 'Slime'); // a rival's monster: nothing
-    expect(state.players[0].hand).toHaveLength(handBefore);
+  it('its controller\'s "tu Fase de Espera" effects also work in the rival\'s Fase de Espera, and it no longer draws', async () => {
+    const { state, bebe, joven, hand } = await throughRivalStandby({ faceDown: false });
+    expect(state.turnPlayer).toBe(1);
+    expect(monster(state, bebe)).toBeUndefined();
+    expect(monster(state, joven)).toBeDefined();
+    expect(state.players[0].hand).toHaveLength(hand);
+  });
+
+  it('does nothing face down or when it isn\'t there', async () => {
+    for (const opts of [{ faceDown: true }, null]) {
+      // eslint-disable-next-line no-await-in-loop
+      const { state, bebe } = await throughRivalStandby(opts);
+      expect(monster(state, bebe)).toBeDefined();
+    }
   });
 });

@@ -226,7 +226,7 @@ function searchCandidates(state, controllerIndex, fn, args, ctx = null) {
     const card = getCard(cardIdFromInstance(id));
     // A Compilación never goes to the hand (it lives in the Mazo-C), so a search can't offer one.
     if (card.category === 'fusion') return;
-    if (!matchesCardFilter(card, filter) || taken.includes(card.attribute)) return;
+    if (!matchesCardFilter(card, filter, zone) || taken.includes(card.attribute)) return;
     if (fieldAttributes && !(['monster', 'fusion'].includes(card.category) && fieldAttributes.includes(card.attribute))) return;
     ids.push(id);
   }));
@@ -254,7 +254,7 @@ function runSearch(ctx, fn, args, targets) {
   const movedFrom = {};
   picked.forEach((id) => {
     const zone = zones.find((z) => pl[z].includes(id));
-    if (!zone || !matchesCardFilter(getCard(cardIdFromInstance(id)), filter)) return;
+    if (!zone || !matchesCardFilter(getCard(cardIdFromInstance(id)), filter, zone)) return;
     pl[zone] = pl[zone].filter((x) => x !== id);
     pl.hand.push(id);
     moved.push(id);

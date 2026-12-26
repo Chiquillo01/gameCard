@@ -122,7 +122,7 @@ const includesSelf = (args) => !!(args.includeSelf || args.includesSelf || (args
 function handPool(ctx, args) {
   const pl = player(ctx.state, ctx.controllerIndex);
   const filter = cleanFilter(filterOf(args));
-  return pl.hand.filter((id) => id !== ctx.sourceInstanceId && matchesCardFilter(cardOf(id), filter));
+  return pl.hand.filter((id) => id !== ctx.sourceInstanceId && matchesCardFilter(cardOf(id), filter, 'hand'));
 }
 
 function ownMonsterPool(ctx, args, { excludeSelf = true } = {}) {
@@ -137,7 +137,7 @@ function ownMonsterPool(ctx, args, { excludeSelf = true } = {}) {
 function deckPool(ctx, args) {
   const pl = player(ctx.state, ctx.controllerIndex);
   const filter = cleanFilter(filterOf(args));
-  return pl.deck.filter((id) => matchesCardFilter(cardOf(id), filter));
+  return pl.deck.filter((id) => matchesCardFilter(cardOf(id), filter, 'deck'));
 }
 
 function exilePool(ctx, args) {
@@ -247,7 +247,7 @@ function revealCards(ctx, args, picks) {
   const pl = player(ctx.state, ctx.controllerIndex);
   if (!pl.hand.includes(ctx.sourceInstanceId)) return false;
   const wanted = (args.cards || []).filter((c) => c !== 'self');
-  const pool = pl.hand.filter((id) => id !== ctx.sourceInstanceId && wanted.every((w) => matchesCardFilter(cardOf(id), { breed: w })));
+  const pool = pl.hand.filter((id) => id !== ctx.sourceInstanceId && wanted.every((w) => matchesCardFilter(cardOf(id), { breed: w }, 'hand')));
   const chosen = fillChoice((picks || []).filter((id) => pool.includes(id)), pool, wanted.length);
   if (chosen.length < wanted.length) return false;
   ctx.revealedCards = chosen;

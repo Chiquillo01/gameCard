@@ -932,6 +932,8 @@ function PlayerField({ player, cardsById, isOwner, flipped, selectedAttacker, fu
   const isPickable = (zone, m, i) =>
     isOwner && slotPicker && slotPicker.zone === zone && (slotPicker.slots ? slotPicker.slots.includes(i) : m === null || (m && slotPicker.freeing.includes(m.instanceId)));
 
+  const hoverOf = (m) => ({ cardId: m.cardId, isToken: m.isToken, name: m.name, atk: m.atk, def: m.def, entry: m, owner: isOwner ? 'me' : 'enemy', kind: 'monster' });
+
   return (
     <div className={styles.fieldGrid}>
       {player.field.monsters.map((m, i) => (
@@ -942,19 +944,7 @@ function PlayerField({ player, cardsById, isOwner, flipped, selectedAttacker, fu
             m && (m.instanceId === selectedAttacker || (fusion && isOwner && fusion.materials.has(m.instanceId))) ? styles.selected : ''
           } ${isPickable('monster', m, i) ? styles.pickable : ''} ${attackStateClass(m)}`}
           onClick={() => (isPickable('monster', m, i) ? onPickSlot(i) : m && onMonsterClick(m))}
-          onMouseEnter={() =>
-            m &&
-            onHover({
-              cardId: m.cardId,
-              isToken: m.isToken,
-              name: m.name,
-              atk: m.atk,
-              def: m.def,
-              entry: m,
-              owner: isOwner ? 'me' : 'enemy',
-              kind: 'monster',
-            })
-          }
+          onMouseEnter={() => m && onHover(hoverOf(m))}
         >
           {m && (flashes || {})[m.instanceId] && <FlashDelta flash={flashes[m.instanceId]} />}
           {m && m.faceDown && isOwner && m.atk != null && <StatBar m={m} />}
@@ -966,7 +956,7 @@ function PlayerField({ player, cardsById, isOwner, flipped, selectedAttacker, fu
                 <FieldCardFace card={cardsById[m.cardId]} image={m.image} name={m.name} />
               )}
               <StatBar m={m} />
-              <SlotTags m={m} onMaterials={() => onOpenPile('materials', m.instanceId)} />
+              <SlotTags m={m} />
               {((m.statuses && m.statuses.length > 0) || m.negated) && (
                 <span className={styles.statusBadges}>
                   {m.negated && (
@@ -999,6 +989,15 @@ function PlayerField({ player, cardsById, isOwner, flipped, selectedAttacker, fu
             </>
           )}
           {m && m.faceDown && <div className={styles.faceDown} />}
+          {m && m.materials && m.materials.length > 0 && (
+            <MaterialStrip
+              materials={m.materials}
+              // While the board is waiting for a click on a monster or a zone, the whole card takes it.
+              passive={!!fusion || !!slotPicker || !!attackTargetMode}
+              onOpen={() => onOpenPile('materials', m.instanceId)}
+              onHoverMaterial={(card) => (card ? onHover({ cardId: card.cardId, owner: isOwner ? 'me' : 'enemy', kind: 'pile' }) : onHover(hoverOf(m)))}
+            />
+          )}
         </div>
       ))}
 
@@ -1097,38 +1096,43 @@ function VpBadge({ vp, max, flash, onDirectAttack }) {
   );
 }
 
-// Small markers on a monster's top-left corner: equips, materials and counters on it.
-function SlotTags({ m, onMaterials }) {
+// The materials under a Compilación, as small pictures over its card: resting on one shows it enlarged,
+// and a click opens them all (Materiales tab of the pile viewer).
+function MaterialStrip({ materials, passive, onOpen, onHoverMaterial }) {
+  return (
+    <button
+      type='button'
+      className={`${styles.materialStrip} ${passive ? styles.materialStripPassive : ''}`}
+      title={`Materiales: ${materials.map((card) => card.name).join(', ')} — pulsa para verlos`}
+      aria-label={`Ver los materiales: ${materials.map((card) => card.name).join(', ')}`}
+      onClick={(e) => {
+        e.stopPropagation();
+        onOpen();
+      }}
+      onMouseLeave={() => onHoverMaterial(null)}
+    >
+      {materials.map((card) => (
+        <span key={card.instanceId} className={styles.materialThumb} style={{ backgroundImage: `url("${card.image}")` }} onMouseEnter={() => onHoverMaterial(card)} />
+      ))}
+    </button>
+  );
+}
+
+// Small markers on a monster's top-left corner: equips and counters on it.
+function SlotTags({ m }) {
   const tags = [];
   if (m.equips && m.equips.length) tags.push({ text: `✚${m.equips.length}`, title: `Equipos: ${m.equips.join(', ')}` });
-  // The materials mark opens them (Materiales tab of the pile viewer).
-  if (m.materialCount) tags.push({ text: `◆${m.materialCount}`, title: `Compilado con ${m.materialCount} material(es) — pulsa para verlos`, onClick: onMaterials });
   Object.entries(m.counters || {}).forEach(([k, v]) => {
     if (v > 0) tags.push({ text: `⚙${v}`, title: `${k === 'gear' ? 'Engranajes' : k}: ${v}` });
   });
   if (!tags.length) return null;
   return (
     <span className={styles.slotTags}>
-      {tags.map((t) =>
-        t.onClick ? (
-          <button
-            key={t.text}
-            type='button'
-            className={`${styles.slotTag} ${styles.slotTagButton}`}
-            title={t.title}
-            onClick={(e) => {
-              e.stopPropagation();
-              t.onClick();
-            }}
-          >
-            {t.text}
-          </button>
-        ) : (
-          <span key={t.text} className={styles.slotTag} title={t.title}>
-            {t.text}
-          </span>
-        )
-      )}
+      {tags.map((t) => (
+        <span key={t.text} className={styles.slotTag} title={t.title}>
+          {t.text}
+        </span>
+      ))}
     </span>
   );
 }
@@ -1243,7 +1247,13 @@ function PileViewer({ pile, me, enemy, onChange, onClose, renderCardExtra }) {
                     {m.materials.map((card) => (
                       <div key={card.instanceId} className={styles.pileModalCard}>
                         {card.image && <img src={card.image} alt={card.name} />}
-                        <span className={styles.pileModalCardName}>{card.name}</span>
+                        <div className={styles.materialInfo}>
+                          <span className={styles.pileModalCardName}>{card.name}</span>
+                          <span className={styles.materialStats}>
+                            Nivel {card.level} · ⚔ {card.atk} · ♥ {card.def}
+                          </span>
+                          {card.effect && <span className={styles.materialEffect}>{card.effect.replace(/\{\{|\}\}/g, '')}</span>}
+                        </div>
                       </div>
                     ))}
                   </div>

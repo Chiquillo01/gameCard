@@ -52,6 +52,20 @@ describe('Duel view: Atk/Vida changes', () => {
   });
 });
 
+describe('Duel view: the materials under a Compilación', () => {
+  it('both players see them while it is face up; only its owner while it is face down', async () => {
+    const state = await makeDuel();
+    const xorn = await onField(state, 0, 'Xorn');
+    const golem = await instance(0, 'Gólem de Guijarros');
+    const entry = state.players[0].field.monsters.find((m) => m && m.instanceId === xorn);
+    entry.materials = [golem];
+    [0, 1].forEach((viewer) => expect(fieldView(state, viewer, xorn).materials).toMatchObject([{ instanceId: golem, name: 'Gólem de Guijarros', atk: 1, def: 4 }]));
+    Object.assign(entry, { faceDown: true, position: 'defense' });
+    expect(fieldView(state, 0, xorn).materials).toHaveLength(1);
+    expect(fieldView(state, 1, xorn).materials).toBeUndefined();
+  });
+});
+
 describe('Duel view: why the duel ended', () => {
   it('says so when a player is left with no VP', async () => {
     const state = await makeDuel();
