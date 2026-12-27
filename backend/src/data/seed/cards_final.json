@@ -624,7 +624,7 @@
     "rarity": "common",
     "category": "fusion",
     "expansion": "AdB",
-    "effect": "Una vez por turno: \n• Destruye los monstruos con menos Atk que este monstruo y esta carta gana 2 de Atk por cada monstruo destruido por este efecto.",
+    "effect": "Una vez por turno: \n• Destruye los monstruos con menos Atk que este monstruo y esta carta gana 1 de Atk por cada monstruo destruido por este efecto.",
     "invocationText": "Compilación - 3 Bestia",
     "atk": 7,
     "def": 7,
@@ -683,7 +683,7 @@
     "expansion": "AdB",
     "effect": "Al ser invocada:\n• Añade a tu Mano 1 monstruo Bestia Alada de tu Mazo, excepto \"Avís, Explorador de los Cielos\".\nAl ser enviada del Campo al Cementerio:\n• Añade a tu Mano 1 monstruo Bestia Alada de tu Cementerio.",
     "atk": 2,
-    "def": 4,
+    "def": 3,
     "level": 4,
     "state": 2,
     "number": 29,
@@ -1038,7 +1038,7 @@
     "rarity": "epic",
     "category": "monster",
     "expansion": "IdL",
-    "effect": "Al ser invocada, puedes elegir activar uno de estos efectos:\n• Sacrifica esta carta para invocar un Hada del Cementerio.\n• Agrega un monstruo \"Hada\" del Mazo a la Mano.\nAl ser usada como material de una Compilación Hada:\n• Roba 1 carta.",
+    "effect": "Al ser invocada, puedes elegir activar uno de estos efectos:\n• Sacrifica esta carta para invocar un Hada del Cementerio.\n• Agrega un monstruo Hada de nivel 4 o inferior del Mazo a la Mano.\nAl ser usada como material de una Compilación Hada:\n• Roba 1 carta.",
     "atk": 5,
     "def": 4,
     "level": 4,
@@ -1203,7 +1203,7 @@
     "rarity": "legendary",
     "category": "monster",
     "expansion": "IdL",
-    "effect": "Al ser invocada:\n• Añade a tu Mano 2 \"Arpía\" de tu Mazo, y si lo haces, descarta 1 carta.\nUna vez por turno:\n• Invoca especial 1 monstruo \"Arpía\" de tu Mano o Cementerio en posición de Atk.\nOtros monstruo \"Arpía\" que controles no pueden ser destruido en batalla.",
+    "effect": "Al ser invocada:\n• Añade a tu Mano 2 \"Arpía\" de tu Mazo, y si lo haces, descarta 1 carta.\nUna vez por turno:\n• Invoca especial 1 monstruo \"Arpía\" de tu Mano o Cementerio en posición de Atk.",
     "atk": 8,
     "def": 6,
     "level": 8,
@@ -1211,8 +1211,7 @@
     "number": 50,
     "effectCodes": [
       "REINA_ARPIA_SEARCH",
-      "REINA_ARPIA_SUMMON",
-      "REINA_ARPIA_PROTECT"
+      "REINA_ARPIA_SUMMON"
     ]
   },
   {
@@ -1296,7 +1295,7 @@
     "expansion": "IdL",
     "effect": "Una vez por turno:\n• Añade a tu Mano una carta \"Arpía\" del Cementerio o Mazo.\nTodos los monstruos \"Arpía\" ganan +1 Atk.",
     "invocationText": "Compilación - 2 Arpía",
-    "atk": 8,
+    "atk": 7,
     "def": 5,
     "level": 6,
     "state": 3,
@@ -2232,7 +2231,7 @@
     "category": "support",
     "subtype": "equipment",
     "expansion": "CdG",
-    "effect": "El monstruo equipado gana +1 Atk por cada monstruo en el Campo.",
+    "effect": "El monstruo equipado gana +1 Atk por cada monstruo en el Campo del Oponente.",
     "invocationText": "Activación - 2 Píxel",
     "state": 3,
     "number": 90,

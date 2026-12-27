@@ -352,7 +352,7 @@ describe('Otyugh / Tarasca', () => {
     expect(monster(state, theirs)).toBeUndefined();
   });
 
-  it('Tarasca destroys every monster with less Atk and gains 2 Atk per one, for good', async () => {
+  it('Tarasca destroys every monster with less Atk and gains 1 Atk per one, for good', async () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
     const tarasca = await fusionOnField(state, 0, 'Tarasca, el Titán del Reino');
@@ -366,7 +366,7 @@ describe('Otyugh / Tarasca', () => {
     expect(monster(state, a)).toBeUndefined();
     expect(monster(state, b)).toBeUndefined();
     expect(monster(state, strong)).toBeDefined();
-    expect(atk(state, tarasca)).toBe(base + 4);
+    expect(atk(state, tarasca)).toBe(base + 2);
   });
 });
 

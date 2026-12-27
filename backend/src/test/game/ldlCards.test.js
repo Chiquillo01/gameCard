@@ -103,15 +103,12 @@ describe('Reina Arpía', () => {
     expect(applyAction(state, 0, { type: 'ACTIVATE_EFFECT', effectId: 'REINA_ARPIA_SUMMON', sourceInstanceId: reina, targets: [again] }).ok).toBe(false);
   });
 
-  it('other "Arpía" monsters you control cannot be destroyed in battle (not the Reina herself)', async () => {
+  it('no longer protects the other "Arpía" from being destroyed in battle', async () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
-    const reina = await onField(state, 0, 'Reina Arpía');
+    await onField(state, 0, 'Reina Arpía');
     const arpia = await onField(state, 0, 'Arpía');
-    const valkiria = await onField(state, 0, 'Valkiria');
     recomputeContinuous(state);
-    expect(monster(state, arpia).cannotBeDestroyedByBattle).toBe(true);
-    expect(monster(state, reina).cannotBeDestroyedByBattle).toBeFalsy();
-    expect(monster(state, valkiria).cannotBeDestroyedByBattle).toBeFalsy();
+    expect(monster(state, arpia).cannotBeDestroyedByBattle).toBeFalsy();
   });
 });

@@ -1341,7 +1341,7 @@
         "fn": "modifyStatsPerMonsterOnField",
         "args": {
           "atk": 1,
-          "scope": "field"
+          "scope": "opponentField"
         }
       }
     ],
@@ -8619,7 +8619,8 @@
           "count": 1,
           "filter": {
             "category": "monster",
-            "breed": "Hada"
+            "breed": "Hada",
+            "maxLevel": 4
           }
         }
       }
@@ -9787,7 +9788,7 @@
       {
         "fn": "growSelf",
         "args": {
-          "atk": 2,
+          "atk": 1,
           "perDestroyed": true
         }
       }
@@ -11818,28 +11819,6 @@
           ],
           "destination": "field",
           "position": "attack"
-        }
-      }
-    ],
-    "source": "authored"
-  },
-  {
-    "_id": "REINA_ARPIA_PROTECT",
-    "type": "continuous",
-    "oncePerTurn": false,
-    "conditions": [
-      {
-        "fn": "faceUp"
-      }
-    ],
-    "actions": [
-      {
-        "fn": "preventBattleDestruction",
-        "args": {
-          "filter": {
-            "nameContains": "Arpía"
-          },
-          "excludeSelf": true
         }
       }
     ],

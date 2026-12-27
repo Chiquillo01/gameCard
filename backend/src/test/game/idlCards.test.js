@@ -71,6 +71,17 @@ describe('Planetar', () => {
     expect(monster(state, planetar)).toBeDefined();
   });
 
+  it('its search only takes an Hada of Nivel 4 or less', async () => {
+    const { Card } = require('../../data/Schema/card');
+    const { matchesCardFilter } = require('../../game/filters');
+    const { getCard, getEffect } = require('../../game/cardIndex');
+    const { filter } = getEffect('PLANETAR_ONSUMMON_CHOICE').actions[1].args;
+    const fits = async (name) => matchesCardFilter(getCard((await Card.findOne({ name }).lean())._id.toString()), filter);
+    expect(await fits('Valkiria')).toBe(true); // Nivel 4
+    expect(await fits('Deva')).toBe(false); // Nivel 5
+    expect(await fits('Slime')).toBe(false);
+  });
+
   it('used as material for an Hada Compilación, draws 1 card', async () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
