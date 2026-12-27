@@ -4477,13 +4477,13 @@
     "attribute": "none",
     "type": "continuous",
     "description": "Un espectro furioso y humanoide flota en el Campo, envuelto en sombras y con una expresión de ira eterna. Su figura es translúcida, con fragmentos de energía oscura que emanan de su cuerpo, despojando de vida todo lo que toca. Flores se marchitan y pequeños animales caen sin vida a su paso, dejando un rastro de desolación. Este no-muerto, condenado por un destino cruel, busca venganza contra los vivos, consumiendo su esencia para aumentar su poder.",
-    "rarity": "rare",
+    "rarity": "epic",
     "category": "support",
     "subtype": "continuous",
     "expansion": "DsF",
     "effect": "Los efectos de monstruos en el Campo no pueden ser activados y sus efectos son negados.",
     "invocationText": "Activación - 30 VP",
-    "state": 3,
+    "state": 2,
     "number": 185,
     "activationCost": {
       "fn": "payVP",
@@ -4493,7 +4493,8 @@
     },
     "effectCodes": [
       "ESPECTRO_CONTINUOUS_NEGATE_MONSTERS"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "El Vacío",
@@ -4505,43 +4506,45 @@
     "category": "support",
     "subtype": "normal",
     "expansion": "DsF",
-    "effect": "En activación:\n• Exilia todos los monstruos en el Campo.",
-    "invocationText": "Activación - 3 Píxel",
+    "effect": "Activación 1:\n• Exilia todos los monstruos en el Campo.",
+    "invocationText": "Activación - 5 Píxel",
     "state": 2,
     "number": 186,
     "activationCost": {
       "fn": "payPixels",
       "args": {
-        "amount": 3
+        "amount": 5
       }
     },
     "effectCodes": [
       "EL_VACIO_EXILE_ALL"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Tifón Místico",
     "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792173895/tifonmisticotcg.png",
     "attribute": "none",
-    "type": "instant",
+    "type": "normal",
     "description": "Un tifón de proporciones colosales, un fenómeno devastador resultado de un antiguo hechizo olvidado, invocado para destruir con fervor. El océano se ve reducido a un caos, con olas violentas que acompañan la furia del tifón, mientras un tenue resplandor en su centro insinúa su naturaleza mágica.",
-    "rarity": "rare",
+    "rarity": "common",
     "category": "support",
-    "subtype": "instant",
+    "subtype": "normal",
     "expansion": "CE",
-    "effect": "En activación, selecciona un soporte en el Campo:\n• Destrúyelo.",
-    "invocationText": "Activación - 1 Píxel",
-    "state": 3,
+    "effect": "Activación 1, selecciona un soporte en el Campo de tu oponente:\n• Destrúyelo.",
+    "invocationText": "Activación - 2 Píxel",
+    "state": 4,
     "number": 193,
     "activationCost": {
       "fn": "payPixels",
       "args": {
-        "amount": 1
+        "amount": 2
       }
     },
     "effectCodes": [
       "DESTRUIR_APOYO"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Sello Temporal",
@@ -4549,13 +4552,13 @@
     "attribute": "none",
     "type": "instant",
     "description": "El Sello Temporal, un artefacto ancestral usado por magos de épocas remotas, descansa sobre un pedestal en el corazón de un templo olvidado. Su diseño circular icónico emite una tenue luz mágica, rodeado de un aura que distorsiona el tiempo y el espacio a su alrededor. Forjado para detener el tiempo o crear Campos temporales, su activación irradia un poder que evoca tanto respeto como temor. Los muros del templo guardan el secreto de su creación, convirtiéndolo en un objeto de inmenso poder y misterio.",
-    "rarity": "epic",
+    "rarity": "rare",
     "category": "support",
     "subtype": "instant",
     "expansion": "NdM",
-    "effect": "En activación, selecciona un monstruo en el Campo:\n• Niega sus efectos hasta el final del turno.\nSi no controlas cartas, esta carta puede ser usada en el turno de tu oponente desde tu Mano.",
+    "effect": "Activación 1, selecciona un monstruo en el Campo:\n• Niega sus efectos hasta el final del turno.\n! Si no controlas cartas, esta carta puede ser usada en el turno de tu oponente desde tu Mano.",
     "invocationText": "Activación - 2 Píxel",
-    "state": 2,
+    "state": 3,
     "number": 197,
     "activationCost": {
       "fn": "payPixels",
@@ -4565,7 +4568,8 @@
     },
     "effectCodes": [
       "SELLO_TEMPORAL"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Relámpago",
@@ -4573,13 +4577,13 @@
     "attribute": "none",
     "type": "normal",
     "description": "Tormenta de rayos fulminantes que causan un daño severo a aquellos a quien van dirigidos. Invocada desde la furia profunda de un poderoso hechicero.",
-    "rarity": "rare",
+    "rarity": "common",
     "category": "support",
     "subtype": "normal",
     "expansion": "CE",
-    "effect": "En activación:\n• Destruye un monstruo en el Campo.",
+    "effect": "Activación 1, selecciona un monstruo en el Campo de tu oponente:\n• Destrúyelo.",
     "invocationText": "Activación - 2 Píxel",
-    "state": 3,
+    "state": 4,
     "number": 199,
     "activationCost": {
       "fn": "payPixels",
@@ -4589,7 +4593,8 @@
     },
     "effectCodes": [
       "RELAMPAGO_DESTROY"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Equipo Sunna - Astas de Combate",
@@ -4601,19 +4606,20 @@
     "category": "support",
     "subtype": "instant",
     "expansion": "NdM",
-    "effect": "En activación:\n• Exilia 2 cartas del Cementerio del oponente.\nSolo puedes activar el efecto de \"Equipo Sunna - Astas de Combate\" si controlas un \"Armadura Sunna\"",
-    "invocationText": "Activación - 2 Píxel",
+    "effect": "Activación 1. Selecciona 2 cartas en el Cementerio de tu oponente:\n• Exílialas.\n! Solo puedes activar esta carta si controlas 1 \"Armadura Sunna\".",
+    "invocationText": "Activación - 1 Píxel",
     "state": 4,
     "number": 200,
     "activationCost": {
       "fn": "payPixels",
       "args": {
-        "amount": 2
+        "amount": 1
       }
     },
     "effectCodes": [
       "SUNNE_ASTAS_EXILE"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Equipo Sunna - Espada Solar",
@@ -4625,19 +4631,20 @@
     "category": "support",
     "subtype": "instant",
     "expansion": "NdM",
-    "effect": "En activación, selecciona un monstruo en el Campo:\n• Destruyelo.\nSolo puedes activar el efecto de \"Equipo Sunna - Espada Solar\" si controlas un \"Armadura Sunna\"",
-    "invocationText": "Activación - 2 Píxel",
+    "effect": "Activación 1. Selecciona 1 monstruo en el Campo:\n• Destrúyelo.\n! Solo puedes activar esta carta si controlas 1 \"Armadura Sunna\".",
+    "invocationText": "Activación - 1 Píxel",
     "state": 4,
     "number": 201,
     "activationCost": {
       "fn": "payPixels",
       "args": {
-        "amount": 2
+        "amount": 1
       }
     },
     "effectCodes": [
       "SUNNE_ESPADA_DESTROY"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Equipo Sunna - Resonador",
@@ -4649,19 +4656,20 @@
     "category": "support",
     "subtype": "instant",
     "expansion": "NdM",
-    "effect": "En activación, selecciona un Apoyo en el Campo:\n• Destruyelo.\nSolo puedes activar el efecto de \"Equipo Sunna - Resonador\" si controlas un \"Armadura Sunna\"",
-    "invocationText": "Activación - 2 Píxel",
+    "effect": "Activación 1. Selecciona 1 Soporte en el Campo:\n• Destrúyelo.\n! Solo puedes activar esta carta si controlas 1 \"Armadura Sunna\".",
+    "invocationText": "Activación - 1 Píxel",
     "state": 4,
     "number": 202,
     "activationCost": {
       "fn": "payPixels",
       "args": {
-        "amount": 2
+        "amount": 1
       }
     },
     "effectCodes": [
       "SUNNE_RESONADOR_DESTROY"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Familiar Mágico - Gus",
@@ -4674,7 +4682,7 @@
     "rarity": "common",
     "category": "monster",
     "expansion": "NdM",
-    "effect": "Esta carta puede ser equipada a un Mago en el Campo.\nEl monstruo equipado con esta carta gana:\n• No puede ser destruido en Batalla.",
+    "effect": "Selecciona 1 Mago en tu Campo:\n• Equipa esta carta a ese monstruo.\nEl monstruo equipado no puede ser destruido en batalla.",
     "atk": 1,
     "def": 2,
     "level": 2,
@@ -4683,7 +4691,8 @@
     "effectCodes": [
       "FAMILIAR_GUS_EQUIP",
       "FAMILIAR_GUS_GRANT"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Familiar Mágico - Mochi",
@@ -4696,7 +4705,7 @@
     "rarity": "common",
     "category": "monster",
     "expansion": "NdM",
-    "effect": "Esta carta puede ser equipada a un Mago en el Campo.\nEl monstruo equipado con esta carta gana:\n• No puede ser Exiliado.",
+    "effect": "Selecciona 1 Mago en tu Campo:\n• Equipa esta carta a ese monstruo.\nEl monstruo equipado no puede ser exiliado.",
     "atk": 1,
     "def": 2,
     "level": 2,
@@ -4705,7 +4714,8 @@
     "effectCodes": [
       "FAMILIAR_MOCHI_EQUIP",
       "FAMILIAR_MOCHI_GRANT"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Familiar Mágico - Monin",
@@ -4718,7 +4728,7 @@
     "rarity": "common",
     "category": "monster",
     "expansion": "NdM",
-    "effect": "Esta carta puede ser equipada a un Mago en el Campo.\nEl monstruo equipado con esta carta gana:\n• No  puede ser seleccionado con efectos de cartas.",
+    "effect": "Selecciona 1 Mago en tu Campo:\n• Equipa esta carta a ese monstruo.\nEl monstruo equipado no puede ser seleccionado por efectos de cartas.",
     "atk": 1,
     "def": 2,
     "level": 2,
@@ -4727,7 +4737,8 @@
     "effectCodes": [
       "FAMILIAR_MONIN_EQUIP",
       "FAMILIAR_MONIN_GRANT"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Libro de hechizos - Volteo",
@@ -4739,19 +4750,20 @@
     "category": "support",
     "subtype": "instant",
     "expansion": "NdM",
-    "effect": "En activación, selecciona un monstruo en el Campo:\n• Pásalo a defensa boca abajo.",
-    "invocationText": "Activación - 1 Píxel",
+    "effect": "Activación 1, selecciona un monstruo en el Campo:\n• Pásalo a defensa boca abajo.\n! Si controlas a \"Anciana de los libros\" la activación cuesta -1.",
+    "invocationText": "Activación - 2 Píxel",
     "state": 4,
     "number": 206,
     "activationCost": {
       "fn": "payPixels",
       "args": {
-        "amount": 1
+        "amount": 2
       }
     },
     "effectCodes": [
       "HECHIZO_VOLTEO_DEF_DOWN"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Libro de hechizos - Castigo",
@@ -4763,19 +4775,20 @@
     "category": "support",
     "subtype": "instant",
     "expansion": "NdM",
-    "effect": "En activación:\n• Destruye un monstruo en el Campo, si controlas a \"Anciana de los libros\" también robas 1 carta.",
-    "invocationText": "Activación - 3 Píxel",
+    "effect": "Activación 1:\n• Destruye un monstruo en el Campo.\n! Si controlas a \"Anciana de los libros\" la activación cuesta -1.",
+    "invocationText": "Activación - 2 Píxel",
     "state": 4,
     "number": 207,
     "activationCost": {
       "fn": "payPixels",
       "args": {
-        "amount": 3
+        "amount": 2
       }
     },
     "effectCodes": [
       "LIBRO_CASTIGO"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Libro de hechizos - Fulminar",
@@ -4787,19 +4800,20 @@
     "category": "support",
     "subtype": "instant",
     "expansion": "NdM",
-    "effect": "En activación:\n• Destruye un Apoyo en el Campo, si controlas a \"Anciana de los libros\" también robas 1 carta.",
-    "invocationText": "Activación - 3 Píxel",
+    "effect": "Activación 1:\n• Destruye un Soporte en el Campo.\n! Si controlas a \"Anciana de los libros\" la activación cuesta -1.",
+    "invocationText": "Activación - 2 Píxel",
     "state": 4,
     "number": 208,
     "activationCost": {
       "fn": "payPixels",
       "args": {
-        "amount": 3
+        "amount": 2
       }
     },
     "effectCodes": [
       "LIBRO_FULMINAR"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Anciana de los libros",
@@ -4812,7 +4826,7 @@
     "rarity": "epic",
     "category": "fusion",
     "expansion": "NdM",
-    "effect": "En invocación:\n• Agrega a la mano un \"Libro de hechizos\" en el Mazo o Cementerio.\nUna vez por turno:\n• Descarta de la mano un \"Libro de hechizos\", y si lo haces, destruye la carta con mayor Atk del Campo.\nTu oponente solo puede jugar cartas en el turno que sea el jugador activo.",
+    "effect": "Al ser invocada:\n• Añade a tu Mano un \"Libro de hechizos\" en el Mazo o Cementerio.\nUna vez por turno:\n• Descarta de la Mano un \"Libro de hechizos\", y si lo haces, destruye la carta con mayor Atk del Campo.\nTu oponente solo puede jugar cartas en el turno que sea el jugador activo.",
     "invocationText": "Compilación - \"Bibliotecaria\" + \"Bibliotecario\"",
     "atk": 5,
     "def": 5,
@@ -4837,8 +4851,10 @@
     "effectCodes": [
       "ANCIANA_ONSUMMON_SEARCH",
       "ANCIANA_DISCARD_DESTROY",
-      "ANCIANA_OPPONENT_OWN_TURN"
-    ]
+      "ANCIANA_OPPONENT_OWN_TURN",
+      "ANCIANA_LIBROS_DISCOUNT"
+    ],
+    "obtainable": false
   },
   {
     "name": "Bibliotecaria",
@@ -4848,19 +4864,20 @@
     "breed": "Mago",
     "family": "Humano",
     "description": "-",
-    "rarity": "epic",
+    "rarity": "rare",
     "category": "monster",
     "expansion": "NdM",
-    "effect": "En invocación:\n• Agrega a la Mano un \"Libro de hechizos\" del Mazo, y si es invocada por el efecto de \"Bibliotecario\" puedes añadir dos en su lugar.\nSi está en el Cementerio exilia esta carta y a \"Bibliotecario\":\n• Roba 1 carta por cada \"Libro de hechizos\" usado en este turno.",
+    "effect": "Al ser invocada:\n• Añade a tu Mano un \"Libro de hechizos\" del Mazo, y si es invocada por el efecto de \"Bibliotecario\" puedes añadir dos en su lugar.\nSi está en el Cementerio exilia esta carta y a \"Bibliotecario\":\n• Roba 1 carta por cada \"Libro de hechizos\" usado en este turno.",
     "atk": 2,
     "def": 3,
     "level": 2,
-    "state": 2,
+    "state": 3,
     "number": 210,
     "effectCodes": [
       "BIBLIOTECARIA_ONSUMMON_SEARCH",
       "BIBLIOTECARIA_GY_DRAW"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Chatarra",
@@ -4872,7 +4889,7 @@
     "category": "support",
     "subtype": "normal",
     "expansion": "NdM",
-    "effect": "En activación:\n• Añade a tu Mano 1 \"Engranaje\" de tu Mazo.\nPuedes Exiliar esta carta en tu Cementerio:\n• Añade 2 engranajes a una carta en tu Campo.",
+    "effect": "Activación 1:\n• Añade a tu Mano 1 \"Engranaje\" de tu Mazo.\nActivación 2:\nPuedes Exiliar esta carta en tu Cementerio:\n• Añade 2 engranajes a una carta en tu Campo.\n! No se pueden usar los 2 efectos en el mismo turno.",
     "invocationText": "Activación - 3 Píxel",
     "state": 2,
     "number": 211,
@@ -4885,7 +4902,8 @@
     "effectCodes": [
       "CHATARRA_SEARCH",
       "CHATARRA_GY_GEAR"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Equipo Sunna - Plan Maestro",
@@ -4897,20 +4915,21 @@
     "category": "support",
     "subtype": "normal",
     "expansion": "NdM",
-    "effect": "En activación:\n• Agrega a la mano una carta \"Equipo Sunna\" excepto \"Equipo Sunna - Plan Maestro\", después si controlas un \"Armadura Sunna\" roba 1 carta.\nExilia esta carta en Cementerio, selecciona \"Equipo Sunna\" en Cementerio:\n• Devuelvelos al Mazo, si lo hacer, levanta a la Mano una carta del Campo de tu oponente por cada una.",
-    "invocationText": "Activación - 1 Píxel",
+    "effect": "Activación 1:\n• Añade a tu Mano una carta \"Equipo Sunna\" excepto \"Equipo Sunna - Plan Maestro\", después si controlas un \"Armadura Sunna\" roba 1 carta.\nActivación 2:\nExilia esta carta en Cementerio, selecciona \"Equipo Sunna\" en Cementerio:\n• Devuelvelos al Mazo, si lo haces, levanta a la Mano una carta del Campo de tu oponente por cada una.",
+    "invocationText": "Activación - 3 Píxel",
     "state": 2,
     "number": 212,
     "activationCost": {
       "fn": "payPixels",
       "args": {
-        "amount": 1
+        "amount": 3
       }
     },
     "effectCodes": [
       "PLAN_MAESTRO_SEARCH",
       "PLAN_MAESTRO_GY_BOUNCE"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Forja de los Herreros",
@@ -4918,13 +4937,13 @@
     "attribute": "none",
     "type": "continuous",
     "description": "En el corazón de una bulliciosa forja subterránea, enanos hábiles trabajan con una precisión ancestral. Golpes rítmicos de martillos contra yunques resuenan en el taller cerrado, iluminado por el fulgor del fuego y el brillo del metal fundido. Herramientas bien organizadas y armas en distintas etapas de creación llenan el espacio, mostrando la maestría y dedicación de estos artesanos. El ambiente refleja acción, sudor y orgullo, mientras los herreros se esfuerzan por forjar piezas que podrían cambiar el curso de una batalla.",
-    "rarity": "epic",
+    "rarity": "rare",
     "category": "support",
     "subtype": "continuous",
     "expansion": "NdM",
-    "effect": "Una vez por turno durante la Fase Principal, puedes activar el siguiente efecto:\n• Crea un Token de Balista (Metal / Tierra / Nivel 2 / 1 / 1).\nMonstruos de Tierra gana +1 Vida.",
+    "effect": "Una vez por turno y durante la Fase Principal:\n• Crea un Token de Balista (Objeto / Maquina / Metal / Nivel 2 / 1 / 1).\nMonstruos de Tierra gana +1 Vida.",
     "invocationText": "Activación - 2 Píxel",
-    "state": 2,
+    "state": 3,
     "number": 213,
     "activationCost": {
       "fn": "payPixels",
@@ -4935,7 +4954,8 @@
     "effectCodes": [
       "FORJA_CONTINUOUS_EARTH",
       "FORJA_ACTIVATED_TOKEN"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Relicario de Engranaje",
@@ -4947,14 +4967,14 @@
     "category": "support",
     "subtype": "continuous",
     "expansion": "NdM",
-    "effect": "Dos veces por turno puedes activar uno de los siguientes efectos retirando Engranajes del Campo:\n• 3 Tus monstruos de Metal pueden atacar este turno en Posición de Defensa boca arriba.\n• 5 Los monstruos de Metal en el Campo ganan +2 de Atk hasta el final de este turno.\n• 7 Niega el efecto de 1 carta en el Campo y si controlas al \"Enano Constructor\" destruye la carta.\nCada vez que un monstruo de TIERRA inflige daño directo a tu oponente, esta carta gana 1 Engranaje.",
-    "invocationText": "Activación - 2 Píxel",
+    "effect": "Dos veces por turno, elige 1:\n• (Retira 3 Engranajes) Tus monstruos de Tierra o Metal pueden atacar en Defensa boca arriba este turno.\n• (Retira 5 Engranajes) Los monstruos de Tierra o Metal en el Campo ganan +2 Vida hasta el final del turno.\n• (Retira 7 Engranajes) Niega el efecto de 1 carta en el Campo; si controlas \"Enano Constructor\", destrúyela.\nCada vez que un monstruo de Tierra o Metal inflija daño directo a tu oponente:\n• Esta carta gana 1 Engranaje.",
+    "invocationText": "Activación - 3 Píxel",
     "state": 2,
     "number": 214,
     "activationCost": {
       "fn": "payPixels",
       "args": {
-        "amount": 2
+        "amount": 3
       }
     },
     "effectCodes": [
@@ -4962,10 +4982,11 @@
       "RELICARIO_EFFECT_BUFF_DEF",
       "RELICARIO_EFFECT_NEGATE",
       "RELICARIO_GAIN_GEAR"
-    ]
+    ],
+    "obtainable": false
   },
   {
-    "name": "Sunna, Princesa Llama",
+    "name": "Sunna, Princesa del Sol",
     "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1794754898/215.jpg",
     "attribute": "Lava",
     "type": "Fuego",
@@ -4975,7 +4996,7 @@
     "rarity": "epic",
     "category": "monster",
     "expansion": "NdM",
-    "effect": "Una vez por turno cómo (efecto rápido):\n• Invoca un \"Armadura Sunna\" Compilación de tu Mazo-ex.\nSi un monstruo “Armadura Sunna” deja el Campo por un efecto de carta de tu oponente y esta carta está en el Cementerio:\n• Invoca especial esta carta.",
+    "effect": "Una vez por turno (Rápido):\n• Compila 1 \"Armadura Sunna\" desde tu Mazo-C.\nSi esta carta está en el Cementerio y un monstruo \"Armadura Sunna\" deja el Campo por un efecto de carta de tu oponente:\n• Invoca especial esta carta.",
     "atk": 4,
     "def": 2,
     "level": 4,
@@ -4984,7 +5005,8 @@
     "effectCodes": [
       "SUNNE_PRINCESA_SUMMON_ARMADURA",
       "SUNNE_PRINCESA_GY_REVIVE"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Zona de Impacto",
@@ -4996,20 +5018,21 @@
     "category": "support",
     "subtype": "field",
     "expansion": "NdM",
-    "effect": "En activación:\n• Agrega a la Mano un \"Sunna, Princesa Llama\" del Mazo.\nUna vez por turno excava las 3 primeras cartas de tu Mazo:\n• Agrega a la Mano 1 \"Equipo Sunna\" que haya sido excavado, envía al Cementerio las demás cartas.",
-    "invocationText": "Activación - 2 Píxel",
+    "effect": "Activación 1:\n• Añade a tu Mano 1 \"Sunna, Princesa del Sol\" de tu Mazo.\nUna vez por turno:\n• Excava 3. Añade a tu Mano 1 \"Equipo Sunna\" excavado y envía las demás al Cementerio.",
+    "invocationText": "Activación - 3 Píxel",
     "state": 2,
     "number": 216,
     "activationCost": {
       "fn": "payPixels",
       "args": {
-        "amount": 2
+        "amount": 3
       }
     },
     "effectCodes": [
       "ZONA_IMPACTO_ON_PLAY",
       "ZONA_IMPACTO_EXCAVATE"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Biblioteca Ancestral",
@@ -5021,7 +5044,7 @@
     "category": "support",
     "subtype": "field",
     "expansion": "NdM",
-    "effect": "En activación, puedes elegir uno de estos efectos:\n• Agrega a tu mano a \"Bibliotecaria\" o  \"Bibliotecario\" del Mazo.\n• Devuelve al Mazo a \"Bibliotecaria\" y \"Bibliotecario\" que estén Exiliados.\nUna vez por turno selecciona todos los \"Libro de hechizo\" que esten en Cementerio:\n• Devuelve esos objetivos al Mazo.\nLas cartas \"Libro de hechizos\" ven reducido su costo de activación en 1 y pueden ser activados en el turno de tu oponente desde la Mano.",
+    "effect": "Una vez por turno:\n• Añade a tu Mano a \"Bibliotecaria\" o \"Bibliotecario\" del Mazo.\nAl final del turno, selecciona todos los \"Libro de hechizos\" que estén en Cementerio:\n• Regresa las cartas seleccionadas al Mazo y roba 1 carta por cada carta regresada.\nLas cartas \"Libro de hechizos\" ven reducido su costo de activación en 1 y pueden ser activados en el turno de tu oponente desde la Mano.",
     "invocationText": "Activación - 4 Píxel",
     "state": 1,
     "number": 217,
@@ -5032,10 +5055,11 @@
       }
     },
     "effectCodes": [
-      "BIBLIOTECA_ON_PLAY",
+      "BIBLIOTECA_SEARCH",
       "BIBLIOTECA_RECYCLE_LIBROS",
       "BIBLIOTECA_EMPOWER_LIBROS"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Motor de Engranaje",
@@ -5045,20 +5069,21 @@
     "breed": "Maquina",
     "family": "Objeto",
     "description": "El Motor de Engranaje, una obra maestra de la ingeniería enana, combina tecnología avanzada con magia ancestral. Sus engranajes metálicos entrelazados giran en perfecta sincronía, alimentados por un núcleo brillante que emite una energía mágica. Construido en el corazón de una fragua enana, este motor no solo representa el ingenio de sus creadores, sino que también cumple la función vital de abrir portales mágicos hacia otros reinos. Su continuo movimiento y diseño robusto lo convierten en un pilar esencial para cualquier fortaleza o aventura mágica.",
-    "rarity": "legendary",
+    "rarity": "epic",
     "category": "monster",
     "expansion": "NdM",
-    "effect": "En invocación:\n• Añade a tu Mano 1 carta de Apoyo \"Engranaje\" del Mazo.\nCada vez que un monstruo Máquina sea Invocado a tu lado del Campo, aplica ambos efectos en secuencia:\n• Esta carta gana 1 Engranaje.\n• Genera 1 Píxel.\nSi esta carta tiene al menos 1 Engranaje, no puede ser objetivo de ataques ni efectos de cartas.",
+    "effect": "Al ser invocada:\n• Añade a tu Mano 1 carta de Soporte \"Engranaje\" del Mazo.\nCada vez que un monstruo Máquina sea Invocado a tu lado del Campo, aplica ambos efectos en secuencia:\n• Esta carta gana 1 Engranaje.\n• Genera 1 Píxel.\nSi esta carta tiene al menos 1 Engranaje, no puede ser objetivo de ataques ni efectos de cartas.",
     "atk": 1,
     "def": 1,
     "level": 1,
-    "state": 1,
+    "state": 2,
     "number": 218,
     "effectCodes": [
       "MOTOR_ENGRANAJES_SUMMON_SEARCH",
       "MOTOR_ENGRANAJES_GEAR_GAIN",
       "MOTOR_ENGRANAJES_GEAR_PROTECTION"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Enano Constructor",
@@ -5071,7 +5096,7 @@
     "rarity": "rare",
     "category": "monster",
     "expansion": "NdM",
-    "effect": "Los monstruos Tierra en el Campo ganan +1 de Vida\nUna vez por turno:\n• Puedes construir un Token de \"Balista\" (Objeto / Máquina / Tierra / Nivel 4 / 1 / 1)",
+    "effect": "Los monstruos Tierra en el Campo ganan +1 Vida\nUna vez por turno:\n• Puedes construir un Token de \"Balista\" (Objeto / Máquina / Tierra / Nivel 4 / 1 / 1)",
     "atk": 2,
     "def": 1,
     "level": 5,
@@ -5080,7 +5105,8 @@
     "effectCodes": [
       "ENANO_CONSTRUCTOR_EARTH_BUFF",
       "ENANO_CONSTRUCTOR_TOKEN"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Bibliotecario",
@@ -5093,7 +5119,7 @@
     "rarity": "rare",
     "category": "monster",
     "expansion": "NdM",
-    "effect": "Una vez por turno descarta esta carta al Cementerio\n•  Invoca a \"Bibliotecaria\" directamente del Mazo.",
+    "effect": "Una vez por turno descarta esta carta al Cementerio\n• Invoca a \"Bibliotecaria\" directamente del Mazo.",
     "atk": 3,
     "def": 2,
     "level": 2,
@@ -5101,7 +5127,8 @@
     "number": 220,
     "effectCodes": [
       "BIBLIOTECARIO_DISCARD_SUMMON"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Catapulta",
@@ -5111,15 +5138,15 @@
     "breed": "Maquina",
     "family": "Objeto",
     "description": "En medio de un Campo de batalla, una imponente catapulta enana destaca por su diseño robusto y artesanal. Los engranajes y poleas funcionan a la perfección, mientras lanza un barril explosivo hacia el enemigo, dejando un rastro de destrucción.",
-    "rarity": "rare",
+    "rarity": "common",
     "category": "fusion",
     "expansion": "NdM",
-    "effect": "Una vez por turno, puedes activar 1 de los 2 efectos quitando engranajes del Campo:\n• Inflige 1 VP a tu oponente.\n• Destruye un monstruo aleatorio del Campo con 3 o menos de Vida a un monstruo boca arriba.",
+    "effect": "Una vez por turno. Coste: retira Engranajes de tu Campo (por determinar). Elige 1:\n• Inflige 1 de daño a tu oponente.\n• Destruye 1 monstruo boca arriba al azar con 3 o menos Vida.",
     "invocationText": "Compilación - 2 Tokens Balista",
     "atk": 1,
     "def": 5,
     "level": 7,
-    "state": 3,
+    "state": 4,
     "number": 221,
     "activationCost": {
       "fn": "compileFrom",
@@ -5135,7 +5162,8 @@
     },
     "effectCodes": [
       "CATAPULTA_CHOICE_DAMAGE"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Fortaleza Rodante",
@@ -5145,15 +5173,15 @@
     "breed": "Maquina",
     "family": "Objeto",
     "description": "Una majestuosa fortaleza medieval, construida con la precisión y robustez características de los enanos, avanza imponente sobre ruedas reforzadas de acero. Sus muros están armados con poderosas ballestas y catapultas que desafían cualquier enemigo que ose enfrentarse a ella. Diseñada como una máquina de asedio, combina ingeniería avanzada y magia enana, con intrincados grabados rúnicos que decoran sus estructuras. Es un símbolo de la resistencia y el ingenio de los enanos, capaz de cambiar el curso de cualquier guerra.",
-    "rarity": "rare",
+    "rarity": "epic",
     "category": "fusion",
     "expansion": "NdM",
-    "effect": "Una vez por turno, puedes activar 1 de los siguientes efectos:\n• Inflige 3 VP a tu oponente.\n• Inflige 8 puntos de daño a un monstruo boca arriba en el Campo de tu oponente.",
+    "effect": "Una vez por turno, puedes activar 1 de los siguientes efectos:\n• Inflige 3 de daño a tu oponente.\n• Inflige 8 puntos de daño a un monstruo boca arriba en el Campo de tu oponente.",
     "invocationText": "Compilación - 2 \"Catapulta\"",
     "atk": 2,
-    "def": 13,
+    "def": 11,
     "level": 8,
-    "state": 3,
+    "state": 2,
     "number": 222,
     "activationCost": {
       "fn": "compileFrom",
@@ -5170,7 +5198,8 @@
     "effectCodes": [
       "FORTALEZA_RODANTE_BURN",
       "FORTALEZA_RODANTE_MONSTER_DAMAGE"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Golpeador de Engranaje",
@@ -5183,8 +5212,8 @@
     "rarity": "common",
     "category": "monster",
     "expansion": "NdM",
-    "effect": "En invocación, si controlas a \"Enano Constructor\":\n• Genera 3 Engranajes en esta carta.\nSi se usa como material para un monstruo Maquina Compilación:\n• El monstruo gana los Engranajes que tenia esta carta.",
-    "invocationText": "Si esta \"Enano Constructor\" en Campo, se permite invocar de forma especial, pero solo una vez por turno",
+    "effect": "Al ser invocada, si controlas a \"Enano Constructor\":\n• Genera 3 Engranajes en esta carta.\nAl ser usada como material de una Compilación Máquina:\n• El monstruo gana los Engranajes que tenía esta carta.",
+    "invocationText": "Invocación especial: si controlas \"Enano Constructor\". (1 vez por turno)",
     "atk": 1,
     "def": 1,
     "level": 4,
@@ -5192,8 +5221,10 @@
     "number": 223,
     "effectCodes": [
       "GOLPEADOR_ONSUMMON_GEARS",
-      "GOLPEADOR_SPECIAL_SUMMON"
-    ]
+      "GOLPEADOR_SPECIAL_SUMMON",
+      "GOLPEADOR_MATERIAL_TRANSFER"
+    ],
+    "obtainable": false
   },
   {
     "name": "Libro de hechizos - Dragar",
@@ -5201,23 +5232,24 @@
     "attribute": "none",
     "type": "instant",
     "description": "-",
-    "rarity": "rare",
+    "rarity": "common",
     "category": "support",
     "subtype": "instant",
     "expansion": "NdM",
-    "effect": "En activación:\n• Excava las 3 primeras cartas del Mazo de tu oponente y envía una de las cartas excavadas al Cementerio, si controlas a \"Anciana de los libros\" también robas 1 carta.",
-    "invocationText": "Activación - 3 Píxel",
-    "state": 3,
+    "effect": "Activación 1:\n• Excava las 3 primeras cartas del Mazo de tu oponente y envía una de las cartas excavadas al Cementerio.\n! Si controlas a \"Anciana de los libros\" la activación cuesta -1.",
+    "invocationText": "Activación - 2 Píxel",
+    "state": 4,
     "number": 224,
     "activationCost": {
       "fn": "payPixels",
       "args": {
-        "amount": 3
+        "amount": 2
       }
     },
     "effectCodes": [
       "LIBRO_DRAGAR"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Libro de hechizos - Necronomicon",
@@ -5225,23 +5257,24 @@
     "attribute": "none",
     "type": "instant",
     "description": "-",
-    "rarity": "rare",
+    "rarity": "common",
     "category": "support",
     "subtype": "instant",
     "expansion": "NdM",
-    "effect": "En activación:\n• Invoca al Campo un monstruo \"Biblio\" del Cementerio, si controlas a \"Anciana de los libros\" también robas 1 carta.",
-    "invocationText": "Activación - 3 Píxel",
-    "state": 3,
+    "effect": "Activación 1:\n• Invoca especial un monstruo \"Bibliotecari\" del Cementerio.\n! Si controlas a \"Anciana de los libros\" la activación cuesta -1.",
+    "invocationText": "Activación - 2 Píxel",
+    "state": 4,
     "number": 225,
     "activationCost": {
       "fn": "payPixels",
       "args": {
-        "amount": 3
+        "amount": 2
       }
     },
     "effectCodes": [
       "LIBRO_NECRONOMICON"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Machacador de Engranaje",
@@ -5254,8 +5287,8 @@
     "rarity": "rare",
     "category": "monster",
     "expansion": "NdM",
-    "effect": "En invocación, si controlas a \"Enano Constructor\":\n• Destruye una carta en el Campo del oponente.\nSi se usa como material para un monstruo Maquina Compilación:\n• El monstruo gana los Engranajes que tenia esta carta.",
-    "invocationText": "Si esta \"Enano Constructor\" en Campo, se permite invocar de forma especial, pero solo una vez por turno",
+    "effect": "Al ser invocada, si controlas a \"Enano Constructor\":\n• Destruye una carta en el Campo del oponente.\nAl ser usada como material de una Compilación Máquina:\n• El monstruo gana los Engranajes que tenía esta carta.",
+    "invocationText": "Invocación especial: si controlas \"Enano Constructor\". (1 vez por turno)",
     "atk": 1,
     "def": 1,
     "level": 4,
@@ -5263,8 +5296,10 @@
     "number": 226,
     "effectCodes": [
       "MACHACADOR_ONSUMMON_DESTROY",
-      "MACHACADOR_SPECIAL_SUMMON"
-    ]
+      "MACHACADOR_SPECIAL_SUMMON",
+      "MACHACADOR_MATERIAL_TRANSFER"
+    ],
+    "obtainable": false
   },
   {
     "name": "Trituradora de Batalla",
@@ -5277,10 +5312,10 @@
     "rarity": "rare",
     "category": "fusion",
     "expansion": "NdM",
-    "effect": "Una vez por turno, puedes activar 1 de los 2 efectos quitando engranajes del Campo:\n• 2 Inflige 2 VP a tu oponente.\n• 4 Invoca de Modo Especial un monstruo Máquina desde tu Cementerio.",
+    "effect": "Una vez por turno, elige 1:\n• (Retira 2 Engranajes) Inflige 2 de daño a tu oponente.\n• (Retira 4 Engranajes) Invoca especial 1 monstruo Máquina de tu Cementerio.",
     "invocationText": "Compilación - 2 monstruos de Metal",
     "atk": 3,
-    "def": 12,
+    "def": 10,
     "level": 7,
     "state": 3,
     "number": 227,
@@ -5298,7 +5333,8 @@
     "effectCodes": [
       "TRITURADORA_BURN",
       "TRITURADORA_REVIVE_MACHINE"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Armadura Sunna, Prometea",
@@ -5308,15 +5344,15 @@
     "breed": "Maquina",
     "family": "Elemental",
     "description": "",
-    "rarity": "rare",
+    "rarity": "epic",
     "category": "fusion",
     "expansion": "NdM",
-    "effect": "Esta carta gana +1 Atk por cada \"Equipo Sunna -\" en el Cementerio.\nAl ser Compidado: \n• Agrega a tu mano una carta \"Equipo Sunna -\" en Cementerio.\nUna vez por turno, selecciona un monstruo en el Campo del Oponente:\n• Aplica el efecto de QUEMADURA a ese objetivo.\nSolo puede ser invocada una vez por turno.",
-    "invocationText": "Compilación - \"Sunna, Princesa Llama\" o una \"Armadura Sunna\" de distinto atributo.",
+    "effect": "Esta carta gana +1 Atk por cada \"Equipo Sunna\" en tu Cementerio.\nAl ser compilada:\n• Añade a tu Mano 1 \"Equipo Sunna\" de tu Cementerio.\nUna vez por turno. Selecciona 1 monstruo de tu oponente:\n• Aplícale {{Quemadura}}.\n! Solo puede ser invocada una vez por turno.",
+    "invocationText": "Compilación - \"Sunna, Princesa del Sol\" o una \"Armadura Sunna\" de distinto atributo.",
     "atk": 10,
-    "def": 9,
-    "level": 5,
-    "state": 3,
+    "def": 6,
+    "level": 6,
+    "state": 2,
     "number": 228,
     "activationCost": {
       "fn": "compileFrom",
@@ -5326,7 +5362,7 @@
             "count": 1,
             "anyOf": [
               {
-                "name": "Sunna, Princesa Llama"
+                "name": "Sunna, Princesa del Sol"
               },
               {
                 "nameContains": "Armadura Sunn",
@@ -5342,7 +5378,8 @@
       "PROMETEA_ONSUMMON_RECOVER",
       "PROMETEA_BURN",
       "PROMETEA_ONCE_PER_TURN"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Armadura Sunna, Líquida",
@@ -5355,11 +5392,11 @@
     "rarity": "rare",
     "category": "fusion",
     "expansion": "NdM",
-    "effect": "Esta carta gana +1 Def por cada \"Equipo Sunna -\" en el Cementerio.\nAl ser Compidado, selecciona un monstruo: \n• Aplica el efecto de CONGELADO a ese objetivo.\nEn la fase final:\n• Agrega a tu mano una carta \"Equipo Sunna -\"  de mazo, con nombre distinto a las que tienes en Cementerio.\nSolo puede ser invocada una vez por turno.",
-    "invocationText": "Compilación - \"Sunna, Princesa Llama\" o una \"Armadura Sunna\" de distinto atributo.",
-    "atk": 9,
-    "def": 10,
-    "level": 5,
+    "effect": "Esta carta gana +1 Vida por cada \"Equipo Sunna\" en tu Cementerio.\nAl ser compilada. Selecciona 1 monstruo:\n• Aplícale {{Congelación}}.\nAl final del turno:\n• Añade a tu Mano 1 \"Equipo Sunna\" de tu Mazo con nombre distinto a los de tu Cementerio.\n! Solo puede ser invocada una vez por turno.",
+    "invocationText": "Compilación - \"Sunna, Princesa del Sol\" o una \"Armadura Sunna\" de distinto atributo.",
+    "atk": 8,
+    "def": 8,
+    "level": 6,
     "state": 3,
     "number": 229,
     "activationCost": {
@@ -5370,7 +5407,7 @@
             "count": 1,
             "anyOf": [
               {
-                "name": "Sunna, Princesa Llama"
+                "name": "Sunna, Princesa del Sol"
               },
               {
                 "nameContains": "Armadura Sunn",
@@ -5386,7 +5423,8 @@
       "LIQUIDA_ONSUMMON_FREEZE",
       "LIQUIDA_END_PHASE_SEARCH",
       "LIQUIDA_ONCE_PER_TURN"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Anguila",
@@ -5399,8 +5437,8 @@
     "rarity": "common",
     "category": "monster",
     "expansion": "PAO",
-    "effect": "Gana +1 de Ataque por cada Pez que controles.",
-    "invocationText": "Si controlas un Pez se puede invocar especial.",
+    "effect": "Gana +1 Atk por cada Pez que controles.",
+    "invocationText": "Invocación especial: si controlas un Pez.",
     "atk": 2,
     "def": 1,
     "level": 3,
@@ -5409,7 +5447,8 @@
     "effectCodes": [
       "ANGUILA_BUFF_PER_PEZ",
       "ANGUILA_SPECIAL_SUMMON"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Cangrejo Archipiélago",
@@ -5423,7 +5462,7 @@
     "category": "monster",
     "expansion": "PAO",
     "effect": "Los monstruos de Agua no pueden ser destruidos en batalla.",
-    "invocationText": "Si controlas 2 monstruos de Agua se puede invocar especial.",
+    "invocationText": "Invocación especial: si controlas 2 monstruos de Agua.",
     "atk": 3,
     "def": 2,
     "level": 3,
@@ -5432,7 +5471,8 @@
     "effectCodes": [
       "CRAB_WATER_PROTECTION",
       "CANGREJO_SPECIAL_SUMMON"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Caparazón de Tortuga",
@@ -5444,7 +5484,7 @@
     "category": "support",
     "subtype": "equipment",
     "expansion": "PAO",
-    "effect": "El monstruo equipado obtiene +2 Vida.\nSolo puede ser equipada a un monstruo Agua.",
+    "effect": "El monstruo equipado gana +2 Vida.\n! Solo puede equiparse a un monstruo de Agua.",
     "invocationText": "Activación - 1 Píxel",
     "state": 4,
     "number": 233,
@@ -5456,7 +5496,8 @@
     },
     "effectCodes": [
       "CAPARAZON_TORTUGA_EQUIP_BUFF"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Oceano",
@@ -5468,7 +5509,7 @@
     "category": "support",
     "subtype": "field",
     "expansion": "PAO",
-    "effect": "Todos los monstruos Agua en el Campo ganan +1 Atk/Vida.",
+    "effect": "Los monstruos de Agua en el Campo ganan +1 Atk y +1 Vida.",
     "invocationText": "Activación - 1 Píxel",
     "state": 4,
     "number": 234,
@@ -5480,7 +5521,8 @@
     },
     "effectCodes": [
       "AGUA_BUFF"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Armadura Rocosa",
@@ -5492,7 +5534,7 @@
     "category": "support",
     "subtype": "equipment",
     "expansion": "PAO",
-    "effect": "Aumenta la Vida del monstruo equipado en +1.",
+    "effect": "El monstruo equipado gana +1 Vida.",
     "invocationText": "Activación - 1 Píxel",
     "state": 4,
     "number": 235,
@@ -5504,7 +5546,8 @@
     },
     "effectCodes": [
       "ARMADURA_ROCOSA_EQUIP_BUFF"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Protector del Mar, Amooth",
@@ -5517,7 +5560,7 @@
     "rarity": "epic",
     "category": "fusion",
     "expansion": "PAO",
-    "effect": "Al ser invocado:\n• Descarta una carta aleatoria de la Mano del oponente.\nTodos los monstruos Marinos ganan +3 Atk/Vida.",
+    "effect": "Al ser invocada:\n• Descarta una carta aleatoria de la Mano del oponente.\nTodos los monstruos Marinos ganan +3 Atk/Vida.",
     "invocationText": "Compilación - 3 monstruos Marinos",
     "atk": 7,
     "def": 5,
@@ -5538,7 +5581,8 @@
     "effectCodes": [
       "AMOOTH_MARINE_BUFF",
       "AMOOTH_SUMMON_DISCARD"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Aboleth",
@@ -5551,7 +5595,7 @@
     "rarity": "epic",
     "category": "monster",
     "expansion": "PAO",
-    "effect": "Cuando esta carta es enviada del Campo al Cementerio:\n• Invoca 2 Tokens de \"Tentáculo Musculoso\" (Marino/ Pez / Agua / Nivel 3 / Atk 0 / Vida 0).",
+    "effect": "Al ser enviada del Campo al Cementerio:\n• Invoca 2 Tokens de \"Tentáculo Musculoso\" (Marino/ Pez / Agua / Nivel 3 / Atk 0 / Vida 0).",
     "invocationText": "Esta carta solo puede ser Invocada de forma especial al destruir un monstruo Agua en el Campo, puede invocarse desde la Mano o Cementerio.",
     "atk": 5,
     "def": 5,
@@ -5561,7 +5605,8 @@
     "effectCodes": [
       "ABOLETH_SPECIAL_SUMMON",
       "ABOLETH_DEATH_TOKENS"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "HipoCampo",
@@ -5574,16 +5619,17 @@
     "rarity": "epic",
     "category": "monster",
     "expansion": "PAO",
-    "effect": "Una vez por turno:\n• Añade a tu Mano un monstruo Agua de tu Mazo.\nSi se usa como material para una Compilación Agua:\n• Roba 1 carta.",
-    "atk": 3,
-    "def": 2,
+    "effect": "Una vez por turno:\n• Añade a tu Mano un monstruo Agua de tu Mazo.\nAl ser usada como material de una Compilación Agua:\n• Roba 1 carta.",
+    "atk": 2,
+    "def": 1,
     "level": 3,
     "state": 2,
     "number": 242,
     "effectCodes": [
       "HIPOCAMPO_SEARCH",
       "HIPOCAMPO_MATERIAL_DRAW"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Koi Mágico",
@@ -5596,7 +5642,7 @@
     "rarity": "epic",
     "category": "monster",
     "expansion": "PAO",
-    "effect": "Los monstruos Pez en el Campo no pueden ser seleccionados por efectos de cartas.\nMientras esta carta esté boca arriba en el Campo, los monstruos Pez en tu Mano se pueden invocar especial.",
+    "effect": "Los monstruos Pez en el Campo no pueden ser seleccionados por efectos de cartas.\nMientras esta carta esté boca arriba en el Campo los monstruos Pez en tu Mano se pueden Invocar especial.",
     "atk": 2,
     "def": 4,
     "level": 3,
@@ -5605,7 +5651,8 @@
     "effectCodes": [
       "KOI_MAGICO_PEZ_UNTARGETABLE",
       "KOI_MAGICO_HAND_SUMMON"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Kraken",
@@ -5618,8 +5665,8 @@
     "rarity": "epic",
     "category": "monster",
     "expansion": "PAO",
-    "effect": "Durante la fase principal, si se activa un efecto que incluya cualquiera de los siguientes, descarta esta carta y niega dicho efecto.\n• Añade a tu Mano 1 carta del Cementerio.\n• Regresa al Mazo 1 carta del Cementerio.\n• Exilia una carta del Cementerio.\n• Invoca un monstruo del Cementerio.",
-    "invocationText": "No puede ser invocado.",
+    "effect": "Cuando se active un efecto que haga alguna de estas acciones (Rápido). Coste: descarta esta carta:\n• Añadir a la Mano 1 carta del Cementerio.\n• Barajar en el Mazo 1 carta del Cementerio.\n• Exiliar 1 carta del Cementerio.\n• Invocar un monstruo del Cementerio.\nNiega ese efecto.",
+    "invocationText": "No puede ser invocada.",
     "atk": 1,
     "def": 1,
     "level": 7,
@@ -5627,7 +5674,8 @@
     "number": 244,
     "effectCodes": [
       "KRAKEN_NEGATE"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Tiburón de Grandes Fauces",
@@ -5637,19 +5685,20 @@
     "breed": "Pez",
     "family": "Marino",
     "description": "-",
-    "rarity": "epic",
+    "rarity": "rare",
     "category": "monster",
     "expansion": "PAO",
-    "effect": "Al ser invocado:\n• Envía al Cementerio un monstruo Marino de tu Mazo.\nUna vez por turno: \n• Invoca especial un Pez de tu Cementerio.",
+    "effect": "Al ser invocada:\n• Envía al Cementerio un monstruo Marino de tu Mazo.\nUna vez por turno. Coste: descarta 1 carta:\n• Invoca especial un Pez de tu Cementerio.",
     "atk": 5,
     "def": 3,
     "level": 6,
-    "state": 2,
+    "state": 3,
     "number": 245,
     "effectCodes": [
       "TIBURON_ONSUMMON_SEND",
       "TIBURON_REVIVE_PEZ"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Pez Dorado de la Suerte",
@@ -5659,15 +5708,15 @@
     "breed": "Pez",
     "family": "Marino",
     "description": "En un tranquilo estanque japonés rodeado de bambú y flores de loto, un pez koi dorado de tamaño imponente salta majestuosamente desde el agua. Sus escamas doradas parecen estar imbuidas de magia, y otras carpas más pequeñas lo rodean, simbolizando su liderazgo y poder. Se dice que este pez koi es un augurio de buena fortuna y prosperidad, y que aquellos que lo encuentren serán bendecidos con éxito y abundancia.",
-    "rarity": "legendary",
+    "rarity": "epic",
     "category": "fusion",
     "expansion": "PAO",
-    "effect": "Al ser invocado: \n• Invoca al Campo un monstruo de nivel 4 o menor de tu Cementerio.\nEsta carta se puede descompilar el mismo turno en que fue compilada.",
+    "effect": "Al ser invocada:\n• Invoca especial un monstruo de nivel 4 o menor de tu Cementerio.\nEsta carta se puede descompilar el mismo turno en que fue compilada.",
     "invocationText": "Compilación - 2 monstruos Agua",
     "atk": 5,
     "def": 5,
     "level": 4,
-    "state": 1,
+    "state": 2,
     "number": 247,
     "activationCost": {
       "fn": "compileFrom",
@@ -5683,7 +5732,8 @@
     "effectCodes": [
       "PEZ_DORADO_DECOMPILE_RULE",
       "PEZ_DORADO_ONSUMMON_REVIVE"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Manta-Raya",
@@ -5696,8 +5746,8 @@
     "rarity": "rare",
     "category": "monster",
     "expansion": "PAO",
-    "effect": "En invocación: \n• Descarta una carta aleatoria en la Mano de tu oponente.",
-    "invocationText": "Si tienes 5 monstruos Agua en Campo o Cementerio se puede invocar especial.",
+    "effect": "Al ser invocada:\n• Descarta una carta aleatoria en la Mano de tu oponente.",
+    "invocationText": "Invocación especial: si tienes 5 monstruos Agua en Campo o Cementerio.",
     "atk": 5,
     "def": 2,
     "level": 5,
@@ -5706,7 +5756,8 @@
     "effectCodes": [
       "MANTA_RAYA_ONSUMMON_DISCARD",
       "MANTA_RAYA_SPECIAL_SUMMON"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Pez Leviatán",
@@ -5716,18 +5767,19 @@
     "breed": "Pez",
     "family": "Marino",
     "description": "En las profundidades del océano, el pez leviatán, acecha como un terror legendario. Sus escamas iridiscentes destellan con luces sobrenaturales mientras su cola inmensa moldea las corrientes, levantando olas gigantes. Con aletas como cuchillas ataca sin piedad a las embarcaciones que osan invadir su territorio. Nacido de los abismos más oscuros, es un guardián de los secretos del océano. Los marineros susurran historias de su rugido que puede partir barcos en dos y su capacidad para invocar tormentas con un solo movimiento de su cola.",
-    "rarity": "rare",
+    "rarity": "common",
     "category": "monster",
     "expansion": "PAO",
-    "effect": "Cuando un Pez es destruido en batalla o por efecto de una carta:\n• Descarta de la Mano de tu oponente 1 carta al azar.",
+    "effect": "Una vez por turno cuando un Pez es destruido en batalla o por efecto de una carta:\n• Descarta de la Mano de tu oponente 1 carta al azar.",
     "atk": 2,
     "def": 3,
     "level": 3,
-    "state": 3,
+    "state": 4,
     "number": 250,
     "effectCodes": [
       "PEZ_LEVIATAN_DISCARD"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Pecera de Cristal",
@@ -5739,19 +5791,20 @@
     "category": "support",
     "subtype": "normal",
     "expansion": "PAO",
-    "effect": "En activación, selecciona un Pez en el Cementerio: \n• Invócalo de forma especial; si tienes otra copia de ese monstruo en el Cementerio, también la puedes invocar especial.",
-    "invocationText": "Activación - 2 Píxel",
+    "effect": "Activación 1, seleccionar un Pez en el Cementerio:\n• Añade a tu Mano una copia del monstruo en tu Mazo.",
+    "invocationText": "Activación - 3 Píxel",
     "state": 3,
     "number": 252,
     "activationCost": {
       "fn": "payPixels",
       "args": {
-        "amount": 2
+        "amount": 3
       }
     },
     "effectCodes": [
-      "PECERA_CRISTAL_REVIVE"
-    ]
+      "PECERA_CRISTAL_COPY"
+    ],
+    "obtainable": false
   },
   {
     "name": "La Tortuga Pagos, las Pesar del Mundo",
@@ -5761,15 +5814,15 @@
     "breed": "Leyenda",
     "family": "Bestia",
     "description": "-",
-    "rarity": "epic",
+    "rarity": "legendary",
     "category": "monster",
     "expansion": "PAO",
-    "effect": "Una vez por turno, puedes activar 1 de los siguientes efectos:\n• Devuelve a la Mano 1 Reino del Cementerio o del Exilio.\n• Destruye cartas en el Campo igual al número de Reinos en el tablero.\nMientras esta carta esté en el Campo, ninguna carta de Reino puede ser Destruida o Exiliada por efectos de cartas.\nMientras haya un Reino en el Campo, esta carta no puede ser Destruida ni Exiliada por efectos de cartas.\nLos monstruos en el Campo pierden 1 ATK y Vida por cada Reino en el Campo.",
-    "invocationText": "Solo puede ser invocado si hay 2 Reinos en el tablero.",
+    "effect": "Mientras esta carta esté en el Campo, los Reinos no pueden ser destruidos ni exiliados por efectos de cartas.\nMientras haya un Reino en el Campo, esta carta no puede ser destruida ni exiliada por efectos de cartas.\nLos monstruos en el Campo pierden 1 Atk y 1 Vida por cada Reino en el Campo.\nUna vez por turno, elige 1:\n• Añade a tu Mano 1 Reino de tu Cementerio o Exilio.\n• Destruye cartas del Campo hasta el número de Reinos en el Campo.",
+    "invocationText": "Solo invocación especial: si hay 2 o más Reinos en el Campo.",
     "atk": 10,
     "def": 10,
     "level": 8,
-    "state": 2,
+    "state": 1,
     "number": 259,
     "effectCodes": [
       "TORTUGA_PAGOS_SPECIAL_SUMMON",
@@ -5778,7 +5831,8 @@
       "TORTUGA_PAGOS_PROTECT_REINOS",
       "TORTUGA_PAGOS_SELF_PROTECT",
       "TORTUGA_PAGOS_REINO_WEIGHT"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Damarco, licántropo luchador",
@@ -5791,9 +5845,9 @@
     "rarity": "common",
     "category": "fusion",
     "expansion": "TP",
-    "effect": "Esta carta gana ataques igual a la cantidad de materiales que tenga.",
-    "invocationText": "Compilación - +3 Licano",
-    "atk": 11,
+    "effect": "Gana 1 ataque adicional por cada material que tenga.",
+    "invocationText": "Compilación - 2 o más Licano",
+    "atk": 10,
     "def": 2,
     "level": 6,
     "state": 4,
@@ -5803,19 +5857,17 @@
       "args": {
         "materials": [
           {
-            "name": "Licántropo Beta",
-            "count": 1
-          },
-          {
             "breed": "Licano",
-            "count": 1
+            "count": 2,
+            "orMore": true
           }
         ]
       }
     },
     "effectCodes": [
       "DAMARCO_EXTRA_ATTACKS"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Licántropo Feroz",
@@ -5825,15 +5877,15 @@
     "breed": "Licano",
     "family": "Bestia",
     "description": "Bajo la pálida luz de la luna, una bestia de pelaje oscuro se alza entre las ruinas de un antiguo campamento. Su postura tensa y mirada ardiente transmiten una intensidad incontrolable, lista para defender su territorio. Sus garras están afiladas, y su aliento forma pequeñas nubes en el aire frío de la noche. Cada músculo de su cuerpo parece preparado para lanzarse al ataque en cualquier momento, una fuerza de la naturaleza en su estado más puro. El viento agita su pelaje mientras un relámpago ilumina el cielo, resaltando su silueta imponente y la amenaza latente en su rugido.",
-    "rarity": "common",
+    "rarity": "epic",
     "category": "fusion",
     "expansion": "TP",
-    "effect": "En el turno de cualquier jugador, cuando se activa el efecto de un monstruo:\n• Descarta una carta y niega el efecto.",
+    "effect": "Una vez por turno cuando se activa el efecto de un monstruo (Rápido):\n• Descarta una carta y niega el efecto.",
     "invocationText": "Compilación - \"Licántropo Beta\" + 2 Licano",
     "atk": 9,
     "def": 5,
     "level": 8,
-    "state": 4,
+    "state": 2,
     "number": 292,
     "activationCost": {
       "fn": "compileFrom",
@@ -5850,7 +5902,10 @@
         ]
       }
     },
-    "effectCodes": []
+    "effectCodes": [
+      "LICANTROPO_FEROZ_NEGATE"
+    ],
+    "obtainable": false
   },
   {
     "name": "Licántropo Beta",
@@ -5869,7 +5924,8 @@
     "level": 4,
     "state": 4,
     "number": 293,
-    "effectCodes": []
+    "effectCodes": [],
+    "obtainable": false
   },
   {
     "name": "Licántropo Cazador",
@@ -5882,7 +5938,7 @@
     "rarity": "common",
     "category": "monster",
     "expansion": "TP",
-    "effect": "Cuando es invocado por el efecto de un Licano:\n• El Atk de esta carta se convierte en 10 hasta el final del siguiente turno.\nAl final de la fase de batalla regresa esta carta al Mazo: \n• Invoca del Mazo 1 \"Licántropo\" excepto \"Licántropo Cazador\".",
+    "effect": "Al ser invocada por el efecto de un Licano:\n• Su Atk pasa a ser 7 hasta el final del siguiente turno.\nAl final de la Fase de Batalla. Coste: baraja esta carta en el Mazo:\n• Invoca especial 1 \"Licántropo\" de tu Mazo, excepto \"Licántropo Cazador\".",
     "atk": 3,
     "def": 2,
     "level": 4,
@@ -5891,7 +5947,8 @@
     "effectCodes": [
       "LICANTROPO_CAZADOR_CHAIN_ATK",
       "LICANTROPO_CAZADOR_BOUNCE_SUMMON"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Licántropo de Hielo",
@@ -5904,7 +5961,7 @@
     "rarity": "common",
     "category": "monster",
     "expansion": "TP",
-    "effect": "Cuando es invocado por el efecto de un Licano, selecciona 1 monstruo en Campo:\n• Aplicale el efecto de CONGELAR.\nAl final de la fase de batalla regresa esta carta al Mazo: \n• Invoca del Mazo 1 \"Licántropo\" excepto \"Licántropo de Hielo\".",
+    "effect": "Al ser invocada por el efecto de un Licano. Selecciona 1 monstruo en el Campo:\n• Aplícale {{Congelación}}.\nAl final de la Fase de Batalla. Coste: baraja esta carta en el Mazo:\n• Invoca especial 1 \"Licántropo\" de tu Mazo, excepto \"Licántropo de Hielo\".",
     "atk": 2,
     "def": 2,
     "level": 4,
@@ -5913,7 +5970,8 @@
     "effectCodes": [
       "LICANTROPO_HIELO_DESTROY",
       "LICANTROPO_HIELO_RETURN_SUMMON"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Licántropo Gigante",
@@ -5923,19 +5981,20 @@
     "breed": "Licano",
     "family": "Bestia",
     "description": "Una bestia descomunal se alza sobre el Campo de batalla, con un pelaje negro y vetas rojizas que parecen resplandecer bajo la luna llena. Sus músculos son enormes, cada movimiento suyo hace temblar el suelo. Sus garras destrozan el metal con facilidad y sus ojos rojos destilan rabia primigenia. A su alrededor, las armas rotas y los restos de antiguos guerreros caídos cuentan la historia de su furia incontrolable. Es una fuerza de la naturaleza, un ser que solo conoce la destrucción.",
-    "rarity": "common",
+    "rarity": "rare",
     "category": "monster",
     "expansion": "TP",
-    "effect": "Cuando es invocado por el efecto de un Licano, selecciona 1 Apoyo en Campo:\n• Destrúyelo.\nAl final de la fase de batalla regresa esta carta al Mazo: \n• Invoca del Mazo 1 \"Licántropo\" excepto \"Licántropo Gigante\".",
+    "effect": "Al ser invocada por el efecto de un Licano. Selecciona 1 Soporte en el Campo:\n• Destrúyelo.\nAl final de la Fase de Batalla. Coste: baraja esta carta en el Mazo:\n• Invoca especial 1 \"Licántropo\" de tu Mazo, excepto \"Licántropo Gigante\".",
     "atk": 3,
     "def": 5,
     "level": 5,
-    "state": 4,
+    "state": 3,
     "number": 296,
     "effectCodes": [
       "LICANTROPO_GIGANTE_ONSUMMON_DESTROY",
       "LICANTROPO_GIGANTE_ENDBATTLE_SWAP"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Licántropo Zombie",
@@ -5945,19 +6004,20 @@
     "breed": "Licano",
     "family": "Bestia",
     "description": "Un ser aterrador camina entre las ruinas de un pueblo abandonado, iluminado solo por los relámpagos que cruzan el cielo tormentoso. Su piel y pelaje están podridos, dejando ver huesos y costillas al descubierto. Sus ojos verdes brillan con un hambre insaciable mientras la lluvia resbala por su cuerpo de no-muerto. Antaño una criatura feroz, ahora es solo una sombra de lo que fue, una pesadilla ambulante que persigue a los incautos que se aventuran en su territorio.",
-    "rarity": "common",
+    "rarity": "epic",
     "category": "monster",
     "expansion": "TP",
-    "effect": "Cuando es invocado por el efecto de un Licano, descarta 1 carta de tu Mano:\n• Agrega a tu Mano un monstruo \"Licántropo\" con diferente atributo a los monstruo \"Licántropo\" que tengas en Cementerio.\nAl final de la fase de batalla regresa esta carta al Mazo: \n• Invoca del Mazo 1 \"Licántropo\" excepto \"Licántropo Zombie\".",
+    "effect": "Al ser invocada:\n• Añade a tu Mano 1 monstruo \"Zombie\" Sin efecto de tu Mazo.\nAl final de la Fase de Batalla. Coste: baraja esta carta en el Mazo:\n• Invoca especial 1 \"Zombie\" de tu Mazo, excepto \"Licántropo Zombie\".",
     "atk": 2,
     "def": 4,
     "level": 4,
-    "state": 4,
+    "state": 2,
     "number": 297,
     "effectCodes": [
       "LICANTROPO_ZOMBIE_SEARCH",
       "LICANTROPO_ZOMBIE_ENDPHASE_RETURN_SUMMON"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Barrida de Licántropos",
@@ -5965,21 +6025,24 @@
     "attribute": "none",
     "type": "counter",
     "description": "-",
-    "rarity": "common",
+    "rarity": "epic",
     "category": "support",
     "subtype": "counter",
     "expansion": "TP",
-    "effect": "Si tu adversario activa el efecto que Invoca un monstruo al Campo y tú controlas un Licántropo en el Campo:\n• Niega ese efecto y destruye la carta.",
-    "invocationText": "Activación - 2 Píxel",
-    "state": 4,
+    "effect": "Activación 1:\nSi tu oponente activa el efecto que Invoca un monstruo al Campo y tú controlas un Licántropo en el Campo:\n• Niega el efecto y destruye la carta.",
+    "invocationText": "Activación - 3 Píxel",
+    "state": 2,
     "number": 298,
     "activationCost": {
       "fn": "payPixels",
       "args": {
-        "amount": 2
+        "amount": 3
       }
     },
-    "effectCodes": []
+    "effectCodes": [
+      "BARRIDA_LICANTROPOS_COUNTER"
+    ],
+    "obtainable": false
   },
   {
     "name": "Bala de Plata",
@@ -5991,7 +6054,7 @@
     "category": "support",
     "subtype": "normal",
     "expansion": "TP",
-    "effect": "En activación, selecciona un monstruo Bestia:\n • Destrúyelo e inflige su Atk cómo daño a tu oponente.",
+    "effect": "Activación 1, selecciona un monstruo \"Licántropo\" de tu Campo:\n • Destrúyelo e inflige su Atk como daño a tu oponente.",
     "invocationText": "Activación - 2 Píxel",
     "state": 4,
     "number": 299,
@@ -6003,7 +6066,8 @@
     },
     "effectCodes": [
       "BALA_PLATA_DESTROY_BEAST"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Gato del Destino",
@@ -6015,7 +6079,7 @@
     "category": "support",
     "subtype": "normal",
     "expansion": "TP",
-    "effect": "En activación selecciona 3 \"Licántropo\" del Cementerio:\n• Barajalos al Mazo.",
+    "effect": "Activación 1, selecciona 3 \"Licántropo\" en tu Cementerio:\n• Barájalos en el Mazo.",
     "invocationText": "Activación - 2 Píxel",
     "state": 4,
     "number": 300,
@@ -6027,7 +6091,8 @@
     },
     "effectCodes": [
       "GATO_DESTINO_SHUFFLE"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Cadejo",
@@ -6040,8 +6105,8 @@
     "rarity": "epic",
     "category": "fusion",
     "expansion": "TP",
-    "effect": "En invocacion: \n• Agrega a tu Mano una carta que menciona \"Licántropo\" en su texto del Mazo.\nAl ser enviado al Cementerio, selecciona un \"Licántropo\" en el Campo: \n• Levanta ese objetivo a la mano y si lo haces levanta a la mano otra carta en el Campo",
-    "invocationText": "Compilación - 2 Monstuos Bestia",
+    "effect": "Al ser invocada:\n• Añade a tu Mano una carta que menciona \"Licántropo\" en su texto del Mazo.\nAl ser enviada al Cementerio, selecciona un \"Licántropo\" en el Campo:\n• Levanta ese objetivo a la Mano y si lo haces levanta a la Mano otra carta en el Campo.",
+    "invocationText": "Compilación - 2 monstruos Bestia",
     "atk": 3,
     "def": 3,
     "level": 5,
@@ -6058,7 +6123,11 @@
         ]
       }
     },
-    "effectCodes": []
+    "effectCodes": [
+      "CADEJO_SUMMON_SEARCH",
+      "CADEJO_GY_BOUNCE"
+    ],
+    "obtainable": false
   },
   {
     "name": "El Primer Infectado, padre de licántropos",
@@ -6068,7 +6137,7 @@
     "breed": "Licano",
     "family": "Bestia",
     "description": "Mucho antes de que la maldición se extendiera, hubo uno. El Primer Infectado fue un rey guerrero que vendió su alma por poder, y la luna lo castigó con una existencia de hambre y soledad. Su pelaje es blanco como la luna llena, y su mirada es la de un ser que ha vivido mil vidas. Su aliento pesa con el conocimiento de su legado: él es el origen de todos los licántropos.",
-    "rarity": "epic",
+    "rarity": "legendary",
     "category": "fusion",
     "expansion": "TP",
     "effect": "Una vez por turno:\n• Invoca especial un \"Licano\" Compilación, excepto \"El Primer Infectado, padre de licántropos\", ignorando sus condiciones de invocación.",
@@ -6076,7 +6145,7 @@
     "atk": 9,
     "def": 5,
     "level": 8,
-    "state": 2,
+    "state": 1,
     "number": 302,
     "activationCost": {
       "fn": "compileFrom",
@@ -6093,7 +6162,8 @@
     },
     "effectCodes": [
       "PRIMER_INFECTADO_SPECIAL_SUMMON"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Licántropo Rougarou",
@@ -6106,7 +6176,7 @@
     "rarity": "epic",
     "category": "fusion",
     "expansion": "TP",
-    "effect": "En el turno de cualquier jugador, cuando se activa el efecto de un apoyo:\n• Descarta una carta y niega el efecto.",
+    "effect": "Una vez por turno cuando se activa el efecto de un Soporte (Rápido):\n• Descarta una carta y niega el efecto.",
     "invocationText": "Compilación - \"Licántropo Beta\" + 2 Licano",
     "atk": 9,
     "def": 5,
@@ -6130,10 +6200,11 @@
     },
     "effectCodes": [
       "LICANTROPO_ROUGAROU_NEGATE"
-    ]
+    ],
+    "obtainable": false
   },
   {
-    "name": "Búsqueda Normal",
+    "name": "Una Búsqueda Normal",
     "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792175064/busquedaNormalTCG.png",
     "attribute": "none",
     "type": "continuous",
@@ -6142,7 +6213,7 @@
     "category": "support",
     "subtype": "continuous",
     "expansion": "TP",
-    "effect": "En activación:\n• Agrega a la Mano una carta Simple del Mazo.\nUna vez por turno declara el nombre de un Monstruo Sin Efecto: \n• Si tienes el Monstruo mencionado en el Mazo o Cementerio, invocalo de forma especial.",
+    "effect": "Activación 1:\n• Añade a tu Mano una carta \"Normal\" de tu Mazo.\nUna vez por turno declara el nombre de un Monstruo sin efecto:\n• Si tienes el Monstruo mencionado en el Mazo o Cementerio, invócalo especial.",
     "invocationText": "Activación - 3 Píxel",
     "state": 2,
     "number": 304,
@@ -6152,7 +6223,11 @@
         "amount": 3
       }
     },
-    "effectCodes": []
+    "effectCodes": [
+      "BUSQUEDA_NORMAL_ON_PLAY",
+      "BUSQUEDA_NORMAL_DECLARE"
+    ],
+    "obtainable": false
   },
   {
     "name": "Hipertricosis",
@@ -6160,23 +6235,24 @@
     "attribute": "none",
     "type": "normal",
     "description": "En las sombras de la noche, el primer signo de la transformación aparece: una mano que ya no es completamente humana. Parches de pelaje oscuro emergen en la piel, los dedos se alargan ligeramente y las uñas comienzan a afilarse, presagio de un cambio irreversible. El resplandor tenue de la luna ilumina la extremidad, resaltando la textura de la piel endurecida y la transición entre lo humano y lo bestial. No es un cambio instantáneo, sino una lenta maldición que se arrastra por el cuerpo. Una fuerza ancestral despierta en su interior, una señal de que la sangre de la bestia ha comenzado a reclamar lo que le pertenece.",
-    "rarity": "epic",
+    "rarity": "rare",
     "category": "support",
     "subtype": "normal",
     "expansion": "TP",
-    "effect": "En activación:\n • Agrega a tu Mano un monstruo de nivel 4 o menor \"Licántropo\" del Mazo.",
-    "invocationText": "Activación - 5 Píxel",
-    "state": 2,
+    "effect": "Activación 1:\n• Añade a tu Mano un monstruo de nivel 4 o menor \"Licántropo\" del Mazo.",
+    "invocationText": "Activación - 3 Píxel",
+    "state": 3,
     "number": 305,
     "activationCost": {
       "fn": "payPixels",
       "args": {
-        "amount": 5
+        "amount": 3
       }
     },
     "effectCodes": [
       "HIPERTRICOSIS_SEARCH"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Licántropo Guardián",
@@ -6186,15 +6262,15 @@
     "breed": "Licano",
     "family": "Bestia",
     "description": "-",
-    "rarity": "rare",
+    "rarity": "epic",
     "category": "fusion",
     "expansion": "TP",
-    "effect": "Una vez por turno selecciona dos cartas en el campodel oponente: \n• Destruyelas.",
+    "effect": "Una vez por turno selecciona dos cartas en el Campo del oponente:\n• Destrúyelas.",
     "invocationText": "Compilación - \"Licántropo Beta\" + 2 Licano",
     "atk": 3,
-    "def": 8,
+    "def": 6,
     "level": 5,
-    "state": 3,
+    "state": 2,
     "number": 306,
     "activationCost": {
       "fn": "compileFrom",
@@ -6211,7 +6287,10 @@
         ]
       }
     },
-    "effectCodes": []
+    "effectCodes": [
+      "LICANTROPO_GUARDIAN_DESTROY"
+    ],
+    "obtainable": false
   },
   {
     "name": "Licántropo Alfa",
@@ -6224,16 +6303,17 @@
     "rarity": "rare",
     "category": "monster",
     "expansion": "TP",
-    "effect": "Cuando es invocado por el efecto de un Licano: \n• Invoca de la Mano 1 Licano.\nAl final de la fase de batalla regresa esta carta al Mazo: \n• Invoca del Mazo 1 \"Licántropo\" excepto \"Licántropo Alfa\".",
-    "atk": 11,
-    "def": 5,
+    "effect": "Al ser invocada por el efecto de un Licano:\n• Invoca especial 1 Licano de tu Mano.\nAl final de la Fase de Batalla. Coste: baraja esta carta en el Mazo:\n• Invoca especial 1 \"Licántropo\" de tu Mazo, excepto \"Licántropo Alfa\".",
+    "atk": 6,
+    "def": 4,
     "level": 6,
     "state": 3,
     "number": 307,
     "effectCodes": [
       "LICANTROPO_ALFA_CHAIN_SUMMON",
       "LICANTROPO_ALFA_BOUNCE_SUMMON"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Licántropo Mago",
@@ -6246,7 +6326,7 @@
     "rarity": "rare",
     "category": "monster",
     "expansion": "TP",
-    "effect": "Cuando es invocado por el efecto de un Licano: \n• Envia al Cementerio 1 Licano del Mazo y, si lo haces, hasta el final del turno esta carta gana el nombre y nivel del Licano enviado. \nAl final de la fase de batalla regresa esta carta al Mazo: \n• Invoca del Mazo 1 \"Licántropo\" excepto \"Licántropo Mago\".",
+    "effect": "Al ser invocada por el efecto de un Licano:\n• Envía al Cementerio 1 Licano de tu Mazo, y si lo haces, esta carta toma su nombre y Nivel hasta el final del turno.\nAl final de la Fase de Batalla. Coste: baraja esta carta en el Mazo:\n• Invoca especial 1 \"Licántropo\" de tu Mazo, excepto \"Licántropo Mago\".",
     "atk": 2,
     "def": 1,
     "level": 4,
@@ -6255,7 +6335,8 @@
     "effectCodes": [
       "LICANTROPO_MAGO_TRANSFORM",
       "LICANTROPO_MAGO_RETURN_SUMMON"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Licántropo, Bestia de Gévaudan",
@@ -6265,19 +6346,20 @@
     "breed": "Licano",
     "family": "Bestia",
     "description": "En las leyendas de las tierras oscuras, una criatura camina entre la bruma de los bosques y descansa en oscuras cuevas. De pelaje oscuro y mirada penetrante, acecha desde las sombras. Su presencia impone un aura de misterio y terror, con garras afiladas y un cuerpo poderoso. Este licántropo legendario es un depredador temido por aventureros y viajeros desprevenidos. Se dice que su aullido resuena en la noche como un eco de advertencia. No es solo una bestia, es una fuerza de la naturaleza, con una inteligencia feroz y una astucia aterradora.",
-    "rarity": "rare",
+    "rarity": "common",
     "category": "monster",
     "expansion": "TP",
-    "effect": "Cuando es invocado por el efecto de un Licano:\n• Añáde a tu Mano una carta \"Licántropo\" del Cementerio.\nAl final de la fase de batalla regresa esta carta al Mazo: \n• Invoca del Mazo 1 \"Licántropo\" excepto \"Licántropo, Bestia de Gévaudan\".",
+    "effect": "Al ser invocada por el efecto de un Licano:\n• Añade a tu Mano 1 carta \"Licántropo\" de tu Cementerio.\nAl final de la Fase de Batalla. Coste: baraja esta carta en el Mazo:\n• Invoca especial 1 \"Licántropo\" de tu Mazo, excepto \"Licántropo, Bestia de Gévaudan\".",
     "atk": 4,
     "def": 2,
     "level": 4,
-    "state": 3,
+    "state": 4,
     "number": 309,
     "effectCodes": [
       "LICANTROPO_GEVAUDAN_ONSUMMON_SEARCH",
       "LICANTROPO_GEVAUDAN_ENDBATTLE_SWAP"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Hermandad de Licántropos",
@@ -6285,14 +6367,39 @@
     "attribute": "none",
     "type": "normal",
     "description": "Sobre un risco elevado, un grupo de imponentes licántropos se alza bajo la luz plateada de la luna. Cada uno lleva marcas y armaduras únicas, símbolo de su unión como guerreros de una hermandad indestructible. Sus miradas reflejan honor y compromiso, y su presencia impone respeto incluso en la noche estrellada. Unidos, son una fuerza temible, una manada que protege lo que es suyo y desafía a cualquiera que intente quebrantar su juramento.",
-    "rarity": "rare",
+    "rarity": "common",
     "category": "support",
     "subtype": "normal",
     "expansion": "TP",
-    "effect": "En activación:\n • Invoca un \"Licántropo\" en tu Mano o Cementerio, con diferente atributo de los monstruos que controlas.",
-    "invocationText": "Activación - 3 Píxel",
-    "state": 3,
+    "effect": "Activación 1:\n • Invoca especial un \"Licántropo\" en tu Mano o Cementerio, con diferente atributo de los monstruos que controlas en el Campo.",
+    "invocationText": "Activación - 2 Píxel",
+    "state": 4,
     "number": 310,
+    "activationCost": {
+      "fn": "payPixels",
+      "args": {
+        "amount": 2
+      }
+    },
+    "effectCodes": [
+      "HERMANDAD_LICANTROPOS_SUMMON"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Llamada Normal",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1794754898/312.jpg",
+    "attribute": "none",
+    "type": "normal",
+    "description": "-",
+    "rarity": "epic",
+    "category": "support",
+    "subtype": "normal",
+    "expansion": "TP",
+    "effect": "Activación 1:\n• Invoca especial un monstruo sin efecto de tu Mazo en posición de Defensa.\nActivación 2, si tu oponente Invoca un monstruo:\nExilia esta carta y un monstruo sin efecto de tu Cementerio:\n• Exilia ese monstruo.",
+    "invocationText": "Activación - 3 Píxel",
+    "state": 2,
+    "number": 312,
     "activationCost": {
       "fn": "payPixels",
       "args": {
@@ -6300,52 +6407,10 @@
       }
     },
     "effectCodes": [
-      "HERMANDAD_LICANTROPOS_SUMMON"
-    ]
-  },
-  {
-    "name": "Llamada Simple",
-    "image": "/assets/CardImg/generated/llamada-simple-311.png",
-    "attribute": "none",
-    "type": "normal",
-    "description": "-",
-    "rarity": "rare",
-    "category": "support",
-    "subtype": "normal",
-    "expansion": "TP",
-    "effect": "En activación:\n• Invoca especial un Monstruo Sin Efecto del Mazo en posición de Defensa.",
-    "invocationText": "Activación - 1 Píxel",
-    "state": 3,
-    "number": 311,
-    "activationCost": {
-      "fn": "payPixels",
-      "args": {
-        "amount": 1
-      }
-    },
-    "effectCodes": []
-  },
-  {
-    "name": "Llamada Simple",
-    "image": "/assets/CardImg/generated/llamada-simple-312.png",
-    "attribute": "none",
-    "type": "normal",
-    "description": "-",
-    "rarity": "rare",
-    "category": "support",
-    "subtype": "normal",
-    "expansion": "TP",
-    "effect": "En activación:\n• Invoca un monstruo Simple del Mazo en posición de Vidaensa.\nSi tu oponente Invoca un monstruo, Exilia esta carta y un monstruo Simple en tu Cementerio: \n• Exilia ese monstruo.",
-    "invocationText": "Activación - 5 VP",
-    "state": 3,
-    "number": 312,
-    "activationCost": {
-      "fn": "payVP",
-      "args": {
-        "amount": 5
-      }
-    },
-    "effectCodes": []
+      "LLAMADA_NORMAL_SUMMON",
+      "LLAMADA_NORMAL_EXILE"
+    ],
+    "obtainable": false
   },
   {
     "name": "Fuegos Fatuos",
@@ -6357,19 +6422,20 @@
     "category": "support",
     "subtype": "equipment",
     "expansion": "DsF",
-    "effect": "El monstruo equipado con esta carta pierde sus efectos.\nSolo puede ser equipada a un monstruo del oponente.",
-    "invocationText": "Activación - 2 Píxel",
+    "effect": "El monstruo equipado pasa a ser un monstruo sin efecto.\n! Solo puede equiparse a un monstruo de tu oponente.",
+    "invocationText": "Activación - 3 Píxel",
     "state": 2,
     "number": 313,
     "activationCost": {
       "fn": "payPixels",
       "args": {
-        "amount": 2
+        "amount": 3
       }
     },
     "effectCodes": [
       "FUEGOS_FATUOS_EQUIP_NEGATE"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Armadura del poder",
@@ -6381,7 +6447,7 @@
     "category": "support",
     "subtype": "equipment",
     "expansion": "CE",
-    "effect": "Aumenta el Atk del monstruo equipado en +1.",
+    "effect": "El monstruo equipado gana +1 Atk.",
     "invocationText": "Activación - 1 Píxel",
     "state": 4,
     "number": 327,
@@ -6393,7 +6459,8 @@
     },
     "effectCodes": [
       "ARMADURA_PODER_EQUIP_BUFF"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Avispa de Batalla",
@@ -6406,8 +6473,8 @@
     "rarity": "common",
     "category": "monster",
     "expansion": "CE",
-    "effect": "Una vez por turno si controlas otro \"Avispa\", selecciona un monstruo del oponente:\n• Su Atk de vuelve 0 hasta el final del turno.",
-    "invocationText": "Si no controlas monstruos, se puede invocar especial.",
+    "effect": "Una vez por turno si controlas otro \"Avispa\", selecciona un monstruo del oponente:\n• Su Atk se vuelve 0 hasta el final del turno.",
+    "invocationText": "Invocación especial: si no controlas monstruos.",
     "atk": 1,
     "def": 1,
     "level": 2,
@@ -6430,8 +6497,8 @@
     "rarity": "common",
     "category": "monster",
     "expansion": "CE",
-    "effect": "Si se usa como material para una Compilación Insecto:\n• Genera 1 Píxel.",
-    "invocationText": "Puedes descartar un insecto en tu mano para invocar especial esta carta",
+    "effect": "Al ser usada como material de una Compilación Insecto:\n• Genera 1 Píxel.",
+    "invocationText": "Invocación especial: Coste: descarta 1 Insecto de tu Mano.",
     "atk": 2,
     "def": 1,
     "level": 3,
@@ -6440,7 +6507,8 @@
     "effectCodes": [
       "AVISPA_GIGANTE_MATERIAL_PIXEL",
       "AVISPA_GIGANTE_SPECIAL_SUMMON"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Avispa Mutante",
@@ -6450,20 +6518,21 @@
     "breed": "Himenóptero",
     "family": "Insecto",
     "description": "Producto de oscuros experimentos científicos, esta Avispa Mutante es una abominación que combina terror y fascinación. Su cuerpo desproporcionado alberga múltiples ojos brillantes, mientras que sus aguijones adicionales y alas desgarradas refuerzan su naturaleza amenazante. Habitante de pantanos venenosos, la avispa acecha en el aire silenciosamente, lista para atacar con un veneno tan letal que puede contaminar áreas enteras. Sus habilidades de vuelo silencioso y precisión mortal la convierten en una de las mayores amenazas para quienes se adentran en su territorio tóxico.",
-    "rarity": "common",
+    "rarity": "rare",
     "category": "monster",
     "expansion": "CE",
-    "effect": "Una vez por turno:\n• Invoca un monstruo Himenóptero de Nivel 3 o menor desde el Cementerio.",
+    "effect": "Una vez por turno:\n• Invoca especial 1 monstruo Himenóptero de Nivel 3 o menos de tu Cementerio.\nAl ser añadida a tu Mano desde el Mazo o el Cementerio:\n• Invócala especial.",
     "invocationText": "Si es añadida a tu Mano desde el Mazo o Cementerio, invocarlo inmediatamente de forma especial.",
     "atk": 1,
     "def": 1,
     "level": 3,
-    "state": 4,
+    "state": 3,
     "number": 352,
     "effectCodes": [
       "AVISPA_MUTANTE_FREE_SUMMON",
       "AVISPA_MUTANTE_GY_SUMMON"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Nido de Avispas",
@@ -6471,13 +6540,13 @@
     "attribute": "none",
     "type": "continuous",
     "description": "Incrustado en una roca antigua, este avispero mágico es un espectáculo curioso en el corazón del bosque. Su estructura vibrante y brillante contrasta con el entorno tranquilo, mientras algunas avispas revolotean a su alrededor. Rastros de miel escurren por la roca, atrayendo todo tipo de criaturas. Aunque aparenta tranquilidad, el avispero es hogar de criaturas mágicas, cuya curiosidad puede volverse peligrosa si se sienten amenazadas.",
-    "rarity": "common",
+    "rarity": "rare",
     "category": "support",
     "subtype": "continuous",
     "expansion": "CE",
-    "effect": "La primera vez que se invoca un monstruo \"Avispa\" al Campo:\n• Añade a tu Mano un monstruo \"Avispa\" desde tu Mazo.",
+    "effect": "Una vez por turno, la primera vez que se invoca un monstruo \"Avispa\" al Campo:\n• Añade a tu Mano un monstruo \"Avispa\" de tu Mazo.",
     "invocationText": "Activación - 2 Píxel",
-    "state": 4,
+    "state": 3,
     "number": 355,
     "activationCost": {
       "fn": "payPixels",
@@ -6487,7 +6556,8 @@
     },
     "effectCodes": [
       "NIDO_AVISPAS_FIRST_SUMMON"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Armadura de Insecto",
@@ -6499,7 +6569,7 @@
     "category": "support",
     "subtype": "equipment",
     "expansion": "CE",
-    "effect": "El monstruo equipado obtiene +2 Atk.\nSolo se puede ser equipada a un monstruo Insecto.",
+    "effect": "El monstruo equipado gana +2 Atk.\n! Solo puede equiparse a un monstruo Insecto.",
     "invocationText": "Activación - 1 Píxel",
     "state": 4,
     "number": 356,
@@ -6511,7 +6581,8 @@
     },
     "effectCodes": [
       "ARMADURA_INSECTO_EQUIP_BUFF"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Avispa de Obsidiana",
@@ -6524,7 +6595,7 @@
     "rarity": "epic",
     "category": "monster",
     "expansion": "CE",
-    "effect": "En invocación:\n• Añade a tu Mano 1 monstruo \"Avispa\" desde tu Mazo.\nSi se usa como material para una Compilación Insecto:\n• Roba 1 carta.",
+    "effect": "Al ser invocada:\n• Añade a tu Mano 1 monstruo \"Avispa\" desde tu Mazo.\nAl ser usada como material de una Compilación Insecto:\n• Roba 1 carta.",
     "atk": 3,
     "def": 2,
     "level": 3,
@@ -6533,7 +6604,8 @@
     "effectCodes": [
       "AVISPA_OBSIDIANA_SUMMON_SEARCH",
       "AVISPA_OBSIDIANA_MATERIAL_DRAW"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Avispa de Respaldo",
@@ -6543,15 +6615,15 @@
     "breed": "Himenóptero",
     "family": "Insecto",
     "description": "-",
-    "rarity": "epic",
+    "rarity": "common",
     "category": "monster",
     "expansion": "CE",
-    "effect": "Una vez por turno como efecto rápido:\n• Compila un monstruo de Himenóptero desde tu Deck-C.\nSi se usa como material para un monstruo Compilación Insecto:\n• El monstruo Compilación gana +1 Atk/Vida.",
-    "invocationText": "Si controlas 2 \"Avispa\", se puede invocar especial.",
+    "effect": "Una vez por turno (Rápido):\n• Compila un monstruo de Himenóptero desde tu Mazo-C.\nAl ser usada como material de una Compilación Insecto:\n• El monstruo Compilación gana +1 Atk/Vida.",
+    "invocationText": "Invocación especial: si controlas 2 \"Avispa\".",
     "atk": 1,
     "def": 2,
     "level": 3,
-    "state": 2,
+    "state": 4,
     "number": 358,
     "effectCodes": [
       "AVISPA_RESPALDO_SPECIAL_SUMMON",
@@ -6570,7 +6642,7 @@
     "category": "support",
     "subtype": "normal",
     "expansion": "CE",
-    "effect": "En activación:\n• Añade a tu Mano 1 monstruo \"Avispa\" desde tu Mazo.\nPuedes Exiliar esta carta en tu Cementerio, selecciona 2 monstruos \"Avispa\" en tu Cementerio:\n• Barájalos al Mazo y genera 1 Píxel.",
+    "effect": "Activación 1:\n• Añade a tu Mano 1 monstruo \"Avispa\" de tu Mazo.\nActivación 2:\nExiliar esta carta de tu Cementerio, selecciona 2 monstruos \"Avispa\" en tu Cementerio:\n• Barájalos en el Mazo y genera 1 Píxel.",
     "invocationText": "Activación - 3 Píxel",
     "state": 2,
     "number": 359,
@@ -6583,7 +6655,8 @@
     "effectCodes": [
       "WASP_SWARM_SEARCH",
       "WASP_SWARM_GRAVE"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Avispa Reina",
@@ -6596,7 +6669,7 @@
     "rarity": "legendary",
     "category": "fusion",
     "expansion": "CE",
-    "effect": "Todos los \"Avispa\" en el Campo obtienen +4 Atk.\nCada vez que se active el efecto de un \"Avispa\", coloca 1 contador de Miel sobre esta carta.\nUna vez por turno como efecto rápido, puedes retirar tantos contadores de Miel como el efecto que quieres aplicar:\n• 2 Añade a tu Mano \"Nido de Avispas\" del Mazo o Cementerio.\n• 4 Exilia 1 monstruo del oponente hasta el final del siguiente turno.\n• 6 Destruye una carta en el campo del oponente.",
+    "effect": "Todos los \"Avispa\" en el Campo ganan +3 Atk.\nCada vez que se active el efecto de un \"Avispa\":\n• Pon 1 contador de Miel sobre esta carta.\nUna vez por turno (Rápido), elige 1:\n• (Retira 2 Miel) Añade a tu Mano \"Nido de Avispas\" de tu Mazo o Cementerio.\n• (Retira 4 Miel) Exilia 1 monstruo de tu oponente hasta el final del siguiente turno.\n• (Retira 6 Miel) Destruye 1 carta en el Campo de tu oponente.",
     "invocationText": "Compilación - 4 \"Avispa\"",
     "atk": 8,
     "def": 5,
@@ -6634,13 +6707,18 @@
     "rarity": "legendary",
     "category": "monster",
     "expansion": "CE",
-    "effect": "[Efecto]Esta carta gana 20 Atk por cada araka en el Campo.\nSi destruye un monstruo en batalla: \n• Invoca dos tokens \"Araña Oscura\"  (Bicho | Oscuridad | Nivel 1 | 10 | 10)\nUna vez por turno cómo (efecto rápido): \n• Destruye una carta en el Campo, y si lo haces, genera 1 píxel\nSolo puedes usar el efecto de \"Drañar\" una vez por turno.\nSolo puedes controlar un \"Drañar\" en el Campo.",
+    "effect": "Gana +1 Atk por cada Araña en el Campo.\nAl destruir un monstruo en batalla:\n• Crea 2 Tokens \"Araña Oscura\" (Bicho / Oscuridad / Nivel 1 / Atk 1 / Vida 1).\nUna vez por turno (Rápido). Selecciona 1 carta en el Campo:\n• Destrúyela, y si lo haces, genera 1 Píxel.",
     "atk": 7,
     "def": 5,
     "level": 8,
     "state": 1,
     "number": 361,
-    "effectCodes": []
+    "effectCodes": [
+      "DRANA_BUFF",
+      "DRANA_BATTLE_TOKENS",
+      "DRANA_DESTROY"
+    ],
+    "obtainable": false
   },
   {
     "name": "Avispa Arquera",
@@ -6653,7 +6731,7 @@
     "rarity": "rare",
     "category": "fusion",
     "expansion": "CE",
-    "effect": "Esta carta obtiene +1 Atk y Vida por cada \"Avispa\" en tu Cementerio.\nCuando esta carta es invocada:\n• Manda al Cementerio un \"Avispa\" de tu Mazo.",
+    "effect": "Esta carta gana +1 Atk y Vida por cada \"Avispa\" en tu Cementerio.\nAl ser invocada:\n• Manda al Cementerio un \"Avispa\" de tu Mazo.",
     "invocationText": "Compilación - 2 \"Avispa\"",
     "atk": 3,
     "def": 5,
@@ -6688,7 +6766,7 @@
     "rarity": "rare",
     "category": "monster",
     "expansion": "CE",
-    "effect": "Una vez por turno: \n• Añade a tu Mano un monstruo Himenóptero de nivel 3 o menor desde tu Cementerio.",
+    "effect": "Una vez por turno:\n• Añade a tu Mano un monstruo Himenóptero de nivel 3 o menor desde tu Cementerio.",
     "atk": 2,
     "def": 1,
     "level": 3,
@@ -6696,7 +6774,8 @@
     "number": 364,
     "effectCodes": [
       "AVISPA_ROSA_ADD_HAND"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Esqueleto Parásito",
@@ -6706,15 +6785,15 @@
     "breed": "Zombi",
     "family": "NoMuerto",
     "description": "-",
-    "rarity": "common",
+    "rarity": "rare",
     "category": "fusion",
     "expansion": "DsF",
-    "effect": "Una vez por turno, selecciona un monstruo que controle tu oponente:\n• Equipa esta carta a ese monstruo.\nEl monstruo equipado con esta carta pierde -1 Atk y Vida y no puede activar sus efectos.",
+    "effect": "Una vez por turno, selecciona un monstruo que controle tu oponente:\n• Equipa esta carta a ese monstruo.\nEl monstruo equipado con esta carta pierde 1 Atk y Vida y no puede activar sus efectos.",
     "invocationText": "Compilación - 2 Zombi",
     "atk": 4,
     "def": 0,
     "level": 6,
-    "state": 4,
+    "state": 3,
     "number": 365,
     "activationCost": {
       "fn": "compileFrom",
@@ -6727,7 +6806,11 @@
         ]
       }
     },
-    "effectCodes": []
+    "effectCodes": [
+      "ESQUELETO_PARASITO_EQUIP_TARGET",
+      "ESQUELETO_PARASITO_EQUIP_DEBUFF"
+    ],
+    "obtainable": false
   },
   {
     "name": "Cofre Esqueleto",
@@ -6741,7 +6824,7 @@
     "category": "monster",
     "expansion": "DsF",
     "effect": "Monstruo sin efecto.",
-    "invocationText": "Si tu oponente controla más monstruos que tu, Invocalo de forma especial.",
+    "invocationText": "Invocación especial: si tu oponente controla más monstruos que tú.",
     "atk": 0,
     "def": 0,
     "level": 1,
@@ -6749,7 +6832,8 @@
     "number": 366,
     "effectCodes": [
       "COFRE_ESQUELETICO_FREE_SUMMON"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Esqueleto",
@@ -6768,7 +6852,8 @@
     "level": 1,
     "state": 4,
     "number": 367,
-    "effectCodes": []
+    "effectCodes": [],
+    "obtainable": false
   },
   {
     "name": "Perro Esqueleto",
@@ -6781,8 +6866,7 @@
     "rarity": "common",
     "category": "monster",
     "expansion": "DsF",
-    "effect": "Monstruo sin efecto.",
-    "invocationText": "Una vez por duelo, si esta carta está en el Cementerio o Exiliada, invocalo especial.",
+    "effect": "Una vez por duelo, si esta carta está en el Cementerio o el Exilio:\n• Invócala especial.",
     "atk": 1,
     "def": 1,
     "level": 1,
@@ -6790,7 +6874,8 @@
     "number": 368,
     "effectCodes": [
       "PERRO_ESQUELETO_REVIVE"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Auto-Mutilación",
@@ -6802,7 +6887,7 @@
     "category": "support",
     "subtype": "instant",
     "expansion": "DsF",
-    "effect": "En activación, selecciona un monstruo en tu Campo:\n• Destrúyelo.",
+    "effect": "Activación 1, selecciona un monstruo en tu Campo:\n• Destrúyelo.",
     "invocationText": "Activación - 1 Píxel",
     "state": 4,
     "number": 369,
@@ -6814,7 +6899,8 @@
     },
     "effectCodes": [
       "DESTRUIR_MONSTRUO_PROPIO"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Armadura Animada",
@@ -6824,17 +6910,21 @@
     "breed": "Zombi",
     "family": "NoMuerto",
     "description": "-",
-    "rarity": "epic",
+    "rarity": "rare",
     "category": "monster",
     "expansion": "DsF",
-    "effect": "Una vez por turno, selecciona 1 monstruo oponente:\n• Toma el control de ese monstruo y equipa esta carta a ese monstruo.",
-    "invocationText": "Si no controlas monstruos, se puede invocar especial.",
+    "effect": "Una vez por duelo, selecciona 1 monstruo oponente:\n• Toma el control de ese monstruo y equipa esta carta a ese monstruo.",
+    "invocationText": "Invocación especial: si no controlas monstruos.",
     "atk": 2,
     "def": 4,
     "level": 6,
-    "state": 2,
+    "state": 3,
     "number": 370,
-    "effectCodes": []
+    "effectCodes": [
+      "ARMADURA_ANIMADA_SPECIAL_SUMMON",
+      "ARMADURA_ANIMADA_CONTROL"
+    ],
+    "obtainable": false
   },
   {
     "name": "Intercanvio del Pequeño",
@@ -6846,20 +6936,21 @@
     "category": "support",
     "subtype": "instant",
     "expansion": "DsF",
-    "effect": "En activación:\n• Invoca al Campo un monstruo de Nivel 1 directamente desde tu Mazo.\nExilia esta carta en el Cementerio:\n• Invoca al Campo un monstruo de Nivel 1 de tu Cementerio.",
-    "invocationText": "Activación - descarta una carta",
+    "effect": "Activación 1:\n• Invoca especial un monstruo Nivel 1 desde tu Mazo.\nActivación 2, exilia esta carta en el Cementerio:\n• Invoca especial un monstruo Nivel 1 de tu Cementerio.",
+    "invocationText": "Activación - 3 Píxel",
     "state": 2,
     "number": 371,
     "activationCost": {
-      "fn": "discart",
+      "fn": "payPixels",
       "args": {
-        "count": 1
+        "amount": 3
       }
     },
     "effectCodes": [
       "INVOCAR_NIVEL_1_DESDE_MAZO",
       "INTERCAMBIO_GY_SUMMON"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Lich",
@@ -6872,7 +6963,7 @@
     "rarity": "legendary",
     "category": "monster",
     "expansion": "DsF",
-    "effect": "Tu oponente Pierde 5 VP cada vez que activa un efecto.",
+    "effect": "Tu oponente Pierde 4 VP cada vez que activa un efecto.",
     "invocationText": "Solo puede ser invocado especial Exiliando 5 NoMuertos del Campo y/o Cementerio.",
     "atk": 5,
     "def": 8,
@@ -6882,7 +6973,8 @@
     "effectCodes": [
       "LICHE_TAX",
       "LICH_SPECIAL_SUMMON"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Esqueleto de relámpago",
@@ -6895,15 +6987,16 @@
     "rarity": "rare",
     "category": "monster",
     "expansion": "DsF",
-    "effect": "Si esta carta hace daño a tu oponente: \n• Tu oponente descarta una carta de su Mano a su elección.",
+    "effect": "Si esta carta hace daño a tu oponente:\n• Tu oponente descarta una carta de su Mano a su elección.",
     "atk": 5,
-    "def": 0,
+    "def": 1,
     "level": 5,
     "state": 3,
     "number": 373,
     "effectCodes": [
       "ESQUELETO_RELAMPAGO_DISCARD"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Sacrificio memorable",
@@ -6915,7 +7008,7 @@
     "category": "support",
     "subtype": "normal",
     "expansion": "CE",
-    "effect": "En activación, selecciona un monstruo en tu Campo y otro en el del oponente:\n• Destruye ambos.",
+    "effect": "Activación 1, selecciona un monstruo en tu Campo y otro en el del oponente:\n• Destruye ambos.",
     "invocationText": "Activación - 1 Píxel",
     "state": 4,
     "number": 374,
@@ -6927,7 +7020,8 @@
     },
     "effectCodes": [
       "SACRIFICIO_MEMORABLE_EXILE_GAIN"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Perla de Fuego",
@@ -6945,9 +7039,10 @@
     "atk": 0,
     "def": 0,
     "level": 0,
-    "state": 5,
+    "state": 4,
     "number": 375,
-    "effectCodes": []
+    "effectCodes": [],
+    "obtainable": false
   },
   {
     "name": "Perla de Hielo",
@@ -6965,9 +7060,10 @@
     "atk": 0,
     "def": 0,
     "level": 0,
-    "state": 5,
+    "state": 4,
     "number": 376,
-    "effectCodes": []
+    "effectCodes": [],
+    "obtainable": false
   },
   {
     "name": "Perla Oscura",
@@ -6985,9 +7081,10 @@
     "atk": 0,
     "def": 0,
     "level": 0,
-    "state": 5,
+    "state": 4,
     "number": 377,
-    "effectCodes": []
+    "effectCodes": [],
+    "obtainable": false
   },
   {
     "name": "Token de Balista",
@@ -7005,9 +7102,10 @@
     "atk": 0,
     "def": 0,
     "level": 0,
-    "state": 5,
+    "state": 4,
     "number": 378,
-    "effectCodes": []
+    "effectCodes": [],
+    "obtainable": false
   },
   {
     "name": "Token del Tesoro",
@@ -7025,13 +7123,14 @@
     "atk": 0,
     "def": 0,
     "level": 0,
-    "state": 5,
+    "state": 4,
     "number": 379,
-    "effectCodes": []
+    "effectCodes": [],
+    "obtainable": false
   },
   {
     "name": "Tentáculo Musculoso",
-    "image": "/assets/CardImg/generated/tentaculo-musculoso.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1794754899/166.jpg",
     "attribute": "Agua",
     "type": "Pez",
     "breed": "Pez",
@@ -7045,9 +7144,10 @@
     "atk": 0,
     "def": 0,
     "level": 0,
-    "state": 5,
+    "state": 4,
     "number": 380,
-    "effectCodes": []
+    "effectCodes": [],
+    "obtainable": false
   },
   {
     "name": "Paseo Temporal",
@@ -7059,19 +7159,20 @@
     "category": "support",
     "subtype": "normal",
     "expansion": "GyH",
-    "effect": "En activación:\n• Añade otro turno después de este pero no puedes atacar este turno.",
-    "invocationText": "Activación - 4 Píxel",
+    "effect": "Activación 1:\n• Añade otro turno después de este pero no puedes atacar este turno.",
+    "invocationText": "Activación - 6 Píxel",
     "state": 1,
     "number": 382,
     "activationCost": {
       "fn": "payPixels",
       "args": {
-        "amount": 4
+        "amount": 6
       }
     },
     "effectCodes": [
       "PASEO_TEMPORAL_EXTRA_TURN"
-    ]
+    ],
+    "obtainable": false
   },
   {
     "name": "Homúnculo",
@@ -7083,7 +7184,7 @@
     "category": "support",
     "subtype": "equipment",
     "expansion": "NdM",
-    "effect": "El monstruo equipado con esta carta puede pegar directamente a tu oponente.",
+    "effect": "El monstruo equipado puede atacar directamente.",
     "invocationText": "Activación - 1 Píxel",
     "state": 4,
     "number": 383,
@@ -7095,6 +7196,439 @@
     },
     "effectCodes": [
       "HOMUNCULO_EQUIP_DIRECT"
-    ]
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Engranaje maestro",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792260179/engranajeMaestroTCG.jpg",
+    "attribute": "none",
+    "type": "normal",
+    "description": "-",
+    "rarity": "rare",
+    "category": "support",
+    "subtype": "normal",
+    "expansion": "NdM",
+    "effect": "Activación 1:\n• Invoca especial un monstruo \"Engranaje\" desde tu Mazo.",
+    "invocationText": "Activación - 4 Píxel",
+    "state": 3,
+    "number": 384,
+    "activationCost": {
+      "fn": "payPixels",
+      "args": {
+        "amount": 4
+      }
+    },
+    "effectCodes": [
+      "ENGRANAJE_MAESTRO_SUMMON"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Lecciones de Vida",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792256847/poderPlantasTCG.jpg",
+    "attribute": "none",
+    "type": "continuous",
+    "description": "-",
+    "rarity": "common",
+    "category": "support",
+    "subtype": "continuous",
+    "expansion": "DsF",
+    "effect": "Tu oponente solo puede elegir para ataques al monstruo con más Vida que controles.",
+    "invocationText": "Activación - 2 Píxel",
+    "state": 4,
+    "number": 385,
+    "activationCost": {
+      "fn": "payPixels",
+      "args": {
+        "amount": 2
+      }
+    },
+    "effectCodes": [
+      "PODER_PLANTAS_STRONGEST_ONLY"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Viaje de Unión",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792173920/viajeuniontcg.png",
+    "attribute": "none",
+    "type": "instant",
+    "description": "Un viaje por un sendero rodeado de árboles y vegetación mística. Este momento refleja no solo la esperanza del viaje, sino también el vínculo que fortalece sus pasos hacia lo desconocido. Es un homenaje al compañerismo y al amor eterno.",
+    "rarity": "common",
+    "category": "support",
+    "subtype": "instant",
+    "expansion": "NdM",
+    "effect": "Activación 1:\n• Si tu oponente agrega a la Mano una o varias cartas de su Mazo, inmediatamente después robas 1 carta.\n! El efecto se aplica hasta el final del turno.",
+    "invocationText": "Activación - 2 Píxel",
+    "state": 4,
+    "number": 386,
+    "activationCost": {
+      "fn": "payPixels",
+      "args": {
+        "amount": 2
+      }
+    },
+    "effectCodes": [
+      "VIAJE_UNION_DRAW_ON_SEARCH"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "La Virtud del Más Débil",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792332162/179.jpg",
+    "attribute": "none",
+    "type": "equipment",
+    "description": "-",
+    "rarity": "common",
+    "category": "support",
+    "subtype": "equipment",
+    "expansion": "SC",
+    "effect": "Cuando el monstruo equipado sea atacado:\n• Gana Atk igual al Atk del monstruo atacante.\n! Solo puede equiparse a un monstruo con 0 Atk.",
+    "invocationText": "Activación - 1 Píxel",
+    "state": 4,
+    "number": 387,
+    "activationCost": {
+      "fn": "payPixels",
+      "args": {
+        "amount": 1
+      }
+    },
+    "effectCodes": [
+      "VIRTUD_DEBIL_EQUIP",
+      "VIRTUD_DEBIL_ATTACKED"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Caballo de Paja",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792173674/caballopajatcg.png",
+    "attribute": "none",
+    "type": "normal",
+    "description": "El Caballo de Paja es una creación artesanal sencilla, elaborada completamente con tallos de paja entrelazados y asegurados con cuerdas. Este objeto decorativo simboliza la nostalgia y la tranquilidad de la vida rural. Su diseño humilde pero detallado refleja el ingenio de los granjeros y artesanos que lo construyen, no para la magia ni el combate, sino como un recordatorio de tiempos más simples. En muchas aldeas, los caballos de paja son símbolos de prosperidad y tradición, colocados en Campos o granjas para atraer buenas cosechas y espantar malos augurios.",
+    "rarity": "common",
+    "category": "support",
+    "subtype": "normal",
+    "expansion": "SC",
+    "effect": "Activación 1:\n• Dale a tu oponente esta carta como un monstruo (Planta / Flor / Tierra / Nivel 2 / Atk 0 / Vida 0).",
+    "invocationText": "Activación - 1 Píxel",
+    "state": 4,
+    "number": 388,
+    "activationCost": {
+      "fn": "payPixels",
+      "args": {
+        "amount": 1
+      }
+    },
+    "effectCodes": [
+      "CABALLO_PAJA_GIFT"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Chispa",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792173686/chispatcg.png",
+    "attribute": "none",
+    "type": "normal",
+    "description": "Una chispa pequeña pero brillante descansa en la palma de una mano extendida, iluminando la oscuridad circundante con un destello de esperanza y poder latente. Su color amarillo vibrante insinúa el inicio de algo grande, el preludio de una transformación. En esta sencilla escena, la chispa encarna la promesa de un poder aún por desatar.",
+    "rarity": "common",
+    "category": "support",
+    "subtype": "normal",
+    "expansion": "SC",
+    "effect": "Activación 1:\n• Inflige 6 de daño a tu oponente.",
+    "invocationText": "Activación - 2 Píxel",
+    "state": 4,
+    "number": 389,
+    "activationCost": {
+      "fn": "payPixels",
+      "args": {
+        "amount": 2
+      }
+    },
+    "effectCodes": [
+      "CHISPA_BURN"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Refuerzos",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792173870/refuerzostcg.png",
+    "attribute": "none",
+    "type": "normal",
+    "description": "Cuando la batalla parece perdida, el resonar de un cuerno de guerra rompe la tensión del Campo. Guerreros de todas las razas y habilidades acuden a la llamada, liderados por un imponente comandante. Su postura heroica y su determinación inspiran esperanza en los corazones de los combatientes. Unidos por una causa mayor, marchan como un solo ejército para enfrentarse a la amenaza. Este despliegue de fuerza y valentía marca un punto de inflexión en la batalla, mostrando que incluso en la desesperación, la unidad puede prevalecer.",
+    "rarity": "epic",
+    "category": "support",
+    "subtype": "normal",
+    "expansion": "SC",
+    "effect": "Activación 1:\n• Añade a tu Mano un monstruo que comparta atributo con un monstruo que tengas en Campo.\nActivación 2:\nExilia esta carta de tu Cementerio:\n• Baraja al Mazo 2 monstruos de tu Cementerio, y si lo haces, roba 1 carta.\n! No se pueden usar los 2 efectos en el mismo turno.",
+    "invocationText": "Activación - 3 Píxel",
+    "state": 2,
+    "number": 390,
+    "activationCost": {
+      "fn": "payPixels",
+      "args": {
+        "amount": 3
+      }
+    },
+    "effectCodes": [
+      "REFUERZOS_SEARCH",
+      "REFUERZOS_GY_SHUFFLE_DRAW"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Tormenta de Relámpagos",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792173892/tormentarelampagostcg.png",
+    "attribute": "none",
+    "type": "normal",
+    "description": "La Tormenta de Relámpagos es una defensa mágica devastadora, creada por poderosos magos para proteger fortalezas y castillos de enemigos temibles. Los rayos ramificados iluminan la noche oscura, destruyendo todo a su paso. Este fenómeno es tanto un espectáculo aterrador como un arma letal, encarnando el caos y la ira de la naturaleza, amplificada por la magia.",
+    "rarity": "epic",
+    "category": "support",
+    "subtype": "normal",
+    "expansion": "SC",
+    "effect": "Activación 1:\n• Destruye todos los monstruos en el Campo.",
+    "invocationText": "Activación - 4 Píxel",
+    "state": 2,
+    "number": 391,
+    "activationCost": {
+      "fn": "payPixels",
+      "args": {
+        "amount": 4
+      }
+    },
+    "effectCodes": [
+      "TORMENTA_RELAMPAGOS_DESTROY_ALL"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Hoguera",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792173804/hogueratcg.png",
+    "attribute": "none",
+    "type": "normal",
+    "description": "-",
+    "rarity": "epic",
+    "category": "support",
+    "subtype": "normal",
+    "expansion": "SC",
+    "effect": "Activación 1:\n• Añade a tu Mano 1 monstruo Fuego o Lava desde tu Mazo.\nActivación 2:\nExilia esta carta del Cementerio y selecciona 2 monstruos de Fuego y/o Lava en el Cementerio:\n• Baraja esos monstruos en el Mazo y, si lo haces, roba 1 carta.\n! No se pueden usar los 2 efectos en el mismo turno.",
+    "invocationText": "Activación - 3 Píxel",
+    "state": 2,
+    "number": 392,
+    "activationCost": {
+      "fn": "payPixels",
+      "args": {
+        "amount": 3
+      }
+    },
+    "effectCodes": [
+      "HOGUERA_SEARCH",
+      "HOGUERA_GY_RECYCLE"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Anillo de Boda",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792173291/anilloBodatcg.png",
+    "attribute": "none",
+    "type": "instant",
+    "description": "El anillo, forjado en oro y mithril, simboliza un amor eterno y un pacto inquebrantable entre almas destinadas a encontrarse. En las leyendas, se dice que quien porta este anillo está protegido por la fuerza de su vínculo y el poder de su compromiso. Un objeto sencillo, pero con un peso emocional y simbólico que lo trasciende.",
+    "rarity": "epic",
+    "category": "support",
+    "subtype": "instant",
+    "expansion": "SC",
+    "effect": "Activación 1. Hasta el final del turno:\n• Cada vez que tu oponente robe, roba 1 carta.\n• Cada vez que tu oponente gane VP, gana la misma cantidad.\nActivación 2. Coste: exilia esta carta de tu Cementerio. Hasta el final del turno:\n• Cada vez que tu oponente destruya un monstruo tuyo, destruye 1 monstruo suyo (a su elección).\n• Cada vez que tu oponente exilie un monstruo tuyo, exilia 1 monstruo suyo (a su elección).",
+    "invocationText": "Activación - 3 Píxel",
+    "state": 2,
+    "number": 393,
+    "activationCost": {
+      "fn": "payPixels",
+      "args": {
+        "amount": 3
+      }
+    },
+    "effectCodes": [
+      "ANILLO_BODA_TURNO",
+      "ANILLO_BODA_CEMENTERIO"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Loto de Obsidiana",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792173833/lotoobsidianatcg.png",
+    "attribute": "none",
+    "type": "normal",
+    "description": "Estos lotos son flores raras que se encuentran en los pantanos de la jungla. Su jugo es un veneno mortal, al igual que su forma en polvo, y el aroma de sus flores trae sueños malignos. Es infamemente utilizado por algunos magos, quienes queman el polen e inhalan el humo verde. Aunque esto causa un sueño similar al coma, las pesadillas carmesí en su interior restauran sus poderes mágicos.",
+    "rarity": "legendary",
+    "category": "support",
+    "subtype": "normal",
+    "expansion": "SC",
+    "effect": "Activación 1:\n• Genera 4 píxel.\nActivación 2:\nExilia esta carta en el Cementerio si tu oponente tiene más Píxel que tu:\n• Genera 4 píxel.\nLos efectos de esta carta no pueden ser negados por efectos de cartas.\n! No se pueden usar los 2 efectos en el mismo turno.",
+    "invocationText": "Activación - descarta 1 carta",
+    "state": 1,
+    "number": 394,
+    "activationCost": {
+      "fn": "discart",
+      "args": {
+        "count": 1
+      }
+    },
+    "effectCodes": [
+      "UNNEGATABLE",
+      "OBSIDIAN_PIXEL_GEN",
+      "OBSIDIAN_GRAVE_PIXEL"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Ángel de Platino",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792173149/angeldeplatinotcg.png",
+    "attribute": "none",
+    "type": "continuous",
+    "description": "Criatura artefacto que puede volar. En su corazón descansa el secreto de la inmortalidad. Con él, no puedes perder el juego y tus oponentes no pueden ganarlo.",
+    "rarity": "legendary",
+    "category": "support",
+    "subtype": "continuous",
+    "expansion": "SC",
+    "effect": "Tú no puedes perder y tu oponente no puede ganar.",
+    "invocationText": "Activación - 7 Píxel",
+    "state": 1,
+    "number": 395,
+    "activationCost": {
+      "fn": "payPixels",
+      "args": {
+        "amount": 7
+      }
+    },
+    "effectCodes": [
+      "CONTINUOUS_UNIQUE",
+      "ANGELPLATINO_NOLOSE_NOWIN"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Licántropo Albino",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792173811/licantropoalbinotcg.png",
+    "attribute": "Oscuridad",
+    "type": "Licano",
+    "breed": "Licano",
+    "family": "Bestia",
+    "description": "En la inmensidad de una tundra helada, un imponente licántropo de pelaje blanco y azul se alza desafiante. Su aliento se convierte en niebla en el gélido aire, y estalactitas de hielo cuelgan de sus garras afiladas. Sus ojos azules resplandecen con un brillo sobrenatural mientras la ventisca lo rodea. No hay compasión en esta criatura, solo el instinto salvaje de la caza y la supervivencia en un mundo de frío eterno. Su rugido es un eco en la tormenta, anunciando su dominio sobre la nieve y el hielo.",
+    "rarity": "rare",
+    "category": "monster",
+    "expansion": "TP",
+    "effect": "Al ser invocada por el efecto de un Licano. Coste: descarta 1 carta:\n• Añade a tu Mano 1 monstruo \"Licántropo\" de tu Mazo con distinto Atributo a los \"Licántropo\" de tu Cementerio.\nAl final de la Fase de Batalla. Coste: baraja esta carta en el Mazo:\n• Invoca especial 1 \"Licántropo\" de tu Mazo, excepto \"Licántropo Albino\".",
+    "state": 3,
+    "number": 396,
+    "effectCodes": [
+      "LICANTROPO_ALBINO_SUMMONED_SEARCH",
+      "LICANTROPO_ALBINO_ENDPHASE_RETURN_SUMMON"
+    ],
+    "obtainable": false,
+    "atk": 4,
+    "def": 2,
+    "level": 4
+  },
+  {
+    "name": "Armadura Sunna, Suprema",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "Luz",
+    "type": "Maquina",
+    "breed": "Maquina",
+    "family": "Elemental",
+    "description": "-",
+    "rarity": "legendary",
+    "category": "fusion",
+    "expansion": "NdM",
+    "effect": "-",
+    "invocationText": "Compilación - \"Armadura Sunna\" con 4 o más materiales",
+    "state": 1,
+    "number": 397,
+    "effectCodes": [],
+    "obtainable": false,
+    "atk": 0,
+    "def": 0,
+    "level": 1,
+    "activationCost": {
+      "fn": "compileFrom",
+      "args": {
+        "materials": [
+          {
+            "count": 1,
+            "nameContains": "Armadura Sunn",
+            "minMaterials": 4
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Armadura Sunna, Sólida",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "Tierra",
+    "type": "Maquina",
+    "breed": "Maquina",
+    "family": "Elemental",
+    "description": "-",
+    "rarity": "rare",
+    "category": "fusion",
+    "expansion": "NdM",
+    "effect": "No puede ser destruida en batalla.\nAl final del turno:\n• Añade a tu Mano 1 \"Equipo Sunna\" de tu Cementerio.\n! Solo puede ser invocada una vez por turno.",
+    "invocationText": "Compilación - \"Sunna, Princesa del Sol\" o una \"Armadura Sunna\" de distinto atributo.",
+    "atk": 6,
+    "def": 10,
+    "level": 6,
+    "state": 3,
+    "number": 398,
+    "effectCodes": [
+      "SOLIDA_BATTLE_IMMUNE",
+      "SOLIDA_END_PHASE_RECOVER",
+      "SOLIDA_ONCE_PER_TURN"
+    ],
+    "obtainable": false,
+    "activationCost": {
+      "fn": "compileFrom",
+      "args": {
+        "materials": [
+          {
+            "count": 1,
+            "anyOf": [
+              {
+                "name": "Sunna, Princesa del Sol"
+              },
+              {
+                "nameContains": "Armadura Sunn",
+                "excludeAttribute": "Tierra"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Pasto de Huesos",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792173855/pastohuesostcg.png",
+    "attribute": "none",
+    "type": "field",
+    "description": "En un Cementerio, el pasto crece entremezclado con fragmentos de huesos blanquecinos que emergen del suelo, como si la tierra misma se rebelara contra su descanso eterno. Algunos cuervos vigilan desde las lápidas gastadas y con sus graznidos rompen el silencio inquietante. Tonos oscuros y sombríos envuelven el lugar, transmitiendo una atmósfera de desolación y misterio.",
+    "rarity": "rare",
+    "category": "support",
+    "subtype": "field",
+    "expansion": "DsF",
+    "effect": "Durante cada fase de espera:\n• Invoca especial un monstruo Zombi de Nivel 2 o menor desde tu Cementerio o Exilio.",
+    "invocationText": "Activación - 2 Píxel",
+    "state": 3,
+    "number": 399,
+    "activationCost": {
+      "fn": "payPixels",
+      "args": {
+        "amount": 2
+      }
+    },
+    "effectCodes": [
+      "PASTO_RESURRECCION"
+    ],
+    "obtainable": false
   }
 ]

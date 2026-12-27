@@ -5,7 +5,7 @@ const { computeAvailableEffects, specialSummonAvailable } = require('../engine')
 const { getCard } = require('../cardIndex');
 const { cardIdFromInstance } = require('../deckUtils');
 const { canBeNormalSummoned } = require('../summonRules');
-const { matchesCardFilter } = require('../filters');
+const { matchesFilter, matchesCardFilter } = require('../filters');
 const { getEffectiveStats } = require('../effectEngine');
 
 const cardOf = (id) => getCard(cardIdFromInstance(id));
@@ -77,16 +77,20 @@ function findMaterials(state, me, card) {
   if (!reqs.length) return null;
   const pl = state.players[me];
   const pool = [
-    ...pl.field.monsters.filter(Boolean).map((m) => ({ id: m.instanceId, zone: 'field', cost: m.isToken ? 0 : 1 + getEffectiveStats(m).atk + getEffectiveStats(m).def })),
+    ...pl.field.monsters.filter(Boolean).map((m) => ({ id: m.instanceId, zone: 'field', cost: m.isToken ? 0 : 1 + getEffectiveStats(m).atk + getEffectiveStats(m).def, entry: m })),
     ...[...pl.field.support, pl.field.territory].filter(Boolean).map((s) => ({ id: s.instanceId, zone: 'field', cost: 2 })),
     ...pl.hand.map((id) => ({ id, zone: 'hand', cost: 3 })),
     ...pl.graveyard.map((id) => ({ id, zone: 'graveyard', cost: 0 })),
   ].filter((c) => !c.id.startsWith('token:'));
+  // "X o Y" takes either; what a monster on the field counts as is read off the field.
+  const meets = (c, req) => (req.anyOf
+    ? req.anyOf.some((alt) => meets(c, { ...req, anyOf: undefined, ...alt }))
+    : c.entry ? matchesFilter(c.entry, req) : matchesCardFilter(cardOf(c.id), req));
   const used = new Set();
   for (const req of reqs) {
     const zones = req.zone ? (Array.isArray(req.zone) ? req.zone : [req.zone]) : ['field'];
     const fits = pool
-      .filter((c) => !used.has(c.id) && zones.includes(c.zone) && matchesCardFilter(cardOf(c.id), req))
+      .filter((c) => !used.has(c.id) && zones.includes(c.zone) && meets(c, req))
       .sort((a, b) => a.cost - b.cost)
       .slice(0, req.count || 1);
     if (fits.length < (req.count || 1)) return null;

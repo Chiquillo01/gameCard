@@ -201,7 +201,9 @@ describe('Hoguera', () => {
     answer(state, [can]);
     expect(state.players[0].hand).toContain(can);
 
-    state.graveyardTurn = state.graveyardTurn || {};
+    expect(applyAction(state, 0, { type: 'ACTIVATE_EFFECT', effectId: 'HOGUERA_GY_RECYCLE', sourceInstanceId: hoguera }).ok).toBe(false); // not both the same turn
+    toPhase(state, 'main1', 1);
+    toPhase(state, 'main1', 0);
     const f1 = await toGraveyard(state, 0, 'Can del Infierno');
     const f2 = await toGraveyard(state, 0, 'Rey Demonio'); // Fuego
     const hand = state.players[0].hand.length;

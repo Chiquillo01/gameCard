@@ -177,6 +177,9 @@ describe('Bot past its limit of moves', () => {
     expect(applyAction(state, 0, { type: 'DECLARE_ATTACK', attackerInstanceId: state.players[0].field.monsters.find(Boolean).instanceId, targetInstanceId: avis }).ok).toBe(true);
     expect(state.priorityPlayer).toBe(1);
     runBotTurn(state, 1);
+    // The rival can answer Avís' effect with the Kraken it drew.
+    if (state.chain.length) applyAction(state, 0, { type: 'PASS_CHAIN' });
+    runBotTurn(state, 1);
     expect(state.chain).toHaveLength(0);
   });
 });

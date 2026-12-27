@@ -84,10 +84,10 @@ describe('Sátiro Cantante / Sátiro Vengador', () => {
 });
 
 describe('Response windows: every action can be answered', () => {
-  it('the rival sets a card: the player with a set Tifón Místico gets a window and destroys it at once', async () => {
+  it('the rival sets a card: the player with a set Libro de hechizos - Fulminar gets a window and destroys it at once', async () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
-    const tifon = await instance(1, 'Tifón Místico');
+    const tifon = await instance(1, 'Libro de hechizos - Fulminar');
     placeSupport(state, tifon, 1, { faceDown: true });
     state.players[1].field.support.find((s) => s && s.instanceId === tifon).setTurn = state.turnNumber - 1;
     state.players[1].pixelcoins = 5;
@@ -97,7 +97,7 @@ describe('Response windows: every action can be answered', () => {
     expect(viewFor(state, 1).window).toMatchObject({ priorityPlayer: 1 });
     // While it's open, the player who acted waits.
     expect(applyAction(state, 0, { type: 'ADVANCE_PHASE' })).toMatchObject({ ok: false, reason: 'window-open' });
-    expect(applyAction(state, 1, { type: 'ACTIVATE_EFFECT', effectId: 'DESTRUIR_APOYO', sourceInstanceId: tifon, targets: [set] }).ok).toBe(true);
+    expect(applyAction(state, 1, { type: 'ACTIVATE_EFFECT', effectId: 'LIBRO_FULMINAR', sourceInstanceId: tifon, targets: [set] }).ok).toBe(true);
     expect(state.window).toBeNull();
     passAll(state);
     expect(state.players[0].graveyard).toContain(set);
@@ -106,7 +106,7 @@ describe('Response windows: every action can be answered', () => {
   it('passing closes it; with nothing to answer with, no window opens', async () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
-    const tifon = await instance(1, 'Tifón Místico');
+    const tifon = await instance(1, 'Libro de hechizos - Fulminar');
     placeSupport(state, tifon, 1, { faceDown: true });
     state.players[1].pixelcoins = 5;
     expect(applyAction(state, 0, { type: 'NORMAL_SUMMON', instanceId: await toHand(state, 0, 'Slime'), position: 'attack' }).ok).toBe(true);
@@ -127,12 +127,12 @@ describe('Apoyos from the Mano on the rival turn', () => {
     state.players[0].pixelcoins = 5;
     const target = await instance(1, 'Herida Sangrante');
     placeSupport(state, target, 1, { faceDown: false });
-    const tifon = await toHand(state, 0, 'Tifón Místico');
+    const tifon = await toHand(state, 0, 'Libro de hechizos - Fulminar');
     expect(applyAction(state, 0, { type: 'ACTIVATE_SUPPORT', instanceId: tifon, targets: [target] })).toMatchObject({ ok: false, reason: 'set-first' });
-    const set = await instance(0, 'Tifón Místico');
+    const set = await instance(0, 'Libro de hechizos - Fulminar');
     placeSupport(state, set, 0, { faceDown: true });
     state.players[0].field.support.find((s) => s && s.instanceId === set).setTurn = state.turnNumber - 1;
-    expect(applyAction(state, 0, { type: 'ACTIVATE_EFFECT', effectId: 'DESTRUIR_APOYO', sourceInstanceId: set, targets: [target] }).ok).toBe(true);
+    expect(applyAction(state, 0, { type: 'ACTIVATE_EFFECT', effectId: 'LIBRO_FULMINAR', sourceInstanceId: set, targets: [target] }).ok).toBe(true);
   });
 
   it('Sello Temporal: from the Mano on the rival turn only controlling no cards; set face-down, always', async () => {

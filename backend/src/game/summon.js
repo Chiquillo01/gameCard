@@ -302,6 +302,14 @@ function assignMaterials(state, controllerIndex, reqs, ids, { defaultZones = ['f
   return reqs.length && fill(0) ? [...used] : null;
 }
 
+// "2 o más Licano" (Damarco): the cards given beyond the recipe's minimum that also fit one of its
+// `orMore` requirements — they're stacked too.
+function extraMaterials(state, controllerIndex, reqs, ids, assigned, defaultZones = ['field']) {
+  const open = reqs.filter((req) => req.orMore);
+  return ids.filter((id) => !assigned.includes(id)
+    && open.some((req) => materialLocationSatisfies(findInstanceLocation(state, id), controllerIndex, req, defaultZones) && materialMatches(state, id, req)));
+}
+
 // Fusion/compilado summon. `materialInstanceIds` must satisfy every requirement in
 // card.activationCost.args.materials (see backend game docs / compilate_costs.json).
 function compileSummon(state, controllerIndex, compiladoInstanceId, materialInstanceIds, slot = null, { defaultZones = ['field'] } = {}) {
@@ -315,9 +323,10 @@ function compileSummon(state, controllerIndex, compiladoInstanceId, materialInst
   if (!summonRequirementsMet(state, controllerIndex, compiladoInstanceId, card)) return { ok: false, reason: 'summon-requirement' };
   const materials = (card.activationCost && card.activationCost.args && card.activationCost.args.materials) || [];
 
-  const assigned = assignMaterials(state, controllerIndex, materials, [...new Set(materialInstanceIds)], { defaultZones });
+  const given = [...new Set(materialInstanceIds)];
+  const assigned = assignMaterials(state, controllerIndex, materials, given, { defaultZones });
   if (!assigned) return { ok: false, reason: 'missing-material' };
-  const usedIds = new Set(assigned);
+  const usedIds = new Set([...assigned, ...extraMaterials(state, controllerIndex, materials, given, assigned, defaultZones)]);
 
   // Check there will be a free zone before touching anything: materials on the field free theirs.
   // Rulebook: the player chooses where the compiled monster lands, same as any other summon.

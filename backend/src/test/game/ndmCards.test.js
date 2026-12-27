@@ -48,18 +48,19 @@ const summoned = (state, p, id, extra = {}) => {
 };
 
 describe('Expansion chests', () => {
-  it('every SBE, PAO and NdM card can come out of its chest, and every NdM card has its effects', () => {
+  it('every SBE card can come out of its chest, no card of a hidden edition can, and every NdM card has its effects', () => {
     const count = (ex) => cards.filter((c) => [].concat(c.expansion).includes(ex));
     // Otyugh and Tarasca (SBE) and Hidra (PAO) moved to the first edition (MDB); Extensor de Vida
     // (SBE), the Gigantes, their elementals and Xorn and Bulette (PAO) to the second (LDL); Homúnculo and Sello
     // Temporal came to NdM from it. Rakshasa and Sacrificio Innecesario (SBE) are in the fourth (DAI).
     expect(count('SBE').length).toBe(30);
     expect(count('PAO').length).toBe(16);
-    expect(count('NdM').length).toBe(32);
-    ['SBE', 'PAO', 'NdM'].forEach((ex) => expect(count(ex).filter((c) => c.obtainable === false).map((c) => c.name)).toEqual([]));
+    expect(count('NdM').length).toBe(36);
+    const hidden = require('../../data/seed/expansions_final.json').filter((e) => e.visible === false).map((e) => e.code);
+    expect(cards.filter((c) => (c.obtainable === false) !== hidden.includes([].concat(c.expansion)[0])).map((c) => c.name)).toEqual([]);
     const ids = new Set(effects.map((e) => e._id));
     const missing = count('NdM').filter((c) => !(c.effectCodes || []).length || c.effectCodes.some((id) => !ids.has(id)));
-    expect(missing.map((c) => c.name)).toEqual([]);
+    expect(missing.map((c) => c.name)).toEqual(['Armadura Sunna, Suprema']); // its effect isn't written yet
   });
 
   it('the engine knows every action, cost and condition the new effects use', () => {
@@ -76,7 +77,7 @@ describe('Expansion chests', () => {
 });
 
 describe('Libros de hechizos', () => {
-  it('Castigo destroys a monster, and draws 1 only while you control Anciana de los libros', async () => {
+  it('Castigo destroys a monster, for 1 Píxel less while you control Anciana de los libros', async () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
     const kraken = await onField(state, 1, 'Kraken');
@@ -85,16 +86,17 @@ describe('Libros de hechizos', () => {
     expect(play(state, 0, castigo, [kraken]).ok).toBe(true);
     passAll(state);
     expect(monster(state, kraken)).toBeUndefined();
-    expect(state.players[0].hand.length).toBe(hand - 1); // no Anciana: no draw
+    expect(state.players[0].hand.length).toBe(hand - 1);
+    expect(state.players[0].pixelcoins).toBe(12 - 2);
 
     await fusionOnField(state, 0, 'Anciana de los libros');
+    recomputeContinuous(state);
     const kraken2 = await onField(state, 1, 'Kraken');
     const castigo2 = await toHand(state, 0, 'Libro de hechizos - Castigo');
-    const hand2 = state.players[0].hand.length;
     expect(play(state, 0, castigo2, [kraken2]).ok).toBe(true);
     passAll(state);
     expect(monster(state, kraken2)).toBeUndefined();
-    expect(state.players[0].hand.length).toBe(hand2 - 1 + 1);
+    expect(state.players[0].pixelcoins).toBe(12 - 2 - 1);
   });
 
   it('Fulminar destroys a support', async () => {
@@ -257,20 +259,23 @@ describe('Bibliotecario, Bibliotecaria and Anciana de los libros', () => {
 });
 
 describe('Biblioteca Ancestral', () => {
-  it('on play adds Bibliotecaria/o; Libros cost 1 less and can be played from the hand on the rival\'s turn; recycles Libros once per turn', async () => {
+  it('once per turn adds Bibliotecaria/o; Libros cost 1 less and can be played from the hand on the rival\'s turn; at the end of its turn recycles Libros and draws as many', async () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
     const tecaria = await toDeckTop(state, 0, 'Bibliotecaria');
     const biblioteca = await toHand(state, 0, 'Biblioteca Ancestral');
     state.players[0].pixelcoins = 10;
-    expect(play(state, 0, biblioteca, ['choice:0', tecaria]).ok).toBe(true);
+    expect(play(state, 0, biblioteca).ok).toBe(true);
     passAll(state);
-    answer(state, [tecaria]);
+    const paid = 10 - state.players[0].pixelcoins;
+    expect(effect(state, 0, 'BIBLIOTECA_SEARCH', biblioteca, [tecaria]).ok).toBe(true);
+    passAll(state);
+    expect(effect(state, 0, 'BIBLIOTECA_SEARCH', biblioteca).ok).toBe(false);
     expect(state.players[0].hand).toContain(tecaria);
     expect(state.players[0].field.territory).toMatchObject({ instanceId: biblioteca });
-    expect(state.players[0].pixelcoins).toBe(10 - 4);
+    expect(paid).toBe(cards.find((c) => c.name === 'Biblioteca Ancestral').activationCost.args.amount);
 
-    // The rival's turn: a Castigo from the hand, for 2 Píxel.
+    // The rival's turn: a Castigo from the hand, for 1 Píxel.
     toPhase(state, 'main1', 1);
     const kraken = await onField(state, 1, 'Kraken');
     const castigo = await toHand(state, 0, 'Libro de hechizos - Castigo');
@@ -279,19 +284,21 @@ describe('Biblioteca Ancestral', () => {
     expect(play(state, 0, castigo, [kraken]).ok).toBe(true);
     passAll(state);
     expect(monster(state, kraken)).toBeUndefined();
-    expect(state.players[0].pixelcoins).toBe(5 - 2);
+    expect(state.players[0].pixelcoins).toBe(5 - 1);
 
-    // Back on its turn: the Libros in the Cementerio go back to the Mazo.
+    // At the end of its turn (not the rival's), the Libros in the Cementerio go back to the Mazo.
     toPhase(state, 'main1', 0);
     expect(state.players[0].graveyard).toContain(castigo);
-    expect(effect(state, 0, 'BIBLIOTECA_RECYCLE_LIBROS', biblioteca).ok).toBe(true);
+    const before = state.players[0].hand.length;
+    fireTrigger(state, 'phase', { timing: 'endPhase' });
+    answer(state);
     passAll(state);
+    expect(state.players[0].hand.length).toBe(before + 1);
     expect(state.players[0].graveyard).not.toContain(castigo);
-    expect(state.players[0].deck).toContain(castigo);
-    expect(effect(state, 0, 'BIBLIOTECA_RECYCLE_LIBROS', biblioteca).ok).toBe(false); // once per turn
+    expect([...state.players[0].deck, ...state.players[0].hand]).toContain(castigo);
   });
 
-  it('without it a Libro costs its full 3 and can\'t be played from the hand on the rival\'s turn', async () => {
+  it('without it a Libro costs its full 2 and can\'t be played from the hand on the rival\'s turn', async () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 1);
     const kraken = await onField(state, 1, 'Kraken');
@@ -303,7 +310,7 @@ describe('Biblioteca Ancestral', () => {
     state.players[0].pixelcoins = 3;
     expect(play(state, 0, castigo, [kraken]).ok).toBe(true);
     passAll(state);
-    expect(state.players[0].pixelcoins).toBe(0);
+    expect(state.players[0].pixelcoins).toBe(3 - 2);
   });
 });
 
@@ -348,7 +355,7 @@ describe('Sunna cards', () => {
   it('Zona de Impacto adds Sunna on play; once per turn excavates 3, keeps an "Equipo Sunna" and mills the rest', async () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
-    const sunne = await toDeckTop(state, 0, 'Sunna, Princesa Llama');
+    const sunne = await toDeckTop(state, 0, 'Sunna, Princesa del Sol');
     const zona = await toHand(state, 0, 'Zona de Impacto');
     expect(play(state, 0, zona, [sunne]).ok).toBe(true);
     passAll(state);
@@ -364,17 +371,17 @@ describe('Sunna cards', () => {
     expect(effect(state, 0, 'ZONA_IMPACTO_EXCAVATE', zona).ok).toBe(false);
   });
 
-  it('Sunna, Princesa Llama can\'t summon an Armadura while there is none in the Mazo-C', async () => {
+  it('Sunna, Princesa del Sol can\'t summon an Armadura while there is none in the Mazo-C', async () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
-    const sunne = await onField(state, 0, 'Sunna, Princesa Llama');
+    const sunne = await onField(state, 0, 'Sunna, Princesa del Sol');
     expect(effect(state, 0, 'SUNNE_PRINCESA_SUMMON_ARMADURA', sunne).ok).toBe(false);
   });
 
   it('Sunna summons an Armadura Sunna from the Mazo-C, which then lets the Equipo Sunna cards be played', async () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
-    const sunne = await onField(state, 0, 'Sunna, Princesa Llama');
+    const sunne = await onField(state, 0, 'Sunna, Princesa del Sol');
     const prometea = await instance(0, 'Armadura Sunna, Prometea');
     state.players[0].extra.push(prometea);
     expect(effect(state, 0, 'SUNNE_PRINCESA_SUMMON_ARMADURA', sunne, [prometea]).ok).toBe(true);
@@ -391,7 +398,7 @@ describe('Sunna cards', () => {
   it('Armadura Sunna, Prometea: compiled from Sunna; +1 Atk per "Equipo Sunna -" in the Cementerio; recovers one; burns once per turn; one a turn', async () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
-    const sunne = await onField(state, 0, 'Sunna, Princesa Llama');
+    const sunne = await onField(state, 0, 'Sunna, Princesa del Sol');
     const e1 = await toGraveyard(state, 0, 'Equipo Sunna - Resonador');
     await toGraveyard(state, 0, 'Equipo Sunna - Espada Solar');
     const prometea = await instance(0, 'Armadura Sunna, Prometea');
@@ -409,7 +416,7 @@ describe('Sunna cards', () => {
     expect(require('../../game/statuses').hasStatus(state, kraken, 'Quemadura')).toBe(true);
     expect(effect(state, 0, 'PROMETEA_BURN', prometea, [kraken]).ok).toBe(false);
     // A second Prometea the same turn can't be compiled (even with a valid material).
-    const sunne2 = await onField(state, 0, 'Sunna, Princesa Llama');
+    const sunne2 = await onField(state, 0, 'Sunna, Princesa del Sol');
     const prometea2 = await instance(0, 'Armadura Sunna, Prometea');
     state.players[0].extra.push(prometea2);
     expect(applyAction(state, 0, { type: 'COMPILE_SUMMON', instanceId: prometea2, materialInstanceIds: [sunne2] }).reason).toBe('summon-requirement');

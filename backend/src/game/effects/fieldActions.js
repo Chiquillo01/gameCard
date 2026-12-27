@@ -91,6 +91,7 @@ function sendToGraveyard(ctx, row) {
 // Remembers how many were destroyed in ctx.destroyedCount for a following "y si lo haces" step.
 function destroy(ctx, args, targets) {
   ctx.destroyedCount = 0;
+  ctx.destroyedAtk = 0;
   let rows;
   // "Destruye al monstruo atacado" (Perro de la Muerte): the one in the battle that set it off.
   if (args.target === 'defender') targets = [ctx.event && ctx.event.defenderInstanceId].filter(Boolean);
@@ -130,6 +131,7 @@ function destroy(ctx, args, targets) {
       return;
     }
     const slot = row.kind === 'monster' ? player(ctx.state, row.ownerIndex).field.monsters.indexOf(row.entry) : -1;
+    if (row.kind === 'monster') ctx.destroyedAtk += require('../effectEngine').getEffectiveStats(row.entry).atk;
     sendToGraveyard(ctx, row);
     ctx.destroyedCount += 1;
     // Sombra: "invoca una Ficha Sombra por cada monstruo destruido, en la zona donde fue destruido".
@@ -178,7 +180,9 @@ function takeControl(ctx, args, targets) {
     sourceInstanceId: chosen.instanceId,
     changeBreed: args.changeBreed || null,
     destroyOthers: !!args.destroyOthers,
-    prompt: `Elige dónde colocas ${getCard(chosen.cardId).name}`,
+    // "...y equipa esta carta a ese monstruo" (Armadura Animada).
+    equipSource: args.equipSelf ? ctx.sourceInstanceId : null,
+    prompt: `Elige dónde colocas ${chosen.isToken ? chosen.tokenDef.name : getCard(chosen.cardId).name}`,
   });
 }
 
@@ -220,8 +224,11 @@ function searchCandidates(state, controllerIndex, fn, args, ctx = null) {
   // Armadura Sunna, Líquida: "con nombre distinto a las que tienes en Cementerio".
   const graveNames = args.notNamedLikeGraveyard ? pl.graveyard.map((id) => getCard(cardIdFromInstance(id)).name) : [];
   if (args.notNamedLikeEvent && ctx && ctx.event && ctx.event.cardId) graveNames.push(getCard(ctx.event.cardId).name);
+  // Pecera de Cristal: "una copia" of a card its player has in the Cementerio.
+  const copiesOf = args.namedLikeGraveyard ? pl.graveyard.map((id) => getCard(cardIdFromInstance(id)).name) : null;
   const ids = [];
   zones.forEach((zone) => pl[zone].forEach((id) => {
+    if (copiesOf && !copiesOf.includes(getCard(cardIdFromInstance(id)).name)) return;
     if (graveNames.includes(getCard(cardIdFromInstance(id)).name)) return;
     const card = getCard(cardIdFromInstance(id));
     // A Compilación never goes to the hand (it lives in the Mazo-C), so a search can't offer one.

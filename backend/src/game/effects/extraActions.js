@@ -103,9 +103,11 @@ function equipIntoSlot(state, controllerIndex, id, holderId, slot) {
   const holder = getFieldMonster(state, holderId);
   const loc = findInstanceLocation(state, id);
   if (!holder || !loc || loc.zone !== 'field:monster' || pl.field.support[slot] !== null) return false;
+  // A Compilación that becomes an Equipo (Esqueleto Parásito) leaves its materials behind.
+  require('../zones').releaseMaterials(state, state.players[loc.ownerIndex].field.monsters[loc.slot], loc.ownerIndex, 'graveyard');
   removeFromZone(state, id, loc);
   pl.field.support[slot] = { instanceId: id, cardId: cardIdFromInstance(id), faceDown: false, equippedTo: holderId, isMonsterEquip: true };
-  log(state, `${getCard(cardIdFromInstance(id)).name} queda equipado a ${getCard(holder.cardId).name}.`);
+  log(state, `${getCard(cardIdFromInstance(id)).name} queda equipado a ${holder.isToken ? holder.tokenDef.name : getCard(holder.cardId).name}.`);
   return true;
 }
 
@@ -495,6 +497,8 @@ function returnAllToDeck(ctx, args) {
   const list = (pl[from] || []).filter((id) => matchesCardFilter(getCard(cardIdFromInstance(id)), args.filter || {}));
   list.forEach((id) => moveToZone(ctx.state, id, 'deck', undefined, { deckPosition: 'shuffle' }));
   if (list.length) log(ctx.state, `${pl.userId} devuelve al Mazo ${list.map((id) => getCard(cardIdFromInstance(id)).name).join(', ')}.`);
+  // "...y roba 1 carta por cada carta regresada".
+  if (list.length && args.drawPerCard) require('../draw').drawCards(ctx.state, ctx.controllerIndex, list.length * args.drawPerCard, { fromEffect: true });
 }
 
 // Anciana de los libros: "tu oponente solo puede jugar cartas en el turno que sea el jugador

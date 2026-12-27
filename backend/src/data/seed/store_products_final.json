@@ -391,7 +391,7 @@
       },
       {
         "name": "Avispa Mutante",
-        "amount": 4
+        "amount": 3
       },
       {
         "name": "Avispa Rosa",
@@ -403,7 +403,7 @@
       },
       {
         "name": "Ciempiés Gigante",
-        "amount": 3
+        "amount": 4
       },
       {
         "name": "Ciempiés Eterno",
@@ -467,11 +467,11 @@
     "structureCards": [
       {
         "name": "Damarco, licántropo luchador",
-        "amount": 2
+        "amount": 3
       },
       {
         "name": "Licántropo Beta",
-        "amount": 3
+        "amount": 4
       },
       {
         "name": "Licántropo Cazador",
@@ -487,7 +487,7 @@
       },
       {
         "name": "Licántropo Zombie",
-        "amount": 3
+        "amount": 2
       },
       {
         "name": "Gato del Destino",
@@ -499,7 +499,7 @@
       },
       {
         "name": "El Primer Infectado, padre de licántropos",
-        "amount": 2
+        "amount": 1
       },
       {
         "name": "Licántropo Rougarou",

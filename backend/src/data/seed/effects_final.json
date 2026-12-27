@@ -267,7 +267,7 @@
   {
     "_id": "PEZ_LEVIATAN_DISCARD",
     "type": "trigger",
-    "oncePerTurn": false,
+    "oncePerTurn": true,
     "trigger": {
       "fn": "onMonsterDestroyed",
       "args": {
@@ -429,7 +429,7 @@
     "trigger": {
       "fn": "card_effect_activated",
       "args": {
-        "phase": "main",
+        "phase": "all",
         "source": "any",
         "from": "hand"
       }
@@ -725,7 +725,7 @@
         "fn": "opponentHasMorePixels"
       },
       {
-        "fn": "notSameTurnSentToGraveyard"
+        "fn": "notActivatedThisTurn"
       }
     ],
     "requiresTarget": false,
@@ -739,7 +739,7 @@
       {
         "fn": "generatePixels",
         "args": {
-          "amount": 3
+          "amount": 4
         }
       }
     ],
@@ -762,7 +762,7 @@
       {
         "fn": "generatePixels",
         "args": {
-          "amount": 3
+          "amount": 4
         }
       }
     ],
@@ -902,7 +902,8 @@
         "args": {
           "target": "support",
           "sendCard": false,
-          "zone": "field"
+          "zone": "field",
+          "side": "opponent"
         }
       }
     ],
@@ -1173,9 +1174,14 @@
       {
         "fn": "grantBuff",
         "args": {
-          "attribute": "Metal",
+          "filter": {
+            "attributeIn": [
+              "Tierra",
+              "Metal"
+            ]
+          },
           "buff": {
-            "atk": 2
+            "def": 2
           },
           "duration": "endOfTurn",
           "scope": "field"
@@ -1216,7 +1222,12 @@
       {
         "fn": "grantAbility",
         "args": {
-          "atribute": "Metal",
+          "filter": {
+            "attributeIn": [
+              "Tierra",
+              "Metal"
+            ]
+          },
           "ability": "attackInDefense",
           "duration": "endOfTurn"
         }
@@ -1242,11 +1253,12 @@
         "args": {
           "token": {
             "name": "Balista",
-            "attribute": "Tierra",
-            "breed": "Metal",
+            "attribute": "Metal",
+            "family": "Objeto",
+            "breed": "Maquina",
             "level": 2,
-            "atk": 20,
-            "def": 20
+            "atk": 1,
+            "def": 1
           },
           "sendCard": false
         }
@@ -1453,7 +1465,7 @@
           "count": 1,
           "filter": {
             "breed": "Zombi",
-            "maxLevel": 3,
+            "maxLevel": 2,
             "zone": [
               "graveyard",
               "banished"
@@ -1767,7 +1779,10 @@
       "fn": "direct_damage_dealt",
       "args": {
         "filter": {
-          "attribute": "Tierra"
+          "attributeIn": [
+            "Tierra",
+            "Metal"
+          ]
         },
         "timing": "after"
       }
@@ -1976,10 +1991,11 @@
           "token": {
             "name": "Balista",
             "attribute": "Tierra",
-            "breed": "Máquina",
+            "family": "Objeto",
+            "breed": "Maquina",
             "level": 4,
-            "atk": 10,
-            "def": 20
+            "atk": 1,
+            "def": 1
           },
           "sendCard": false
         }
@@ -2266,7 +2282,7 @@
   },
   {
     "_id": "LICANTROPO_MAGO_RETURN_SUMMON",
-    "type": "triggered",
+    "type": "trigger",
     "oncePerTurn": false,
     "trigger": {
       "fn": "phase",
@@ -2283,14 +2299,13 @@
         "fn": "summonFromDeck",
         "args": {
           "filter": {
-            "breed": "Licano"
+            "nameContains": "Licántropo"
           },
-          "exclude": "self",
-          "destination": "field",
-          "sendCard": false
+          "exclude": "self"
         }
       }
-    ]
+    ],
+    "optional": true
   },
   {
     "_id": "LICANTROPO_HIELO_DESTROY",
@@ -2316,7 +2331,7 @@
   },
   {
     "_id": "LICANTROPO_HIELO_RETURN_SUMMON",
-    "type": "triggered",
+    "type": "trigger",
     "oncePerTurn": false,
     "trigger": {
       "fn": "phase",
@@ -2333,14 +2348,13 @@
         "fn": "summonFromDeck",
         "args": {
           "filter": {
-            "breed": "Licano"
+            "nameContains": "Licántropo"
           },
-          "exclude": "self",
-          "destination": "field",
-          "sendCard": false
+          "exclude": "self"
         }
       }
-    ]
+    ],
+    "optional": true
   },
   {
     "_id": "BAO_DESTROY",
@@ -2693,16 +2707,18 @@
         "fn": "destroy",
         "args": {
           "target": "selected",
+          "side": "self",
+          "zone": "monster",
           "filter": {
-            "breed": "Bestia"
+            "nameContains": "Licántropo"
           }
         }
       },
       {
         "fn": "damageOpponent",
         "args": {
-          "basis": "targetAtk",
-          "multiplier": 1
+          "amountFrom": "destroyedAtk",
+          "ifPreviousSucceeded": true
         }
       }
     ]
@@ -3220,14 +3236,7 @@
         "timing": "endOfBattlePhase"
       }
     },
-    "conditions": [
-      {
-        "fn": "wasOnField",
-        "args": {
-          "card": "self"
-        }
-      }
-    ],
+    "conditions": [],
     "cost": {
       "fn": "returnSelfToDeck"
     },
@@ -3237,12 +3246,13 @@
         "fn": "summonFromDeck",
         "args": {
           "filter": {
-            "breed": "Licano"
+            "nameContains": "Licántropo"
           },
-          "exclude": "Licántropo, Bestia de Gévaudan"
+          "exclude": "self"
         }
       }
-    ]
+    ],
+    "optional": true
   },
   {
     "_id": "LICANTROPO_GIGANTE_ONSUMMON_DESTROY",
@@ -3279,14 +3289,7 @@
         "timing": "endOfBattlePhase"
       }
     },
-    "conditions": [
-      {
-        "fn": "wasOnField",
-        "args": {
-          "card": "self"
-        }
-      }
-    ],
+    "conditions": [],
     "cost": {
       "fn": "returnSelfToDeck"
     },
@@ -3296,12 +3299,13 @@
         "fn": "summonFromDeck",
         "args": {
           "filter": {
-            "breed": "Licano"
+            "nameContains": "Licántropo"
           },
-          "exclude": "Licántropo Gigante"
+          "exclude": "self"
         }
       }
-    ]
+    ],
+    "optional": true
   },
   {
     "_id": "LENGUAINFAME_ONSUMMON_SEARCH",
@@ -3329,40 +3333,26 @@
     "type": "continuous",
     "oncePerTurn": false,
     "trigger": {
-      "fn": "whileEquipped"
-    },
-    "conditions": [
-      {
-        "fn": "isEquippedToRace"
+      "fn": "whileEquipped",
+      "args": {
+        "side": "opponent"
       }
-    ],
+    },
+    "conditions": [],
     "requiresTarget": false,
     "actions": [
       {
         "fn": "grantBuff",
         "args": {
           "buff": {
-            "atk": -20,
-            "def": -20
-          },
-          "owner": {
-            "cantLose": false
-          },
-          "opponent": {
-            "cantWin": false
+            "atk": -1,
+            "def": -1
           }
         }
       },
       {
         "fn": "disableEffects",
-        "args": {
-          "owner": {
-            "cantLose": false
-          },
-          "opponent": {
-            "cantWin": false
-          }
-        }
+        "args": {}
       }
     ]
   },
@@ -3374,12 +3364,9 @@
     "requiresTarget": true,
     "actions": [
       {
-        "fn": "equipMonster",
+        "fn": "equipSelfTo",
         "args": {
-          "filter": {
-            "controller": "opponent"
-          },
-          "to": "selected"
+          "side": "opponent"
         }
       }
     ]
@@ -3579,7 +3566,11 @@
         "from": "graveyard"
       }
     },
-    "conditions": [],
+    "conditions": [
+      {
+        "fn": "notActivatedThisTurn"
+      }
+    ],
     "cost": {
       "fn": "banishSelf",
       "args": {
@@ -3708,11 +3699,13 @@
         "fn": "returnToDeck",
         "args": {
           "filter": {
-            "breed": "Licano"
+            "nameContains": "Licántropo",
+            "isMonster": true
           },
           "count": 3,
           "from": "graveyard",
-          "shuffle": true
+          "shuffle": true,
+          "required": true
         }
       }
     ]
@@ -4215,70 +4208,6 @@
   {
     "_id": "LICANTROPO_ALBINO_SUMMONED_SEARCH",
     "type": "triggered",
-    "oncePerTurn": true,
-    "trigger": {
-      "fn": "summonedByCardEffect",
-      "args": {
-        "breed": "Licano"
-      }
-    },
-    "conditions": [],
-    "requiresTarget": false,
-    "actions": [
-      {
-        "fn": "addCardToHandFromDeck",
-        "args": {
-          "count": 1,
-          "filter": {
-            "category": "Apoyo",
-            "nameIncludes": "Licántropo"
-          }
-        }
-      }
-    ]
-  },
-  {
-    "_id": "LICANTROPO_ALBINO_ENDPHASE_RETURN_SUMMON",
-    "type": "trigger",
-    "oncePerTurn": true,
-    "trigger": {
-      "fn": "phase",
-      "args": {
-        "timing": "endOfBattlePhase"
-      }
-    },
-    "conditions": [
-      {
-        "fn": "wasOnField",
-        "args": {
-          "card": "self"
-        }
-      }
-    ],
-    "requiresTarget": false,
-    "actions": [
-      {
-        "fn": "returnToDeck",
-        "args": {
-          "target": "self"
-        }
-      },
-      {
-        "fn": "summonFromDeck",
-        "args": {
-          "filter": {
-            "breed": "Licano"
-          },
-          "exclude": "Licántropo Albino",
-          "destination": "field",
-          "sendCard": false
-        }
-      }
-    ]
-  },
-  {
-    "_id": "LICANTROPO_ZOMBIE_SEARCH",
-    "type": "triggered",
     "oncePerTurn": false,
     "trigger": {
       "fn": "summonedByCardEffect",
@@ -4287,12 +4216,6 @@
       }
     },
     "conditions": [],
-    "cost": {
-      "fn": "discart",
-      "args": {
-        "count": 1
-      }
-    },
     "requiresTarget": false,
     "actions": [
       {
@@ -4311,6 +4234,64 @@
           }
         }
       }
+    ],
+    "optional": true,
+    "cost": {
+      "fn": "discart",
+      "args": {
+        "count": 1
+      }
+    }
+  },
+  {
+    "_id": "LICANTROPO_ALBINO_ENDPHASE_RETURN_SUMMON",
+    "type": "trigger",
+    "oncePerTurn": false,
+    "trigger": {
+      "fn": "phase",
+      "args": {
+        "timing": "endOfBattlePhase"
+      }
+    },
+    "conditions": [],
+    "requiresTarget": false,
+    "actions": [
+      {
+        "fn": "summonFromDeck",
+        "args": {
+          "filter": {
+            "nameContains": "Licántropo"
+          },
+          "exclude": "self"
+        }
+      }
+    ],
+    "optional": true,
+    "cost": {
+      "fn": "returnSelfToDeck"
+    }
+  },
+  {
+    "_id": "LICANTROPO_ZOMBIE_SEARCH",
+    "type": "triggered",
+    "oncePerTurn": false,
+    "trigger": {
+      "fn": "onSummon"
+    },
+    "conditions": [],
+    "requiresTarget": false,
+    "actions": [
+      {
+        "fn": "addCardToHandFromDeck",
+        "args": {
+          "count": 1,
+          "filter": {
+            "breed": "Zombi",
+            "category": "monster",
+            "effectless": true
+          }
+        }
+      }
     ]
   },
   {
@@ -4323,34 +4304,23 @@
         "timing": "endOfBattlePhase"
       }
     },
-    "conditions": [
-      {
-        "fn": "wasOnField",
-        "args": {
-          "card": "self"
-        }
-      }
-    ],
+    "conditions": [],
     "requiresTarget": false,
     "actions": [
-      {
-        "fn": "returnToDeck",
-        "args": {
-          "target": "self"
-        }
-      },
       {
         "fn": "summonFromDeck",
         "args": {
           "filter": {
-            "breed": "Licano"
+            "breed": "Zombi"
           },
-          "exclude": "Licántropo Zombie",
-          "destination": "field",
-          "sendCard": false
+          "exclude": "self"
         }
       }
-    ]
+    ],
+    "optional": true,
+    "cost": {
+      "fn": "returnSelfToDeck"
+    }
   },
   {
     "_id": "CADEJO_SUMMON_SEARCH",
@@ -4380,7 +4350,18 @@
     "trigger": {
       "fn": "sentToGraveyard"
     },
-    "conditions": [],
+    "conditions": [
+      {
+        "fn": "countOnField",
+        "args": {
+          "filter": {
+            "nameContains": "Licántropo",
+            "isMonster": true
+          },
+          "min": 1
+        }
+      }
+    ],
     "requiresTarget": true,
     "actions": [
       {
@@ -4788,7 +4769,8 @@
         "args": {
           "count": 1,
           "filter": {
-            "breed": "Licano",
+            "nameContains": "Licántropo",
+            "category": "monster",
             "levelOrLower": 4
           }
         }
@@ -5083,7 +5065,7 @@
         "args": {
           "target": "opponent",
           "cost": {
-            "vp": 5
+            "vp": 4
           },
           "scope": "cardEffects"
         }
@@ -5185,12 +5167,12 @@
   },
   {
     "_id": "LICANTROPO_ALFA_BOUNCE_SUMMON",
-    "type": "triggered",
+    "type": "trigger",
     "oncePerTurn": false,
     "trigger": {
       "fn": "phase",
       "args": {
-        "timing": "battlePhaseEnd"
+        "timing": "endOfBattlePhase"
       }
     },
     "conditions": [],
@@ -5199,18 +5181,16 @@
     },
     "actions": [
       {
-        "fn": "summon",
+        "fn": "summonFromDeck",
         "args": {
-          "count": 1,
           "filter": {
-            "breed": "Licano",
-            "zone": [
-              "deck"
-            ]
-          }
+            "nameContains": "Licántropo"
+          },
+          "exclude": "self"
         }
       }
-    ]
+    ],
+    "optional": true
   },
   {
     "_id": "LICANTROPO_CAZADOR_CHAIN_ATK",
@@ -5228,7 +5208,7 @@
         "fn": "setAtk",
         "args": {
           "target": "self",
-          "value": 10,
+          "value": 7,
           "duration": "endOfNextTurn"
         }
       }
@@ -5236,12 +5216,12 @@
   },
   {
     "_id": "LICANTROPO_CAZADOR_BOUNCE_SUMMON",
-    "type": "triggered",
+    "type": "trigger",
     "oncePerTurn": false,
     "trigger": {
       "fn": "phase",
       "args": {
-        "timing": "battlePhaseEnd"
+        "timing": "endOfBattlePhase"
       }
     },
     "conditions": [],
@@ -5250,24 +5230,21 @@
     },
     "actions": [
       {
-        "fn": "summon",
+        "fn": "summonFromDeck",
         "args": {
-          "count": 1,
           "filter": {
-            "breed": "Licano",
-            "zone": [
-              "deck"
-            ],
-            "exclude": "Licántropo Cazador"
-          }
+            "nameContains": "Licántropo"
+          },
+          "exclude": "self"
         }
       }
-    ]
+    ],
+    "optional": true
   },
   {
     "_id": "LICANTROPO_ROUGAROU_NEGATE",
     "type": "quick",
-    "oncePerTurn": false,
+    "oncePerTurn": true,
     "trigger": {
       "fn": "card_effect_activated",
       "args": {
@@ -5300,14 +5277,16 @@
     "conditions": [],
     "actions": [
       {
-        "fn": "specialSummon",
+        "fn": "summonFromZones",
         "args": {
+          "zones": [
+            "extra"
+          ],
           "filter": {
             "breed": "Licano",
-            "category": "Compilado",
-            "exclude": "self"
+            "category": "Compilado"
           },
-          "ignoreSummonConditions": true
+          "exclude": "self"
         }
       }
     ]
@@ -5495,7 +5474,7 @@
     },
     "conditions": [
       {
-        "fn": "notSameTurnSentToGraveyard"
+        "fn": "notActivatedThisTurn"
       }
     ],
     "cost": {
@@ -5532,15 +5511,7 @@
     "trigger": {
       "fn": "onActivation"
     },
-    "conditions": [
-      {
-        "fn": "limitPerTurn",
-        "args": {
-          "name": "Relámpago",
-          "max": 1
-        }
-      }
-    ],
+    "conditions": [],
     "requiresTarget": true,
     "targetSelector": "fieldMonster",
     "actions": [
@@ -5548,7 +5519,8 @@
         "fn": "destroy",
         "args": {
           "target": "selected",
-          "zone": "monster"
+          "zone": "monster",
+          "side": "opponent"
         }
       }
     ]
@@ -5594,7 +5566,7 @@
         "args": {
           "count": 1,
           "filter": {
-            "breed": "Licano",
+            "nameContains": "Licántropo",
             "zone": [
               "hand",
               "graveyard"
@@ -5608,7 +5580,7 @@
   {
     "_id": "NIDO_AVISPAS_FIRST_SUMMON",
     "type": "triggered",
-    "oncePerTurn": false,
+    "oncePerTurn": true,
     "trigger": {
       "fn": "allySummoned",
       "args": {
@@ -5618,11 +5590,7 @@
         }
       }
     },
-    "conditions": [
-      {
-        "fn": "oncePerCardOnField"
-      }
-    ],
+    "conditions": [],
     "requiresTarget": false,
     "actions": [
       {
@@ -6704,7 +6672,7 @@
             "nameContains": "Avispa"
           },
           "buff": {
-            "atk": 4
+            "atk": 3
           },
           "scope": "field"
         }
@@ -8332,7 +8300,8 @@
           "side": "opponent",
           "token": {
             "name": "Caballo de Paja",
-            "breed": "Planta",
+            "family": "Planta",
+            "breed": "Flor",
             "attribute": "Tierra",
             "level": 2,
             "atk": 0,
@@ -8852,7 +8821,11 @@
         "from": "graveyard"
       }
     },
-    "conditions": [],
+    "conditions": [
+      {
+        "fn": "notActivatedThisTurn"
+      }
+    ],
     "cost": {
       "fn": "banishSelf",
       "args": {
@@ -9998,7 +9971,13 @@
         }
       }
     ],
-    "source": "authored"
+    "source": "authored",
+    "cost": {
+      "fn": "discart",
+      "args": {
+        "count": 1
+      }
+    }
   },
   {
     "oncePerTurn": false,
@@ -10044,34 +10023,6 @@
         "args": {
           "card": "self",
           "zone": "field"
-        }
-      }
-    ],
-    "source": "authored"
-  },
-  {
-    "oncePerTurn": false,
-    "conditions": [],
-    "_id": "PECERA_CRISTAL_REVIVE",
-    "type": "activated",
-    "trigger": {
-      "fn": "onActivation",
-      "args": {
-        "phase": "main",
-        "from": "hand"
-      }
-    },
-    "actions": [
-      {
-        "fn": "specialSummonFromGY",
-        "args": {
-          "filter": {
-            "breed": "Pez"
-          },
-          "count": 2,
-          "upTo": true,
-          "copiesOfFirst": true,
-          "prompt": "Elige el Pez que invocas (y, si quieres, otra copia suya)"
         }
       }
     ],
@@ -10438,7 +10389,8 @@
               "subtype": "field"
             }
           },
-          "prompt": "Elige las cartas que se destruyen"
+          "prompt": "Elige las cartas que se destruyen",
+          "upTo": true
         }
       }
     ],
@@ -10733,20 +10685,6 @@
         "args": {
           "target": "Monstruo"
         }
-      },
-      {
-        "fn": "drawCards",
-        "args": {
-          "amount": 1,
-          "ifConditions": [
-            {
-              "fn": "controlsCard",
-              "args": {
-                "name": "Anciana de los libros"
-              }
-            }
-          ]
-        }
       }
     ],
     "source": "authored",
@@ -10765,20 +10703,6 @@
         "fn": "destroy",
         "args": {
           "target": "support"
-        }
-      },
-      {
-        "fn": "drawCards",
-        "args": {
-          "amount": 1,
-          "ifConditions": [
-            {
-              "fn": "controlsCard",
-              "args": {
-                "name": "Anciana de los libros"
-              }
-            }
-          ]
         }
       }
     ],
@@ -11024,14 +10948,11 @@
     "conditions": [],
     "actions": [
       {
-        "fn": "summonFromZones",
+        "fn": "compileFromExtra",
         "args": {
-          "zones": [
-            "extra"
-          ],
           "filter": {
-            "nameContains": "Armadura Sunn",
-            "category": "Compilado"
+            "category": "fusion",
+            "nameContains": "Armadura Sunn"
           }
         }
       }
@@ -11078,7 +10999,7 @@
           "count": 1,
           "upTo": true,
           "filter": {
-            "name": "Sunna, Princesa Llama"
+            "name": "Sunna, Princesa del Sol"
           }
         }
       }
@@ -11113,51 +11034,19 @@
     "source": "authored"
   },
   {
-    "_id": "BIBLIOTECA_ON_PLAY",
-    "type": "activated",
-    "oncePerTurn": false,
-    "trigger": {
-      "fn": "onPlay"
-    },
-    "conditions": [],
-    "choice": true,
-    "optional": true,
-    "actions": [
-      {
-        "fn": "addCardToHandFromDeck",
-        "args": {
-          "count": 1,
-          "filter": {
-            "nameContains": "Bibliotecari",
-            "category": "monster"
-          }
-        }
-      },
-      {
-        "fn": "returnToDeck",
-        "args": {
-          "from": "banished",
-          "count": 2,
-          "filter": {
-            "nameContains": "Bibliotecari",
-            "category": "monster"
-          }
-        }
-      }
-    ],
-    "source": "authored"
-  },
-  {
     "_id": "BIBLIOTECA_RECYCLE_LIBROS",
-    "type": "activated",
+    "type": "trigger",
     "oncePerTurn": true,
     "trigger": {
-      "fn": "onActivation",
+      "fn": "phase",
       "args": {
-        "phase": "main"
+        "timing": "endPhase"
       }
     },
     "conditions": [
+      {
+        "fn": "ownTurn"
+      },
       {
         "fn": "graveyardCount",
         "args": {
@@ -11175,7 +11064,8 @@
           "from": "graveyard",
           "filter": {
             "nameContains": "Libro de hechizos"
-          }
+          },
+          "drawPerCard": 1
         }
       }
     ],
@@ -11244,20 +11134,6 @@
           "cards": 3,
           "count": 1
         }
-      },
-      {
-        "fn": "drawCards",
-        "args": {
-          "amount": 1,
-          "ifConditions": [
-            {
-              "fn": "controlsCard",
-              "args": {
-                "name": "Anciana de los libros"
-              }
-            }
-          ]
-        }
       }
     ],
     "source": "authored"
@@ -11275,22 +11151,8 @@
         "fn": "specialSummonFromGY",
         "args": {
           "filter": {
-            "nameContains": "Biblio"
+            "nameContains": "Bibliotecari"
           }
-        }
-      },
-      {
-        "fn": "drawCards",
-        "args": {
-          "amount": 1,
-          "ifConditions": [
-            {
-              "fn": "controlsCard",
-              "args": {
-                "name": "Anciana de los libros"
-              }
-            }
-          ]
         }
       }
     ],
@@ -11311,7 +11173,7 @@
         "args": {
           "scope": "ownGraveyard",
           "filter": {
-            "nameContains": "Equipo Sunna -"
+            "nameContains": "Equipo Sunna"
           },
           "atk": 1,
           "target": "self"
@@ -11334,7 +11196,7 @@
         "args": {
           "count": 1,
           "filter": {
-            "nameContains": "Equipo Sunna -"
+            "nameContains": "Equipo Sunna"
           }
         }
       }
@@ -11393,7 +11255,7 @@
         "args": {
           "scope": "ownGraveyard",
           "filter": {
-            "nameContains": "Equipo Sunna -"
+            "nameContains": "Equipo Sunna"
           },
           "def": 1,
           "target": "self"
@@ -11447,7 +11309,7 @@
         "args": {
           "count": 1,
           "filter": {
-            "nameContains": "Equipo Sunna -"
+            "nameContains": "Equipo Sunna"
           },
           "notNamedLikeGraveyard": true
         }
@@ -12657,6 +12519,516 @@
         "args": {
           "amount": 2,
           "conditionalOn": "previousActionSucceeded"
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "_id": "DRANA_BUFF",
+    "type": "continuous",
+    "oncePerTurn": false,
+    "conditions": [
+      {
+        "fn": "faceUp"
+      }
+    ],
+    "actions": [
+      {
+        "fn": "buffPerCount",
+        "args": {
+          "scope": "field",
+          "filter": {
+            "nameContains": "Araña"
+          },
+          "atk": 1,
+          "target": "self"
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "_id": "DRANA_BATTLE_TOKENS",
+    "type": "triggered",
+    "oncePerTurn": false,
+    "trigger": {
+      "fn": "destroysMonsterInBattle"
+    },
+    "conditions": [],
+    "actions": [
+      {
+        "fn": "summonTokens",
+        "args": {
+          "count": 2,
+          "token": {
+            "name": "Araña Oscura",
+            "breed": "Bicho",
+            "attribute": "Oscuridad",
+            "level": 1,
+            "atk": 1,
+            "def": 1
+          }
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "_id": "DRANA_DESTROY",
+    "type": "quick",
+    "oncePerTurn": true,
+    "conditions": [],
+    "requiresTarget": true,
+    "actions": [
+      {
+        "fn": "destroy",
+        "args": {
+          "target": "selected",
+          "zone": "field"
+        }
+      },
+      {
+        "fn": "generatePixels",
+        "args": {
+          "amount": 1,
+          "ifPreviousSucceeded": true
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "_id": "ANCIANA_LIBROS_DISCOUNT",
+    "type": "continuous",
+    "oncePerTurn": false,
+    "conditions": [
+      {
+        "fn": "faceUp"
+      }
+    ],
+    "actions": [
+      {
+        "fn": "empowerCards",
+        "args": {
+          "filter": {
+            "nameContains": "Libro de hechizos"
+          },
+          "costReduction": 1
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "_id": "BIBLIOTECA_SEARCH",
+    "type": "activated",
+    "oncePerTurn": true,
+    "trigger": {
+      "fn": "onActivation",
+      "args": {
+        "phase": "main"
+      }
+    },
+    "conditions": [],
+    "actions": [
+      {
+        "fn": "addCardToHandFromDeck",
+        "args": {
+          "count": 1,
+          "filter": {
+            "nameContains": "Bibliotecari",
+            "category": "monster"
+          }
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "_id": "GOLPEADOR_MATERIAL_TRANSFER",
+    "type": "triggered",
+    "oncePerTurn": false,
+    "trigger": {
+      "fn": "usedAsCompileMaterial",
+      "args": {
+        "breed": "Maquina"
+      }
+    },
+    "conditions": [],
+    "actions": [
+      {
+        "fn": "transferCounters",
+        "args": {
+          "counter": "gear",
+          "to": "compiledMonster"
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "_id": "MACHACADOR_MATERIAL_TRANSFER",
+    "type": "triggered",
+    "oncePerTurn": false,
+    "trigger": {
+      "fn": "usedAsCompileMaterial",
+      "args": {
+        "breed": "Maquina"
+      }
+    },
+    "conditions": [],
+    "actions": [
+      {
+        "fn": "transferCounters",
+        "args": {
+          "counter": "gear",
+          "to": "compiledMonster"
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "_id": "SOLIDA_BATTLE_IMMUNE",
+    "type": "continuous",
+    "oncePerTurn": false,
+    "conditions": [
+      {
+        "fn": "faceUp"
+      }
+    ],
+    "actions": [
+      {
+        "fn": "preventBattleDestruction",
+        "args": {
+          "target": "self"
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "_id": "SOLIDA_END_PHASE_RECOVER",
+    "type": "trigger",
+    "oncePerTurn": false,
+    "trigger": {
+      "fn": "phase",
+      "args": {
+        "timing": "endPhase"
+      }
+    },
+    "conditions": [
+      {
+        "fn": "ownTurn"
+      },
+      {
+        "fn": "faceUp"
+      }
+    ],
+    "actions": [
+      {
+        "fn": "addCardToHandFromGraveyard",
+        "args": {
+          "count": 1,
+          "filter": {
+            "nameContains": "Equipo Sunna"
+          }
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "_id": "SOLIDA_ONCE_PER_TURN",
+    "type": "rule",
+    "oncePerTurn": false,
+    "conditions": [],
+    "actions": [
+      {
+        "fn": "summonRequires",
+        "args": {
+          "conditions": [
+            {
+              "fn": "notSummonedThisTurn"
+            }
+          ]
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "_id": "ENGRANAJE_MAESTRO_SUMMON",
+    "type": "activated",
+    "oncePerTurn": false,
+    "trigger": {
+      "fn": "onActivation",
+      "args": {
+        "phase": "main",
+        "from": "hand"
+      }
+    },
+    "conditions": [],
+    "actions": [
+      {
+        "fn": "summonFromDeck",
+        "args": {
+          "filter": {
+            "nameContains": "Engranaje"
+          }
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "_id": "PECERA_CRISTAL_COPY",
+    "type": "activated",
+    "oncePerTurn": false,
+    "trigger": {
+      "fn": "onActivation",
+      "args": {
+        "phase": "main",
+        "from": "hand"
+      }
+    },
+    "conditions": [],
+    "actions": [
+      {
+        "fn": "addCardToHandFromDeck",
+        "args": {
+          "count": 1,
+          "filter": {
+            "breed": "Pez",
+            "category": "monster"
+          },
+          "namedLikeGraveyard": true,
+          "prompt": "Elige la copia de un Pez de tu Cementerio que añades a tu Mano"
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "_id": "ARMADURA_ANIMADA_SPECIAL_SUMMON",
+    "type": "summon_rule",
+    "oncePerTurn": false,
+    "conditions": [
+      {
+        "fn": "controlsNoMonsters"
+      }
+    ],
+    "actions": [
+      {
+        "fn": "specialSummon",
+        "args": {
+          "card": "self",
+          "zone": "field"
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "_id": "ARMADURA_ANIMADA_CONTROL",
+    "type": "ignition",
+    "oncePerTurn": false,
+    "conditions": [
+      {
+        "fn": "onceDuelLimit",
+        "args": {
+          "name": "Armadura Animada",
+          "max": 1
+        }
+      }
+    ],
+    "requiresTarget": true,
+    "actions": [
+      {
+        "fn": "takeControl",
+        "args": {
+          "equipSelf": true
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "_id": "BARRIDA_LICANTROPOS_COUNTER",
+    "type": "activated",
+    "oncePerTurn": false,
+    "trigger": {
+      "fn": "card_effect_activated",
+      "args": {
+        "phase": "all",
+        "source": "opponent"
+      }
+    },
+    "conditions": [
+      {
+        "fn": "effectIncludes",
+        "args": {
+          "effects": [
+            "summonFromDeck",
+            "summonFromHand",
+            "summonFromExtra",
+            "specialSummonFromGraveyard"
+          ]
+        }
+      },
+      {
+        "fn": "controlsMonster",
+        "args": {
+          "filter": {
+            "nameContains": "Licántropo"
+          }
+        }
+      }
+    ],
+    "requiresTarget": true,
+    "targetSelector": "triggeredEffect",
+    "actions": [
+      {
+        "fn": "negateAndSendToGraveyard",
+        "args": {
+          "sendCard": true
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "_id": "LICANTROPO_GUARDIAN_DESTROY",
+    "type": "ignition",
+    "oncePerTurn": true,
+    "conditions": [],
+    "requiresTarget": true,
+    "actions": [
+      {
+        "fn": "destroy",
+        "args": {
+          "target": "selected",
+          "side": "opponent",
+          "zone": "field",
+          "count": 2
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "_id": "BUSQUEDA_NORMAL_ON_PLAY",
+    "type": "activated",
+    "oncePerTurn": false,
+    "trigger": {
+      "fn": "onPlay"
+    },
+    "conditions": [],
+    "actions": [
+      {
+        "fn": "addCardToHandFromDeck",
+        "args": {
+          "count": 1,
+          "upTo": true,
+          "filter": {
+            "nameContains": "Normal"
+          }
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "_id": "BUSQUEDA_NORMAL_DECLARE",
+    "type": "activated",
+    "oncePerTurn": true,
+    "trigger": {
+      "fn": "onActivation",
+      "args": {
+        "phase": "main"
+      }
+    },
+    "conditions": [],
+    "actions": [
+      {
+        "fn": "summonFromZones",
+        "args": {
+          "zones": [
+            "deck",
+            "graveyard"
+          ],
+          "filter": {
+            "category": "monster",
+            "effectless": true
+          },
+          "prompt": "Declara el monstruo sin efecto que invocas"
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "_id": "LLAMADA_NORMAL_SUMMON",
+    "type": "activated",
+    "oncePerTurn": false,
+    "trigger": {
+      "fn": "onActivation"
+    },
+    "conditions": [],
+    "actions": [
+      {
+        "fn": "summonFromDeck",
+        "args": {
+          "filter": {
+            "category": "monster",
+            "effectless": true
+          },
+          "position": "defense"
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "_id": "LLAMADA_NORMAL_EXILE",
+    "type": "triggered",
+    "oncePerTurn": false,
+    "optional": true,
+    "trigger": {
+      "fn": "opponentSummoned",
+      "args": {
+        "from": "graveyard",
+        "faceUp": true
+      }
+    },
+    "conditions": [
+      {
+        "fn": "graveyardCount",
+        "args": {
+          "filter": {
+            "effectless": true
+          },
+          "monsters": true,
+          "min": 1
+        }
+      }
+    ],
+    "cost": {
+      "fn": "banishSelfAndFromGraveyard",
+      "args": {
+        "count": 1,
+        "filter": {
+          "isMonster": true,
+          "effectless": true
+        }
+      }
+    },
+    "actions": [
+      {
+        "fn": "exileTarget",
+        "args": {
+          "target": "summoned"
         }
       }
     ],

@@ -10,7 +10,7 @@ const ZONE_LABELS = { field: 'Campo', hand: 'Mano', graveyard: 'Cementerio', ban
 
 // "2 × monstruo Insecto", "1 × \"Valkiria\"", "5 × monstruo con «Gigante» en el nombre"...
 function requirementLabel(req) {
-  const count = req.count || 1;
+  const count = req.orMore ? `${req.count || 1} o más` : req.count || 1;
   const parts = [];
   if (req.anyOf) return `${count} × ${req.anyOf.map((alt) => requirementLabel({ ...alt, count: 1 }).replace(/^1 × /, '')).join(' o ')}`;
   if (req.name) parts.push(`"${req.name}"`);
@@ -24,6 +24,7 @@ function requirementLabel(req) {
     if (req.level != null) parts.push(`de Nivel ${req.level}`);
     if (req.minLevel != null) parts.push(`de Nivel ${req.minLevel} o más`);
     if (req.nameContains) parts.push(`con «${req.nameContains}» en el nombre`);
+    if (req.minMaterials != null) parts.push(`con ${req.minMaterials} o más materiales`);
     if (req.excludeAttribute) parts.push(`que no sea de ${req.excludeAttribute}`);
   }
   return `${count} × ${parts.join(' ')}`;

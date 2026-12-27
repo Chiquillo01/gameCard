@@ -135,11 +135,15 @@ function finishPlacement(state, pending, slot) {
       chosen.attackLockTurn = state.turnNumber;
       if (pending.changeBreed) chosen.breedOverride = pending.changeBreed;
       pl.field.monsters[slot] = chosen;
-      log(state, `${pl.userId} toma el control de ${nameOf(pending.instanceId)}.`);
+      log(state, `${pl.userId} toma el control de ${chosen.isToken ? chosen.tokenDef.name : nameOf(pending.instanceId)}.`);
       if (pending.destroyOthers) {
         const { sendToGraveyard } = require('./effects/fieldActions');
         const ctx = { state, controllerIndex: pending.controllerIndex, sourceInstanceId: pending.sourceInstanceId };
         opp.field.monsters.filter(Boolean).forEach((m) => sendToGraveyard(ctx, { entry: m, ownerIndex: loc.ownerIndex }));
+      }
+      if (pending.equipSource) {
+        const ctx = { state, controllerIndex: pending.controllerIndex, sourceInstanceId: pending.equipSource };
+        require('./effects/extraActions').equipSelfTo(ctx, {}, [pending.instanceId]);
       }
       return true;
     }

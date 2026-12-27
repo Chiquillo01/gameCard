@@ -24,8 +24,10 @@ function drawCards(ctx, args) {
 function damageOpponent(ctx, args) {
   const idx = opponentIndex(ctx.controllerIndex);
   const pl = player(ctx.state, idx);
-  pl.vp = Math.max(0, pl.vp - (args.amount || 0));
-  log(ctx.state, `${pl.userId} recibe ${args.amount} de daño (VP: ${pl.vp}).`);
+  // "Destrúyelo e inflige su Atk como daño" (Bala de Plata): the Atk of what the step before destroyed.
+  const amount = args.amountFrom === 'destroyedAtk' ? ctx.destroyedAtk || 0 : args.amount || 0;
+  pl.vp = Math.max(0, pl.vp - amount);
+  log(ctx.state, `${pl.userId} recibe ${amount} de daño (VP: ${pl.vp}).`);
   checkWin(ctx.state);
 }
 
@@ -201,7 +203,9 @@ function exileTarget(ctx, args, targets) {
   let exiled = 0;
   const picked = args.target === 'self' ? [ctx.sourceInstanceId]
     : args.target === 'allMonsters' ? allFieldMonsters(ctx.state).map((m) => m.instanceId)
-      : targets || [];
+      // "Exilia ese monstruo" (Llamada Normal): the one whose summon set the effect off.
+      : args.target === 'summoned' ? [ctx.event && ctx.event.instanceId].filter((id) => getFieldMonster(ctx.state, id))
+        : targets || [];
   picked.forEach((instanceId) => {
     const loc = findInstanceLocation(ctx.state, instanceId);
     if (!loc) return;

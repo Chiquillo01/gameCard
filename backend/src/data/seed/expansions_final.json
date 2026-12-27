@@ -11,5 +11,6 @@
   { "code": "CE", "name": "Colmena Infinita", "order": 10, "special": false, "visible": false },
   { "code": "TP", "name": "Tiempo Primitivo", "order": 11, "special": false, "visible": false },
   { "code": "GyH", "name": "Ganancia y Honor", "order": 12, "special": true, "visible": false },
-  { "code": "EET", "name": "Edición Especial: Tokens", "order": 13, "special": true, "visible": false }
+  { "code": "EET", "name": "Edición Especial: Tokens", "order": 13, "special": true, "visible": false },
+  { "code": "SC", "name": "Sin edición", "order": 14, "special": false, "visible": false }
 ]

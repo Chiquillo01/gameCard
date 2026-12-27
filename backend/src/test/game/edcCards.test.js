@@ -112,7 +112,7 @@ describe('Herida Sangrante', () => {
 });
 
 describe('Caballo de Paja', () => {
-  it('gives the rival a 0/0 Planta monster', async () => {
+  it('gives the rival a 0/0 Flor monster', async () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
     const card = await toHand(state, 0, 'Caballo de Paja');
@@ -121,7 +121,7 @@ describe('Caballo de Paja', () => {
     passAll(state);
     resolveChoices(state);
     const horse = state.players[1].field.monsters.find((m) => m && m.isToken);
-    expect(horse).toMatchObject({ tokenDef: { name: 'Caballo de Paja', breed: 'Planta', level: 2 }, baseAtk: 0, baseDef: 0 });
+    expect(horse).toMatchObject({ tokenDef: { name: 'Caballo de Paja', family: 'Planta', breed: 'Flor', level: 2 }, baseAtk: 0, baseDef: 0 });
     expect(state.players[0].field.monsters.some((m) => m && m.isToken)).toBe(false);
   });
 });

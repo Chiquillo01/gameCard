@@ -1,0 +1,323 @@
+// The cards of the editions still hidden (CE, TP, PAO, NdM, DsF, SC) as the spreadsheet has them:
+// the effects written or rewritten when they all came into the game.
+const { connectDB, disconnectDB } = require('../../mongo/connection');
+const { applyAction, viewFor } = require('../../game/engine');
+const { recomputeContinuous, fireTrigger, getEffectiveStats } = require('../../game/effectEngine');
+const { getCard } = require('../../game/cardIndex');
+const { placeMonster, placeSupport } = require('../../game/zones');
+const { seedCatalog, makeDuel, instance, toHand, toDeckTop, toGraveyard, onField, toPhase, passAll, monster } = require('./engineHelpers');
+const { STARTING_VP } = require('../../game/constants');
+const cards = require('../../data/seed/cards_final.json');
+const effects = require('../../data/seed/effects_final.json');
+
+beforeAll(async () => {
+  await connectDB();
+  await seedCatalog();
+});
+
+afterAll(async () => {
+  await disconnectDB();
+});
+
+const nameOf = (id) => getCard(id.split(':')[1]).name;
+
+// Answers everything the duel is waiting for: `picks` first, then whatever comes first.
+const answer = (state, picks = []) => {
+  let guard = 0;
+  while (guard++ < 40) {
+    const pending = state.pendingTriggerChoices && state.pendingTriggerChoices[0];
+    if (!pending) {
+      if (!state.chain.length) return;
+      passAll(state);
+      continue;
+    }
+    const p = pending.controllerIndex;
+    if (pending.kind === 'slot') { applyAction(state, p, { type: 'RESOLVE_TRIGGER_CHOICE', slot: pending.slots[0] }); continue; }
+    if (pending.kind === 'position') { applyAction(state, p, { type: 'RESOLVE_TRIGGER_CHOICE', targets: ['position:attack'] }); continue; }
+    let sent = [];
+    let view = viewFor(state, p).pendingTriggerChoice;
+    for (let i = 0; i < 6; i++) {
+      const open = view.options.filter((o) => !sent.includes(o.instanceId));
+      const next = open.find((o) => picks.includes(o.instanceId)) || open[0];
+      sent = [...sent, next.instanceId];
+      const res = applyAction(state, p, { type: 'RESOLVE_TRIGGER_CHOICE', targets: sent });
+      if (res.reason !== 'choose-target') break;
+      view = res;
+    }
+  }
+};
+// Sends an action, picking `picks` first and then the first option each time it asks.
+const act = (state, p, action, picks = []) => {
+  let targets = [];
+  let res = applyAction(state, p, { ...action, targets });
+  for (let i = 0; i < 8 && res.reason === 'choose-target'; i++) {
+    const open = res.options.filter((o) => !targets.includes(o.instanceId));
+    if (!open.length) break;
+    targets = [...targets, (open.find((o) => picks.includes(o.instanceId)) || open[0]).instanceId];
+    res = applyAction(state, p, { ...action, targets });
+  }
+  if (res.ok) { passAll(state); answer(state, picks); }
+  return res;
+};
+const effect = (state, p, effectId, sourceInstanceId, picks) => act(state, p, { type: 'ACTIVATE_EFFECT', effectId, sourceInstanceId }, picks);
+const play = (state, p, instanceId, picks) => act(state, p, { type: 'ACTIVATE_SUPPORT', instanceId }, picks);
+const summoned = (state, p, id, extra = {}) => fireTrigger(state, 'onSummon', { instanceId: id, controllerIndex: p, cardId: monster(state, id).cardId, kind: 'special', ...extra });
+const statsOf = (state, id) => { recomputeContinuous(state); return getEffectiveStats(monster(state, id)); };
+const inExtra = async (state, p, name) => { const id = await instance(p, name); state.players[p].extra.push(id); return id; };
+const endOfBattle = (state, picks) => { fireTrigger(state, 'phase', { timing: 'endOfBattlePhase' }); answer(state, picks); };
+
+describe('Every card in the game', () => {
+  it('has effects that exist, with actions, costs and conditions the engine knows', () => {
+    const { registry: actions } = require('../../game/effects/actions');
+    const { registry: costs } = require('../../game/effects/costs');
+    const { registry: conditions } = require('../../game/effects/conditions');
+    const byId = new Map(effects.map((e) => [e._id, e]));
+    const wrong = [];
+    cards.forEach((c) => (c.effectCodes || []).forEach((id) => {
+      const e = byId.get(id);
+      if (!e) { wrong.push(`${c.name}: ${id} missing`); return; }
+      (e.actions || []).forEach((a) => { if (!actions[a.fn]) wrong.push(`${id}: action ${a.fn}`); });
+      if (e.cost && !costs[e.cost.fn]) wrong.push(`${id}: cost ${e.cost.fn}`);
+      (e.conditions || []).forEach((k) => { if (!conditions[k.fn]) wrong.push(`${id}: condition ${k.fn}`); });
+    }));
+    expect(wrong).toEqual([]);
+  });
+});
+
+describe('Insectos (CE)', () => {
+  it('Drana: +1 Atk per "Araña" on the field, two Arañas when it destroys in battle, and destroys for a Píxel', async () => {
+    const drana = cards.find((c) => (c.effectCodes || []).includes('DRANA_BUFF')).name;
+    const state = await makeDuel();
+    const id = await onField(state, 0, drana);
+    const base = statsOf(state, id).atk;
+    const weak = await onField(state, 1, 'Kraken');
+    toPhase(state, 'battle', 0);
+    expect(applyAction(state, 0, { type: 'DECLARE_ATTACK', attackerInstanceId: id, targetInstanceId: weak }).ok).toBe(true);
+    passAll(state);
+    answer(state);
+    expect(monster(state, weak)).toBeUndefined();
+    expect(state.players[0].field.monsters.filter((m) => m && m.isToken && m.tokenDef.name === 'Araña Oscura')).toHaveLength(2);
+    expect(statsOf(state, id).atk).toBe(base + 2);
+    toPhase(state, 'main2', 0);
+    const other = await onField(state, 1, 'Slime');
+    const px = state.players[0].pixelcoins;
+    expect(effect(state, 0, 'DRANA_DESTROY', id, [other]).ok).toBe(true);
+    expect(monster(state, other)).toBeUndefined();
+    expect(state.players[0].pixelcoins).toBe(px + 1);
+  });
+});
+
+describe('Licántropos (TP)', () => {
+  it('Cazador goes back to the Mazo at the end of the Battle Phase for another "Licántropo"; with none left it stays', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const cazador = await onField(state, 0, 'Licántropo Cazador');
+    endOfBattle(state);
+    expect(monster(state, cazador)).toBeDefined();
+    const beta = await toDeckTop(state, 0, 'Licántropo Beta');
+    endOfBattle(state);
+    expect(state.players[0].deck).toContain(cazador);
+    expect(monster(state, beta)).toBeDefined();
+  });
+
+  it('Bala de Plata destroys its player\'s Licántropo and deals its Atk', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const beta = await onField(state, 0, 'Licántropo Beta');
+    const atk = statsOf(state, beta).atk;
+    expect(atk).toBeGreaterThan(0);
+    const bala = await toHand(state, 0, cards.find((c) => (c.effectCodes || []).includes('BALA_PLATA_DESTROY_BEAST')).name);
+    expect(play(state, 0, bala, [beta]).ok).toBe(true);
+    expect(monster(state, beta)).toBeUndefined();
+    expect(state.players[1].vp).toBe(STARTING_VP - atk);
+  });
+
+  it('Hermandad only summons one with an Atributo none of its player\'s monsters has', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const field = await onField(state, 0, 'Licántropo Beta');
+    const same = await toGraveyard(state, 0, 'Licántropo Beta');
+    const other = cards.find((c) => c.name.includes('Licántropo') && c.category === 'monster' && c.attribute !== getCard(field.split(':')[1]).attribute);
+    const card = await toHand(state, 0, cards.find((c) => (c.effectCodes || []).includes('HERMANDAD_LICANTROPOS_SUMMON')).name);
+    expect(applyAction(state, 0, { type: 'ACTIVATE_SUPPORT', instanceId: card, targets: [same] }).ok).toBe(false);
+    const good = await toGraveyard(state, 0, other.name);
+    expect(play(state, 0, card, [good]).ok).toBe(true);
+    expect(monster(state, good)).toBeDefined();
+    expect(state.players[0].graveyard).toContain(same);
+  });
+
+  it('Damarco stacks 2 or more Licano', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const damarco = await inExtra(state, 0, 'Damarco, licántropo luchador');
+    const ids = [];
+    for (let i = 0; i < 3; i++) ids.push(await onField(state, 0, 'Licántropo Beta'));
+    expect(applyAction(state, 0, { type: 'COMPILE_SUMMON', instanceId: damarco, materialInstanceIds: ids.slice(0, 1) }).ok).toBe(false);
+    expect(applyAction(state, 0, { type: 'COMPILE_SUMMON', instanceId: damarco, materialInstanceIds: ids }).ok).toBe(true);
+    answer(state);
+    expect(monster(state, damarco).materials.slice().sort()).toEqual(ids.slice().sort());
+  });
+
+  it('Guardián destroys two cards of the rival', async () => {
+    const name = cards.find((c) => (c.effectCodes || []).includes('LICANTROPO_GUARDIAN_DESTROY')).name;
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const guardian = await onField(state, 0, name);
+    const a = await onField(state, 1, 'Slime');
+    const b = await onField(state, 1, 'Slime');
+    expect(effect(state, 0, 'LICANTROPO_GUARDIAN_DESTROY', guardian, [a, b]).ok).toBe(true);
+    expect([monster(state, a), monster(state, b)]).toEqual([undefined, undefined]);
+    expect(effect(state, 0, 'LICANTROPO_GUARDIAN_DESTROY', guardian).ok).toBe(false);
+  });
+
+  it('El Primer Infectado brings out another Licano Compilación', async () => {
+    const first = cards.find((c) => (c.effectCodes || []).includes('PRIMER_INFECTADO_SPECIAL_SUMMON')).name;
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const id = await onField(state, 0, first);
+    const damarco = await inExtra(state, 0, 'Damarco, licántropo luchador');
+    const e = effects.find((x) => x._id === 'PRIMER_INFECTADO_SPECIAL_SUMMON');
+    if (e.type === 'triggered' || e.type === 'trigger') { summoned(state, 0, id); answer(state, [damarco]); } else effect(state, 0, e._id, id, [damarco]);
+    expect(monster(state, damarco)).toBeDefined();
+  });
+
+  it('Barrida de Licántropos answers an effect that summons, controlling a Licántropo', async () => {
+    const run = async (withLicantropo) => {
+      const state = await makeDuel();
+      toPhase(state, 'main1', 1);
+      if (withLicantropo) await onField(state, 0, 'Licántropo Beta');
+      const barrida = await instance(0, cards.find((c) => (c.effectCodes || []).includes('BARRIDA_LICANTROPOS_COUNTER')).name);
+      placeSupport(state, barrida, 0, { faceDown: true });
+      state.players[0].field.support.find(Boolean).setTurn = state.turnNumber - 1;
+      const slime = await toDeckTop(state, 1, 'Esqueleto');
+      const llamada = await toHand(state, 1, 'Llamada Normal');
+      expect(applyAction(state, 1, { type: 'ACTIVATE_SUPPORT', instanceId: llamada, targets: [slime] }).ok).toBe(true);
+      const res = state.chain.length ? applyAction(state, 0, { type: 'ACTIVATE_EFFECT', effectId: 'BARRIDA_LICANTROPOS_COUNTER', sourceInstanceId: barrida }) : { ok: false };
+      passAll(state);
+      answer(state);
+      return { ok: res.ok, summoned: !!monster(state, slime) };
+    };
+    expect(await run(true)).toEqual({ ok: true, summoned: false });
+    expect(await run(false)).toEqual({ ok: false, summoned: true });
+  });
+});
+
+describe('Cartas "Normal"', () => {
+  it('Llamada Normal summons an effectless monster in defense', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const slime = await toDeckTop(state, 0, 'Esqueleto');
+    const llamada = await toHand(state, 0, 'Llamada Normal');
+    expect(play(state, 0, llamada, [slime]).ok).toBe(true);
+    expect(monster(state, slime)).toMatchObject({ position: 'defense' });
+  });
+
+  it('from the Cementerio, exiles the monster the rival summons (not one Set face-down)', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 1);
+    const llamada = await toGraveyard(state, 0, 'Llamada Normal');
+    const slime = await toGraveyard(state, 0, 'Esqueleto');
+    const set = await toHand(state, 1, 'Slime');
+    expect(applyAction(state, 1, { type: 'NORMAL_SUMMON', instanceId: set, position: 'defense', faceDown: true }).ok).toBe(true);
+    expect((state.pendingTriggerChoices || []).filter((c) => c.controllerIndex === 0)).toEqual([]);
+    toPhase(state, 'main1', 0);
+    toPhase(state, 'main1', 1);
+    const kraken = await toHand(state, 1, 'Slime');
+    expect(applyAction(state, 1, { type: 'NORMAL_SUMMON', instanceId: kraken, position: 'attack' }).ok).toBe(true);
+    answer(state);
+    expect(state.players[1].banished).toContain(kraken);
+    expect(state.players[0].banished).toEqual(expect.arrayContaining([llamada, slime]));
+  });
+
+  it('Una Búsqueda Normal adds a "Normal" card and once per turn summons an effectless monster', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const llamada = await toDeckTop(state, 0, 'Llamada Normal');
+    const busqueda = await toHand(state, 0, 'Una Búsqueda Normal');
+    expect(play(state, 0, busqueda, [llamada]).ok).toBe(true);
+    expect(state.players[0].hand).toContain(llamada);
+    const slime = await toGraveyard(state, 0, 'Esqueleto');
+    expect(effect(state, 0, 'BUSQUEDA_NORMAL_DECLARE', busqueda, [slime]).ok).toBe(true);
+    expect(monster(state, slime)).toBeDefined();
+    expect(effect(state, 0, 'BUSQUEDA_NORMAL_DECLARE', busqueda).ok).toBe(false);
+  });
+});
+
+describe('Engranajes and Sunna (NdM)', () => {
+  it('Engranaje maestro summons an "Engranaje" from the Mazo', async () => {
+    const other = cards.find((c) => c.name.includes('Engranaje') && c.category === 'monster').name;
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const gear = await toDeckTop(state, 0, other);
+    const card = await toHand(state, 0, 'Engranaje maestro');
+    expect(play(state, 0, card, [gear]).ok).toBe(true);
+    expect(monster(state, gear)).toBeDefined();
+  });
+
+  it('Armadura Sunna, Sólida survives battle and recovers an Equipo at the end of its player\'s turn', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const solida = await instance(0, 'Armadura Sunna, Sólida');
+    placeMonster(state, solida, 0, { position: 'attack' });
+    recomputeContinuous(state);
+    expect(monster(state, solida).cannotBeDestroyedByBattle).toBe(true);
+    const equipo = await toGraveyard(state, 0, 'Equipo Sunna - Resonador');
+    fireTrigger(state, 'phase', { timing: 'endPhase' });
+    answer(state, [equipo]);
+    expect(state.players[0].hand).toContain(equipo);
+  });
+
+  it('the Engranaje counters of Golpeador and Machacador go to the Maquina compiled with them', async () => {
+    const { fireMaterialTriggers } = require('../../game/effectEngine');
+    const machine = cards.find((c) => c.category === 'fusion' && c.breed === 'Maquina').name;
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const compiled = await instance(0, machine);
+    placeMonster(state, compiled, 0, { position: 'attack' });
+    const ids = [await instance(0, 'Golpeador de Engranaje'), await instance(0, 'Machacador de Engranaje')];
+    fireMaterialTriggers(state, 0, ids, compiled, { [ids[0]]: { gear: 3 }, [ids[1]]: { gear: 1 } });
+    answer(state);
+    expect(monster(state, compiled).counters.gear).toBe(4);
+  });
+});
+
+describe('Inmortales y Zombis (DsF)', () => {
+  it('Esqueleto Parásito takes a rival\'s monster, with −1/−1 and no effects', async () => {
+    const name = cards.find((c) => (c.effectCodes || []).includes('ESQUELETO_PARASITO_EQUIP_TARGET')).name;
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const parasito = await onField(state, 0, name);
+    const mine = await onField(state, 0, 'Slime');
+    const orco = await onField(state, 1, 'Orco Gladiador');
+    const before = statsOf(state, orco);
+    expect(applyAction(state, 0, { type: 'ACTIVATE_EFFECT', effectId: 'ESQUELETO_PARASITO_EQUIP_TARGET', sourceInstanceId: parasito, targets: [mine] }).ok).toBe(false);
+    expect(effect(state, 0, 'ESQUELETO_PARASITO_EQUIP_TARGET', parasito, [orco]).ok).toBe(true);
+    expect(state.players[0].field.support.find((s) => s && s.instanceId === parasito)).toMatchObject({ equippedTo: orco });
+    expect(statsOf(state, orco)).toMatchObject({ atk: before.atk - 1, def: before.def - 1 });
+    expect(monster(state, orco)).toMatchObject({ negatedByContinuous: true, effectsLost: true });
+  });
+
+  it('Armadura Animada comes out with no monsters, takes control of one and equips itself to it, once per duel', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const armadura = await toHand(state, 0, 'Armadura Animada');
+    expect(applyAction(state, 0, { type: 'SPECIAL_SUMMON', instanceId: armadura }).ok).toBe(true);
+    answer(state);
+    const orco = await onField(state, 1, 'Orco Gladiador');
+    expect(effect(state, 0, 'ARMADURA_ANIMADA_CONTROL', armadura, [orco]).ok).toBe(true);
+    expect(state.players[0].field.monsters.some((m) => m && m.instanceId === orco)).toBe(true);
+    expect(state.players[0].field.support.find((s) => s && s.instanceId === armadura)).toMatchObject({ equippedTo: orco });
+    const second = await onField(state, 0, 'Armadura Animada');
+    await onField(state, 1, 'Slime');
+    expect(effect(state, 0, 'ARMADURA_ANIMADA_CONTROL', second).ok).toBe(false);
+  });
+
+  it('Pasto de Huesos and the rest of the Territorios of these editions can be played', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const pasto = await toHand(state, 0, 'Pasto de Huesos');
+    expect(play(state, 0, pasto).ok).toBe(true);
+    expect(state.players[0].field.territory).toMatchObject({ instanceId: pasto });
+    expect(nameOf(pasto)).toBe('Pasto de Huesos');
+  });
+});

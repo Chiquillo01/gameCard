@@ -11,7 +11,8 @@
   "Carnívora Come Hombres": [
     "Carnivora Come Hombres"
   ],
-  "Sunna, Princesa Llama": [
+  "Sunna, Princesa del Sol": [
+    "Sunna, Princesa Llama",
     "Sunne, Princesa Llama",
     "Sunne, Princesa Solar"
   ],
@@ -27,7 +28,8 @@
   "Orco Mago": [
     "Conjurador Orco"
   ],
-  "Elección de Vida": [
+  "Lecciones de Vida": [
+    "Elección de Vida",
     "Poder de las Plantas"
   ],
   "Libro de hechizos - Volteo": [
@@ -74,5 +76,8 @@
   ],
   "Avís, Explorador de los Cielos": [
     "Roc, Explorador de los Cielos"
+  ],
+  "Una Búsqueda Normal": [
+    "Búsqueda Normal"
   ]
 }

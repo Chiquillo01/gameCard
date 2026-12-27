@@ -21,7 +21,7 @@ const printedAtk = async (name) => getCard(await idOf(name)).atk;
 const act = (state, p, effectId, sourceInstanceId, targets = []) => applyAction(state, p, { type: 'ACTIVATE_EFFECT', effectId, sourceInstanceId, targets });
 
 describe('Avispa Reina', () => {
-  it('+4 Atk to every "Avispa" on the field; a Miel counter each time an Avispa effect is activated', async () => {
+  it('+3 Atk to every "Avispa" on the field; a Miel counter each time an Avispa effect is activated', async () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
     const reina = await onField(state, 0, 'Avispa Reina');
@@ -29,8 +29,8 @@ describe('Avispa Reina', () => {
     const rival = await onField(state, 1, 'Avispa gigante');
     const orco = await onField(state, 1, 'Orco Guerrero');
     recomputeContinuous(state);
-    expect(atkOf(state, 0, batalla)).toBe((await printedAtk('Avispa de Batalla')) + 4);
-    expect(atkOf(state, 0, rival)).toBe((await printedAtk('Avispa gigante')) + 4);
+    expect(atkOf(state, 0, batalla)).toBe((await printedAtk('Avispa de Batalla')) + 3);
+    expect(atkOf(state, 0, rival)).toBe((await printedAtk('Avispa gigante')) + 3);
     expect(atkOf(state, 0, orco)).toBe(await printedAtk('Orco Guerrero'));
 
     expect(act(state, 0, 'AVISPA_BATALLA_ZERO_ATK', batalla, [orco]).ok).toBe(true);
@@ -141,8 +141,7 @@ describe('Cards that cannot be obtained', () => {
     expect(reina.obtainable).toBe(false);
     const table = [{ count: 20, odds: { common: 1, rare: 1, epic: 1, legendary: 1 } }];
     const drawn = await drawChest({ expansion: reina.expansion, dropTable: table });
-    expect(drawn.length).toBe(20);
-    expect(drawn.filter((c) => c.obtainable === false)).toEqual([]);
+    expect(drawn).toBeNull(); // its whole edition is hidden: there's nothing to draw
     await expect(createListing('64b000000000000000000001', { cardId: reina._id, amount: 1, price: 5 })).rejects.toMatchObject({ status: 400 });
   });
 });

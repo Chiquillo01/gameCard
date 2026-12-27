@@ -208,12 +208,15 @@ describe('Store Controller TEST', () => {
       const products = require('../../data/seed/store_products_final.json');
       const cards = require('../../data/seed/cards_final.json');
       const { maxCopiesByRarity } = require('../../data/seed/game_rules_final.json');
+      const expansions = require('../../data/seed/expansions_final.json');
       products.filter((p) => p.category === 'structure').forEach((p) => {
         const total = p.structureCards.reduce((s, c) => s + c.amount, 0);
         expect({ name: p.name, total }).toEqual({ name: p.name, total: p.reward.cards });
         p.structureCards.forEach(({ name, amount }) => {
           const card = cards.find((c) => c.name === name);
-          expect({ name, found: !!card, obtainable: card && card.obtainable !== false }).toEqual({ name, found: true, obtainable: true });
+          // A deck of an edition still hidden isn't on sale: its cards can't be obtained yet either.
+          const hidden = expansions.some((e) => e.code === p.expansion && e.visible === false);
+          expect({ name, found: !!card, obtainable: hidden || (card && card.obtainable !== false) }).toEqual({ name, found: true, obtainable: true });
           expect(amount).toBeLessThanOrEqual(maxCopiesByRarity[card.rarity]);
         });
       });

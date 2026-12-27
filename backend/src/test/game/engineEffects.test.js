@@ -196,7 +196,7 @@ describe('Choices and picks', () => {
 });
 
 describe('Actions and flags that used to do nothing', () => {
-  it('Lich: the rival loses 5 VP every time they activate an effect', async () => {
+  it('Lich: the rival loses 4 VP every time they activate an effect', async () => {
     const state = await makeDuel();
     await onField(state, 0, 'Lich');
     const cubo = await onField(state, 1, 'Cubo Gelatinoso');
@@ -204,7 +204,7 @@ describe('Actions and flags that used to do nothing', () => {
     recomputeContinuous(state);
     toPhase(state, 'main1', 1);
     expect(activate(state, 1, 'CUBO_GELATINOSO_NEGATE', cubo).ok || activate(state, 1, 'CUBO_GELATINOSO_NEGATE', cubo, [state.players[0].field.monsters.find(Boolean).instanceId]).ok).toBe(true);
-    expect(state.players[1].vp).toBe(STARTING_VP - 5);
+    expect(state.players[1].vp).toBe(STARTING_VP - 4);
   });
 
   it('Héroe Corrupto: -1/-1 per OTHER Héroe, and the rival\'s monsters lose the same', async () => {
@@ -269,7 +269,7 @@ describe('Actions and flags that used to do nothing', () => {
     expect(state.players[0].vp).toBe(state.lastCoinFlip ? STARTING_VP + 8 : STARTING_VP - 2); // heads +8, tails -2
   });
 
-  it('Licántropo Cazador summoned by a Licano\'s effect: Atk 10 until the end of the next turn, and back to the Mazo at the end of the Battle Phase, bringing out another Licano', async () => {
+  it('Licántropo Cazador summoned by a Licano\'s effect: Atk 7 until the end of the next turn, and back to the Mazo at the end of the Battle Phase, bringing out another Licano', async () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
     toPhase(state, 'main1', 1);
@@ -280,7 +280,7 @@ describe('Actions and flags that used to do nothing', () => {
     summonByEffect({ state, controllerIndex: 0, sourceInstanceId: alfa }, cazador);
     placePending(state);
     recomputeContinuous(state);
-    expect(monster(state, cazador).tempBuff.atk + monster(state, cazador).baseAtk).toBe(10);
+    expect(monster(state, cazador).tempBuff.atk + monster(state, cazador).baseAtk).toBe(7);
     const beta = await toDeckTop(state, 0, 'Licántropo Beta');
     applyAction(state, 0, { type: 'ADVANCE_PHASE' }); // battle
     applyAction(state, 0, { type: 'ADVANCE_PHASE' }); // end of the Battle Phase
@@ -506,7 +506,7 @@ describe('Options to pick from say where each card is', () => {
   it("whose, which zone and position, Atk/Vida — and a rival's face-down card stays hidden", async () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
-    const mine = await onField(state, 0, 'Slime', { position: 'defense' });
+    await onField(state, 0, 'Slime', { position: 'defense' });
     const theirs = await onField(state, 1, 'Orco Gladiador');
     const hidden = await onField(state, 1, 'Orco Guerrero', { position: 'defense', faceDown: true });
     const trap = await instance(1, 'Trampa de Madera');
@@ -514,10 +514,9 @@ describe('Options to pick from say where each card is', () => {
     const relampago = await toHand(state, 0, 'Relámpago');
     const ask = applyAction(state, 0, { type: 'ACTIVATE_SUPPORT', instanceId: relampago });
     expect(ask).toMatchObject({ ok: false, reason: 'choose-target' });
-    // "Destruye un monstruo": the rival's face-down Apoyo isn't one of the options.
-    expect(ask.options.map((o) => o.instanceId).sort()).toEqual([mine, theirs, hidden].sort());
+    // "Destruye un monstruo del Campo de tu oponente": neither one's own nor their face-down Apoyo.
+    expect(ask.options.map((o) => o.instanceId).sort()).toEqual([theirs, hidden].sort());
     const byId = Object.fromEntries(ask.options.map((o) => [o.instanceId, o]));
-    expect(byId[mine]).toMatchObject({ name: 'Slime', where: { owner: 'self', zone: 'monster', slot: 0, position: 'defense', faceDown: false } });
     expect(byId[theirs]).toMatchObject({ name: 'Orco Gladiador', where: { owner: 'rival', zone: 'monster', slot: 0, position: 'attack', atk: 3 } });
     expect(byId[hidden]).toEqual({ instanceId: hidden, name: 'Monstruo boca abajo', image: null, where: { owner: 'rival', zone: 'monster', slot: 1, position: 'defense', faceDown: true } });
   });
@@ -626,10 +625,12 @@ describe('Aboleth: "cuando es enviada del Campo al Cementerio" summons 2 Tentác
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
     const aboleth = await onField(state, 0, 'Aboleth');
-    const relampago = await toHand(state, 0, 'Relámpago');
-    expect(applyAction(state, 0, { type: 'ACTIVATE_SUPPORT', instanceId: relampago, targets: [aboleth] }).ok).toBe(true);
+    const relampago = await toHand(state, 1, 'Relámpago');
+    toPhase(state, 'main1', 1);
+    expect(applyAction(state, 1, { type: 'ACTIVATE_SUPPORT', instanceId: relampago, targets: [aboleth] }).ok).toBe(true);
     passAll(state);
     placePending(state);
+    toPhase(state, 'main1', 0);
     const [tentacle] = tentacles(state, 0);
     expect(viewFor(state, 0).players[0].graveyard.find((g) => g.instanceId === aboleth).specialSummonAvailable).toBe(true);
     const ask = applyAction(state, 0, { type: 'SPECIAL_SUMMON', instanceId: aboleth });
@@ -849,20 +850,13 @@ describe('Guarida del Ser Oscuro on the field', () => {
 });
 
 describe('Intercanvio del Pequeño', () => {
-  it('costs a card from hand the player picks; then summons a Nivel 1 monster from the Mazo', async () => {
+  it('summons a Nivel 1 monster from the Mazo, discarding nothing', async () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
     const card = await toHand(state, 0, 'Intercanvio del Pequeño');
     const esqueleto = await toDeckTop(state, 0, 'Esqueleto'); // Nivel 1
-    expect(applyAction(state, 0, { type: 'ACTIVATE_SUPPORT', instanceId: card })).toMatchObject({ ok: false, reason: 'cannot-pay-cost' });
-
     const keep = await toHand(state, 0, 'Orco Guerrero');
-    const pay = await toHand(state, 0, 'Slime');
-    const ask = applyAction(state, 0, { type: 'ACTIVATE_SUPPORT', instanceId: card });
-    expect(ask).toMatchObject({ ok: false, reason: 'choose-target', prompt: 'Elige la carta que descartas' });
-    expect(ask.options.map((o) => o.instanceId).sort()).toEqual([keep, pay].sort());
-    expect(applyAction(state, 0, { type: 'ACTIVATE_SUPPORT', instanceId: card, targets: [pay, esqueleto] }).ok).toBe(true);
-    expect(state.players[0].graveyard).toContain(pay);
+    expect(applyAction(state, 0, { type: 'ACTIVATE_SUPPORT', instanceId: card, targets: [esqueleto] }).ok).toBe(true);
     expect(state.players[0].hand).toContain(keep);
     passAll(state);
     resolveAll(state);
@@ -871,7 +865,7 @@ describe('Intercanvio del Pequeño', () => {
 });
 
 describe('Loto de Obsidiana', () => {
-  it('costs a card from hand; 3 pixels; from the Cementerio, 3 more but not the turn it got there', async () => {
+  it('costs a card from hand; 4 pixels; from the Cementerio, 4 more but not the turn it was used', async () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
     state.players[0].pixelcoins = 0;
@@ -881,16 +875,19 @@ describe('Loto de Obsidiana', () => {
     expect(applyAction(state, 0, { type: 'ACTIVATE_SUPPORT', instanceId: loto }).ok).toBe(true);
     passAll(state);
     expect(state.players[0].graveyard).toEqual(expect.arrayContaining([pay, loto]));
-    expect(state.players[0].pixelcoins).toBe(3);
+    expect(state.players[0].pixelcoins).toBe(4);
 
     state.players[1].pixelcoins = 10; // the rival has more pixels
     const fromGrave = () => applyAction(state, 0, { type: 'ACTIVATE_EFFECT', effectId: 'OBSIDIAN_GRAVE_PIXEL', sourceInstanceId: loto });
-    expect(fromGrave()).toMatchObject({ ok: false, reason: 'conditions-not-met' }); // sent there this turn
-    state.graveyardTurn[loto] = state.turnNumber - 1;
+    expect(fromGrave()).toMatchObject({ ok: false, reason: 'conditions-not-met' }); // used this turn
+    toPhase(state, 'main1', 1);
+    toPhase(state, 'main1', 0);
+    state.players[0].pixelcoins = 4;
+    state.players[1].pixelcoins = 10;
     expect(fromGrave().ok).toBe(true);
     passAll(state);
     expect(state.players[0].banished).toContain(loto);
-    expect(state.players[0].pixelcoins).toBe(6);
+    expect(state.players[0].pixelcoins).toBe(8);
   });
 });
 

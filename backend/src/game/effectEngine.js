@@ -157,6 +157,7 @@ function activateEffect(state, controllerIndex, effectId, sourceInstanceId, targ
   if (effect.oncePerTurn) state.turnLimits[`${state.turnNumber}:${effectId}:${sourceInstanceId}`] = true;
   const cond = (effect.conditions || []).find((c) => c.fn === 'limitPerTurn');
   if (cond) markLimitUsed(state, cond.args.name, sourceInstanceId);
+  markDuelLimitUsed(state, controllerIndex, effect.conditions);
 
   addLink(state, { controllerIndex, sourceInstanceId, cardName: card.name, effects: [effect], targets: targets.filter((t) => !costTaken.includes(t)), speed, costPaid: ctx.paidCards || [] });
   checkWin(state);
@@ -194,7 +195,8 @@ function resolveActions(ctx, effect, targets = []) {
       if (!stepTargets.length) {
         if (step.fn === 'destroy' || step.fn === 'destroyUpToHeroCount') ctx.destroyedCount = 0;
         // "Pierde 2 Atk y tú ganas 2 VP" (Lamprea del Bosque Oscuro): with no monster, no VP either.
-        if (step.fn === 'grantBuff') ctx.previousSucceeded = false;
+        // Cadejo: with no first card back in the Mano, no second one either.
+        if (step.fn === 'grantBuff' || step.fn === 'returnCardToHand') ctx.previousSucceeded = false;
         return;
       }
       previousTargets = stepTargets;
@@ -220,6 +222,8 @@ function triggerAccepts(state, m, effect, eventName, eventArgs) {
   if (args.monsterFamily && eventCard && !(sameWord(eventCard.breed, args.monsterFamily) || sameWord(eventCard.family, args.monsterFamily))) return false;
   if (args.monsterFamily && !eventCard && eventArgs.breed && !sameWord(eventArgs.breed, args.monsterFamily)) return false;
   if (eventName === 'phase' && args.timing && (TIMING_ALIASES[args.timing] || args.timing) !== eventArgs.timing) return false;
+  // A face-down Set isn't a summon anyone can point at (Llamada Normal).
+  if (eventName === 'opponentSummoned' && args.faceUp && eventArgs.faceDown) return false;
   if (eventName === 'allySummoned' && eventArgs.cardId && !matchesCardFilter(getCard(eventArgs.cardId), args.filter || {})) return false;
   if (eventName === 'monsterSacrificed' && !matchesCardFilter(eventCard, args.filter || {})) return false;
   // "Cuando [el monstruo equipado] destruye un monstruo en batalla" (Daga del Gremio).
@@ -280,7 +284,7 @@ function triggerAccepts(state, m, effect, eventName, eventArgs) {
   if ((eventName === 'monstersLeftField' || eventName === 'addedFromDeckToHand') && args.filter && !(eventArgs.cardIds || []).some((id) => matchesCardFilter(getCard(id), args.filter))) return false;
   // "Si un/os monstruo Hada que controles dejan el Campo": only the effect's controller's ones.
   if (eventName === 'monstersLeftField' && args.ownOnly && !(eventArgs.left || []).some((l) => l.ownerIndex === m.controllerIndex && (!args.filter || matchesCardFilter(getCard(l.cardId), args.filter)))) return false;
-  // Sunna, Princesa Llama: "si un monstruo \"Armadura Sunna\" deja el Campo por un efecto de carta de
+  // Sunna, Princesa del Sol: "si un monstruo \"Armadura Sunna\" deja el Campo por un efecto de carta de
   // tu oponente" — one of its controller's, moved by the rival's effect (not a battle, not a cost).
   if (eventName === 'monstersLeftField' && args.byOpponentEffect && !(eventArgs.left || []).some((l) => l.ownerIndex === m.controllerIndex && l.byPlayer != null && l.byPlayer !== m.controllerIndex && (!args.filter || matchesCardFilter(getCard(l.cardId), args.filter)))) return false;
   if (eventName === 'involvedInBattle') {
@@ -410,6 +414,9 @@ function runTriggered(state, ctx, effect, card, targets) {
   // used up, and one that waited while another copy used it doesn't happen.
   const duelLimit = duelLimitOf(effect);
   if (duelLimit.length && (!checkConditions(ctx, duelLimit) || hasNoLegalTarget(ctx, effect))) return false;
+  // Nor is an optional one with nothing it could act on (the Licántropos' swap, with none left in
+  // the Mazo): its cost would be paid for nothing.
+  if (effect.optional && hasNoLegalTarget(ctx, effect)) return false;
   // An optional effect whose VP cost can't be paid isn't offered (Strigoi Desenterrado).
   if (effect.optional && effect.cost && effect.cost.fn === 'payVP' && player(state, ctx.controllerIndex).vp <= effect.cost.args.amount) return false;
   if (declined(targets)) {

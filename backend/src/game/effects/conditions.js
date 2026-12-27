@@ -156,6 +156,7 @@ function actionTags(step) {
       if (!zones.length || has('graveyard')) tags.push('specialSummonFromGraveyard');
       if (has('deck')) tags.push('summonFromDeck');
       if (has('hand')) tags.push('summonFromHand');
+      if (has('extra')) tags.push('summonFromExtra');
       break;
     case 'millDeck':
     case 'sendFromDeckToGY':

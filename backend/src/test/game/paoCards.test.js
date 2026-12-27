@@ -59,6 +59,7 @@ describe('Tiburón de Grandes Fauces / Manta-Raya', () => {
     fireTrigger(state, 'onSummon', { instanceId: tiburon, controllerIndex: 0, cardId: monster(state, tiburon).cardId, kind: 'special' });
     resolveAll(state);
     expect(state.players[0].graveyard).toContain(target);
+    await toHand(state, 0, 'Slime'); // what it discards
     expect(actPicking(state, 0, { type: 'ACTIVATE_EFFECT', effectId: 'TIBURON_REVIVE_PEZ', sourceInstanceId: tiburon }).ok).toBe(true);
     passAll(state);
     resolveAll(state);
@@ -80,22 +81,19 @@ describe('Tiburón de Grandes Fauces / Manta-Raya', () => {
 });
 
 describe('Pecera de Cristal', () => {
-  it('summons a Pez from the Cementerio, and another copy of it if there is one', async () => {
+  it('adds from the Mazo a copy of a Pez that is in the Cementerio', async () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
-    const a1 = await toGraveyard(state, 0, 'Anguila');
-    const a2 = await toGraveyard(state, 0, 'Anguila');
-    const other = await toGraveyard(state, 0, 'Manta-Raya');
+    await toGraveyard(state, 0, 'Anguila');
+    const copy = await toDeckTop(state, 0, 'Anguila');
+    const other = await toDeckTop(state, 0, 'Manta-Raya'); // none in the Cementerio
     const card = await toHand(state, 0, 'Pecera de Cristal');
     state.players[0].pixelcoins = 10;
-    const ask = applyAction(state, 0, { type: 'ACTIVATE_SUPPORT', instanceId: card, targets: [a1] });
-    expect(ask.reason).toBe('choose-target');
-    expect(ask.options.map((o) => o.instanceId)).toContain(a2);
-    expect(ask.options.map((o) => o.instanceId)).not.toContain(other); // only copies of the first
-    expect(applyAction(state, 0, { type: 'ACTIVATE_SUPPORT', instanceId: card, targets: [a1, a2] }).ok).toBe(true);
+    expect(applyAction(state, 0, { type: 'ACTIVATE_SUPPORT', instanceId: card, targets: [other] }).ok).toBe(false);
+    expect(applyAction(state, 0, { type: 'ACTIVATE_SUPPORT', instanceId: card, targets: [copy] }).ok).toBe(true);
     passAll(state);
     resolveAll(state);
-    expect(monster(state, a1)).toBeDefined();
-    expect(monster(state, a2)).toBeDefined();
+    expect(state.players[0].hand).toContain(copy);
+    expect(state.players[0].deck).toContain(other);
   });
 });

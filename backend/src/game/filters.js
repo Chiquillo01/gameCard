@@ -27,6 +27,12 @@ function matchesFilter(monsterEntry, filter = {}) {
     const { atkDiffersFromOriginal, ...rest } = filter;
     return matchesFilter(monsterEntry, rest);
   }
+  // "Con N o más materiales" (Armadura Sunna, Suprema): the cards stacked under it on the field.
+  if (filter.minMaterials != null) {
+    if ((monsterEntry.materials || []).length < filter.minMaterials) return false;
+    const { minMaterials, ...rest } = filter;
+    return matchesFilter(monsterEntry, rest);
+  }
   // A token is a monster too: it matches by its own definition (Tentáculo Musculoso: Agua / Pez).
   if (monsterEntry.isToken) {
     if (filter.position && monsterEntry.position !== filter.position) return false;
@@ -67,6 +73,7 @@ function matchesCardFilter(card, filter = {}, zone = null) {
   if (!card) return false;
   // A card off the field (or an Apoyo) has no current Atk to compare.
   if (filter.atkDiffersFromOriginal) return false;
+  if (filter.minMaterials != null) return false; // only a monster on the field has materials
   if (filter.name && !sameText(card.name, filter.name) && !extraNamesOf(card).some((n) => sameText(n, filter.name))) return false;
   // `nameIncludes` is the older spelling of `nameContains` some effect data still uses.
   const contains = filter.nameContains || filter.nameIncludes;

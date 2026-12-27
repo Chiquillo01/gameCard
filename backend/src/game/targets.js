@@ -122,6 +122,10 @@ function summonZonePool(ctx, zones, args) {
   const costAttributes = args.excludeCostAttribute
     ? [...(ctx.costPaid || []), ...(ctx.paidCards || [])].map((id) => cardOf(id).attribute).filter(Boolean)
     : [];
+  // "Con diferente atributo de los monstruos que controlas" (Hermandad de Licántropos).
+  const fieldAttributes = args.filter && args.filter.differentAttributeFromFieldMonsters
+    ? pl.field.monsters.filter((m) => m && !m.faceDown).map((m) => (m.isToken ? m.tokenDef.attribute : getCard(m.cardId).attribute)).filter(Boolean)
+    : [];
   const zoneOf = (id) => zones.find((z) => (pl[z] || []).includes(id)) || 'graveyard';
   return [...zones.flatMap((z) => pl[z] || []), ...rivalGY].filter((id) => {
     const card = cardOf(id);
@@ -129,6 +133,7 @@ function summonZonePool(ctx, zones, args) {
     if (card.category === 'fusion' && !wantsCompile) return false;
     if (exclude === 'thisCard' && id === ctx.sourceInstanceId) return false;
     if (excludedName && card.name === excludedName) return false;
+    if (fieldAttributes.some((a) => matchesCardFilter(card, { attribute: a }))) return false;
     if (costAttributes.some((a) => matchesCardFilter(card, { attribute: a }))) return false;
     if (!require('./cardIndex').maySummon(card, ctx.sourceInstanceId)) return false;
     if (!require('./summon').summonRequirementsMet(ctx.state, ctx.controllerIndex, id, card)) return false;
@@ -205,7 +210,7 @@ function stepPool(ctx, step) {
         const sides = args.side === 'opponent' ? [opponentIndex(ctx.controllerIndex)] : args.side === 'self' ? [ctx.controllerIndex] : [ctx.controllerIndex, opponentIndex(ctx.controllerIndex)];
         return sides.flatMap((i) => player(ctx.state, i).graveyard).filter((id) => id !== ctx.sourceInstanceId && matchesCardFilter(cardOf(id), args.filter || {}));
       }
-      return args.target === 'self' || args.target === 'allMonsters' ? null : ids(selectRows(ctx, { ...args, target: args.target || 'selected' }).filter((r) => !protectedFromRemoval(ctx, r)));
+      return ['self', 'allMonsters', 'summoned'].includes(args.target) ? null : ids(selectRows(ctx, { ...args, target: args.target || 'selected' }).filter((r) => !protectedFromRemoval(ctx, r)));
     case 'excavate': {
       // Nothing found is a fine result (it was a dig), so an empty dig is no pick, not "no target".
       const found = fieldActions().excavateCandidates(ctx.state, ctx.controllerIndex, args);
@@ -224,9 +229,10 @@ function stepPool(ctx, step) {
     case 'damageMonster':
     case 'setAtk':
       return isSelect(args) ? ids(faceUpMonsters(selectRows(ctx, args))) : null;
-    // Familiar Mágico: "puede ser equipada a un Mago en el Campo" (one of its controller's).
+    // Familiar Mágico: "puede ser equipada a un Mago en el Campo" (one of its controller's, unless
+    // `side` says otherwise: Esqueleto Parásito goes on a rival's).
     case 'equipSelfTo':
-      return ids(faceUpMonsters(selectRows(ctx, { ...args, side: 'self', zone: 'monster' })).filter((r) => !r.entry.isToken));
+      return ids(faceUpMonsters(selectRows(ctx, { ...args, side: args.side || 'self', zone: 'monster', target: 'selected' })).filter((r) => !r.entry.isToken));
     // Libro de hechizos - Dragar: the rival's top cards.
     case 'excavateOpponentToGY':
       return require('./effects/extraActions').opponentTopCards(ctx.state, ctx.controllerIndex, args);
