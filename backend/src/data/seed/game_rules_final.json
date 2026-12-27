@@ -5,6 +5,7 @@
   "pixelIncomePerTurn": 2,
   "pixelCap": 8,
   "maxHandSize": 8,
+  "ownSpecialSummonsPerTurn": 1,
   "burnEndOfTurnDamage": 5,
   "freezeBreakerAttribute": "Agua",
   "minDeckSize": 40,

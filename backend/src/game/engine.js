@@ -356,8 +356,10 @@ function specialSummonRuleFor(card) {
 // Whether that rule's CONDITIONS are met right now (cost affordability isn't checked here — the
 // player finds out when they try, same as any other cost).
 function specialSummonAvailable(state, ownerIndex, instanceId, card) {
-  const rule = require('./summon').grantedSummonRule(state, ownerIndex, instanceId, card) || specialSummonRuleFor(card);
+  const granted = require('./summon').grantedSummonRule(state, ownerIndex, instanceId, card);
+  const rule = granted || specialSummonRuleFor(card);
   if (!rule) return false;
+  if (!granted && require('./summon').ownSummonSpent(state, ownerIndex, card)) return false;
   // Only from a zone its method allows: a Goblin Astuto in the Cementerio offers nothing.
   const loc = require('./zones').findInstanceLocation(state, instanceId);
   if (!loc || !require('./summon').specialSummonZones(rule).includes(loc.zone)) return false;

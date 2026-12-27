@@ -527,6 +527,23 @@ function resolveTriggerChoice(state, controllerIndex, targets, slot = null) {
     return { ok: true };
   }
 
+  // The materials of a Compilación an effect brings out (extraActions.compileFromExtra).
+  if (pending.kind === 'materials') {
+    // Whatever else was waiting goes after this compilation: its zone is asked for right away.
+    const later = state.pendingTriggerChoices.splice(0).slice(1);
+    const choice = require('./effects/extraActions').askMaterials(state, pending, picks);
+    if (choice) {
+      state.pendingTriggerChoices.push(pending, ...later);
+      return chooseTarget(choice);
+    }
+    state.pendingTriggerChoices.push(...later);
+    recomputeContinuous(state);
+    checkWin(state);
+    require('./placement').settlePlacements(state);
+    require('./combat').resumeBattle(state);
+    return { ok: true };
+  }
+
   // Attack or defense for a monster just special summoned (placement.askPosition).
   if (pending.kind === 'position') {
     const pick = picks.find((t) => t === 'position:attack' || t === 'position:defense');

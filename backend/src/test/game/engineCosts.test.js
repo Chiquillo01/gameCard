@@ -140,6 +140,7 @@ describe('Costs the data uses', () => {
     placePending(state);
     const { moveToZone } = require('../../game/zones');
     moveToZone(state, perro, 'graveyard');
+    state.turnLimits = {}; // as on a later turn: the once-per-turn rule isn't what stops it
     expect(applyAction(state, 0, { type: 'SPECIAL_SUMMON', instanceId: perro })).toMatchObject({ ok: false, reason: 'special-summon-condition-not-met' });
   });
 });

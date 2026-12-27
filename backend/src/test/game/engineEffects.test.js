@@ -87,12 +87,12 @@ describe('Responding on the Pila', () => {
     expect(state.players[0].graveyard).toContain(olla);
   });
 
-  it('Kraken: from the hand, negates an effect that includes getting a card back from the Cementerio', async () => {
+  it('Kraken: from the hand, negates an effect that includes returning a card from the Cementerio to the Mazo', async () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
     const kraken = await toHand(state, 1, 'Kraken');
     const source = await toHand(state, 0, 'Llamada al Héroe');
-    // The rival's effect on the Pila: "Agrega a tu Mano un Héroe del Cementerio".
+    // The rival's effect on the Pila: "Añade a tu Mazo un Héroe del Cementerio".
     state.chain.push({ controllerIndex: 0, sourceInstanceId: source, cardName: 'Llamada al Héroe', effects: [getEffect('LLAMADA_HEROE_GY_RECOVER')], targets: [], speed: 1, costPaid: [] });
     state.priorityPlayer = 1;
     const handCard = viewFor(state, 1).players[1].hand.find((c) => c.instanceId === kraken);

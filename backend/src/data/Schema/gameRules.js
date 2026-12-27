@@ -11,6 +11,8 @@ const gameRulesSchema = new Schema(
     pixelIncomePerTurn: Number,
     pixelCap: Number,
     maxHandSize: Number,
+    // Times a turn each player may special summon monsters of one name by their own summoning method.
+    ownSpecialSummonsPerTurn: Number,
     burnEndOfTurnDamage: Number,
     freezeBreakerAttribute: String,
     minDeckSize: Number,

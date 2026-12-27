@@ -3241,7 +3241,7 @@
     "rarity": "epic",
     "category": "fusion",
     "expansion": "EdC",
-    "effect": "Esta carta también es de atributo Luz.\nNiega los efectos de los monstruos boca arriba en el Campo del oponente.",
+    "effect": "Niega los efectos de los monstruos boca arriba en el Campo del oponente.",
     "invocationText": "Compilación - \"Héroe Berserker\" + \"Héroe de Marfil\"",
     "atk": 6,
     "def": 3,
@@ -3264,7 +3264,6 @@
       }
     },
     "effectCodes": [
-      "HEROE_CAOS_LIGHT_ATTRIBUTE",
       "HEROE_CAOS_NEGATE_OPPONENT_MONSTERS"
     ]
   },
@@ -3302,7 +3301,7 @@
     "category": "support",
     "subtype": "normal",
     "expansion": "EdC",
-    "effect": "Activación 1:\n• Invoca especial un monstruo \"Héroe\" de nivel 4 o menor de tu Mazo.\nActivación 2, si tus VP son 20 o menos, exilia esta carta del Cementerio:\n• Añade a tu Mano un Héroe del Cementerio.",
+    "effect": "Activación 1:\n• Invoca especial un monstruo \"Héroe\" de nivel 4 o menor de tu Mazo.\nActivación 2, si tus VP son 20 o menos, exilia esta carta del Cementerio:\n• Añade a tu Mazo un Héroe del Cementerio.",
     "invocationText": "Activación - 5 VP",
     "state": 2,
     "number": 136,
@@ -3386,10 +3385,10 @@
     "rarity": "legendary",
     "category": "fusion",
     "expansion": "EdC",
-    "effect": "Al ser invocada:\n• Puedes destruir cartas que controle tu oponente hasta el número de monstruos Héroe con diferente nombre en el Campo, y si lo haces, roba 1 carta por cada carta destruida.\nEn la fase de batalla si se involucra a un monstruo Héroe en una batalla, que no sea esa carta:\n• Destruye una carta en el Campo, y si lo haces, genera 1 pixel.\nNo puede ser Destruido ni Exiliado por efectos de cartas.",
+    "effect": "Al ser invocada:\n• Puedes destruir cartas que controle tu oponente hasta el número de monstruos Héroe con diferente nombre en el Campo, y si lo haces, roba 1 carta por cada carta destruida.\nEn la fase de batalla si se involucra a un monstruo Héroe en una batalla, que no sea esa carta:\n• Destruye una carta en el Campo, y si lo haces, genera 1 pixel.",
     "invocationText": "Compilación - \"Héroe Berserker\" + 2 Héroe",
     "atk": 10,
-    "def": 6,
+    "def": 5,
     "level": 8,
     "state": 1,
     "number": 139,
@@ -3409,7 +3408,6 @@
       }
     },
     "effectCodes": [
-      "HEROE_ESPERANZA_PROTECTION",
       "HEROE_ESPERANZA_ONSUMMON_DESTROY",
       "HEROE_ESPERANZA_BATTLE_DESTROY"
     ]
@@ -3565,7 +3563,7 @@
     "category": "fusion",
     "expansion": "EdC",
     "effect": "Al ser enviada al Cementerio:\n• Destruye una carta en el Campo, y si lo haces, Invoca especial esta carta del Cementerio.\n! Solo puede ser usado este efecto una vez por Mach.",
-    "invocationText": "Compilación - 1 Héroe + un monstruo de Fuego en Campo",
+    "invocationText": "Compilación - 1 Héroe + un monstruo de Fuego",
     "atk": 5,
     "def": 2,
     "level": 6,
@@ -3581,8 +3579,7 @@
           },
           {
             "attribute": "Fuego",
-            "count": 1,
-            "zone": "field"
+            "count": 1
           }
         ]
       }
@@ -3603,7 +3600,7 @@
     "category": "fusion",
     "expansion": "EdC",
     "effect": "Al ser invocada, selecciona una carta en el Campo:\n• Aplica {{Congelación}} a la carta seleccionada.\nAl ser enviada del Campo al Cementerio, selecciona un monstruo en el Campo:\n• Aplica {{Congelación}} al monstruo seleccionado.",
-    "invocationText": "Compilación - 1 Héroe + un monstruo de Agua en Campo",
+    "invocationText": "Compilación - 1 Héroe + un monstruo de Hielo y/o Agua",
     "atk": 6,
     "def": 2,
     "level": 6,
@@ -3618,9 +3615,11 @@
             "breed": "Héroe"
           },
           {
-            "count": 1,
-            "attribute": "Agua",
-            "zone": "field"
+            "attributeIn": [
+              "Hielo",
+              "Agua"
+            ],
+            "count": 1
           }
         ]
       }

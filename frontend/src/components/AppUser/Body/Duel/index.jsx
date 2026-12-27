@@ -1502,6 +1502,7 @@ function humanizeReason(reason) {
     'not-in-graveyard': 'Esa carta no está en el cementerio.',
     'not-in-exile': 'Esa carta no está en el exilio.',
     'cannot-pay-cost': 'No puedes pagar el coste de este efecto.',
+    'own-summon-used': 'Ya has invocado de forma especial un monstruo con ese nombre este turno por su propio método.',
     'once-per-turn': 'Ese efecto ya se activó este turno.',
     'conditions-not-met': 'No se cumplen las condiciones para ese efecto.',
     'unknown-effect': 'Ese efecto no existe.',

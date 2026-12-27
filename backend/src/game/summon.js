@@ -8,6 +8,7 @@ const { getEffect } = require('./cardIndex');
 const { clearStatus, BURN } = require('./statuses');
 const { matchesCardFilter } = require('./filters');
 const { cardIdFromInstance } = require('./deckUtils');
+const { rules } = require('./rules');
 const { cannotBeSummoned, canBeNormalSummoned } = require('./summonRules');
 
 function normalSummon(state, controllerIndex, instanceId, { position = 'attack', faceDown = false, slot = null } = {}) {
@@ -56,6 +57,20 @@ function specialSummonZones(rule) {
   return zoneRule ? zoneRule.args.zones : ['hand'];
 }
 
+// Rule of the game: a monster is special summoned by its own method once per turn, and copies share
+// that one time because they share the name. Summons by another card's effect don't count.
+const ownSummonKey = (state, controllerIndex, card) => `${state.turnNumber}:ownSummon:${controllerIndex}:${card.name}`;
+
+function ownSummonSpent(state, controllerIndex, card) {
+  return ((state.turnLimits && state.turnLimits[ownSummonKey(state, controllerIndex, card)]) || 0) >= rules().ownSpecialSummonsPerTurn;
+}
+
+function markOwnSummon(state, controllerIndex, card) {
+  const key = ownSummonKey(state, controllerIndex, card);
+  state.turnLimits = state.turnLimits || {};
+  state.turnLimits[key] = (state.turnLimits[key] || 0) + 1;
+}
+
 function specialSummon(state, controllerIndex, instanceId, targets = [], slot = null) {
   const pl = player(state, controllerIndex);
   const loc = findInstanceLocation(state, instanceId);
@@ -70,11 +85,14 @@ function specialSummon(state, controllerIndex, instanceId, targets = [], slot = 
   // A rule with its own `trigger` (Avispa Mutante) fires automatically instead — see
   // fireHandTrigger below — not something the player invokes with this action.
   // One another card grants (Koi Mágico: free, no conditions) wins over its own method.
-  const rule = grantedSummonRule(state, controllerIndex, instanceId, card)
+  const granted = grantedSummonRule(state, controllerIndex, instanceId, card);
+  const rule = granted
     || (card.effectCodes || []).map(getEffect).find((e) => e && e.type === 'summon_rule' && !e.trigger && (e.actions || []).some((a) => a.fn === 'specialSummon'));
   if (!rule) return { ok: false, reason: 'no-special-summon-method' };
 
   if (!specialSummonZones(rule).includes(loc.zone)) return { ok: false, reason: 'not-in-hand' };
+
+  if (!granted && ownSummonSpent(state, controllerIndex, card)) return { ok: false, reason: 'own-summon-used' };
 
   // `slot` rides along on ctx for the rule's own `specialSummon` action (actions.js) to place it
   // where the player picked, rather than the engine's own first-empty fallback.
@@ -117,6 +135,7 @@ function specialSummon(state, controllerIndex, instanceId, targets = [], slot = 
     state.turnLimits = state.turnLimits || {};
     state.turnLimits[turnLimitKey] = true;
   }
+  if (!granted) markOwnSummon(state, controllerIndex, card);
   // "Una vez por duelo" (Perro Esqueleto) is used up once it has actually happened.
   markDuelLimitUsed(state, controllerIndex, rule.conditions);
 
@@ -166,6 +185,7 @@ function fireHandTrigger(state, eventName, instanceId, controllerIndex) {
   if (!rule) return;
   const effect = getEffect(rule);
   if (effect.trigger.args && effect.trigger.args.exceptPhase === state.phase) return;
+  if (ownSummonSpent(state, controllerIndex, card)) return;
   if (effect.oncePerTurn) {
     state.turnLimits = state.turnLimits || {};
     const key = `${state.turnNumber}:${effect._id}:${instanceId}`;
@@ -182,6 +202,8 @@ function fireHandTrigger(state, eventName, instanceId, controllerIndex) {
   // automatic — with more than one legal monster zone, defer it until they answer through
   // RESOLVE_TRIGGER_CHOICE (effectEngine.resolveTriggerChoice → finishHandTrigger).
   const slots = freeMonsterSlots(state, controllerIndex);
+  // Counted from here, not once it lands: a second copy added at the same time isn't asked about.
+  if (slots.length) markOwnSummon(state, controllerIndex, card);
   if (slots.length > 1 && (effect.actions || []).some((a) => a.fn === 'specialSummon')) {
     state.pendingTriggerChoices = state.pendingTriggerChoices || [];
     state.pendingTriggerChoices.push({ kind: 'slot', zone: 'monster', controllerIndex, effectId: effect._id, sourceInstanceId: instanceId, slots });
@@ -404,4 +426,4 @@ function grantedSummonRule(state, controllerIndex, instanceId, card) {
   return grants ? { _id: 'GRANTED_SPECIAL_SUMMON', type: 'summon_rule', oncePerTurn: false, conditions: [], actions: [{ fn: 'specialSummon', args: { card: 'self', zone: 'field' } }] } : null;
 }
 
-module.exports = { specialSummonZones, grantedSummonRule, summonRequirementsMet, assignMaterials, materialMatches, materialCard, materialLocationSatisfies, normalSummon, specialSummon, compileSummon, decompile, fireHandTrigger, finishHandTrigger, announceSummon };
+module.exports = { ownSummonSpent, specialSummonZones, grantedSummonRule, summonRequirementsMet, assignMaterials, materialMatches, materialCard, materialLocationSatisfies, normalSummon, specialSummon, compileSummon, decompile, fireHandTrigger, finishHandTrigger, announceSummon };

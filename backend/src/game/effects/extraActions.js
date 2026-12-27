@@ -376,8 +376,8 @@ function compilableFromExtra(ctx, args) {
   return pl.extra.filter((id) => matchesCardFilter(getCard(cardIdFromInstance(id)), args.filter || {}, 'extra') && compileInfo(ctx.state, ctx.controllerIndex, id, { defaultZones: args.zones }).ready);
 }
 
-// Compiles the picked one (the only one, if there's no choice) with the materials it suggests —
-// the cheapest that meet its recipe — and lets the player pick its zone.
+// Compiles the picked one (the only one, if there's no choice): its player picks the materials, when
+// there is more than one way to meet its recipe, and then its zone.
 function compileFromExtra(ctx, args, targets) {
   const candidates = compilableFromExtra(ctx, args);
   const chosen = (targets || []).find((id) => candidates.includes(id)) || (candidates.length === 1 ? candidates[0] : null);
@@ -385,19 +385,41 @@ function compileFromExtra(ctx, args, targets) {
     log(ctx.state, 'No hay ninguna Compilación que se pueda compilar.');
     return;
   }
-  const { compileInfo } = require('../compileInfo');
-  const materials = compileInfo(ctx.state, ctx.controllerIndex, chosen, { defaultZones: args.zones }).suggested;
-  const freeing = materials.filter((id) => player(ctx.state, ctx.controllerIndex).field.monsters.some((m) => m && m.instanceId === id));
-  require('../placement').requestPlacement(ctx.state, {
+  const pending = { kind: 'materials', controllerIndex: ctx.controllerIndex, instanceId: chosen, sourceInstanceId: chosen, defaultZones: args.zones };
+  const choice = askMaterials(ctx.state, pending, []);
+  if (choice) {
+    ctx.state.pendingTriggerChoices = ctx.state.pendingTriggerChoices || [];
+    ctx.state.pendingTriggerChoices.push({ ...pending, ...choice });
+  }
+}
+
+// One step of picking the materials: the next pick to ask for ({ options, prompt }), or null once
+// they are settled — the compiled monster's zone is asked for then.
+function askMaterials(state, pending, picks) {
+  const { controllerIndex, instanceId: chosen, defaultZones } = pending;
+  const name = getCard(cardIdFromInstance(chosen)).name;
+  const step = require('../compileInfo').materialChoice(state, controllerIndex, chosen, picks, defaultZones);
+  if (step && step.options) {
+    const { describeCandidate } = require('../targets');
+    return { options: step.options.map((id) => describeCandidate(state, id)), prompt: `Elige el material ${step.number} de ${step.total} para compilar ${name}` };
+  }
+  if (!step) {
+    log(state, `Ya no hay materiales para compilar ${name}.`);
+    return null;
+  }
+  const { materials } = step;
+  const freeing = materials.filter((id) => player(state, controllerIndex).field.monsters.some((m) => m && m.instanceId === id));
+  require('../placement').requestPlacement(state, {
     purpose: 'effectCompile',
-    controllerIndex: ctx.controllerIndex,
+    controllerIndex,
     instanceId: chosen,
     sourceInstanceId: chosen,
     materials,
     freeing,
-    defaultZones: args.zones,
-    prompt: `Elige dónde compilas ${getCard(cardIdFromInstance(chosen)).name}`,
+    defaultZones,
+    prompt: `Elige dónde compilas ${name}`,
   });
+  return null;
 }
 
 // --- Nacimiento de la Magia ----------------------------------------------------------------------
@@ -553,6 +575,7 @@ module.exports = {
   empowerCards,
   drawPerActivatedThisTurn,
   compileFromExtra,
+  askMaterials,
   target,
   fairyLeaveBonus,
   afterOpponentSearch,

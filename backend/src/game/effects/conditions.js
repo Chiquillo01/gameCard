@@ -161,6 +161,9 @@ function actionTags(step) {
     case 'sendFromDeckToGY':
       tags.push('sendFromDeckToGraveyard');
       break;
+    case 'returnToDeck':
+      if ([].concat((step.args && step.args.from) || []).includes('graveyard')) tags.push('returnFromGraveyardToDeck');
+      break;
     case 'returnFromGraveyardToDeck':
       tags.push('returnFromGraveyardToDeck');
       break;

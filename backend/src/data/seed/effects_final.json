@@ -3385,25 +3385,6 @@
     ]
   },
   {
-    "_id": "HEROE_ESPERANZA_PROTECTION",
-    "type": "continuous",
-    "oncePerTurn": false,
-    "conditions": [
-      {
-        "fn": "faceUp"
-      }
-    ],
-    "requiresTarget": false,
-    "actions": [
-      {
-        "fn": "protectFromRemoval",
-        "args": {
-          "target": "self"
-        }
-      }
-    ]
-  },
-  {
     "_id": "HEROE_ESPERANZA_ONSUMMON_DESTROY",
     "type": "triggered",
     "oncePerTurn": false,
@@ -4678,13 +4659,16 @@
     "requiresTarget": false,
     "actions": [
       {
-        "fn": "recoverCardsToHand",
+        "fn": "returnToDeck",
         "args": {
-          "breed": "Héroe",
+          "from": "graveyard",
           "count": 1,
-          "scope": [
-            "graveyard"
-          ]
+          "filter": {
+            "breed": "Héroe",
+            "isMonster": true
+          },
+          "required": true,
+          "prompt": "Elige el Héroe de tu Cementerio que añades al Mazo"
         }
       }
     ],
@@ -5324,20 +5308,6 @@
             "exclude": "self"
           },
           "ignoreSummonConditions": true
-        }
-      }
-    ]
-  },
-  {
-    "_id": "HEROE_CAOS_LIGHT_ATTRIBUTE",
-    "type": "rule",
-    "oncePerTurn": false,
-    "conditions": [],
-    "actions": [
-      {
-        "fn": "gainAttribute",
-        "args": {
-          "attribute": "Luz"
         }
       }
     ]

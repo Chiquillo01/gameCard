@@ -177,8 +177,10 @@ describe('SPECIAL_SUMMON', () => {
     expect(monsterOf(state, 0, water1)).toBeDefined();
     expect(monsterOf(state, 0, aboleth)).toBeDefined();
 
-    // From the Cementerio too, paying with the other one.
+    // From the Cementerio too, paying with the other one — but not again this turn.
     moveToZone(state, aboleth, 'graveyard');
+    expect(applyAction(state, 0, { type: 'SPECIAL_SUMMON', instanceId: aboleth })).toMatchObject({ ok: false, reason: 'own-summon-used' });
+    state.turnLimits = {}; // as on a later turn
     expect(applyAction(state, 0, { type: 'SPECIAL_SUMMON', instanceId: aboleth })).toMatchObject({ ok: true });
     expect(state.players[0].graveyard).toContain(water1);
     expect(monsterOf(state, 0, aboleth)).toBeDefined();

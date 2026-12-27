@@ -153,6 +153,58 @@ describe('Cáliz de Sangre', () => {
   });
 });
 
+describe('Compilaciones Héroe', () => {
+  it('Frío Polar takes a monster of Hielo or of Agua, and Fénix one of Fuego, wherever the compiling allows', () => {
+    const recipe = (n) => cards.find((x) => x.name === n).activationCost.args.materials;
+    expect(recipe('Héroe Frío Polar')[1]).toEqual({ attributeIn: ['Hielo', 'Agua'], count: 1 });
+    ['Héroe Fénix', 'Héroe Frío Polar', 'Héroe Berserker', 'Héroe del Caos', 'Héroe de la Esperanza']
+      .forEach((n) => recipe(n).forEach((req) => expect(req.zone).toBeUndefined()));
+  });
+
+  it('Héroe de la Esperanza can be destroyed by effects', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const esperanza = await onField(state, 0, 'Héroe de la Esperanza');
+    recomputeContinuous(state);
+    destroyBy(state, 1, 0, esperanza);
+    expect(monster(state, esperanza)).toBeUndefined();
+  });
+});
+
+describe('Rule: a monster is special summoned by its own method once per turn and name', () => {
+  const summon = (state, id) => applyAction(state, 0, { type: 'SPECIAL_SUMMON', instanceId: id });
+
+  it('a second copy waits for the next turn; another name does not', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    await onField(state, 0, 'Héroe Montado');
+    const first = await toHand(state, 0, 'Héroe Silencioso');
+    const second = await toHand(state, 0, 'Héroe Silencioso');
+    const other = await toHand(state, 0, 'Héroe Corrupto');
+    expect(summon(state, first).ok).toBe(true);
+    resolveChoices(state);
+    passAll(state);
+    expect(viewFor(state, 0).players[0].hand.find((x) => x.instanceId === second).specialSummonAvailable).toBe(false);
+    expect(summon(state, second)).toMatchObject({ ok: false, reason: 'own-summon-used' });
+    expect(summon(state, other).ok).toBe(true);
+    resolveChoices(state);
+    passAll(state);
+    toPhase(state, 'end', 0);
+    toPhase(state, 'main1', 1);
+    toPhase(state, 'main1', 0);
+    expect(summon(state, second).ok).toBe(true);
+  });
+
+  it('a refused summon does not use it up', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const id = await toHand(state, 0, 'Héroe Silencioso');
+    expect(summon(state, id).ok).toBe(false); // no other Héroe yet
+    await onField(state, 0, 'Héroe Montado');
+    expect(summon(state, id).ok).toBe(true);
+  });
+});
+
 describe('Héroe Frío Polar', () => {
   it('sent from the Campo to the Cementerio, freezes a monster', async () => {
     const state = await makeDuel();
@@ -187,6 +239,65 @@ describe('Venganza de los Héroes', () => {
     resolveChoices(state);
     expect(monster(state, berserker)).toBeDefined();
     expect(monster(state, berserker).materials.sort()).toEqual([m1, m2].sort());
+  });
+
+  // Venganza activated against a rival's effect with `extra` in the Mazo-C, up to the materials' pick.
+  async function revenge(state, extra) {
+    toPhase(state, 'main1', 1);
+    const venganza = await instance(0, 'Venganza de los Héroes');
+    placeSupport(state, venganza, 0, { faceDown: true });
+    state.players[0].field.support.find((s) => s && s.instanceId === venganza).setTurn = state.turnNumber - 1;
+    const compiled = await instance(0, extra);
+    state.players[0].extra.push(compiled);
+    const caballo = await toHand(state, 1, 'Caballo de Paja');
+    expect(applyAction(state, 1, { type: 'ACTIVATE_SUPPORT', instanceId: caballo }).ok).toBe(true);
+    expect(actPicking(state, 0, { type: 'ACTIVATE_EFFECT', effectId: 'VENGANZA_HEROES_COMPILE', sourceInstanceId: venganza }).ok).toBe(true);
+    passAll(state);
+    return compiled;
+  }
+  const pick = (state, targets) => applyAction(state, 0, { type: 'RESOLVE_TRIGGER_CHOICE', targets });
+
+  it('its player picks every material, from any of the four zones', async () => {
+    const state = await makeDuel();
+    await toGraveyard(state, 0, 'Héroe Silencioso');
+    await toGraveyard(state, 0, 'Héroe Corrupto');
+    const inHand = await toHand(state, 0, 'Héroe de Marfil');
+    const onBoard = await onField(state, 0, 'Héroe Montado');
+    const berserker = await revenge(state, 'Héroe Berserker');
+    expect(state.pendingTriggerChoices[0]).toMatchObject({ kind: 'materials', controllerIndex: 0 });
+    expect(state.pendingTriggerChoices[0].options).toHaveLength(4);
+    const second = pick(state, [inHand]);
+    expect(second.reason).toBe('choose-target');
+    expect(second.options).toHaveLength(3);
+    expect(pick(state, [inHand, onBoard]).ok).toBe(true);
+    expect(state.pendingTriggerChoices[0]).toMatchObject({ kind: 'slot', purpose: 'effectCompile' }); // its zone comes next
+    resolveChoices(state);
+    expect(monster(state, berserker).materials.sort()).toEqual([inHand, onBoard].sort());
+  });
+
+  it('only offers cards that can still complete the recipe', async () => {
+    const state = await makeDuel();
+    const mareas = await toGraveyard(state, 0, 'Héroe de las Mareas'); // the only one of Agua
+    const a = await toGraveyard(state, 0, 'Héroe Silencioso');
+    const b = await toHand(state, 0, 'Héroe Corrupto');
+    const polar = await revenge(state, 'Héroe Frío Polar');
+    const after = pick(state, [a]); // Mareas is all that is left: nothing more to ask
+    expect(after.ok).toBe(true);
+    resolveChoices(state);
+    expect(monster(state, polar).materials.sort()).toEqual([mareas, a].sort());
+    expect(state.players[0].hand).toContain(b);
+  });
+
+  it('with every monster zone taken, one of the materials comes from the Campo', async () => {
+    const state = await makeDuel();
+    const g1 = await toGraveyard(state, 0, 'Héroe Silencioso');
+    await toGraveyard(state, 0, 'Héroe Corrupto');
+    const onBoard = await onField(state, 0, 'Héroe Montado');
+    for (let i = 0; i < 4; i++) await onField(state, 0, 'Kraken');
+    const berserker = await revenge(state, 'Héroe Berserker');
+    expect(pick(state, [g1]).ok).toBe(true);
+    resolveChoices(state);
+    expect(monster(state, berserker).materials.sort()).toEqual([g1, onBoard].sort());
   });
 });
 
@@ -492,7 +603,7 @@ describe('Festín de Medianoche', () => {
 });
 
 describe('Llamada al Héroe from the Cementerio', () => {
-  it('only with 20 VP or less; exiles itself to take back a Héroe', async () => {
+  it('only with 20 VP or less; exiles itself to put a Héroe back in the Mazo', async () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
     const llamada = await toGraveyard(state, 0, 'Llamada al Héroe');
@@ -504,7 +615,19 @@ describe('Llamada al Héroe from the Cementerio', () => {
     expect(use().ok).toBe(true);
     passAll(state);
     resolveChoices(state);
-    expect(state.players[0].hand).toContain(heroe);
+    expect(state.players[0].deck).toContain(heroe);
     expect(state.players[0].banished).toContain(llamada);
+  });
+
+  it('a Compilación Héroe counts too: it goes back to the Mazo-C', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const llamada = await toGraveyard(state, 0, 'Llamada al Héroe');
+    const berserker = await toGraveyard(state, 0, 'Héroe Berserker');
+    state.players[0].vp = 20;
+    expect(actPicking(state, 0, { type: 'ACTIVATE_EFFECT', effectId: 'LLAMADA_HEROE_GY_RECOVER', sourceInstanceId: llamada }).ok).toBe(true);
+    passAll(state);
+    resolveChoices(state);
+    expect(state.players[0].extra).toContain(berserker);
   });
 });
