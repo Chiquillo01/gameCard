@@ -7778,7 +7778,7 @@
     "category": "support",
     "subtype": "instant",
     "expansion": "SC",
-    "effect": "Activación 1, sacrifica 1 \"Avispa\" que controles:\n• Destruye 1 monstruo de tu oponente.",
+    "effect": "Activación 1, sacrifica 1 \"Avispa\" que controles y selecciona 1 monstruo de tu oponente:\n• Destruye el monstruo seleccionado.",
     "invocationText": "Activación - 2 Píxel",
     "state": 4,
     "number": 405,
