@@ -14,14 +14,19 @@ export const deleteStorageObject = (key) => {
   localStorage.removeItem(key);
 };
 
-// When the session token (a JWT) expires, in seconds since 1970 — null if it can't be read.
-const tokenExpiry = (token) => {
+// What the session token (a JWT) says — {} if it can't be read.
+const tokenPayload = (token) => {
   try {
-    const payload = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
-    return typeof payload.exp === 'number' ? payload.exp : null;
+    return JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))) || {};
   } catch (e) {
-    return null;
+    return {};
   }
+};
+
+// When it expires, in seconds since 1970 — null if it doesn't say.
+const tokenExpiry = (token) => {
+  const { exp } = tokenPayload(token);
+  return typeof exp === 'number' ? exp : null;
 };
 
 // The stored token, or null once it has expired (the session is dropped then, so the app sends
@@ -35,4 +40,10 @@ export const getUserToken = () => {
     return null;
   }
   return session.token;
+};
+
+// Whether the session is an admin's. Only for what the pages show: the server checks it by itself.
+export const isAdminSession = () => {
+  const token = getUserToken();
+  return !!token && tokenPayload(token).admin === true;
 };

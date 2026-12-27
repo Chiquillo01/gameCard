@@ -48,7 +48,14 @@ function isDeckPlayable(deck) {
   return totalMain >= r.minDeckSize && totalMain <= r.maxDeckSize && totalFusion <= r.maxFusionCards;
 }
 
+// The deck's cards of an edition that isn't out yet (`hiddenCodes`, see Expansion.visible): they can be
+// kept in a deck, but not taken into a duel. Needs a populated deck.
+function hiddenCardsOf(deck, hiddenCodes) {
+  return [...(deck.cards || []), ...(deck.fusionCards || [])].map((c) => c.card).filter((card) => isPopulatedCard(card) && hiddenCodes.includes(card.expansion));
+}
+
 module.exports = {
+  hiddenCardsOf,
   maxCopiesOf,
   mergeEntries,
   deckSizes,

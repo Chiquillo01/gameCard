@@ -318,6 +318,35 @@ describe('Extensor de Vida / El poder de las plantas', () => {
     const again = await toHand(state, 0, 'El poder de las plantas');
     expect(applyAction(state, 0, { type: 'ACTIVATE_SUPPORT', instanceId: again, targets: [orco] }).ok).toBe(true);
   });
+
+  it('El poder de las plantas: a sacrificed Token has no level, so it gives no Píxel (and no error)', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const token = 'token:Ficha Sombra:t1';
+    const slot = state.players[0].field.monsters.findIndex((m) => !m);
+    state.players[0].field.monsters[slot] = { instanceId: token, cardId: null, isToken: true, tokenDef: { name: 'Ficha Sombra', atk: 1, def: 1 }, position: 'attack', faceDown: false, baseAtk: 1, baseDef: 1, summonedTurn: 0, equips: [], counters: {} };
+    const card = await toHand(state, 0, 'El poder de las plantas');
+    const px = state.players[0].pixelcoins;
+    expect(applyAction(state, 0, { type: 'ACTIVATE_SUPPORT', instanceId: card, targets: [token] }).ok).toBe(true);
+    passAll(state);
+    expect(monster(state, token)).toBeUndefined();
+    expect(state.players[0].pixelcoins).toBe(px);
+  });
+
+  it('Orco Gladiador: a sacrificed Token is not an Orco (and no error)', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const gladiador = await onField(state, 0, 'Orco Gladiador');
+    const token = 'token:Ficha Sombra:t2';
+    const slot = state.players[0].field.monsters.findIndex((m) => !m);
+    state.players[0].field.monsters[slot] = { instanceId: token, cardId: null, isToken: true, tokenDef: { name: 'Ficha Sombra', atk: 1, def: 1 }, position: 'attack', faceDown: false, baseAtk: 1, baseDef: 1, summonedTurn: 0, equips: [], counters: {} };
+    const atk = getEffectiveStats(monster(state, gladiador)).atk;
+    const effectId = cards.find((c) => c.name === 'Orco Gladiador').effectCodes.find((id) => JSON.stringify(effects.find((e) => e._id === id)).includes('costCardBreed'));
+    expect(effect(state, 0, effectId, gladiador, [token]).ok).toBe(true);
+    passAll(state);
+    expect(monster(state, token)).toBeUndefined();
+    expect(getEffectiveStats(monster(state, gladiador)).atk).toBe(atk);
+  });
 });
 
 describe('Otyugh / Tarasca', () => {

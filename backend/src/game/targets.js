@@ -13,6 +13,14 @@ const { player, opponentIndex } = require('./zones');
 const { matchesFilter, matchesCardFilter } = require('./filters');
 const { cardIdFromInstance } = require('./deckUtils');
 
+// Loaded on first use (the two files need each other) and kept: this runs for every step of every
+// effect the bot tries, and a `require` in the middle of a function is slow when repeated that often.
+let fieldActionsModule = null;
+const fieldActions = () => {
+  if (!fieldActionsModule) fieldActionsModule = require('./effects/fieldActions');
+  return fieldActionsModule;
+};
+
 const cardOf = (id) => getCard(cardIdFromInstance(id));
 
 // Target words in the effect data that mean "the player selects".
@@ -148,7 +156,7 @@ function stepPool(ctx, step) {
   const args = step.args || {};
   // Acts on what the step before it picked (effectEngine.resolveActions): nothing to ask for.
   if (args.target === 'previous') return null;
-  const { searchCandidates, SEARCH_FNS } = require('./effects/fieldActions');
+  const { searchCandidates, SEARCH_FNS } = fieldActions();
   if (SEARCH_FNS.includes(step.fn)) return searchCandidates(ctx.state, ctx.controllerIndex, step.fn, args, ctx);
   switch (step.fn) {
     // Hechizo de volteo: "selecciona un monstruo en el Campo: pásalo a defensa boca abajo".
@@ -200,7 +208,7 @@ function stepPool(ctx, step) {
       return args.target === 'self' || args.target === 'allMonsters' ? null : ids(selectRows(ctx, { ...args, target: args.target || 'selected' }).filter((r) => !protectedFromRemoval(ctx, r)));
     case 'excavate': {
       // Nothing found is a fine result (it was a dig), so an empty dig is no pick, not "no target".
-      const found = require('./effects/fieldActions').excavateCandidates(ctx.state, ctx.controllerIndex, args);
+      const found = fieldActions().excavateCandidates(ctx.state, ctx.controllerIndex, args);
       return found.length ? found : null;
     }
     // Sátiro Vengador: "un monstruo de Hada en tu Cementerio".
@@ -279,7 +287,7 @@ function stepCount(ctx, step) {
   if (step.fn === 'destroyUpToHeroCount') return heroCount(ctx, args.countBy);
   // "Destruye cartas en el Campo igual al número de Reinos" (La Tortuga Pagos).
   if (args.countOnField) return require('./effects/conditions').countCardsOnField(ctx.state, ctx.controllerIndex, args.countOnField);
-  const { SEARCH_FNS, searchCount } = require('./effects/fieldActions');
+  const { SEARCH_FNS, searchCount } = fieldActions();
   if (SEARCH_FNS.includes(step.fn)) return searchCount(ctx, step.fn, args);
   // "Por cada una" (Equipo Sunna - Plan Maestro): as many as the player picked for step N.
   if (args.countPerPicksOfStep != null) {

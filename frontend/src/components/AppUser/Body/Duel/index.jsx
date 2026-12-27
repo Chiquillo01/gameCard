@@ -8,7 +8,7 @@ import { startPveDuel, getDuelState, sendDuelAction } from '../../../../lib/util
 import { fetchCards } from '../../../../lib/utils/apiCard';
 import CardFace from '../CreateNewDeck/CardModal/CardFace';
 import { getSocket } from '../../../../lib/socket';
-import { isDeckPlayable } from '../../../../lib/utils/deckRules';
+import { isDeckPlayable, hasHiddenCards } from '../../../../lib/utils/deckRules';
 import { PHASE_LABELS, STATUS_ICONS, PhaseTracker, GuideBar, guideFor, forecastBattle, ChainBar, WindowBar, DetailsPanel, LastBattlePanel, trend, PHASES } from './DuelInfo';
 import { ChoiceOptionList } from './ChoiceOptions';
 import CompileModal from './CompileModal';
@@ -475,13 +475,15 @@ const DuelPage = () => {
               {decks.map((d) => (
                 <option key={d._id} value={d._id} disabled={!isDeckPlayable(d)}>
                   {d.deckTitle}
-                  {isDeckPlayable(d) ? '' : ' (incompleto)'}
+                  {isDeckPlayable(d) ? '' : hasHiddenCards(d) ? ' (cartas no disponibles)' : ' (incompleto)'}
                 </option>
               ))}
             </select>
             {selectedDeckId && !isDeckPlayable(decks.find((d) => d._id === selectedDeckId) || {}) && (
               <p className={styles.deckWarning}>
-                Este mazo no tiene entre 40 y 50 cartas (o supera las 10 de Compilación) — termínalo antes de jugar.
+                {hasHiddenCards(decks.find((d) => d._id === selectedDeckId) || {})
+                  ? 'Este mazo lleva cartas de ediciones que aún no se pueden jugar.'
+                  : 'Este mazo no tiene entre 40 y 50 cartas (o supera las 10 de Compilación) — termínalo antes de jugar.'}
               </p>
             )}
             <button

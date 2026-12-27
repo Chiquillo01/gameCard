@@ -153,8 +153,12 @@ no le afectan. Siguientes fases:
   para generar partidas de entrenamiento.
 - **Fase 4 – Búsqueda más profunda (opcional):** MCTS (simular partidas hasta el final para cada
   jugada candidata) y niveles de dificultad según cuánto piensa.
-- Limitaciones actuales: mira una jugada cada vez (no planea combos de varias cartas ni el turno
-  del rival más allá de una estimación de daño) y supone que el rival no responde en la Pila.
+- **Planificación del turno (hecha, 2026-12-27, `bot/plan.js`):** prueba secuencias de hasta 4 jugadas
+  por fase más los ataques posteriores, compara las 4 mejores con varias suposiciones de las cartas
+  ocultas y sigue el plan mientras no aparezca algo mejor. Ganó 124 de 199 duelos al bot anterior.
+  Lo que piensa se ajusta en `weights.js` (`plan`).
+- Limitaciones actuales: supone que el rival no responde en la Pila, no simula el turno del rival
+  más allá de una estimación de daño, y para compilar solo prueba una combinación de materiales.
 
 ## Antes de la beta
 

@@ -42,4 +42,19 @@ module.exports = {
     maxMsPerDecision: 400,
     maxActionsPerTurn: 60,
   },
+
+  // Planning its own turn (plan.js).
+  plan: {
+    beamWidth: 4, // positions explored further at each step
+    maxDepth: 4, // moves in a row looked ahead within a phase (the attacks come on top)
+    finalists: 4, // lines played out to the end and compared
+    samples: 3, // different guesses of the hidden cards each of them is tried on
+    attackNow: 0.7, // weight of the attacks still to come this turn, while searching
+    stepCost: 0.02, // the shorter of two equal lines wins
+    keepPlan: 0.1, // edge of the plan already under way over a new one
+    maxAttacks: 8,
+    searchShare: 0.6, // part of the budget for the search; the rest is for comparing the finalists
+    maxSimsPerDecision: 3000,
+    maxMsPerDecision: 250,
+  },
 };

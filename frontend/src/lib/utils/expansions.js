@@ -44,5 +44,8 @@ export function useExpansions() {
 export const isVisibleCard = (card, expansions = current) =>
   !!card && !(card.number < 0) && expansions.some((e) => e.visible && e.code === card.expansion);
 
+// An edition players can't use yet (`visible: false`).
+export const isHiddenEdition = (code, expansions = current) => expansions.some((e) => e.code === code && !e.visible);
+
 // An edition's name from its code, or the code itself if it is unknown.
 export const expansionName = (code, expansions = current) => expansions.find((e) => e.code === code)?.name || code;

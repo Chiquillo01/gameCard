@@ -1,19 +1,20 @@
 const { applyAction } = require('./engine');
-const { chooseAction, signature } = require('./bot/search');
+const { chooseAction } = require('./bot/search');
+const { signature } = require('./bot/actions');
 const { answerFirst } = require('./bot/simulate');
 const S = require('./bot/weights').search;
 
 // The PvE opponent. It plays through the exact same `applyAction` calls a human client would
-// send — it's not a separate rules path. Each step it asks bot/search.js for the best move (tried
-// out on a copy of the match where it can't see the rival's hidden cards), and moves on to the next
-// phase when nothing improves its position. It stops when it has to wait on the human: their turn,
-// their priority on the Pila, or a pick only they can make.
+// send — it's not a separate rules path. Each step it asks bot/search.js for the best move (its
+// turn is planned ahead, bot/plan.js, on a copy of the match where it can't see the rival's hidden
+// cards), and moves on to the next phase when nothing improves its position. It stops when it has to
+// wait on the human: their turn, their priority on the Pila, or a pick only they can make.
 //
 // botStep makes ONE move, so the duel controller can play the bot's turn step by step (with a pause
 // between moves the player can follow); runBotTurn plays it all at once (tests, simulations).
 
-// What the bot remembers during one turn: moves that failed for real (not tried again) and how
-// often each was made (nothing repeats forever).
+// What the bot remembers during one turn: moves that failed for real (not tried again), how often
+// each was made (nothing repeats forever) and the rest of its plan (`plan`, see bot/plan.js).
 // Kept per match object (a WeakMap: it goes away with the match).
 const memos = new WeakMap();
 function memoFor(state, botIndex) {
@@ -32,7 +33,9 @@ function memoFor(state, botIndex) {
 function botStep(state, botIndex) {
   if (state.status !== 'active') return null;
   const memo = memoFor(state, botIndex);
-  if (memo.steps++ >= S.maxActionsPerTurn) return null;
+  // Past the limit it stops choosing moves, but still does what the duel is waiting for (answers a
+  // pick, passes the Pila, moves on to the next phase): doing nothing would leave it hanging.
+  const tired = memo.steps++ >= S.maxActionsPerTurn;
   const { banned, used } = memo;
   const act = (action) => {
     const res = applyAction(state, botIndex, action);
@@ -55,8 +58,10 @@ function botStep(state, botIndex) {
       applyAction(state, botIndex, { type: 'RESOLVE_TRIGGER_CHOICE', targets: [stats.def > stats.atk ? 'position:defense' : 'position:attack'] });
       return 'action';
     }
-    const choice = chooseAction(state, botIndex, banned);
-    if (!(choice && act(choice)) && !answerFirst(state, pending)) return null;
+    // Not through act(): every answer has the same signature, so the third one of the turn would ban
+    // the rest and leave the bot taking whatever option comes first.
+    const choice = tired ? null : chooseAction(state, botIndex);
+    if (!(choice && applyAction(state, botIndex, choice).ok) && !answerFirst(state, pending)) return null;
     return 'action';
   }
 
@@ -65,14 +70,14 @@ function botStep(state, botIndex) {
   if (state.chain.length || state.window) {
     if (!state.chain.length && state.window.priorityPlayer !== botIndex) return null;
     if (state.chain.length && state.priorityPlayer !== botIndex) return null;
-    const choice = chooseAction(state, botIndex, banned);
+    const choice = tired ? null : chooseAction(state, botIndex, banned);
     if (!(choice && act(choice))) applyAction(state, botIndex, { type: 'PASS_CHAIN' });
     return 'action';
   }
 
   if (state.turnPlayer !== botIndex) return null;
-  if (['main1', 'battle', 'main2'].includes(state.phase)) {
-    const choice = chooseAction(state, botIndex, banned);
+  if (!tired && ['main1', 'battle', 'main2'].includes(state.phase)) {
+    const choice = chooseAction(state, botIndex, banned, memo);
     if (choice) {
       act(choice);
       return 'action';

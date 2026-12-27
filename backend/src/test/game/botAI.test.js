@@ -8,7 +8,9 @@ const { runBotTurn } = require('../../game/botAI');
 const { chooseAction } = require('../../game/bot/search');
 const { determinize } = require('../../game/bot/simulate');
 const { evaluate } = require('../../game/bot/evaluate');
-const { seedCatalog, makeDuel, toHand, onField, toPhase, passAll, monster } = require('./engineHelpers');
+const { seedCatalog, makeDuel, instance, toHand, onField, toPhase, passAll, monster } = require('./engineHelpers');
+const { planTurn } = require('../../game/bot/plan');
+const { signature } = require('../../game/bot/actions');
 const { STARTING_VP } = require('../../game/constants');
 
 beforeAll(async () => {
@@ -97,6 +99,85 @@ describe('Bot decisions', () => {
     botTurn(state);
     expect(state.turnPlayer).toBe(0);
     expect(state.turnNumber).toBe(turn + 1);
+  });
+});
+
+// Neófito + Siervo -> Drácula loses board on its own (two monsters for one); it pays because Drácula
+// then destroys the rival's blocker. Judging one move at a time, the bot never made it.
+describe('Bot planning its turn', () => {
+  async function draculaDuel() {
+    const state = await makeDuel();
+    await onField(state, 1, 'Neófito Sediento', { position: 'defense' });
+    await onField(state, 1, 'Siervo de Sangre');
+    const blocker = await onField(state, 0, 'Goblin Guardián', { position: 'defense' });
+    const dracula = await instance(1, 'Drácula, El primer Inmortal');
+    state.players[1].extra.push(dracula);
+    toPhase(state, 'main1', 1);
+    return { state, dracula, blocker };
+  }
+
+  it('compiles for the sake of the move that comes after it, and follows the plan', async () => {
+    const { state, dracula, blocker } = await draculaDuel();
+    const plan = planTurn(state, 1);
+    expect(plan[0]).toMatchObject({ type: 'COMPILE_SUMMON', instanceId: dracula });
+    expect(plan.length).toBeGreaterThan(1);
+    botTurn(state);
+    expect(monster(state, dracula)).toBeDefined();
+    expect(monster(state, blocker)).toBeUndefined();
+  });
+
+  it('planning never changes the real duel, and a banned move is never the first of the plan', async () => {
+    const { state } = await draculaDuel();
+    const before = JSON.stringify(state);
+    const [first] = planTurn(state, 1);
+    expect(JSON.stringify(state)).toBe(before);
+    const [other] = planTurn(state, 1, new Set([signature(first)]), [first]);
+    expect(other === undefined || signature(other) !== signature(first)).toBe(true);
+  });
+
+  it('attacks with everything when nothing stops it, instead of ending the battle', async () => {
+    const state = await makeDuel();
+    await onField(state, 1, 'Orco Gladiador');
+    await onField(state, 1, 'Slime');
+    toPhase(state, 'main1', 1);
+    const vp = state.players[0].vp;
+    botTurn(state);
+    expect(state.players[0].vp).toBeLessThan(vp - 1);
+    expect(state.players[1].field.monsters.filter(Boolean).every((m) => m.position === 'attack')).toBe(true);
+  });
+});
+
+// The limit of moves per turn (weights.js) stops it from choosing moves, not from answering: it used
+// to do nothing at all from then on, and the duel hung.
+describe('Bot past its limit of moves', () => {
+  const S = require('../../game/bot/weights').search;
+  const limit = S.maxActionsPerTurn;
+  beforeEach(() => { S.maxActionsPerTurn = 1; });
+  afterEach(() => { S.maxActionsPerTurn = limit; });
+
+  it('still ends its turn', async () => {
+    const state = await makeDuel();
+    await toHand(state, 1, 'Orco Gladiador');
+    toPhase(state, 'main1', 1);
+    botTurn(state);
+    expect(state.turnPlayer).toBe(0);
+  });
+
+  it('still passes on the Pila and answers its picks', async () => {
+    const state = await makeDuel();
+    await onField(state, 0, 'Orco Gladiador');
+    const avis = await toHand(state, 1, 'Avís, Explorador de los Cielos');
+    state.players[1].deck.push(await instance(1, 'Grifo'), await instance(1, 'Hipogrifo'));
+    toPhase(state, 'main1', 1);
+    expect(applyAction(state, 1, { type: 'NORMAL_SUMMON', instanceId: avis }).ok).toBe(true);
+    expect(state.pendingTriggerChoices[0].controllerIndex).toBe(1); // which card it searches for
+    botTurn(state);
+    expect(state.turnPlayer).toBe(0);
+    toPhase(state, 'battle', 0);
+    expect(applyAction(state, 0, { type: 'DECLARE_ATTACK', attackerInstanceId: state.players[0].field.monsters.find(Boolean).instanceId, targetInstanceId: avis }).ok).toBe(true);
+    expect(state.priorityPlayer).toBe(1);
+    runBotTurn(state, 1);
+    expect(state.chain).toHaveLength(0);
   });
 });
 

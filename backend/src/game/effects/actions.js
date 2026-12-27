@@ -80,12 +80,12 @@ function gainVP(ctx, args) {
 }
 
 // `perCostLevel`: N per level of the monster the cost took, rounded down (El poder de las plantas:
-// half its level);
+// half its level; a Token has none, so it gives 0);
 // `perMovedCard`: N per card an earlier step moved (Guardián del Bosque Oscuro).
 function generatePixels(ctx, args) {
   const pl = player(ctx.state, ctx.controllerIndex);
   let amount = args.amount || 0;
-  if (args.perCostLevel) amount *= [...(ctx.costPaid || []), ...(ctx.paidCards || [])].reduce((s, id) => s + (getCard(cardIdFromInstance(id)).level || 0), 0);
+  if (args.perCostLevel) amount *= [...(ctx.costPaid || []), ...(ctx.paidCards || [])].reduce((s, id) => s + (String(id).startsWith('token:') ? 0 : getCard(cardIdFromInstance(id)).level || 0), 0);
   amount = Math.floor(amount);
   if (args.perMovedCard) amount *= (ctx.movedCards || []).length;
   pl.pixelcoins += amount;
@@ -430,7 +430,7 @@ function grantBuff(ctx, args, targets) {
   }
   // Orco Gladiador: "si el monstruo sacrificado es un Orco" — read from the cost that was paid.
   if (args.condition && args.condition.costCardBreed) {
-    const paid = (ctx.costPaid || ctx.paidCards || []).map((id) => getCard(cardIdFromInstance(id)));
+    const paid = (ctx.costPaid || ctx.paidCards || []).filter((id) => !String(id).startsWith('token:')).map((id) => getCard(cardIdFromInstance(id)));
     if (!paid.some((c) => matchesFilter({ cardId: c._id.toString() }, { breed: args.condition.costCardBreed }))) return;
   }
   if (!buffPhaseActive(ctx.state, args.phase)) return;

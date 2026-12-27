@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import Modal from 'react-modal';
 import styles from './deckPage.module.css';
 import { getUserDecks, deleteDecks } from '../../../../lib/utils/apiDeck';
-import { isDeckPlayable, deckSizes } from '../../../../lib/utils/deckRules';
+import { isDeckPlayable, hasHiddenCards, deckSizes } from '../../../../lib/utils/deckRules';
 import { useGameRules } from '../../../../lib/utils/gameRules';
 import { successToast, errorToast } from '../../../../lib/toastify/toast';
 
@@ -211,7 +211,7 @@ const DeckPage = () => {
                           {totalMain} cartas{totalFusion ? ` · ${totalFusion} de Compilación` : ''}
                         </span>
                         <span className={playable ? styles.statusOk : styles.statusWarn}>
-                          {playable ? 'Listo para jugar' : `Incompleto (${MIN_DECK_SIZE}-${MAX_DECK_SIZE})`}
+                          {playable ? 'Listo para jugar' : hasHiddenCards(deck) ? 'Lleva cartas no disponibles' : `Incompleto (${MIN_DECK_SIZE}-${MAX_DECK_SIZE})`}
                         </span>
                       </span>
                     </button>

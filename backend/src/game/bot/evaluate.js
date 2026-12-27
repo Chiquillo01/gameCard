@@ -53,9 +53,9 @@ function sideValue(state, idx, isMe) {
 // each attacker, strongest first, goes for whichever rival monster gives the most (VP lost plus
 // the value of what it destroys), or straight at the VP when the rival has none. An attack that
 // would lose is not made. Measured from `viewer`'s point of view (hidden stats for the rival).
-function expectedDamage(state, attackerIdx, defenderIdx, viewer) {
+function expectedDamage(state, attackerIdx, defenderIdx, viewer, canAttack = () => true) {
   const attackers = state.players[attackerIdx].field.monsters
-    .filter(Boolean)
+    .filter((m) => m && canAttack(m))
     .map((m) => visibleStats(m, attackerIdx, viewer).atk)
     .filter((atk) => atk > 0)
     .sort((a, b) => b - a);
@@ -88,4 +88,9 @@ function expectedDamage(state, attackerIdx, defenderIdx, viewer) {
   return total;
 }
 
-module.exports = { evaluate, expectedDamage };
+// What `me` can still get out of attacking this turn, with the monsters that have an attack left.
+function attackPotential(state, me) {
+  return expectedDamage(state, me, 1 - me, me, (m) => m.position === 'attack' && !m.faceDown && !m.hasAttacked && !m.cannotAttack);
+}
+
+module.exports = { evaluate, expectedDamage, attackPotential };

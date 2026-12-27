@@ -1,22 +1,18 @@
-// Picks the bot's next action: tries every candidate on a determinized copy of the match (see
-// simulate.js), lets the line play out, scores the resulting board (evaluate.js) and keeps the
-// best — only if it beats doing nothing. One step at a time: the bot looks at what each action
-// leads to right away, not at whole sequences of turns.
+// Picks the bot's next action. On its own turn, with nothing waiting, it plans the whole phase
+// (plan.js). To answer a Pila or a pick it looks at one move: tries every candidate on a
+// determinized copy of the match (see simulate.js), lets the line play out, scores the resulting
+// board (evaluate.js) and keeps the best — only if it beats doing nothing.
 const { cloneState, determinize, safeApply, settle } = require('./simulate');
 const { evaluate } = require('./evaluate');
 const { candidateActions } = require('./candidates');
+const { planTurn } = require('./plan');
+const { signature, toReal } = require('./actions');
 const S = require('./weights').search;
 
 function newBudget() {
   return { sims: 0, until: Date.now() + S.maxMsPerDecision };
 }
 const outOfBudget = (budget) => budget.sims >= S.maxSimsPerDecision || Date.now() > budget.until;
-
-// An action without its picks — what "the same move" means when one keeps failing.
-function signature(action) {
-  const { targets, ...rest } = action;
-  return JSON.stringify(rest);
-}
 
 // The best way to play `action` from `root`, trying each option whenever it asks for a pick
 // (a target, a cost, a card to search...), with the score of where that line ends up.
@@ -40,18 +36,17 @@ function scoreAction(root, me, action, budget, depth = 0) {
   return best;
 }
 
-// A target picked in the copy, turned back into the real card it stands for.
-function toReal(action, back) {
-  const map = (id) => (id && back[id]) || id;
-  const real = { ...action };
-  if (real.targets) real.targets = real.targets.map(map);
-  if (real.targetInstanceId) real.targetInstanceId = map(real.targetInstanceId);
-  return real;
-}
-
 // The action the bot should take now, or null for "nothing worth doing" (move on to the next
-// phase / pass the Pila). `banned`: signatures of moves that failed for real this turn.
-function chooseAction(state, me, banned = new Set()) {
+// phase / pass the Pila). `banned`: signatures of moves that failed for real this turn. `memo`:
+// where the rest of the plan is kept between one move and the next.
+function chooseAction(state, me, banned = new Set(), memo = {}) {
+  const waiting = (state.pendingTriggerChoices && state.pendingTriggerChoices.length) || state.chain.length || state.window;
+  if (!waiting && state.turnPlayer === me) {
+    const [first, ...rest] = planTurn(state, me, banned, memo.plan);
+    memo.plan = rest;
+    return first || null;
+  }
+
   const budget = newBudget();
   const { sim, back } = determinize(state, me);
   const pending = sim.pendingTriggerChoices && sim.pendingTriggerChoices[0];
@@ -84,4 +79,4 @@ function chooseAction(state, me, banned = new Set()) {
   return toReal(best.action, back);
 }
 
-module.exports = { chooseAction, scoreAction, signature };
+module.exports = { chooseAction, scoreAction };

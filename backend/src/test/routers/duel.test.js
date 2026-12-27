@@ -94,6 +94,24 @@ describe('Duel Controller TEST', () => {
       expect(response.status).toBe(404);
     });
 
+    it('rejects a deck with cards of an edition that is not out yet, until it is made visible', async () => {
+      const { Expansion } = require('../../data/Schema/expansion');
+      await Expansion.create({ code: 'TestExpansion', name: 'Edición de prueba', visible: false });
+      const start = () => fakeRequest.post('/duel/pve').set('Authorization', `Bearer ${token}`).send({ deckId: legalDeckId });
+      const rejected = await start();
+      expect(rejected.status).toBe(400);
+      expect(rejected.body.error).toMatch(/ediciones que aún no se pueden jugar: Duel Test Card/);
+      // An admin tries them out before the edition is released.
+      const email = 'duel.starter@gmail.com';
+      await User.updateOne({ email }, { admin: true });
+      expect((await start()).status).toBe(201);
+      await User.updateOne({ email }, { admin: false });
+      expect((await start()).status).toBe(400);
+      await Expansion.updateOne({ code: 'TestExpansion' }, { visible: true });
+      expect((await start()).status).toBe(201);
+      await Expansion.deleteOne({ code: 'TestExpansion' });
+    });
+
     it('starts a PvE duel: a coin toss decides who goes first and the bot plays a mirror of the deck', async () => {
       const { matchStore } = require('../../game');
       const firsts = new Set();

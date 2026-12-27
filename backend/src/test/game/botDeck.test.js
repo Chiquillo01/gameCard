@@ -44,4 +44,19 @@ describe('Bot deck', () => {
       expect(picked.cards.map((c) => String(c.card._id))).toEqual(good.cards.map((c) => String(c.card)));
     }
   });
+
+  it('a deck with cards of a hidden edition is only used against an admin', async () => {
+    const { Expansion } = require('../../data/Schema/expansion');
+    const commons = await Card.find({ category: 'monster', rarity: 'common' }).limit(10).lean();
+    const code = commons[0].expansion;
+    const admin = await makeUser(true);
+    const player = await makeUser(false);
+    await User.updateMany({ _id: { $ne: admin._id } }, { admin: false });
+    await Deck.create({ deckTitle: 'Oculto', owner: admin._id, cards: commons.map((card) => ({ card: card._id, amount: 4 })), fusionCards: [] });
+    const own = (owner) => ({ owner: owner._id, cards: [{ card: commons[1], amount: 40 }], fusionCards: [] });
+    await Expansion.updateOne({ code }, { code, name: code, visible: false }, { upsert: true });
+    expect((await pickBotDeck(own(player))).cards).toHaveLength(1); // the mirror of their own deck
+    expect((await pickBotDeck(own(admin))).cards).toHaveLength(10);
+    await Expansion.deleteOne({ code });
+  });
 });
