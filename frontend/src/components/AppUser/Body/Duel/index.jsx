@@ -97,13 +97,6 @@ const DuelPage = () => {
   const handCount = view ? view.players[view.you].hand.length : 0;
   const { width: boardWidth, side: sideWidth, slotHeight } = useBoardWidth(boardRef, fieldsRef, [!!view, handCount]);
 
-  // A response window waiting on the player shows up in the info panel: switch to it
-  // (just for now; the remembered pick is left as it was).
-  const pendingResponse = !!(view && view.window);
-  useEffect(() => {
-    if (pendingResponse) setLeftViewState('info');
-  }, [pendingResponse]);
-
   // A short banner when the turn passes from one player to the other.
   const [turnBanner, setTurnBanner] = useState(null);
   const turnKey = view ? `${view.turnNumber}:${view.turnPlayer}` : null;
@@ -543,6 +536,8 @@ const DuelPage = () => {
   // One panel for every pending decision (summon, position change, support, compilation): the card
   // it is about plus the options that make sense for it right now.
   const cardInPlay = (instanceId) => me.hand.find((c) => c.instanceId === instanceId) || me.field.monsters.find((m) => m && m.instanceId === instanceId);
+  const myWindow = !!view.window && view.window.priorityPlayer === you;
+
   const choicePanel = (() => {
     const cancel = { label: 'Cancelar', variant: 'cancel', onClick: cancelPendingChoices };
     if (boardSlotPicker) {
@@ -748,7 +743,9 @@ const DuelPage = () => {
       {/* The Pila floats in the middle of the screen while it's open (the board stays usable under it,
           to answer with a card). */}
       {view.chain && <ChainBar className={styles.chainPopup} chain={view.chain} you={you} names={names} onPass={() => act({ type: 'PASS_CHAIN' })} />}
-      {view.window && <WindowBar className={styles.topOnly} window={view.window} you={you} onPass={() => act({ type: 'PASS_CHAIN' })} />}
+      {/* Same place for a response window you have to answer; while the rival is the one deciding, it is
+          just a notice above the board (or in the info panel on wide screens). */}
+      {view.window && <WindowBar className={myWindow ? styles.chainPopup : styles.topOnly} window={view.window} you={you} onPass={() => act({ type: 'PASS_CHAIN' })} />}
       <GuideBar className={styles.topOnly} guide={guide} forecast={forecast} />
 
       <div className={styles.board} ref={boardRef}>
@@ -786,7 +783,7 @@ const DuelPage = () => {
             Carta{chat.unread ? ` · ${chat.unread} ✉` : ''}
           </button>
           <button className={leftView === 'info' ? styles.leftTabActive : styles.leftTab} onClick={() => setLeftView('info')}>
-            Información{view.window ? ' !' : ''}
+            Información
           </button>
         </div>
         {leftView === 'card' && <CardPreview card={previewCard} sideWidth={sideWidth} />}
@@ -832,7 +829,7 @@ const DuelPage = () => {
         </div>
 
         <div className={`${styles.sidePanel} ${leftView === 'card' ? styles.sidePanelCollapsed : ''}`}>
-          {view.window && <WindowBar className={styles.sideOnly} window={view.window} you={you} onPass={() => act({ type: 'PASS_CHAIN' })} />}
+          {view.window && !myWindow && <WindowBar className={styles.sideOnly} window={view.window} you={you} onPass={() => act({ type: 'PASS_CHAIN' })} />}
           <GuideBar className={styles.sideOnly} guide={guide} forecast={forecast} />
           <DetailsPanel hovered={hovered} isMyBattle={isMyBattle} />
           <LastBattlePanel battle={view.lastBattle} you={you} names={names} />

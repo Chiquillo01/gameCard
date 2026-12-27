@@ -328,14 +328,17 @@ describe('The EDC edition', () => {
 });
 
 describe('Héroe Silencioso', () => {
-  it('+2 Atk only while its controller has another Héroe', async () => {
+  it('+1 Atk only while its controller has another monster of the Héroe class', async () => {
     const state = await makeDuel();
     const silencioso = await onField(state, 0, 'Héroe Silencioso');
     recomputeContinuous(state);
     expect(monster(state, silencioso).tempBuff.atk).toBe(0);
-    await onField(state, 0, 'Héroe Frío Polar');
+    const polar = await onField(state, 0, 'Héroe Frío Polar');
     recomputeContinuous(state);
-    expect(monster(state, silencioso).tempBuff.atk).toBe(2);
+    expect(monster(state, silencioso).tempBuff.atk).toBe(1);
+    monster(state, polar).breedOverride = 'Dragón'; // the class counts, not the name
+    recomputeContinuous(state);
+    expect(monster(state, silencioso).tempBuff.atk).toBe(0);
   });
 });
 

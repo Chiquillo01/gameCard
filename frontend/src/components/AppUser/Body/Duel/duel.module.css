@@ -340,10 +340,24 @@
   background: rgba(111, 220, 140, 0.15);
 }
 
+/* The room a zone leaves for a card, the same as a face-up one's (.fieldFace). */
 .faceDown {
-  width: 88%;
-  height: 88%;
-  /* The card back (480x700, portrait like the zones); the stripes show until it loads. */
+  position: absolute;
+  inset: 3px;
+  container-type: size;
+  pointer-events: none;
+}
+
+/* The card back, drawn at a card's shape (480x700) and as big as fits, so it measures exactly the
+   same as a face-up card in that zone; the stripes show until it loads. */
+.faceDown::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(100cqw, 100cqh * 480 / 700);
+  aspect-ratio: 480 / 700;
+  transform: translate(-50%, -50%);
   background:
     url('https://res.cloudinary.com/dmngr7jkp/image/upload/v1794137170/reverse.jpg') center / cover no-repeat,
     repeating-linear-gradient(45deg, #6b3d16 0 6px, #4a2a10 6px 12px);
@@ -352,8 +366,9 @@
 }
 
 /* A set monster lies sideways, like a face-up one in Defensa. */
-.slot.defense .faceDown {
-  transform: rotate(-90deg) scale(0.7);
+.slot.defense .faceDown::before {
+  width: min(100cqh, 100cqw * 480 / 700);
+  transform: translate(-50%, -50%) rotate(-90deg);
 }
 
 .statBadge {
@@ -390,13 +405,6 @@
 
 .pileSlotClickable:hover {
   border-color: #ffd76a;
-}
-
-.pileSlot .faceDown {
-  position: absolute;
-  inset: 4px;
-  width: auto;
-  height: auto;
 }
 
 .pileLabel {

@@ -12346,7 +12346,7 @@
         "args": {
           "target": "self",
           "buff": {
-            "atk": 2
+            "atk": 1
           }
         }
       }
