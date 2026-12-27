@@ -84,7 +84,7 @@ const CardFace = ({ card, style, onClick }) => {
             <img className={styles.levelBadge} src={LEVEL_BADGE_IMAGES[level - 1]} alt={`Nivel ${level}`} />
           )}
           {showStats && (
-            <>
+            <span className={styles.stats}>
               <span className={styles.statItem}>
                 <GiBroadsword className={styles.atkIcon} />
                 {atk || '0'}
@@ -94,7 +94,7 @@ const CardFace = ({ card, style, onClick }) => {
                 <FaHeart className={styles.lifeIcon} />
                 {def || '0'}
               </span>
-            </>
+            </span>
           )}
           {Icon && (
             <span className={styles.attributeIcon} style={{ backgroundColor: badgeColor, color: badgeIconColor }} title={translatedType}>
