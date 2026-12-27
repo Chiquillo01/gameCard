@@ -54,21 +54,7 @@ const CardFace = ({ card, style, onClick }) => {
         {translatedRarity}
       </div>
 
-      {/* Nivel (esquina izquierda) */}
-      {level != null && LEVEL_BADGE_IMAGES[level - 1] && (
-        <div className={styles.levelBadge}>
-          <img src={LEVEL_BADGE_IMAGES[level - 1]} alt={`Nivel ${level}`} />
-        </div>
-      )}
-
-      {/* Atributo (esquina derecha) */}
-      {Icon && (
-        <span className={styles.attributeIcon} style={{ backgroundColor: badgeColor, color: badgeIconColor }}>
-          <Icon />
-        </span>
-      )}
-
-      {/* Nombre */}
+      {/* Nombre: solo en su fila, para que quepa entero */}
       <div className={styles.cardTopRow}>
         <h2 className={styles.cardName}>{name}</h2>
       </div>
@@ -92,20 +78,30 @@ const CardFace = ({ card, style, onClick }) => {
           {invocationText && <p className={styles.invocationText}>{invocationText}</p>}
         </div>
 
-        {/* Atk y Vida */}
-        {showStats && (
-          <div className={styles.cardFooter}>
-            <span className={styles.statItem}>
-              <GiBroadsword className={styles.atkIcon} />
-              {atk || '0'}
+        {/* Nivel, Atk, Vida y Atributo (el tipo, en un Apoyo) */}
+        <div className={styles.cardFooter}>
+          {level != null && LEVEL_BADGE_IMAGES[level - 1] && (
+            <img className={styles.levelBadge} src={LEVEL_BADGE_IMAGES[level - 1]} alt={`Nivel ${level}`} />
+          )}
+          {showStats && (
+            <>
+              <span className={styles.statItem}>
+                <GiBroadsword className={styles.atkIcon} />
+                {atk || '0'}
+              </span>
+              <span className={styles.statSeparator}>/</span>
+              <span className={styles.statItem}>
+                <FaHeart className={styles.lifeIcon} />
+                {def || '0'}
+              </span>
+            </>
+          )}
+          {Icon && (
+            <span className={styles.attributeIcon} style={{ backgroundColor: badgeColor, color: badgeIconColor }} title={translatedType}>
+              <Icon />
             </span>
-            <span className={styles.statSeparator}>/</span>
-            <span className={styles.statItem}>
-              <FaHeart className={styles.lifeIcon} />
-              {def || '0'}
-            </span>
-          </div>
-        )}
+          )}
+        </div>
       </div>
     </div>
   );

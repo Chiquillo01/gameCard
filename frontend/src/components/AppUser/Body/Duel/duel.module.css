@@ -593,9 +593,7 @@
 .choiceCardName {
   font-size: 0.875rem;
   color: #e8d3a0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: break-word;
 }
 
 .choiceHint {

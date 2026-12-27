@@ -22,9 +22,9 @@ const CardItem = ({ card, onAction, actionLabel, addCard, showAmount, compact })
   const rarityColor = RARITY_COLORS[rarity] || 'gray';
   const categoryColor = CATEGORY_COLORS[category] || '#1a1a1a';
   const typeLabel = getTypeLabel(card);
-  // The corner badge shows this card's type either way — its attribute for a monster/fusion,
-  // its subtype (Equipo/Reino/Veloz/...) for a support — so a support card isn't left with an
-  // empty corner just because it has no elemental attribute.
+  // The badge next to Atk/Vida shows this card's type either way — its attribute for a monster/fusion,
+  // its subtype (Equipo/Reino/Veloz/...) for a support — so a support card isn't left
+  // without one just because it has no elemental attribute.
   const TypeIcon = getTypeIcon(card);
   const badgeColor = getTypeBadgeColor(card, rarityColor);
   const badgeIconColor = getContrastColor(badgeColor);
@@ -73,32 +73,31 @@ const CardItem = ({ card, onAction, actionLabel, addCard, showAmount, compact })
         onDragStart={addCard ? handleDragStart : undefined}
         onClick={handleCardClick}
       >
-        {level != null && LEVEL_BADGE_IMAGES[level - 1] && (
-          <img src={LEVEL_BADGE_IMAGES[level - 1]} alt={`Nivel ${level}`} className={styles.levelBadge} />
-        )}
-        {TypeIcon && (
-          <span className={styles.attributeBadge} style={{ backgroundColor: badgeColor, color: badgeIconColor }} title={typeLabel}>
-            <TypeIcon />
-          </span>
-        )}
-
         <div className={styles.cardImageContainer}>
           <img src={image || '/assets/CardImg/cardplaceholdertcg.png'} alt={name} className={styles.cardImage} />
         </div>
 
         <div className={styles.cardDetails}>
+          <h3 className={styles.cardName}>{name}</h3>
+          {(family || category === 'support') && (
+            <p className={styles.cardFamily}>{category === 'support' ? CATEGORY_LABELS.support : family}</p>
+          )}
           <div className={styles.cardFooter}>
-            <h3 className={styles.cardName}>{name}</h3>
+            {level != null && LEVEL_BADGE_IMAGES[level - 1] && (
+              <img src={LEVEL_BADGE_IMAGES[level - 1]} alt={`Nivel ${level}`} className={styles.levelBadge} />
+            )}
             {showStats && (
               <span className={styles.statBadge}>
                 {atk ?? 0}/{def ?? 0}
               </span>
             )}
             {showAmount && <span className={styles.statBadge}>x{amount ?? 1}</span>}
+            {TypeIcon && (
+              <span className={styles.attributeBadge} style={{ backgroundColor: badgeColor, color: badgeIconColor }} title={typeLabel}>
+                <TypeIcon />
+              </span>
+            )}
           </div>
-          {(family || category === 'support') && (
-            <p className={styles.cardFamily}>{category === 'support' ? CATEGORY_LABELS.support : family}</p>
-          )}
         </div>
 
         {actionLabel && onAction && (
