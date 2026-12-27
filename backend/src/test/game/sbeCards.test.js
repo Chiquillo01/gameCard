@@ -287,12 +287,14 @@ describe('Raiz Asfixiante', () => {
 });
 
 describe('Extensor de Vida / El poder de las plantas', () => {
-  it('Extensor de Vida: +8 VP; from the Cementerio, +8 more only while the rival has more VP', async () => {
+  it('Extensor de Vida: only controlling an Hada, +8 VP; from the Cementerio, +8 more only while the rival has more VP', async () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
     const card = await toHand(state, 0, 'Extensor de Vida');
     state.players[0].pixelcoins = 10;
     const vp = state.players[0].vp;
+    expect(applyAction(state, 0, { type: 'ACTIVATE_SUPPORT', instanceId: card }).ok).toBe(false);
+    await onField(state, 0, 'Valkiria');
     expect(applyAction(state, 0, { type: 'ACTIVATE_SUPPORT', instanceId: card }).ok).toBe(true);
     passAll(state);
     expect(state.players[0].vp).toBe(vp + 8);

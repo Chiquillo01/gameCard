@@ -13,6 +13,8 @@ function isWater(entry) {
 }
 
 const hasAbility = (m, name) => (m.abilities || []).some((a) => a.name === name) || (m.continuousAbilities || []).includes(name);
+// By a continuous effect, or until the end of the turn (Polvo de Hada).
+const battleImmune = (m) => m.cannotBeDestroyedByBattle || hasAbility(m, 'battleImmune');
 
 // How many attacks a monster gets this turn: 1, plus a turn's extra (Bálor, Orco Gladiador) and a
 // standing one (Damarco one per material, Hidra one per token).
@@ -262,11 +264,11 @@ function damageStep(state, link) {
   }
 
   battleStep(state, `Se compara Atk ${attackerStats.atk} con ${inAttack ? 'Atk' : 'Vida'} ${defenderValue}.`);
-  if (destroyedDefender && defender.cannotBeDestroyedByBattle) {
+  if (destroyedDefender && battleImmune(defender)) {
     battleStep(state, `${defenderName} no puede ser destruido en batalla.`);
     destroyedDefender = false;
   }
-  if (destroyedAttacker && attacker.cannotBeDestroyedByBattle) {
+  if (destroyedAttacker && battleImmune(attacker)) {
     battleStep(state, `${attackerName} no puede ser destruido en batalla.`);
     destroyedAttacker = false;
   }

@@ -111,7 +111,7 @@ function summonZonePool(ctx, zones, args) {
   const exclude = args.exclude || (args.filter && args.filter.exclude);
   // 'self' leaves out every copy of the card (by name); 'thisCard', only the very card whose effect
   // it is (Nuberu del Bosque Oscuro may bring back another Nuberu).
-  const excludedName = exclude === 'self' ? cardOf(ctx.sourceInstanceId).name : exclude === 'thisCard' ? null : exclude;
+  const excludedName = exclude === 'self' ? cardOf(ctx.sourceInstanceId).name : ['thisCard', 'eventCard'].includes(exclude) ? null : exclude;
   // "Invoca un monstruo" brings out monsters, not Compilaciones — only a card that says so does
   // ("invoca una Compilación de tu Cementerio").
   const wantsCompile = /^(compilado|compilaci[oó]n|fusion)$/i.test(String((args.filter && args.filter.category) || ''));
@@ -132,6 +132,8 @@ function summonZonePool(ctx, zones, args) {
     if (!['monster', 'fusion'].includes(card.category)) return false;
     if (card.category === 'fusion' && !wantsCompile) return false;
     if (exclude === 'thisCard' && id === ctx.sourceInstanceId) return false;
+    // "Excepto el destruido" (Último Vuelo).
+    if (exclude === 'eventCard' && ctx.event && id === ctx.event.instanceId) return false;
     if (excludedName && card.name === excludedName) return false;
     if (fieldAttributes.some((a) => matchesCardFilter(card, { attribute: a }))) return false;
     if (costAttributes.some((a) => matchesCardFilter(card, { attribute: a }))) return false;

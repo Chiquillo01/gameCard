@@ -175,3 +175,23 @@ Detailed pixel art illustration for a fantasy trading card game, same style as t
 ```text
 Detailed pixel art illustration for a fantasy trading card game, same style as the rest of the set: fine retro pixels, rich textures, dramatic atmospheric lighting, a full detailed background scene, the subject large and centred. No text, no letters, no border, no card frame. Landscape 4:3 (423x308). Subject: a horde of green-skinned orc warriors charging forward together, weapons raised, eyes glowing red with battle rage and a red war aura around them; in front, an orc chieftain with a horned helmet bellows a war cry, while huge war drums are pounded behind them. Setting: a wide battlefield under a stormy red sky, smoke and banners of the horde, dust kicked up by the charge, overwhelming and powerful.
 ```
+
+# Prompts de los apoyos de Hadas
+
+## 400 · Canto de las Hadas
+
+```text
+Detailed pixel art illustration for a fantasy trading card game, same style as the rest of the set: fine retro pixels, rich textures, dramatic atmospheric lighting, a full detailed background scene, the subject large and centred. No text, no letters, no border, no card frame. Landscape 4:3 (423x308). Subject: three graceful winged fairies in flowing white and gold dresses singing together in a circle, eyes closed, their voices turning into glowing ribbons of golden light and tiny musical sparks that spiral upward and call the silhouettes of more fairies flying in from the distance. Setting: a moonlit forest clearing with a small crystal pond, giant flowers and fireflies, soft silver and gold light, magical and serene.
+```
+
+## 401 · Polvo de Hada
+
+```text
+Detailed pixel art illustration for a fantasy trading card game, same style as the rest of the set: fine retro pixels, rich textures, dramatic atmospheric lighting, a full detailed background scene, the subject large and centred. No text, no letters, no border, no card frame. Landscape 4:3 (423x308). Subject: a small brave fairy warrior with shining butterfly wings, light silver armour and a slender sword, being showered in a swirling cloud of glittering golden fairy dust poured from above by a delicate hand; the dust forms a bright protective aura around her while an enemy blade shatters against it in sparks. Setting: an enchanted forest at dusk with ancient trees and drifting lights, dynamic action, radiant golden glow against deep blue shadows.
+```
+
+## 402 · Último Vuelo
+
+```text
+Detailed pixel art illustration for a fantasy trading card game, same style as the rest of the set: fine retro pixels, rich textures, dramatic atmospheric lighting, a full detailed background scene, the subject large and centred. No text, no letters, no border, no card frame. Landscape 4:3 (423x308). Subject: a fallen winged fairy dissolving into white feathers and light as she rises one last time towards the sky, reaching out her hand, and from her light another fairy with wide luminous wings is born and takes flight above her. Setting: a ruined marble sanctuary above a sea of clouds at sunset, broken columns, floating feathers, golden rays breaking through the clouds, melancholic but hopeful.
+```

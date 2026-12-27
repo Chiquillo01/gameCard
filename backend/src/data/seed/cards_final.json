@@ -1432,7 +1432,7 @@
     "category": "support",
     "subtype": "normal",
     "expansion": "IdL",
-    "effect": "Activación 1:\n• Gana 8 VP.\nActivación 2, exilia esta carta del Cementerio si tu oponente tiene más VP que tú:\n• Gana 8 VP.",
+    "effect": "Activación 1, si controlas un Hada en Campo:\n• Gana 8 VP.\nActivación 2, exilia esta carta del Cementerio si tu oponente tiene más VP que tú:\n• Gana 8 VP.",
     "invocationText": "Activación - 3 Píxel",
     "state": 3,
     "number": 60,
@@ -7628,6 +7628,82 @@
     },
     "effectCodes": [
       "PASTO_RESURRECCION"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Canto de las Hadas",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "none",
+    "type": "normal",
+    "description": "-",
+    "rarity": "rare",
+    "category": "support",
+    "subtype": "normal",
+    "expansion": "SC",
+    "effect": "Activación 1:\n• Añade a tu Mano 1 monstruo Hada de Nivel 4 o inferior de tu Mazo.\nActivación 2, exilia esta carta de tu Cementerio:\n• Gana 1 VP por cada Hada que controles.",
+    "invocationText": "Activación - 3 Píxel",
+    "state": 3,
+    "number": 400,
+    "activationCost": {
+      "fn": "payPixels",
+      "args": {
+        "amount": 3
+      }
+    },
+    "effectCodes": [
+      "CANTO_HADAS_SEARCH",
+      "CANTO_HADAS_GY_VP"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Polvo de Hada",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "none",
+    "type": "instant",
+    "description": "-",
+    "rarity": "common",
+    "category": "support",
+    "subtype": "instant",
+    "expansion": "SC",
+    "effect": "Activación 1, selecciona un monstruo Hada que controles:\n• Gana +2 Atk y no puede ser destruido en batalla hasta el final del turno.",
+    "invocationText": "Activación - 2 Píxel",
+    "state": 4,
+    "number": 401,
+    "activationCost": {
+      "fn": "payPixels",
+      "args": {
+        "amount": 2
+      }
+    },
+    "effectCodes": [
+      "POLVO_HADA_BUFF"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Último Vuelo",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "none",
+    "type": "continuous",
+    "description": "-",
+    "rarity": "epic",
+    "category": "support",
+    "subtype": "continuous",
+    "expansion": "SC",
+    "effect": "Una vez por turno, si un monstruo Hada que controles es destruido:\n• Invoca especial 1 monstruo Hada de Nivel 4 o inferior de tu Cementerio, excepto el destruido.",
+    "invocationText": "Activación - 4 Píxel",
+    "state": 2,
+    "number": 402,
+    "activationCost": {
+      "fn": "payPixels",
+      "args": {
+        "amount": 4
+      }
+    },
+    "effectCodes": [
+      "ULTIMO_VUELO_SUMMON"
     ],
     "obtainable": false
   }

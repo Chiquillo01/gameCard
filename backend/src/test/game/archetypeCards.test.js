@@ -321,3 +321,64 @@ describe('Inmortales y Zombis (DsF)', () => {
     expect(nameOf(pasto)).toBe('Pasto de Huesos');
   });
 });
+
+describe('Apoyos de Hadas', () => {
+  it('Canto de las Hadas adds a Nivel 4 or lower Hada; from the Cementerio, 1 VP per Hada controlled', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const high = await toDeckTop(state, 0, 'Deva'); // Nivel 5
+    const low = await toDeckTop(state, 0, 'Valkiria');
+    const canto = await toHand(state, 0, 'Canto de las Hadas');
+    expect(applyAction(state, 0, { type: 'ACTIVATE_SUPPORT', instanceId: canto, targets: [high] }).ok).toBe(false);
+    expect(play(state, 0, canto, [low]).ok).toBe(true);
+    expect(state.players[0].hand).toContain(low);
+    await onField(state, 0, 'Arpía');
+    await onField(state, 0, 'Dríada');
+    const vp = state.players[0].vp;
+    expect(effect(state, 0, 'CANTO_HADAS_GY_VP', canto).ok).toBe(true);
+    expect(state.players[0].vp).toBe(vp + 2);
+    expect(state.players[0].banished).toContain(canto);
+  });
+
+  it('Polvo de Hada: +2 Atk and not destroyed in battle, only until the end of the turn', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 1);
+    toPhase(state, 'main1', 0); // the first turn has no Battle Phase
+    const hada = await onField(state, 0, 'Valkiria');
+    const base = statsOf(state, hada).atk;
+    const slime = await onField(state, 0, 'Slime');
+    const polvo = await toHand(state, 0, 'Polvo de Hada');
+    expect(applyAction(state, 0, { type: 'ACTIVATE_SUPPORT', instanceId: polvo, targets: [slime] }).ok).toBe(false);
+    expect(play(state, 0, polvo, [hada]).ok).toBe(true);
+    expect(statsOf(state, hada).atk).toBe(base + 2);
+    const big = await onField(state, 1, 'Orco Gladiador');
+    monster(state, big).baseAtk = 20;
+    toPhase(state, 'battle', 0);
+    const attack = (p, attackerInstanceId, targetInstanceId) => { const res = applyAction(state, p, { type: 'DECLARE_ATTACK', attackerInstanceId, targetInstanceId }); passAll(state); answer(state); return res; };
+    expect(attack(0, hada, big).ok).toBe(true);
+    expect(monster(state, hada)).toBeDefined();
+    toPhase(state, 'battle', 1);
+    expect(statsOf(state, hada).atk).toBe(base);
+    expect(attack(1, big, hada).ok).toBe(true);
+    expect(monster(state, hada)).toBeUndefined();
+  });
+
+  it('Último Vuelo brings back another Hada when one is destroyed, once per turn; never the destroyed one', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const vuelo = await instance(0, 'Último Vuelo');
+    placeSupport(state, vuelo, 0);
+    const { destroy } = require('../../game/effects/fieldActions');
+    const kill = (id) => { destroy({ state, controllerIndex: 1, sourceInstanceId: null }, { target: 'selected' }, [id]); answer(state); };
+    const first = await onField(state, 0, 'Valkiria');
+    kill(first);
+    expect(monster(state, first)).toBeUndefined(); // nothing else to bring back: not used up
+    const second = await onField(state, 0, 'Arpía');
+    kill(second);
+    expect(monster(state, first)).toBeDefined();
+    expect(monster(state, second)).toBeUndefined();
+    const third = await onField(state, 0, 'Dríada');
+    kill(third);
+    expect(monster(state, second)).toBeUndefined(); // once per turn
+  });
+});

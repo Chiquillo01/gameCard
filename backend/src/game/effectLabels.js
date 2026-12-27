@@ -48,7 +48,7 @@ const ACTIONS = {
   grantExtraAttack: (a) => `+${n(a.amount)} ataque este turno`,
   grantBuff: (a) => `${stat(a.buff || a)}${a.duration === 'endOfTurn' ? ' este turno' : ''}`,
   growSelf: (a) => `Gana ${stat(a)}`,
-  grantAbility: (a) => (a.ability === 'attackInDefense' ? 'Pueden atacar en Defensa' : 'Gana una habilidad'),
+  grantAbility: (a) => (a.ability === 'battleImmune' ? 'No puede ser destruido en batalla' : a.ability === 'attackInDefense' ? 'Pueden atacar en Defensa' : 'Gana una habilidad'),
   damageMonster: (a) => `Quita ${n(a.amount, 0)} de Vida a un monstruo`,
   damageOpponent: (a) => `Inflige ${n(a.amount, 0)} de daño`,
   burnOpponent: (a) => `Inflige ${n(a.amount, 0)} de daño`,

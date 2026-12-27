@@ -9288,7 +9288,15 @@
   },
   {
     "oncePerTurn": false,
-    "conditions": [],
+    "conditions": [
+      {
+        "fn": "controlsMonster",
+        "args": {
+          "breed": "Hada",
+          "count": 1
+        }
+      }
+    ],
     "_id": "EXTENSOR_VIDA_GAIN",
     "type": "activated",
     "trigger": {
@@ -13031,6 +13039,145 @@
         "fn": "exileTarget",
         "args": {
           "target": "summoned"
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [],
+    "_id": "CANTO_HADAS_SEARCH",
+    "type": "activated",
+    "trigger": {
+      "fn": "onActivation",
+      "args": {
+        "phase": "main",
+        "from": "hand"
+      }
+    },
+    "actions": [
+      {
+        "fn": "addCardToHandFromDeck",
+        "args": {
+          "count": 1,
+          "filter": {
+            "breed": "Hada",
+            "category": "monster",
+            "maxLevel": 4
+          }
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [
+      {
+        "fn": "controlsMonster",
+        "args": {
+          "breed": "Hada",
+          "count": 1
+        }
+      }
+    ],
+    "_id": "CANTO_HADAS_GY_VP",
+    "type": "activated",
+    "trigger": {
+      "fn": "onActivation",
+      "args": {
+        "phase": "main",
+        "from": "graveyard"
+      }
+    },
+    "cost": {
+      "fn": "banishSelf",
+      "args": {
+        "from": "graveyard"
+      }
+    },
+    "actions": [
+      {
+        "fn": "gainVP",
+        "args": {
+          "amount": 1,
+          "perControlled": {
+            "breed": "Hada"
+          }
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [],
+    "_id": "POLVO_HADA_BUFF",
+    "type": "activated",
+    "trigger": {
+      "fn": "onActivation",
+      "args": {
+        "phase": "all",
+        "from": "hand"
+      }
+    },
+    "requiresTarget": true,
+    "actions": [
+      {
+        "fn": "grantBuff",
+        "args": {
+          "target": "selected",
+          "side": "self",
+          "zone": "monster",
+          "filter": {
+            "breed": "Hada"
+          },
+          "buff": {
+            "atk": 2
+          },
+          "duration": "endOfTurn",
+          "prompt": "Elige el monstruo Hada que gana +2 Atk"
+        }
+      },
+      {
+        "fn": "grantAbility",
+        "args": {
+          "target": "previous",
+          "ability": "battleImmune",
+          "duration": "endOfTurn"
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": true,
+    "conditions": [],
+    "_id": "ULTIMO_VUELO_SUMMON",
+    "type": "triggered",
+    "trigger": {
+      "fn": "onMonsterDestroyed",
+      "args": {
+        "controlled": true,
+        "filter": {
+          "breed": "Hada"
+        }
+      }
+    },
+    "actions": [
+      {
+        "fn": "summonFromZones",
+        "args": {
+          "zones": [
+            "graveyard"
+          ],
+          "filter": {
+            "breed": "Hada",
+            "category": "monster",
+            "maxLevel": 4
+          },
+          "exclude": "eventCard"
         }
       }
     ],

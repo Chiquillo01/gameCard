@@ -419,6 +419,12 @@ function runTriggered(state, ctx, effect, card, targets) {
   // Nor is an optional one with nothing it could act on (the Licántropos' swap, with none left in
   // the Mazo): its cost would be paid for nothing.
   if (effect.optional && hasNoLegalTarget(ctx, effect)) return false;
+  // A single-step "una vez por turno" with nothing it could act on (Último Vuelo, no Hada to bring
+  // back) doesn't happen, so the turn's use is still there.
+  if (effect.oncePerTurn && effect.actions.length === 1 && hasNoLegalTarget(ctx, effect)) {
+    if (state.turnLimits) delete state.turnLimits[`${state.turnNumber}:${effect._id}:${ctx.sourceInstanceId}`];
+    return false;
+  }
   // An optional effect whose VP cost can't be paid isn't offered (Strigoi Desenterrado).
   if (effect.optional && effect.cost && effect.cost.fn === 'payVP' && player(state, ctx.controllerIndex).vp <= effect.cost.args.amount) return false;
   if (declined(targets)) {
