@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
+import { isAdminSession } from './localStorage.utils';
 // The same file the server seeds its editions from: what's shown until the server answers.
 import defaults from '../../../../backend/src/data/seed/expansions_final.json';
 
@@ -43,6 +44,11 @@ export function useExpansions() {
 // Hidden cards are still owned and still work in the decks that have them.
 export const isVisibleCard = (card, expansions = current) =>
   !!card && !(card.number < 0) && expansions.some((e) => e.visible && e.code === card.expansion);
+
+// Whether the signed-in player can build decks with a card (collection and deck editor): an admin
+// also gets those of the hidden editions, to test them before they come out.
+export const canBuildWith = (card, expansions = current) =>
+  isVisibleCard(card, expansions) || (isAdminSession() && !!card && !(card.number < 0));
 
 // An edition players can't use yet (`visible: false`).
 export const isHiddenEdition = (code, expansions = current) => expansions.some((e) => e.code === code && !e.visible);

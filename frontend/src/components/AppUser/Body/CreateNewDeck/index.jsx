@@ -11,7 +11,7 @@ import CardsCollectedDisplay from './CardsCollectedDisplay';
 import CardsSelectedDisplay from './CardsSelectedDisplay';
 import TokenSelector from './TokenSelector';
 import { useGameRules, maxCopiesOf } from '../../../../lib/utils/gameRules';
-import { useExpansions, isVisibleCard } from '../../../../lib/utils/expansions';
+import { useExpansions, canBuildWith } from '../../../../lib/utils/expansions';
 
 const TOAST_OPTIONS = {
   autoClose: 3000,
@@ -45,7 +45,7 @@ const CreateNewDeck = () => {
   // in the buildable card pool; they get their own selector fed only by the ones the user owns.
   const deckableCards = userCards.filter((c) => c.category !== 'token');
   // Tokens of a hidden edition are only listed if the deck already has them.
-  const ownedTokens = userCards.filter((c) => c.category === 'token' && (isVisibleCard(c, expansions) || selectedTokens.some((t) => t.id === c.id)));
+  const ownedTokens = userCards.filter((c) => c.category === 'token' && (canBuildWith(c, expansions) || selectedTokens.some((t) => t.id === c.id)));
   const totalMainCards = selectedCards.reduce((sum, c) => sum + c.amount, 0);
   const totalFusionCards = selectedFusionCards.reduce((sum, c) => sum + c.amount, 0);
 
