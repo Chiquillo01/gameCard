@@ -7744,7 +7744,7 @@
   },
   {
     "name": "Zumbido de la Colmena",
-    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798402002/Gemini_Generated_Image_2f668eb14e0f7f66.jpg",
     "attribute": "none",
     "type": "normal",
     "description": "-",
@@ -7770,7 +7770,7 @@
   },
   {
     "name": "Aguijonazo",
-    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798402002/Gemini_Generated_Image_930c0242f9863793.jpg",
     "attribute": "none",
     "type": "instant",
     "description": "-",
