@@ -131,6 +131,13 @@ edición es cambiar una línea y volver a cargar las dos semillas. Queda:
   mazos acepte la carta por cualquiera de sus sets, y que la carta muestre el primer código como
   principal (con los nombres al pasar el ratón). Los cofres no cambian: `{ expansion: "PAO" }` ya
   encuentra las cartas cuya lista contiene "PAO".
+- **Datos de juego que siguen escritos en el frontend** (se podrían servir desde la BD como las
+  reglas, `game_rules_final.json` + `GET /rules`): los nombres de las rarezas, categorías y
+  subtipos (`RARITY_LABELS`, `CATEGORY_LABELS`, `SUPPORT_SUBTYPE_LABELS` en
+  `lib/utils/cardDisplay.js`) y los textos de los estados del duelo (Congelado, Veneno… en
+  `Duel/DuelInfo.jsx`), que son textos del juego y lo más útil de pasar. Los iconos y colores de
+  los atributos (`cardDisplay.js`) y las categorías de la tienda (`storeConstants.js`) son de
+  presentación y pueden quedarse en el código.
 
 ## IA del bot
 
