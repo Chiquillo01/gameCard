@@ -7706,5 +7706,91 @@
       "ULTIMO_VUELO_SUMMON"
     ],
     "obtainable": false
+  },
+  {
+    "name": "Avispa Lancera",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "Viento",
+    "type": "Himenóptero",
+    "breed": "Himenóptero",
+    "family": "Insecto",
+    "description": "-",
+    "rarity": "epic",
+    "category": "fusion",
+    "expansion": "SC",
+    "effect": "Al ser invocada:\n• Destruye 1 carta de Soporte de tu oponente.\nAl ser enviada del Campo al Cementerio:\n• Invoca especial 1 \"Avispa\" de Nivel 3 o inferior de tu Cementerio.",
+    "invocationText": "Compilación - 3 \"Avispa\"",
+    "atk": 6,
+    "def": 4,
+    "level": 6,
+    "state": 2,
+    "number": 403,
+    "activationCost": {
+      "fn": "compileFrom",
+      "args": {
+        "materials": [
+          {
+            "nameContains": "Avispa",
+            "count": 3
+          }
+        ]
+      }
+    },
+    "effectCodes": [
+      "AVISPA_LANCERA_DESTROY",
+      "AVISPA_LANCERA_REVIVE"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Zumbido de la Colmena",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "none",
+    "type": "normal",
+    "description": "-",
+    "rarity": "common",
+    "category": "support",
+    "subtype": "normal",
+    "expansion": "SC",
+    "effect": "Activación 1:\n• Invoca especial 1 \"Avispa\" de Nivel 3 o inferior de tu Mano o Cementerio.\nActivación 2, exilia esta carta de tu Cementerio si controlas \"Avispa Reina\":\n• Pon 2 contadores de Miel sobre ella.",
+    "invocationText": "Activación - 2 Píxel",
+    "state": 4,
+    "number": 404,
+    "activationCost": {
+      "fn": "payPixels",
+      "args": {
+        "amount": 2
+      }
+    },
+    "effectCodes": [
+      "ZUMBIDO_COLMENA_SUMMON",
+      "ZUMBIDO_COLMENA_MIEL"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Aguijonazo",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "none",
+    "type": "instant",
+    "description": "-",
+    "rarity": "common",
+    "category": "support",
+    "subtype": "instant",
+    "expansion": "SC",
+    "effect": "Activación 1, sacrifica 1 \"Avispa\" que controles:\n• Destruye 1 monstruo de tu oponente.",
+    "invocationText": "Activación - 2 Píxel",
+    "state": 4,
+    "number": 405,
+    "activationCost": {
+      "fn": "payPixels",
+      "args": {
+        "amount": 2
+      }
+    },
+    "effectCodes": [
+      "AGUIJONAZO_DESTROY"
+    ],
+    "obtainable": false
   }
 ]

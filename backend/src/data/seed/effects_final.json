@@ -13182,5 +13182,164 @@
       }
     ],
     "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [],
+    "_id": "AVISPA_LANCERA_DESTROY",
+    "type": "triggered",
+    "trigger": {
+      "fn": "onSummon"
+    },
+    "requiresTarget": true,
+    "actions": [
+      {
+        "fn": "destroy",
+        "args": {
+          "target": "support",
+          "side": "opponent",
+          "zone": "field",
+          "prompt": "Elige el Soporte del oponente que se destruye"
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [],
+    "_id": "AVISPA_LANCERA_REVIVE",
+    "type": "triggered",
+    "trigger": {
+      "fn": "sentToGraveyard",
+      "args": {
+        "from": "field"
+      }
+    },
+    "actions": [
+      {
+        "fn": "summonFromZones",
+        "args": {
+          "zones": [
+            "graveyard"
+          ],
+          "filter": {
+            "nameContains": "Avispa",
+            "category": "monster",
+            "maxLevel": 3
+          }
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [],
+    "_id": "ZUMBIDO_COLMENA_SUMMON",
+    "type": "activated",
+    "trigger": {
+      "fn": "onActivation",
+      "args": {
+        "phase": "main",
+        "from": "hand"
+      }
+    },
+    "actions": [
+      {
+        "fn": "summonFromZones",
+        "args": {
+          "zones": [
+            "hand",
+            "graveyard"
+          ],
+          "filter": {
+            "nameContains": "Avispa",
+            "category": "monster",
+            "maxLevel": 3
+          }
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [
+      {
+        "fn": "controlsMonster",
+        "args": {
+          "filter": {
+            "name": "Avispa Reina"
+          }
+        }
+      }
+    ],
+    "_id": "ZUMBIDO_COLMENA_MIEL",
+    "type": "activated",
+    "trigger": {
+      "fn": "onActivation",
+      "args": {
+        "phase": "main",
+        "from": "graveyard"
+      }
+    },
+    "cost": {
+      "fn": "banishSelf",
+      "args": {
+        "from": "graveyard"
+      }
+    },
+    "requiresTarget": true,
+    "actions": [
+      {
+        "fn": "addCounter",
+        "args": {
+          "counter": "Miel",
+          "amount": 2,
+          "target": "selected",
+          "zone": "monster",
+          "filter": {
+            "name": "Avispa Reina",
+            "faceUp": true
+          }
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [],
+    "_id": "AGUIJONAZO_DESTROY",
+    "type": "activated",
+    "trigger": {
+      "fn": "onActivation",
+      "args": {
+        "phase": "all",
+        "from": "hand"
+      }
+    },
+    "cost": {
+      "fn": "sacrificeFiltered",
+      "args": {
+        "filter": {
+          "nameContains": "Avispa"
+        }
+      }
+    },
+    "requiresTarget": true,
+    "actions": [
+      {
+        "fn": "destroy",
+        "args": {
+          "target": "selected",
+          "side": "opponent",
+          "zone": "monster",
+          "prompt": "Elige el monstruo del oponente que se destruye"
+        }
+      }
+    ],
+    "source": "authored"
   }
 ]

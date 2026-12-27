@@ -195,3 +195,23 @@ Detailed pixel art illustration for a fantasy trading card game, same style as t
 ```text
 Detailed pixel art illustration for a fantasy trading card game, same style as the rest of the set: fine retro pixels, rich textures, dramatic atmospheric lighting, a full detailed background scene, the subject large and centred. No text, no letters, no border, no card frame. Landscape 4:3 (423x308). Subject: a fallen winged fairy dissolving into white feathers and light as she rises one last time towards the sky, reaching out her hand, and from her light another fairy with wide luminous wings is born and takes flight above her. Setting: a ruined marble sanctuary above a sea of clouds at sunset, broken columns, floating feathers, golden rays breaking through the clouds, melancholic but hopeful.
 ```
+
+# Prompts de las cartas nuevas de Avispas
+
+## 403 · Avispa Lancera
+
+```text
+Detailed pixel art illustration for a fantasy trading card game, same style as the rest of the set: fine retro pixels, rich textures, dramatic atmospheric lighting, a full detailed background scene, the subject large and centred. No text, no letters, no border, no card frame. Landscape 4:3 (423x308). Subject: an elite giant wasp warrior in mid-charge, black and golden chitin plates shaped like knight armour, four translucent wings blurred by speed, holding a long amber lance with a glowing honey-coloured tip that pierces and shatters an enemy magical stone tablet into glowing fragments. Setting: the sky above a huge hanging hive fortress at golden hour, a squad of smaller wasps flying in formation behind it, wind streaks and sparks, fierce and heroic.
+```
+
+## 404 · Zumbido de la Colmena
+
+```text
+Detailed pixel art illustration for a fantasy trading card game, same style as the rest of the set: fine retro pixels, rich textures, dramatic atmospheric lighting, a full detailed background scene, the subject large and centred. No text, no letters, no border, no card frame. Landscape 4:3 (423x308). Subject: the glowing entrance of an enormous wasp hive, visible rings of golden sound vibration spreading outwards from it as a new giant wasp bursts out with its wings wide open, while more wasps answer the call from the shadows behind; drops of shining honey float in the vibrating air. Setting: a dark ancient forest with the hive wrapped around a giant tree, warm amber light from the honeycomb cells against cold blue-green shadows, tense and energetic.
+```
+
+## 405 · Aguijonazo
+
+```text
+Detailed pixel art illustration for a fantasy trading card game, same style as the rest of the set: fine retro pixels, rich textures, dramatic atmospheric lighting, a full detailed background scene, the subject large and centred. No text, no letters, no border, no card frame. Landscape 4:3 (423x308). Subject: extreme close-up action scene of a brave giant wasp diving at full speed, its huge sharp stinger glowing toxic yellow-green as it strikes the chest armour of a hulking ogre, the armour cracking with a burst of light and venom sparks; the wasp dissolves at the edges into golden particles, giving its life in the attack. Setting: a rocky battlefield at dusk with dust and torn banners, dramatic diagonal composition, violent and sacrificial, no blood.
+```

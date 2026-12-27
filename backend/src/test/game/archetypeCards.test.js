@@ -382,3 +382,63 @@ describe('Apoyos de Hadas', () => {
     expect(monster(state, second)).toBeUndefined(); // once per turn
   });
 });
+
+describe('Apoyos y Compilación de Avispas', () => {
+  it('Avispa Lancera: 3 "Avispa"; destroys a rival Soporte, and brings back an Avispa when it leaves for the Cementerio', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const lancera = await inExtra(state, 0, 'Avispa Lancera');
+    const mats = [];
+    for (const n of ['Avispa gigante', 'Avispa Rosa']) mats.push(await onField(state, 0, n));
+    const slime = await onField(state, 0, 'Slime');
+    const own = await instance(0, 'Nido de Avispas');
+    placeSupport(state, own, 0);
+    const rival = await instance(1, 'Nido de Avispas');
+    placeSupport(state, rival, 1);
+    const compile = (ids) => { const r = applyAction(state, 0, { type: 'COMPILE_SUMMON', instanceId: lancera, materialInstanceIds: ids }); passAll(state); answer(state); return r; };
+    expect(compile([...mats, slime]).ok).toBe(false);
+    mats.push(await onField(state, 0, 'Avispa de Batalla'));
+    expect(compile(mats).ok).toBe(true);
+    expect(monster(state, lancera)).toBeDefined();
+    expect(state.players[1].graveyard).toContain(rival);
+    expect(state.players[0].field.support.some((s) => s && s.instanceId === own)).toBe(true);
+    const back = await toGraveyard(state, 0, 'Avispa Rosa');
+    const { destroy } = require('../../game/effects/fieldActions');
+    destroy({ state, controllerIndex: 1, sourceInstanceId: null }, { target: 'selected' }, [lancera]);
+    answer(state, [back]);
+    expect(monster(state, back)).toBeDefined();
+  });
+
+  it('Zumbido de la Colmena summons an Avispa from the Mano or the Cementerio; exiled, 2 Miel for Avispa Reina', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const fromHand = await toHand(state, 0, 'Avispa gigante');
+    const fromGrave = await toGraveyard(state, 0, 'Avispa Rosa');
+    const [a, b] = [await toHand(state, 0, 'Zumbido de la Colmena'), await toHand(state, 0, 'Zumbido de la Colmena')];
+    state.players[0].pixelcoins = 10;
+    expect(play(state, 0, a, [fromHand]).ok).toBe(true);
+    expect(monster(state, fromHand)).toBeDefined();
+    expect(play(state, 0, b, [fromGrave]).ok).toBe(true);
+    expect(monster(state, fromGrave)).toBeDefined();
+    state.graveyardTurn = {};
+    expect(effect(state, 0, 'ZUMBIDO_COLMENA_MIEL', a).ok).toBe(false); // no Avispa Reina
+    const reina = await onField(state, 0, 'Avispa Reina');
+    expect(effect(state, 0, 'ZUMBIDO_COLMENA_MIEL', a, [reina]).ok).toBe(true);
+    expect(monster(state, reina).counters.Miel).toBe(2);
+    expect(state.players[0].banished).toContain(a);
+  });
+
+  it('Aguijonazo sacrifices an "Avispa" to destroy a rival monster', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const card = await toHand(state, 0, 'Aguijonazo');
+    const slime = await onField(state, 0, 'Slime');
+    const victim = await onField(state, 1, 'Orco Guerrero');
+    expect(play(state, 0, card, [slime, victim]).ok).toBe(false); // no Avispa to sacrifice
+    const wasp = await onField(state, 0, 'Avispa Rosa');
+    expect(play(state, 0, card, [wasp, victim]).ok).toBe(true);
+    expect(state.players[0].graveyard).toContain(wasp);
+    expect(monster(state, slime)).toBeDefined();
+    expect(state.players[1].graveyard).toContain(victim);
+  });
+});
