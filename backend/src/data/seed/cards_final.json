@@ -1432,7 +1432,7 @@
     "category": "support",
     "subtype": "normal",
     "expansion": "IdL",
-    "effect": "Activación 1, si controlas un Hada en Campo:\n• Gana 8 VP.\nActivación 2, exilia esta carta del Cementerio si tu oponente tiene más VP que tú:\n• Gana 8 VP.",
+    "effect": "Activación 1, si controlas un Hada en Campo:\n• Gana 6 VP.\nActivación 2, exilia esta carta del Cementerio si tu oponente tiene más VP que tú:\n• Gana 6 VP.",
     "invocationText": "Activación - 3 Píxel",
     "state": 3,
     "number": 60,

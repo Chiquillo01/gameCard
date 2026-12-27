@@ -9310,7 +9310,7 @@
       {
         "fn": "gainVP",
         "args": {
-          "amount": 8
+          "amount": 6
         }
       }
     ],
@@ -9342,7 +9342,7 @@
       {
         "fn": "gainVP",
         "args": {
-          "amount": 8
+          "amount": 6
         }
       }
     ],
