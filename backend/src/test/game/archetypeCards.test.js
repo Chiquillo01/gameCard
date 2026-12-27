@@ -443,3 +443,64 @@ describe('Apoyos y Compilación de Avispas', () => {
     expect(state.players[1].graveyard).toContain(victim);
   });
 });
+
+describe('Apoyos y Compilación de Bestias', () => {
+  it('Rugido Feroz: +2/+2 to a Bestia you control until the end of the turn, doubled by Mantícora', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const beast = await onField(state, 0, 'Gárgola');
+    const slime = await onField(state, 0, 'Slime');
+    const base = statsOf(state, beast);
+    const [a, b] = [await toHand(state, 0, 'Rugido Feroz'), await toHand(state, 0, 'Rugido Feroz')];
+    state.players[0].pixelcoins = 10;
+    expect(applyAction(state, 0, { type: 'ACTIVATE_SUPPORT', instanceId: a, targets: [slime] }).ok).toBe(false);
+    expect(play(state, 0, a, [beast]).ok).toBe(true);
+    expect(statsOf(state, beast)).toMatchObject({ atk: base.atk + 2, def: base.def + 2 });
+    await onField(state, 0, 'Mantícora');
+    expect(statsOf(state, beast)).toMatchObject({ atk: base.atk + 4, def: base.def + 4 });
+    expect(play(state, 0, b, [beast]).ok).toBe(true);
+    expect(statsOf(state, beast)).toMatchObject({ atk: base.atk + 8, def: base.def + 8 });
+    toPhase(state, 'main1', 1);
+    expect(statsOf(state, beast)).toMatchObject({ atk: base.atk, def: base.def });
+  });
+
+  it('Coto Salvaje: +1/+1 to your Bestias only, and 1 Píxel the first time one destroys a rival monster in battle', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 1);
+    toPhase(state, 'main1', 0);
+    const beast = await onField(state, 0, 'Quimera de Tres Cabezas');
+    const slime = await onField(state, 0, 'Slime');
+    const rival = await onField(state, 1, 'Gárgola');
+    const base = [beast, slime, rival].map((id) => statsOf(state, id).atk);
+    const coto = await toHand(state, 0, 'Coto Salvaje');
+    state.players[0].pixelcoins = 10;
+    expect(play(state, 0, coto).ok).toBe(true);
+    expect([beast, slime, rival].map((id) => statsOf(state, id).atk)).toEqual([base[0] + 1, base[1], base[2]]);
+    // Quimera's second attack: the Territorio pays once.
+    const prey = [await onField(state, 1, 'Slime'), await onField(state, 1, 'Slime')];
+    toPhase(state, 'battle', 0);
+    const px = state.players[0].pixelcoins;
+    const attack = (targetInstanceId) => { const r = applyAction(state, 0, { type: 'DECLARE_ATTACK', attackerInstanceId: beast, targetInstanceId }); passAll(state); answer(state); return r; };
+    expect(attack(prey[0]).ok).toBe(true);
+    expect(state.players[0].pixelcoins).toBe(px + 1);
+    expect(attack(prey[1]).ok).toBe(true);
+    expect(state.players[1].graveyard).toEqual(expect.arrayContaining(prey));
+    expect(state.players[0].pixelcoins).toBe(px + 1);
+    expect(attack(rival).ok).toBe(false); // only one extra attack
+  });
+
+  it('Quimera de Tres Cabezas: 2 Bestia; sent from the Campo to the Cementerio, adds a Bestia from there to the Mano', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const quimera = await inExtra(state, 0, 'Quimera de Tres Cabezas');
+    const beast = await onField(state, 0, 'Gárgola');
+    const slime = await onField(state, 0, 'Slime');
+    const compile = (ids) => { const r = applyAction(state, 0, { type: 'COMPILE_SUMMON', instanceId: quimera, materialInstanceIds: ids }); passAll(state); answer(state); return r; };
+    expect(compile([beast, slime]).ok).toBe(false);
+    expect(compile([beast, await onField(state, 0, 'Basilisco')]).ok).toBe(true);
+    const grifo = await toGraveyard(state, 0, 'Grifo');
+    require('../../game/effects/fieldActions').destroy({ state, controllerIndex: 1, sourceInstanceId: null }, { target: 'selected' }, [quimera]);
+    answer(state, [grifo]);
+    expect(state.players[0].hand).toContain(grifo);
+  });
+});

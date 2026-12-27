@@ -7792,5 +7792,91 @@
       "AGUIJONAZO_DESTROY"
     ],
     "obtainable": false
+  },
+  {
+    "name": "Rugido Feroz",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "none",
+    "type": "instant",
+    "description": "-",
+    "rarity": "common",
+    "category": "support",
+    "subtype": "instant",
+    "expansion": "SC",
+    "effect": "Activación 1, selecciona 1 monstruo Bestia que controles:\n• Gana +2 Atk y +2 Vida hasta el final del turno.",
+    "invocationText": "Activación - 2 Píxel",
+    "state": 4,
+    "number": 406,
+    "activationCost": {
+      "fn": "payPixels",
+      "args": {
+        "amount": 2
+      }
+    },
+    "effectCodes": [
+      "RUGIDO_FEROZ_BUFF"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Coto Salvaje",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "none",
+    "type": "field",
+    "description": "-",
+    "rarity": "rare",
+    "category": "support",
+    "subtype": "field",
+    "expansion": "SC",
+    "effect": "Los monstruos Bestia que controles ganan +1 Atk y +1 Vida.\nUna vez por turno, cuando un monstruo Bestia que controles destruya en batalla un monstruo de tu oponente:\n• Genera 1 Píxel.",
+    "invocationText": "Activación - 2 Píxel",
+    "state": 3,
+    "number": 407,
+    "activationCost": {
+      "fn": "payPixels",
+      "args": {
+        "amount": 2
+      }
+    },
+    "effectCodes": [
+      "COTO_SALVAJE_BUFF",
+      "COTO_SALVAJE_PIXEL"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Quimera de Tres Cabezas",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "Fuego",
+    "type": "Besti Infernal",
+    "breed": "Besti Infernal",
+    "family": "Bestia",
+    "description": "-",
+    "rarity": "rare",
+    "category": "fusion",
+    "expansion": "SC",
+    "effect": "Puede realizar 1 ataque adicional por turno.\nAl ser enviada del Campo al Cementerio:\n• Añade a tu Mano 1 monstruo Bestia de tu Cementerio.",
+    "invocationText": "Compilación - 2 Bestia",
+    "atk": 5,
+    "def": 4,
+    "level": 6,
+    "state": 3,
+    "number": 408,
+    "activationCost": {
+      "fn": "compileFrom",
+      "args": {
+        "materials": [
+          {
+            "family": "Bestia",
+            "count": 2
+          }
+        ]
+      }
+    },
+    "effectCodes": [
+      "QUIMERA_EXTRA_ATTACK",
+      "QUIMERA_GY_RECOVER"
+    ],
+    "obtainable": false
   }
 ]

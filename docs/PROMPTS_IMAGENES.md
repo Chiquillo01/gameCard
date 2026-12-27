@@ -215,3 +215,23 @@ Detailed pixel art illustration for a fantasy trading card game, same style as t
 ```text
 Detailed pixel art illustration for a fantasy trading card game, same style as the rest of the set: fine retro pixels, rich textures, dramatic atmospheric lighting, a full detailed background scene, the subject large and centred. No text, no letters, no border, no card frame. Landscape 4:3 (423x308). Subject: extreme close-up action scene of a brave giant wasp diving at full speed, its huge sharp stinger glowing toxic yellow-green as it strikes the chest armour of a hulking ogre, the armour cracking with a burst of light and venom sparks; the wasp dissolves at the edges into golden particles, giving its life in the attack. Setting: a rocky battlefield at dusk with dust and torn banners, dramatic diagonal composition, violent and sacrificial, no blood.
 ```
+
+# Prompts de las cartas nuevas de Bestias
+
+## 406 · Rugido Feroz
+
+```text
+Detailed pixel art illustration for a fantasy trading card game, same style as the rest of the set: fine retro pixels, rich textures, dramatic atmospheric lighting, a full detailed background scene, the subject large and centred. No text, no letters, no border, no card frame. Landscape 4:3 (423x308). Subject: a colossal wild beast with a thick mane, curved horns and scarred hide roaring straight at the viewer, jaws wide open, visible shockwaves of red and orange energy bursting from its mouth, its muscles swelling and glowing with raw power, stones lifting off the ground around it. Setting: a rocky savage canyon at sunset, dust and embers in the air, wild and overwhelming.
+```
+
+## 407 · Coto Salvaje
+
+```text
+Detailed pixel art illustration for a fantasy trading card game, same style as the rest of the set: fine retro pixels, rich textures, dramatic atmospheric lighting, a full detailed background scene, the subject large and centred. No text, no letters, no border, no card frame. Landscape 4:3 (423x308). Subject: a vast untamed hunting ground seen from a high rock: a primeval valley with giant trees, a winding river and huge claw marks carved into a standing stone totem in the foreground; silhouettes of a griffin in flight, a basilisk among the rocks and a pack of great wolves on a ridge. Setting: golden dawn light cutting through mist, ancient bones half buried in the grass, majestic and dangerous.
+```
+
+## 408 · Quimera de Tres Cabezas
+
+```text
+Detailed pixel art illustration for a fantasy trading card game, same style as the rest of the set: fine retro pixels, rich textures, dramatic atmospheric lighting, a full detailed background scene, the subject large and centred. No text, no letters, no border, no card frame. Landscape 4:3 (423x308). Subject: a ferocious chimera with three heads, a roaring lion with a fiery mane in the centre, a horned goat with burning eyes on one side and a fire-breathing dragon on the other, powerful lion body with dark leathery wings and a hissing snake for a tail, flames pouring from its jaws. Setting: a volcanic ruin with broken pillars and rivers of lava, ash falling, red and orange glow against dark smoke, epic and menacing.
+```

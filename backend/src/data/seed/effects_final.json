@@ -13340,5 +13340,130 @@
       }
     ],
     "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [],
+    "_id": "RUGIDO_FEROZ_BUFF",
+    "type": "activated",
+    "trigger": {
+      "fn": "onActivation",
+      "args": {
+        "phase": "all",
+        "from": "hand"
+      }
+    },
+    "requiresTarget": true,
+    "actions": [
+      {
+        "fn": "grantBuff",
+        "args": {
+          "target": "selected",
+          "side": "self",
+          "zone": "monster",
+          "filter": {
+            "family": "Bestia"
+          },
+          "buff": {
+            "atk": 2,
+            "def": 2
+          },
+          "duration": "endOfTurn",
+          "prompt": "Elige el monstruo Bestia que gana +2 Atk y +2 Vida"
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [],
+    "_id": "COTO_SALVAJE_BUFF",
+    "type": "continuous",
+    "trigger": {
+      "fn": "whileOnField"
+    },
+    "actions": [
+      {
+        "fn": "grantBuff",
+        "args": {
+          "filter": {
+            "family": "Bestia"
+          },
+          "buff": {
+            "atk": 1,
+            "def": 1
+          }
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": true,
+    "conditions": [],
+    "_id": "COTO_SALVAJE_PIXEL",
+    "type": "triggered",
+    "trigger": {
+      "fn": "allyDestroysMonsterInBattle",
+      "args": {
+        "filter": {
+          "family": "Bestia"
+        }
+      }
+    },
+    "actions": [
+      {
+        "fn": "generatePixels",
+        "args": {
+          "amount": 1
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [
+      {
+        "fn": "faceUp"
+      }
+    ],
+    "_id": "QUIMERA_EXTRA_ATTACK",
+    "type": "continuous",
+    "actions": [
+      {
+        "fn": "grantExtraAttack",
+        "args": {
+          "amount": 1
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [],
+    "_id": "QUIMERA_GY_RECOVER",
+    "type": "triggered",
+    "trigger": {
+      "fn": "sentToGraveyard",
+      "args": {
+        "from": "field"
+      }
+    },
+    "actions": [
+      {
+        "fn": "addCardToHandFromGraveyard",
+        "args": {
+          "count": 1,
+          "filter": {
+            "category": "monster",
+            "family": "Bestia"
+          }
+        }
+      }
+    ],
+    "source": "authored"
   }
 ]
