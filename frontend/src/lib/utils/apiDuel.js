@@ -38,6 +38,17 @@ export const getDuelState = async (matchId) => {
   return response.data;
 };
 
+// The duel's chat: [{ id, from (player index), text, at }]. New messages arrive as 'duel:chat'.
+export const getDuelChat = async (matchId) => {
+  const response = await API.get(`/${matchId}/chat`, authHeaders());
+  return response.data;
+};
+
+export const sendDuelChat = async (matchId, text) => {
+  const response = await API.post(`/${matchId}/chat`, { text }, authHeaders());
+  return response.data;
+};
+
 // The server answers a rule-rejected action with HTTP 400 and { ok: false, reason, state } — a
 // normal outcome the UI turns into a specific message, not a failed request — so that body is
 // returned instead of thrown. Anything else (auth, network, 5xx) still throws.

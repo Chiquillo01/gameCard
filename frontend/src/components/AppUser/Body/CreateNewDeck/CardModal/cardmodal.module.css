@@ -202,10 +202,20 @@
 
 /* Familia y Clase | Colección */
 .metaRow {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 8px;
+}
+
+/* An Apoyo's type icon, in the middle of the row. */
+.metaRow .attributeIcon {
+  grid-column: 2;
+}
+
+/* With no icon in the middle, Familia · Clase may run over that space. */
+.metaRow:not(:has(.attributeIcon)) {
+  grid-template-columns: 1fr auto;
 }
 
 .cardFamily {
@@ -220,7 +230,7 @@
 }
 
 .cardExpansion {
-  flex-shrink: 0;
+  justify-self: end;
   font-family: 'Georgia', serif;
   font-style: italic;
   font-size: 0.9rem;
@@ -248,13 +258,12 @@
    still reads as "a different kind of text" rather than more effect text. */
 .invocationText {
   background-color: rgba(0, 0, 0, 0.25);
-  border-top: 1px dashed rgba(255, 255, 255, 0.3);
-  border-radius: 0 0 6px 6px;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.3);
+  border-radius: 6px 6px 0 0;
   padding: 8px 12px;
-  /* Pinned to the bottom of .cardText (a flex column) regardless of how short the effect text
-     above it is, instead of just trailing right after it with empty space below. */
-  margin: 8px -12px -12px;
-  margin-top: auto;
+  /* Flush with the top of .cardText, over the effect. */
+  margin: -12px -12px 8px;
+  flex-shrink: 0;
   color: #eee;
   font-family: 'Roboto', sans-serif;
   font-size: 0.85rem;
@@ -288,7 +297,7 @@
 }
 
 /* Nivel at the left end, Atk/Vida in the middle, Atributo at the right end — each keeps its place
-   when another is missing (an Apoyo has only its type). */
+   when another is missing. */
 .cardFooter {
   display: grid;
   grid-template-columns: 1fr auto 1fr;

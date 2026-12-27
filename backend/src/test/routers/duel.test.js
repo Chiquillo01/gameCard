@@ -193,6 +193,35 @@ describe('Duel challenges between friends', () => {
     expect((await get(beto, '/challenges')).body).toEqual([]);
     expect((await post(beto, `/${sent.body.matchId}/accept`, { deckId: beto.deckId })).status).toBe(404);
   });
+
+  it('chat: the two players read what each other writes; nobody else gets in, and it goes with the match', async () => {
+    const ana = await duelist('Ana');
+    const beto = await duelist('Beto');
+    const eva = await duelist('Eva');
+    await makeFriends(ana.id, beto.id);
+    const { matchId } = (await post(ana, '/challenge', { friendUserId: beto.id, deckId: ana.deckId })).body;
+    await post(beto, `/${matchId}/accept`, { deckId: beto.deckId });
+    const chat = `/${matchId}/chat`;
+
+    expect((await get(ana, chat)).body).toEqual([]);
+    expect((await post(ana, chat, { text: '  ¡Suerte!  ' })).status).toBe(201);
+    expect((await post(beto, chat, { text: 'Igualmente' })).status).toBe(201);
+    expect((await get(beto, chat)).body.map((m) => [m.from, m.text])).toEqual([[0, '¡Suerte!'], [1, 'Igualmente']]);
+
+    expect((await get(eva, chat)).status).toBe(403);
+    expect((await post(eva, chat, { text: 'hola' })).status).toBe(403);
+    expect((await post(ana, '/no-such-match/chat', { text: 'hola' })).status).toBe(404);
+    expect((await post(ana, chat, { text: '   ' })).status).toBe(400);
+    expect((await post(ana, chat, { text: { a: 1 } })).status).toBe(400);
+    expect((await post(ana, chat, { text: 'x'.repeat(201) })).status).toBe(400);
+
+    for (let i = 0; i < 4; i++) expect((await post(ana, chat, { text: `m${i}` })).status).toBe(201);
+    expect((await post(ana, chat, { text: 'demasiado' })).status).toBe(429); // 5 already in a few seconds
+    expect((await post(beto, chat, { text: 'yo sí' })).status).toBe(201);
+
+    matchStore.remove(matchId);
+    expect(matchStore.getChat(matchId)).toEqual([]);
+  });
 });
 
 describe('Match store cleanup', () => {

@@ -12,6 +12,7 @@ import { isDeckPlayable } from '../../../../lib/utils/deckRules';
 import { PHASE_LABELS, STATUS_ICONS, PhaseTracker, GuideBar, guideFor, forecastBattle, ChainBar, WindowBar, DetailsPanel, LastBattlePanel, trend, PHASES } from './DuelInfo';
 import { ChoiceOptionList } from './ChoiceOptions';
 import CompileModal from './CompileModal';
+import { DuelChat, useDuelChat } from './DuelChat';
 import { PIXELCOIN_ICON, PIXELGEM_ICON } from '../../../../lib/utils/storeConstants';
 
 
@@ -78,6 +79,7 @@ const DuelPage = () => {
       .then((res) => setCardsById(Object.fromEntries(res.data.map((c) => [c._id, c]))))
       .catch(() => {});
   }, []);
+  const chat = useDuelChat(matchId, view ? view.you : null, leftView === 'card');
   const logRef = useRef(null);
   const lastLogAt = view && view.log.length ? view.log[view.log.length - 1].at : 0;
 
@@ -781,13 +783,14 @@ const DuelPage = () => {
         <div className={styles.fieldsRow} ref={fieldsRef}>
         <div className={`${styles.leftTabs} ${styles.sideOnly}`}>
           <button className={leftView === 'card' ? styles.leftTabActive : styles.leftTab} onClick={() => setLeftView('card')}>
-            Carta
+            Carta{chat.unread ? ` · ${chat.unread} ✉` : ''}
           </button>
           <button className={leftView === 'info' ? styles.leftTabActive : styles.leftTab} onClick={() => setLeftView('info')}>
             Información{view.window ? ' !' : ''}
           </button>
         </div>
         {leftView === 'card' && <CardPreview card={previewCard} sideWidth={sideWidth} />}
+        <DuelChat chat={chat} you={you} names={names} vsBot={enemy.userId === 'BOT'} hidden={leftView !== 'card'} top={chatTop(sideWidth)} />
         {/* The two fields as one tabletop, tilted away from the player (wide screens). */}
         <div className={styles.tabletop}>
         <PlayerField
@@ -879,8 +882,9 @@ const DuelPage = () => {
 };
 
 // A card on the field drawn whole (name, art, text, Atk/Vida), scaled down from its natural 480x700
-// to fit its zone and centred in it. Without the card's data yet, just its picture.
-function FieldCardFace({ card, image, name }) {
+// to fit its zone and centred in it; `sideways` (defense) lays it on its left side. Without the card's
+// data yet, just its picture.
+function FieldCardFace({ card, image, name, sideways = false }) {
   const ref = useRef(null);
   const [fit, setFit] = useState(null);
   useLayoutEffect(() => {
@@ -889,19 +893,21 @@ function FieldCardFace({ card, image, name }) {
     const measure = () => {
       const w = el.clientWidth;
       const h = el.clientHeight;
-      const scale = Math.min(w / FACE_WIDTH, h / FACE_HEIGHT);
-      setFit({ scale, x: (w - FACE_WIDTH * scale) / 2, y: (h - FACE_HEIGHT * scale) / 2 });
+      const [faceW, faceH] = sideways ? [FACE_HEIGHT, FACE_WIDTH] : [FACE_WIDTH, FACE_HEIGHT];
+      const scale = Math.min(w / faceW, h / faceH);
+      // Turned -90° about its top-left corner the face goes up from there, so it starts lower.
+      setFit({ scale, x: (w - faceW * scale) / 2, y: (h - faceH * scale) / 2 + (sideways ? faceH * scale : 0) });
     };
     measure();
     const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null;
     if (observer) observer.observe(el);
     return () => observer && observer.disconnect();
-  }, [!!card]); // the frame only exists once the card data is there
+  }, [!!card, sideways]); // the frame only exists once the card data is there
   if (!card) return <img src={image} alt={name} title={name} />;
   return (
     <div ref={ref} className={styles.fieldFace} title={name}>
       {fit && (
-        <div style={{ width: FACE_WIDTH, height: FACE_HEIGHT, transform: `translate(${fit.x}px, ${fit.y}px) scale(${fit.scale})`, transformOrigin: 'top left' }}>
+        <div style={{ width: FACE_WIDTH, height: FACE_HEIGHT, transform: `translate(${fit.x}px, ${fit.y}px) ${sideways ? 'rotate(-90deg) ' : ''}scale(${fit.scale})`, transformOrigin: 'top left' }}>
           <CardFace card={card} />
         </div>
       )}
@@ -953,7 +959,7 @@ function PlayerField({ player, cardsById, isOwner, flipped, selectedAttacker, fu
               {m.isToken ? (
                 <div className={styles.tokenFace}>{m.name}</div>
               ) : (
-                <FieldCardFace card={cardsById[m.cardId]} image={m.image} name={m.name} />
+                <FieldCardFace card={cardsById[m.cardId]} image={m.image} name={m.name} sideways={m.position === 'defense'} />
               )}
               <StatBar m={m} />
               <SlotTags m={m} />
@@ -1315,10 +1321,11 @@ function PileModal({ title, cards, onClose, renderCardExtra }) {
 
 // Wide screens: the side column (enlarged card or info panel, one at a time) takes a share of the
 // window at its left edge, and the board fills the width to the right of it. Its rows
-// then take the height that fits without scrolling: portrait like a card at most. Narrower: 700px, as before.
+// then take the height that fits without scrolling, close to square so a card in defense fits too. Narrower: 700px, as before.
 const WIDE_LAYOUT = 1421; // keep in sync with the media query in duel.module.css
 const BASE_BOARD = 700;
-const MIN_ZONE_RATIO = 1.1; // zone height / width
+const ZONE_RATIO = { min: 1, max: 1.1 }; // zone height / width
+const CHAT_MIN_HEIGHT = 170; // what the enlarged card always leaves under it
 const SIDE_GAP = 16; // between a side column and the board (margin in duel.module.css)
 const sideColumnWidth = () => Math.round(Math.min(380, Math.max(300, window.innerWidth * 0.19)));
 
@@ -1347,15 +1354,17 @@ function useBoardWidth(boardRef, fieldsRef, deps) {
       const pagePadBottom = parseFloat(pageStyle.paddingBottom) || 0;
       const other = f.top + window.scrollY + (b.bottom - f.bottom) + pagePadBottom;
       const fixed = f.height - rowsNow;
-      const GRID_EXTRA = 26 + 6 * 6.4; // grid padding + borders + 6 gaps
+      const tableStyle = getComputedStyle(fields.querySelector(`.${styles.tabletop}`));
+      const tableMargins = (parseFloat(tableStyle.marginLeft) || 0) + (parseFloat(tableStyle.marginRight) || 0);
+      const GRID_EXTRA = 26 + 6 * 6.4 + tableMargins; // grid padding + borders + 6 gaps + the tabletop's margins
       const byHeight = (window.innerHeight - other - fixed) / 4;
-      // Zones a bit taller than wide at least (MIN_ZONE_RATIO), like an upright card: when the height
-      // runs short the board stops before the right edge rather than flattening them.
-      const width = Math.round(Math.max(BASE_BOARD, Math.min(room, 7 * (byHeight / MIN_ZONE_RATIO) + GRID_EXTRA)));
+      // About square zones: when the height runs short the board stops before the right edge rather
+      // than flattening them.
+      const width = Math.floor(Math.max(BASE_BOARD, Math.min(room, 7 * (byHeight / ZONE_RATIO.min) + GRID_EXTRA)));
       const slotWidth = (width - GRID_EXTRA) / 7;
-      const slotHeight = Math.round(Math.max(slotWidth * MIN_ZONE_RATIO, Math.min(slotWidth * 1.4, byHeight)));
+      const slotHeight = Math.floor(Math.max(slotWidth * ZONE_RATIO.min, Math.min(slotWidth * ZONE_RATIO.max, byHeight)));
       setLayout((l) =>
-        Math.abs(l.width - width) > 4 || l.side !== side || Math.abs(l.slotHeight - slotHeight) > 2 ? { width, side, slotHeight } : l,
+        Math.abs(l.width - width) > 4 || l.side !== side || l.slotHeight > slotHeight || slotHeight - l.slotHeight > 2 ? { width, side, slotHeight } : l,
       );
     };
     fit();
@@ -1381,13 +1390,21 @@ const FACE_WIDTH = 480;
 const FACE_HEIGHT = 700;
 
 function previewScale(sideWidth) {
-  return Math.max(0, Math.min(1, sideWidth / FACE_WIDTH, (window.innerHeight - 150) / FACE_HEIGHT));
+  return Math.max(0, Math.min(1, sideWidth / FACE_WIDTH, (window.innerHeight - 150 - CHAT_MIN_HEIGHT) / FACE_HEIGHT));
+}
+
+const MIN_PREVIEW_SCALE = 0.45;
+
+// Where the chat starts: right under the enlarged card, or at the top when there is no room for one.
+function chatTop(sideWidth) {
+  const scale = previewScale(sideWidth);
+  return scale < MIN_PREVIEW_SCALE ? 0 : FACE_HEIGHT * scale + 12;
 }
 
 // Enlarged card shown to the left of the board for whatever the cursor last rested on.
 function CardPreview({ card, sideWidth }) {
   const scale = previewScale(sideWidth);
-  if (scale < 0.45) return null; // not enough room at this window size
+  if (scale < MIN_PREVIEW_SCALE) return null; // not enough room at this window size
   return (
     <div className={styles.cardPreview} style={{ width: FACE_WIDTH * scale, height: FACE_HEIGHT * scale }}>
       {card ? (

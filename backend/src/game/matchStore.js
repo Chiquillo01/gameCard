@@ -12,6 +12,8 @@ const SWEEP_EVERY_MS = 5 * 60 * 1000;
 
 const matches = new Map(); // matchId -> state
 const userToMatch = new Map(); // userId -> matchId
+const chats = new Map(); // matchId -> [{ id, from (player index), text, at }], gone with its match
+const MAX_CHAT_MESSAGES = 100;
 const pendingChallenges = new Map(); // matchId -> { challengerId, challengerDeckId, opponentId, createdAt }
 
 function savePending(pending) {
@@ -71,6 +73,15 @@ function remove(matchId) {
   const state = matches.get(matchId);
   if (state) state.players.forEach((p) => { if (userToMatch.get(p.userId) === matchId) userToMatch.delete(p.userId); });
   matches.delete(matchId);
+  chats.delete(matchId);
+}
+
+function getChat(matchId) {
+  return chats.get(matchId) || [];
+}
+
+function addChat(matchId, message) {
+  chats.set(matchId, [...getChat(matchId), message].slice(-MAX_CHAT_MESSAGES));
 }
 
 // Drops finished matches after a short grace period, abandoned ones after a long one, and expired
@@ -86,4 +97,4 @@ function sweep(now = Date.now()) {
 // unref(): the sweep never keeps the process (or a test run) alive on its own.
 setInterval(sweep, SWEEP_EVERY_MS).unref();
 
-module.exports = { save, get, getForUser, remove, savePending, getPending, removePending, pendingFor, sweep, ABANDONED_MATCH_MS };
+module.exports = { save, get, getForUser, remove, getChat, addChat, savePending, getPending, removePending, pendingFor, sweep, ABANDONED_MATCH_MS };

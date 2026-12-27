@@ -42,6 +42,11 @@ const CardFace = ({ card, style, onClick }) => {
   const Icon = getTypeIcon(card);
   const badgeColor = getTypeBadgeColor(card, rarityColor);
   const badgeIconColor = getContrastColor(badgeColor);
+  const typeIcon = Icon && (
+    <span className={styles.attributeIcon} style={{ backgroundColor: badgeColor, color: badgeIconColor }} title={translatedType}>
+      <Icon />
+    </span>
+  );
 
   return (
     <div
@@ -66,24 +71,25 @@ const CardFace = ({ card, style, onClick }) => {
 
       {/* Detalles */}
       <div className={styles.cardDetails}>
-        {/* Familia y Clase | Colección */}
+        {/* Familia y Clase | icono del tipo (solo Apoyos) | Colección */}
         <div className={styles.metaRow}>
           <span className={styles.cardFamily}>{familyClassLabel}</span>
+          {!showStats && typeIcon}
           <span className={styles.cardExpansion} title={expansionName(expansion, expansions)}>{expansion}</span>
         </div>
 
-        {/* Texto del efecto + método de invocación, mismo bloque pero con su propio color */}
+        {/* Compilación/Activación/Invocación y, debajo, el texto del efecto: mismo bloque, distinto color */}
         <div className={styles.cardText}>
-          {effect ? <EffectDisplay effect={effect} /> : <p>Esta carta no tiene efecto.</p>}
           {invocationText && <p className={styles.invocationText}>{invocationText}</p>}
+          {effect ? <EffectDisplay effect={effect} /> : <p>Esta carta no tiene efecto.</p>}
         </div>
 
-        {/* Nivel, Atk, Vida y Atributo (el tipo, en un Apoyo) */}
-        <div className={styles.cardFooter}>
-          {level != null && LEVEL_BADGE_IMAGES[level - 1] && (
-            <img className={styles.levelBadge} src={LEVEL_BADGE_IMAGES[level - 1]} alt={`Nivel ${level}`} />
-          )}
-          {showStats && (
+        {/* Nivel, Atk, Vida y Atributo */}
+        {showStats && (
+          <div className={styles.cardFooter}>
+            {level != null && LEVEL_BADGE_IMAGES[level - 1] && (
+              <img className={styles.levelBadge} src={LEVEL_BADGE_IMAGES[level - 1]} alt={`Nivel ${level}`} />
+            )}
             <span className={styles.stats}>
               <span className={styles.statItem}>
                 <GiBroadsword className={styles.atkIcon} />
@@ -95,13 +101,9 @@ const CardFace = ({ card, style, onClick }) => {
                 {def || '0'}
               </span>
             </span>
-          )}
-          {Icon && (
-            <span className={styles.attributeIcon} style={{ backgroundColor: badgeColor, color: badgeIconColor }} title={translatedType}>
-              <Icon />
-            </span>
-          )}
-        </div>
+            {typeIcon}
+          </div>
+        )}
       </div>
     </div>
   );

@@ -9803,7 +9803,7 @@
     "trigger": {
       "fn": "involvedInBattle",
       "args": {
-        "againstStronger": true
+        "selfInvolved": true
       }
     },
     "actions": [
@@ -9839,22 +9839,6 @@
         "args": {
           "perTokenOnField": true
         }
-      }
-    ],
-    "source": "authored"
-  },
-  {
-    "oncePerTurn": false,
-    "conditions": [
-      {
-        "fn": "faceUp"
-      }
-    ],
-    "_id": "HIDRA_NO_BATTLE_DAMAGE",
-    "type": "continuous",
-    "actions": [
-      {
-        "fn": "noBattleDamage"
       }
     ],
     "source": "authored"

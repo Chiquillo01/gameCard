@@ -275,7 +275,7 @@
     "rarity": "rare",
     "category": "monster",
     "expansion": "AdB",
-    "effect": "Cada vez que esta carta batalle con un monstruo con más Atk:\n• Crea 1 Token \"Cabeza de Hidra\" (Bestia / Reptil / Agua / Nivel 2 / Atk 0 / Vida 0).\nGana 1 ataque adicional por cada Token en el Campo.\nNo recibes daño de batalla de los combates de esta carta.",
+    "effect": "Cada vez que esta carta batalle con un monstruo:\n• Crea 1 Token \"Cabeza de Hidra\" (Bestia / Reptil / Agua / Nivel 2 / Atk 0 / Vida 0).\nGana 1 ataque adicional por cada Token en el Campo.",
     "invocationText": "Invocación especial: si tienes 5 monstruos de Agua en tu Campo o Cementerio.",
     "atk": 0,
     "def": 0,
@@ -285,7 +285,6 @@
     "effectCodes": [
       "HIDRA_HEAD_TOKEN",
       "HIDRA_EXTRA_ATTACKS",
-      "HIDRA_NO_BATTLE_DAMAGE",
       "HIDRA_SPECIAL_SUMMON"
     ]
   },

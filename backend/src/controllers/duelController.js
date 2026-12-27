@@ -266,6 +266,50 @@ const sendAction = async (req, res) => {
   }
 };
 
+// The chat of a duel: only its two players read it and write in it. It is kept in memory with the
+// match and never touches the duel's own state. The bot doesn't answer.
+const CHAT_MAX_LENGTH = 200;
+const CHAT_BURST = { messages: 5, ms: 5000 };
+
+// The match and which of its players is asking; answers the request itself when it can't be.
+function chatSeat(req, res) {
+  const state = matchStore.get(req.params.matchId);
+  if (!state) {
+    res.status(404).json({ error: 'Partida no encontrada' });
+    return null;
+  }
+  const from = state.players.findIndex((p) => p.userId === req.jwtPayload.id.toString());
+  if (from === -1) {
+    res.status(403).json({ error: 'No participas en esta partida' });
+    return null;
+  }
+  return { state, from };
+}
+
+const getChat = (req, res) => {
+  const seat = chatSeat(req, res);
+  if (seat) res.status(200).json(matchStore.getChat(seat.state.id));
+};
+
+const sendChat = (req, res) => {
+  const seat = chatSeat(req, res);
+  if (!seat) return;
+  const { state, from } = seat;
+  const { text: raw } = req.body || {};
+  const text = typeof raw === 'string' ? raw.trim() : '';
+  if (!text) return res.status(400).json({ error: 'El mensaje está vacío' });
+  if (text.length > CHAT_MAX_LENGTH) return res.status(400).json({ error: `El mensaje no puede pasar de ${CHAT_MAX_LENGTH} caracteres` });
+  const at = Date.now();
+  const recent = matchStore.getChat(state.id).filter((m) => m.from === from && at - m.at < CHAT_BURST.ms);
+  if (recent.length >= CHAT_BURST.messages) return res.status(429).json({ error: 'Vas muy rápido: espera unos segundos' });
+  const message = { id: randomUUID(), from, text, at };
+  matchStore.addChat(state.id, message);
+  state.players.forEach((p) => {
+    if (p.userId !== 'BOT') emitToUser(p.userId, 'duel:chat', { matchId: state.id, message });
+  });
+  return res.status(201).json(message);
+};
+
 // Shared by the socket layer (real-time duel actions) and the REST endpoint below.
 function _handleSocketAction(userId, matchId, action) {
   const state = matchStore.get(matchId);
@@ -289,6 +333,8 @@ module.exports = {
   acceptChallenge,
   getState,
   sendAction,
+  getChat,
+  sendChat,
   buildBotDeck,
   pickBotDeck,
   broadcastState,
