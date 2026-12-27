@@ -7633,7 +7633,7 @@
   },
   {
     "name": "Canto de las Hadas",
-    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798401175/Gemini_Generated_Image_26a7fadb23370d62.jpg",
     "attribute": "none",
     "type": "normal",
     "description": "-",
@@ -7659,7 +7659,7 @@
   },
   {
     "name": "Polvo de Hada",
-    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798401175/Gemini_Generated_Image_96e00fcd44bb3e33.jpg",
     "attribute": "none",
     "type": "instant",
     "description": "-",
@@ -7684,7 +7684,7 @@
   },
   {
     "name": "Último Vuelo",
-    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798401175/Gemini_Generated_Image_262568bf13d959cb.jpg",
     "attribute": "none",
     "type": "continuous",
     "description": "-",
