@@ -456,22 +456,38 @@ describe('The elementals of the Gigantes', () => {
 });
 
 describe('Bulette', () => {
-  it('digs the top 5 cards and special summons a Tierra monster found among them', async () => {
+  it('digs the top 3 cards and special summons a Tierra monster found among them', async () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
     const bulette = await onField(state, 0, 'Bulette');
     state.players[0].deck = [];
     const tierra = await toDeckTop(state, 0, 'Matón');
-    for (let i = 0; i < 4; i++) await toDeckTop(state, 0, 'Kraken'); // Agua: not found
+    for (let i = 0; i < 2; i++) await toDeckTop(state, 0, 'Kraken'); // Agua: not found
     const res = actPicking(state, 0, { type: 'ACTIVATE_EFFECT', effectId: 'BULETTE_EXCAVATE_SUMMON', sourceInstanceId: bulette });
     expect(res.ok).toBe(true);
     passAll(state);
     resolveAll(state);
     expect(monster(state, tierra)).toBeDefined();
-    expect(state.players[0].deck).toHaveLength(4);
+    expect(state.players[0].deck).toHaveLength(2);
   });
 
-  it('with no Tierra monster among the top 5, nothing is summoned', async () => {
+  it('may leave the Tierra monster it finds in the Mazo', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const bulette = await onField(state, 0, 'Bulette');
+    const tierra = await toDeckTop(state, 0, 'Matón');
+    const size = state.players[0].deck.length;
+    const act = (targets) => applyAction(state, 0, { type: 'ACTIVATE_EFFECT', effectId: 'BULETTE_EXCAVATE_SUMMON', sourceInstanceId: bulette, targets });
+    expect(act([]).options.map((o) => o.instanceId)).toEqual([tierra, 'done:0']);
+    expect(act(['done:0']).ok).toBe(true);
+    passAll(state);
+    resolveAll(state);
+    expect(monster(state, tierra)).toBeUndefined();
+    expect(state.players[0].deck).toHaveLength(size);
+    expect(state.log.some((l) => l.message.includes('baraja su Mazo'))).toBe(true);
+  });
+
+  it('with no Tierra monster among the top 3, nothing is summoned', async () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
     const bulette = await onField(state, 0, 'Bulette');

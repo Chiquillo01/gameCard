@@ -2437,7 +2437,6 @@
         "args": {
           "count": 1,
           "scope": [
-            "deck",
             "graveyard"
           ],
           "filter": {
@@ -10286,14 +10285,16 @@
       {
         "fn": "excavate",
         "args": {
-          "cards": 5,
+          "cards": 3,
           "count": 1,
           "filter": {
             "category": "monster",
             "attribute": "Tierra"
           },
           "then": "summon",
-          "prompt": "Elige el monstruo excavado que invocas"
+          "prompt": "Elige el monstruo excavado que invocas",
+          "upTo": true,
+          "restTo": "shuffle"
         }
       }
     ],
@@ -11603,7 +11604,8 @@
           "filter": {
             "nameContains": "Arpía"
           },
-          "count": 2
+          "count": 2,
+          "distinctNames": true
         }
       },
       {

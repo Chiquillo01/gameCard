@@ -256,7 +256,12 @@ function runSearch(ctx, fn, args, targets) {
   const { filter, zones } = normalizeSearchArgs(fn, args);
   const count = searchCount(ctx, fn, args);
   const candidates = searchCandidates(ctx.state, ctx.controllerIndex, fn, args, ctx);
-  const picked = (targets && targets.length ? targets.filter((id) => candidates.includes(id)) : candidates).slice(0, count);
+  const names = new Set();
+  const nameOf = (id) => getCard(cardIdFromInstance(id)).name;
+  const picked = (targets && targets.length ? targets.filter((id) => candidates.includes(id)) : candidates)
+    // "Con distinto nombre" (Reina Arpía).
+    .filter((id) => !args.distinctNames || (!names.has(nameOf(id)) && names.add(nameOf(id))))
+    .slice(0, count);
   const moved = [];
   const movedFrom = {};
   picked.forEach((id) => {
@@ -396,9 +401,12 @@ function excavate(ctx, args, targets) {
   log(ctx.state, `${pl.userId} excava ${top.map((id) => getCard(cardIdFromInstance(id)).name).join(', ')}.`);
   const found = excavateCandidates(ctx.state, ctx.controllerIndex, args);
   const chosen = (targets || []).filter((id) => found.includes(id)).slice(0, args.count || 1);
-  const picked = chosen.length ? chosen : found.slice(0, args.count || 1);
+  // "Puedes invocar..." (Bulette, `upTo`): with none picked, none is taken.
+  const picked = chosen.length || args.upTo ? chosen : found.slice(0, args.count || 1);
   // "Envía al Cementerio las demás cartas" (Zona de Impacto): whatever was dug up and not taken.
+  // "Baraja el resto en el Mazo" (Bulette).
   const sendRest = () => {
+    if (args.restTo === 'shuffle') { pl.deck = require('../deckUtils').shuffle(pl.deck); log(ctx.state, `${pl.userId} baraja su Mazo.`); }
     if (args.restTo !== 'graveyard') return;
     const rest = top.filter((id) => !picked.includes(id) && pl.deck.includes(id));
     rest.forEach((id) => {
@@ -408,13 +416,14 @@ function excavate(ctx, args, targets) {
     if (rest.length) log(ctx.state, `${rest.map((id) => getCard(cardIdFromInstance(id)).name).join(', ')} van al Cementerio.`);
   };
   if (!picked.length) {
-    log(ctx.state, args.then === 'summon' ? 'No encuentra ningún monstruo que invocar.' : 'No encuentra ninguna carta que añadir a la Mano.');
+    log(ctx.state, args.then === 'summon' ? (found.length ? 'No invoca ningún monstruo.' : 'No encuentra ningún monstruo que invocar.') : 'No encuentra ninguna carta que añadir a la Mano.');
     sendRest();
     return;
   }
   // Bulette: "si encontraste un monstruo de Tierra, invócalo especial".
   if (args.then === 'summon') {
     ctx.lastSummoned = picked.filter((id) => summonByEffect(ctx, id, { position: args.position || 'attack', positionFixed: !!args.position }));
+    sendRest();
     return;
   }
   picked.forEach((id) => {

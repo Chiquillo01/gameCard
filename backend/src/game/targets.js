@@ -355,9 +355,14 @@ function assignPicks(ctx, effect, targets, exclude = []) {
     const pool = stepPool(ctx, step);
     if (!pool) return { step, index, pool: null, picks: null };
     const count = stepCount(ctx, step);
-    const picks = (targets || []).filter((t) => !taken.has(t) && pool.includes(t)).slice(0, count);
+    let picks = (targets || []).filter((t) => !taken.has(t) && pool.includes(t));
+    // "Con distinto nombre" (Reina Arpía): each pick rules out the other copies of that card.
+    const nameOf = (t) => cardOf(t).name;
+    if (step.args && step.args.distinctNames) picks = picks.filter((t, i) => picks.findIndex((p) => nameOf(p) === nameOf(t)) === i);
+    picks = picks.slice(0, count);
     picks.forEach((t) => taken.add(t));
-    return { step, index, pool: pool.filter((t) => !exclude.includes(t)), picks, count, upTo: isUpTo(step), done: (targets || []).includes(`done:${index}`) };
+    const names = step.args && step.args.distinctNames ? picks.map(nameOf) : [];
+    return { step, index, pool: pool.filter((t) => !exclude.includes(t) && (picks.includes(t) || !names.length || !names.includes(nameOf(t)))), picks, count, upTo: isUpTo(step), done: (targets || []).includes(`done:${index}`) };
   });
 }
 

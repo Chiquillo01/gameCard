@@ -192,6 +192,8 @@ function resolveActions(ctx, effect, targets = []) {
       stepTargets = a.picks.filter((t) => pool.includes(t));
       // "Hasta N" takes exactly what the player picked — possibly nothing.
       if (!a.picks.length && pool.length <= count && !a.upTo) stepTargets = pool;
+      // An excavation happens even when none of what it finds is taken (Bulette).
+      if (!stepTargets.length && step.fn === 'excavate') { runAction(ctx, step, []); return; }
       if (!stepTargets.length) {
         if (step.fn === 'destroy' || step.fn === 'destroyUpToHeroCount') ctx.destroyedCount = 0;
         // "Pierde 2 Atk y tú ganas 2 VP" (Lamprea del Bosque Oscuro): with no monster, no VP either.

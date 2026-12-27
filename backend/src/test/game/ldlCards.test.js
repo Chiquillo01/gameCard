@@ -73,11 +73,12 @@ const settle = (state, p, pick) => {
 };
 
 describe('Reina Arpía', () => {
-  it('summoned: adds 2 "Arpía" from the Mazo, then discards 1', async () => {
+  it('summoned: adds 2 "Arpía" with different names from the Mazo, then discards 1', async () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
     const a1 = await toDeckTop(state, 0, 'Arpía');
-    const a2 = await toDeckTop(state, 0, 'Arpía');
+    const copy = await toDeckTop(state, 0, 'Arpía');
+    const a2 = await toDeckTop(state, 0, 'Reina Arpía');
     const reina = await onField(state, 0, 'Reina Arpía');
     const hand = state.players[0].hand.length;
     const grave = state.players[0].graveyard.length;
@@ -86,7 +87,9 @@ describe('Reina Arpía', () => {
     settle(state, 0);
     expect(state.players[0].hand.length).toBe(hand + 2 - 1);
     expect(state.players[0].graveyard.length).toBe(grave + 1);
-    expect([a1, a2].filter((id) => state.players[0].hand.includes(id) || state.players[0].graveyard.includes(id))).toHaveLength(2);
+    const out = [a1, copy, a2].filter((id) => !state.players[0].deck.includes(id));
+    expect(out).toHaveLength(2);
+    expect(out).toContain(a2); // the two copies of "Arpía" can't come together
   });
 
   it('once per turn, special summons an "Arpía" from the Cementerio in attack position', async () => {
