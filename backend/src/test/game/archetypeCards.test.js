@@ -409,7 +409,7 @@ describe('Apoyos y Compilación de Avispas', () => {
     expect(monster(state, back)).toBeDefined();
   });
 
-  it('Zumbido de la Colmena summons an Avispa from the Mano or the Cementerio; exiled, 2 Miel for Avispa Reina', async () => {
+  it('Zumbido de la Colmena summons an Avispa from the Mano, never from the Cementerio; exiled, 2 Miel for Avispa Reina', async () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
     const fromHand = await toHand(state, 0, 'Avispa gigante');
@@ -418,8 +418,9 @@ describe('Apoyos y Compilación de Avispas', () => {
     state.players[0].pixelcoins = 10;
     expect(play(state, 0, a, [fromHand]).ok).toBe(true);
     expect(monster(state, fromHand)).toBeDefined();
-    expect(play(state, 0, b, [fromGrave]).ok).toBe(true);
-    expect(monster(state, fromGrave)).toBeDefined();
+    state.players[0].hand = [b]; // no Avispa left in the Mano
+    expect(play(state, 0, b, [fromGrave]).ok).toBe(false);
+    expect(monster(state, fromGrave)).toBeUndefined();
     state.graveyardTurn = {};
     expect(effect(state, 0, 'ZUMBIDO_COLMENA_MIEL', a).ok).toBe(false); // no Avispa Reina
     const reina = await onField(state, 0, 'Avispa Reina');

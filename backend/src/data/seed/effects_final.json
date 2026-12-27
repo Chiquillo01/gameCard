@@ -13250,8 +13250,7 @@
         "fn": "summonFromZones",
         "args": {
           "zones": [
-            "hand",
-            "graveyard"
+            "hand"
           ],
           "filter": {
             "nameContains": "Avispa",
