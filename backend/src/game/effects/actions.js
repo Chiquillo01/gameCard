@@ -174,8 +174,10 @@ function requestDiscard(state, playerIndex, count, prompt) {
   const pl = player(state, playerIndex);
   if (!pl.hand.length) return;
   if (pl.hand.length <= count) {
-    [...pl.hand].forEach((id) => moveToZone(state, id, 'graveyard'));
-    log(state, `${pl.userId} descarta ${count} carta(s).`);
+    const discarded = [...pl.hand];
+    discarded.forEach((id) => moveToZone(state, id, 'graveyard'));
+    log(state, `${pl.userId} descarta ${discarded.length} carta(s).`);
+    discarded.forEach((id) => require('../effectEngine').announceSentToGraveyard(state, id, playerIndex, { from: 'hand', reason: 'discard' }));
     return;
   }
   state.pendingTriggerChoices = state.pendingTriggerChoices || [];

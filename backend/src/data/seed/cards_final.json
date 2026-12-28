@@ -7948,5 +7948,122 @@
       "ARCHIVO_PERDIDO_RECOVER"
     ],
     "obtainable": false
+  },
+  {
+    "name": "Trasgo del Bosque Oscuro",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "Tierra",
+    "type": "Hada",
+    "breed": "Hada",
+    "family": "Celestial",
+    "description": "-",
+    "rarity": "common",
+    "category": "monster",
+    "expansion": "SC",
+    "effect": "Al ser invocada:\n• Puedes enviar 1 carta \"Bosque Oscuro\" de tu Mano al Cementerio, y si lo haces, roba 1 carta.",
+    "atk": 2,
+    "def": 1,
+    "level": 2,
+    "state": 4,
+    "number": 412,
+    "effectCodes": [
+      "TRASGO_BO_CYCLE"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Ventolín del Bosque Oscuro",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "Viento",
+    "type": "Hada",
+    "breed": "Hada",
+    "family": "Celestial",
+    "description": "-",
+    "rarity": "common",
+    "category": "monster",
+    "expansion": "SC",
+    "effect": "Una vez por turno, al ser enviada al Cementerio:\n• Genera 1 Píxel.",
+    "atk": 1,
+    "def": 2,
+    "level": 2,
+    "state": 4,
+    "number": 413,
+    "effectCodes": [
+      "VENTOLIN_BO_PIXEL"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Niebla del Bosque Oscuro",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "none",
+    "type": "instant",
+    "description": "-",
+    "rarity": "common",
+    "category": "support",
+    "subtype": "instant",
+    "expansion": "SC",
+    "effect": "Activación 1, selecciona 1 monstruo \"Bosque Oscuro\" que controles:\n• No puede ser destruido en batalla ni por efectos de cartas hasta el final del turno.",
+    "invocationText": "Activación - 2 Píxel",
+    "state": 4,
+    "number": 414,
+    "activationCost": {
+      "fn": "payPixels",
+      "args": {
+        "amount": 2
+      }
+    },
+    "effectCodes": [
+      "NIEBLA_BO_PROTECT"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Llamada del Bosque Oscuro",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "none",
+    "type": "normal",
+    "description": "-",
+    "rarity": "rare",
+    "category": "support",
+    "subtype": "normal",
+    "expansion": "SC",
+    "effect": "Activación 1. Coste: envía al Cementerio 1 monstruo \"Bosque Oscuro\" de tu Mano o Campo:\n• Añade a tu Mano \"Hada del Bosque Oscuro\" de tu Mazo o Cementerio.",
+    "invocationText": "Activación - 3 Píxel",
+    "state": 3,
+    "number": 415,
+    "activationCost": {
+      "fn": "payPixels",
+      "args": {
+        "amount": 3
+      }
+    },
+    "effectCodes": [
+      "LLAMADA_BO_SEARCH"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Diañu del Bosque Oscuro",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "Oscuridad",
+    "type": "Hada",
+    "breed": "Hada",
+    "family": "Celestial",
+    "description": "-",
+    "rarity": "epic",
+    "category": "monster",
+    "expansion": "SC",
+    "effect": "Al ser invocada:\n• Invoca especial 1 monstruo \"Bosque Oscuro\" de Nivel 4 o inferior de tu Cementerio.\nUna vez por turno. Coste: envía al Cementerio otro monstruo \"Bosque Oscuro\" que controles:\n• Invoca especial \"Hada del Bosque Oscuro\" de tu Mano o Cementerio.",
+    "atk": 5,
+    "def": 4,
+    "level": 6,
+    "state": 2,
+    "number": 416,
+    "effectCodes": [
+      "DIANU_BO_REVIVE",
+      "DIANU_BO_CALL_HADA"
+    ],
+    "obtainable": false
   }
 ]

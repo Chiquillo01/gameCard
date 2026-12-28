@@ -126,7 +126,7 @@ function destroy(ctx, args, targets) {
       log(ctx.state, 'Un monstruo protegido ignora el efecto.');
       return;
     }
-    if (row.entry.cannotBeDestroyedByEffects) {
+    if (row.entry.cannotBeDestroyedByEffects || require('../combat').hasAbility(row.entry, 'effectDestructionImmune')) {
       log(ctx.state, `${row.entry.isToken ? row.entry.tokenDef.name : getCard(row.entry.cardId).name} no puede ser destruido por efectos de cartas.`);
       return;
     }

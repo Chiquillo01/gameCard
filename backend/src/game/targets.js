@@ -228,6 +228,7 @@ function stepPool(ctx, step) {
       return require('./effects/extraActions').compilableFromExtra(ctx, args);
     case 'applyStatus':
     case 'grantBuff':
+    case 'grantAbility':
     case 'damageMonster':
     case 'setAtk':
       return isSelect(args) ? ids(faceUpMonsters(selectRows(ctx, args))) : null;

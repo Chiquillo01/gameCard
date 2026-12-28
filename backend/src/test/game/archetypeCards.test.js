@@ -573,3 +573,101 @@ describe('Apoyo de Biblioteca', () => {
     expect(state.players[0].pixelcoins).toBe(before);
   });
 });
+
+describe('Apoyo de Bosque Oscuro', () => {
+  const full = (name) => `${name} del Bosque Oscuro`;
+  const destroyAll = (state, ids) => require('../../game/effects/fieldActions').destroy({ state, controllerIndex: 1, sourceInstanceId: null }, { target: 'selected' }, ids);
+
+  it('Trasgo: sends a "Bosque Oscuro" card from the Mano to the Cementerio to draw 1; nothing happens without one', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const trasgo = await onField(state, 0, full('Trasgo'));
+    const other = await toHand(state, 0, 'Slime');
+    state.players[0].hand = [other];
+    summoned(state, 0, trasgo);
+    answer(state);
+    expect(state.players[0].hand).toEqual([other]);
+    const ventolin = await toHand(state, 0, full('Ventolín'));
+    const top = await toDeckTop(state, 0, 'Gárgola');
+    const px = state.players[0].pixelcoins;
+    summoned(state, 0, trasgo);
+    answer(state, [ventolin]);
+    expect(state.players[0].graveyard).toContain(ventolin);
+    expect(state.players[0].hand).toEqual([other, top]);
+    expect(state.players[0].pixelcoins).toBe(px + 1); // Ventolín, sent to the Cementerio
+  });
+
+  it('Niebla: a "Bosque Oscuro" monster survives battles and effects until the end of the turn', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const niebla = await toHand(state, 0, full('Niebla'));
+    const slime = await onField(state, 0, 'Slime');
+    const xana = await onField(state, 0, full('Xana'));
+    state.players[0].pixelcoins = 5;
+    expect(play(state, 0, niebla, [xana]).ok).toBe(true);
+    destroyAll(state, [xana, slime]);
+    answer(state);
+    expect(monster(state, xana)).toBeDefined();
+    expect(monster(state, slime)).toBeUndefined();
+    expect(monster(state, xana).abilities.map((a) => a.name)).toEqual(expect.arrayContaining(['battleImmune', 'effectDestructionImmune']));
+    require('../../game/engine').applyAction(state, 0, { type: 'END_TURN' });
+    let guard = 0;
+    while (state.turnPlayer === 0 && guard++ < 20) { applyAction(state, 0, { type: 'ADVANCE_PHASE' }); passAll(state); answer(state); }
+    expect(state.turnPlayer).toBe(1);
+    destroyAll(state, [xana]);
+    expect(monster(state, xana)).toBeUndefined();
+  });
+
+  it('Llamada: sends a "Bosque Oscuro" monster from the Mano or Campo and adds the Hada from the Mazo or Cementerio', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    state.players[0].pixelcoins = 10;
+    const [a, b] = [await toHand(state, 0, full('Llamada')), await toHand(state, 0, full('Llamada'))];
+    state.players[0].hand = [a, b];
+    const hada = await toDeckTop(state, 0, full('Hada'));
+    expect(play(state, 0, a).ok).toBe(false); // no monster to send
+    const xana = await onField(state, 0, full('Xana'));
+    expect(play(state, 0, a, [xana, hada]).ok).toBe(true);
+    expect(state.players[0].graveyard).toContain(xana);
+    expect(state.players[0].hand).toContain(hada);
+    expect(state.players[0].pixelcoins).toBe(7);
+    state.players[0].hand = [b];
+    state.players[0].graveyard.push(hada);
+    const lamprea = await toHand(state, 0, full('Lamprea'));
+    expect(play(state, 0, b, [lamprea, hada]).ok).toBe(true);
+    expect(state.players[0].hand).toEqual([hada]);
+  });
+
+  it('Diañu: revives a small "Bosque Oscuro"; once per turn sends another one to bring the Hada from the Mano or Cementerio, never the Mazo', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const busgosu = await toGraveyard(state, 0, full('Busgosu')); // Nivel 5
+    const lamprea = await toGraveyard(state, 0, full('Lamprea'));
+    const dianu = await onField(state, 0, full('Diañu'));
+    summoned(state, 0, dianu);
+    answer(state, [busgosu, lamprea]);
+    expect(monster(state, lamprea)).toBeDefined();
+    expect(monster(state, busgosu)).toBeUndefined();
+    const hada = await toDeckTop(state, 0, full('Hada'));
+    expect(effect(state, 0, 'DIANU_BO_CALL_HADA', dianu, [lamprea]).ok).toBe(false);
+    expect(monster(state, lamprea)).toBeDefined();
+    state.players[0].deck = state.players[0].deck.filter((id) => id !== hada);
+    state.players[0].hand.push(hada);
+    expect(effect(state, 0, 'DIANU_BO_CALL_HADA', dianu, [lamprea, hada]).ok).toBe(true);
+    expect(monster(state, hada)).toBeDefined();
+    expect(state.players[0].graveyard).toContain(lamprea);
+    expect(effect(state, 0, 'DIANU_BO_CALL_HADA', dianu).ok).toBe(false);
+  });
+
+  it('El Bosque Oscuro: discarding the only card left in the Mano still triggers it (Cuélebre, Ventolín)', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const ventolin = await toDeckTop(state, 0, full('Ventolín'));
+    const bosque = await toHand(state, 0, 'El Bosque Oscuro');
+    state.players[0].hand = [bosque];
+    state.players[0].pixelcoins = 10;
+    expect(play(state, 0, bosque, [ventolin]).ok).toBe(true);
+    expect(state.players[0].graveyard).toContain(ventolin);
+    expect(state.players[0].pixelcoins).toBe(10 - 4 + 1);
+  });
+});

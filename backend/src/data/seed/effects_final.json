@@ -13573,5 +13573,196 @@
       }
     ],
     "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [],
+    "_id": "TRASGO_BO_CYCLE",
+    "type": "triggered",
+    "trigger": {
+      "fn": "onSummon"
+    },
+    "optional": true,
+    "cost": {
+      "fn": "sendToGraveyard",
+      "args": {
+        "zones": [
+          "hand"
+        ],
+        "count": 1,
+        "filter": {
+          "nameContains": "Bosque Oscuro"
+        }
+      }
+    },
+    "actions": [
+      {
+        "fn": "drawCards",
+        "args": {
+          "player": "self",
+          "amount": 1
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": true,
+    "conditions": [],
+    "_id": "VENTOLIN_BO_PIXEL",
+    "type": "triggered",
+    "trigger": {
+      "fn": "sentToGraveyard"
+    },
+    "actions": [
+      {
+        "fn": "generatePixels",
+        "args": {
+          "amount": 1
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [],
+    "_id": "NIEBLA_BO_PROTECT",
+    "type": "activated",
+    "trigger": {
+      "fn": "onActivation",
+      "args": {
+        "phase": "all",
+        "from": "hand"
+      }
+    },
+    "requiresTarget": true,
+    "actions": [
+      {
+        "fn": "grantAbility",
+        "args": {
+          "target": "selected",
+          "side": "self",
+          "zone": "monster",
+          "filter": {
+            "nameContains": "Bosque Oscuro"
+          },
+          "ability": "battleImmune",
+          "duration": "endOfTurn",
+          "prompt": "Elige el monstruo \"Bosque Oscuro\" que proteges"
+        }
+      },
+      {
+        "fn": "grantAbility",
+        "args": {
+          "target": "previous",
+          "ability": "effectDestructionImmune",
+          "duration": "endOfTurn"
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [],
+    "_id": "LLAMADA_BO_SEARCH",
+    "type": "activated",
+    "trigger": {
+      "fn": "onActivation",
+      "args": {
+        "phase": "main",
+        "from": "hand"
+      }
+    },
+    "cost": {
+      "fn": "sendToGraveyard",
+      "args": {
+        "zones": [
+          "hand",
+          "field"
+        ],
+        "count": 1,
+        "filter": {
+          "isMonster": true,
+          "nameContains": "Bosque Oscuro"
+        }
+      }
+    },
+    "actions": [
+      {
+        "fn": "addCardToHandFromDeck",
+        "args": {
+          "count": 1,
+          "scope": [
+            "deck",
+            "graveyard"
+          ],
+          "filter": {
+            "name": "Hada del Bosque Oscuro"
+          }
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [],
+    "_id": "DIANU_BO_REVIVE",
+    "type": "triggered",
+    "trigger": {
+      "fn": "onSummon"
+    },
+    "actions": [
+      {
+        "fn": "summonFromZones",
+        "args": {
+          "zones": [
+            "graveyard"
+          ],
+          "filter": {
+            "isMonster": true,
+            "nameContains": "Bosque Oscuro",
+            "maxLevel": 4
+          }
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": true,
+    "conditions": [],
+    "_id": "DIANU_BO_CALL_HADA",
+    "type": "ignition",
+    "cost": {
+      "fn": "sendToGraveyard",
+      "args": {
+        "zones": [
+          "field"
+        ],
+        "count": 1,
+        "filter": {
+          "isMonster": true,
+          "nameContains": "Bosque Oscuro"
+        }
+      }
+    },
+    "actions": [
+      {
+        "fn": "summonFromZones",
+        "args": {
+          "zones": [
+            "hand",
+            "graveyard"
+          ],
+          "filter": {
+            "name": "Hada del Bosque Oscuro"
+          }
+        }
+      }
+    ],
+    "source": "authored"
   }
 ]

@@ -255,3 +255,33 @@ Detailed pixel art illustration for a fantasy trading card game, same style as t
 ```text
 True 16-bit pixel art, SNES / Mega Drive era RPG scene, for a fantasy trading card game. Drawn on a very low resolution canvas (about 212x154 pixels) and enlarged with nearest-neighbour scaling, so every square pixel is big and clearly visible. Limited palette of about 32 saturated colours, dithering for the shadows and gradients, hard stair-stepped edges, dark pixel outlines, chunky simplified shapes with few small details, flat clusters of colour. NOT a digital painting: no smooth gradients, no soft brush strokes, no blur, no anti-aliasing, no realistic textures, no fine lines. Strong contrast, glowing magical light. No text, no letters, no border, no card frame. Landscape 4:3. Subject: a huge ancient spellbook bound in leather and gold, open on a stone lectern in the centre, a small glowing golden library with arches and shelves rising from its pages, a few loose pages floating around it. Setting: a dark buried archive with collapsed bookshelves, rolled scrolls and lit candles, deep blue and purple shadows against the warm golden light.
 ```
+
+## 412 · Trasgo del Bosque Oscuro
+
+```text
+True 16-bit pixel art, SNES / Mega Drive era RPG scene, for a fantasy trading card game. Drawn on a very low resolution canvas (about 212x154 pixels) and enlarged with nearest-neighbour scaling, so every square pixel is big and clearly visible. Limited palette of about 32 saturated colours, dithering for the shadows and gradients, hard stair-stepped edges, dark pixel outlines, chunky simplified shapes with few small details, flat clusters of colour. NOT a digital painting: no smooth gradients, no soft brush strokes, no blur, no anti-aliasing, no realistic textures, no fine lines. Strong contrast, glowing magical light. No text, no letters, no border, no card frame. Landscape 4:3. Subject: a small mischievous household goblin from Asturian folklore, pointed red cap, red shirt, little horns and a sly grin, limping on one leg while juggling stolen acorns and glowing leaves, a tiny pile of scattered cards at its feet. Setting: a dark twisted forest at night, crooked trees with faint green eyes between them, blue and violet shadows, a warm lantern light on the goblin.
+```
+
+## 413 · Ventolín del Bosque Oscuro
+
+```text
+True 16-bit pixel art, SNES / Mega Drive era RPG scene, for a fantasy trading card game. Drawn on a very low resolution canvas (about 212x154 pixels) and enlarged with nearest-neighbour scaling, so every square pixel is big and clearly visible. Limited palette of about 32 saturated colours, dithering for the shadows and gradients, hard stair-stepped edges, dark pixel outlines, chunky simplified shapes with few small details, flat clusters of colour. NOT a digital painting: no smooth gradients, no soft brush strokes, no blur, no anti-aliasing, no realistic textures, no fine lines. Strong contrast, glowing magical light. No text, no letters, no border, no card frame. Landscape 4:3. Subject: a tiny gentle winged air spirit with large green eyes and pale translucent wings, curled up in flight and carrying a small glowing golden spark in its hands, swirls of wind and leaves around it. Setting: a dark ancient forest under a full moon, deep blue and teal shadows, golden glow against the darkness.
+```
+
+## 414 · Niebla del Bosque Oscuro
+
+```text
+True 16-bit pixel art, SNES / Mega Drive era RPG scene, for a fantasy trading card game. Drawn on a very low resolution canvas (about 212x154 pixels) and enlarged with nearest-neighbour scaling, so every square pixel is big and clearly visible. Limited palette of about 32 saturated colours, dithering for the shadows and gradients, hard stair-stepped edges, dark pixel outlines, chunky simplified shapes with few small details, flat clusters of colour. NOT a digital painting: no smooth gradients, no soft brush strokes, no blur, no anti-aliasing, no realistic textures, no fine lines. Strong contrast, glowing magical light. No text, no letters, no border, no card frame. Landscape 4:3. Subject: a thick living fog rolling between giant black trees and closing like a protective cloak around the faint silhouette of a hooded fairy, ghostly hands shaped from the mist, arrows and blades dissolving as they touch it. Setting: a haunted forest at midnight, cold cyan and violet mist, dim moonlight, a few glowing mushrooms.
+```
+
+## 415 · Llamada del Bosque Oscuro
+
+```text
+True 16-bit pixel art, SNES / Mega Drive era RPG scene, for a fantasy trading card game. Drawn on a very low resolution canvas (about 212x154 pixels) and enlarged with nearest-neighbour scaling, so every square pixel is big and clearly visible. Limited palette of about 32 saturated colours, dithering for the shadows and gradients, hard stair-stepped edges, dark pixel outlines, chunky simplified shapes with few small details, flat clusters of colour. NOT a digital painting: no smooth gradients, no soft brush strokes, no blur, no anti-aliasing, no realistic textures, no fine lines. Strong contrast, glowing magical light. No text, no letters, no border, no card frame. Landscape 4:3. Subject: an ancient hunting horn carved from black wood and covered in moss, resting on a stone altar and glowing with purple runes, a spiral of dark leaves and light rising from it and forming the silhouette of a majestic dark fairy queen with great wings. Setting: a circle of standing stones deep in a black forest at night, purple and green magical light, deep shadows.
+```
+
+## 416 · Diañu del Bosque Oscuro
+
+```text
+True 16-bit pixel art, SNES / Mega Drive era RPG scene, for a fantasy trading card game. Drawn on a very low resolution canvas (about 212x154 pixels) and enlarged with nearest-neighbour scaling, so every square pixel is big and clearly visible. Limited palette of about 32 saturated colours, dithering for the shadows and gradients, hard stair-stepped edges, dark pixel outlines, chunky simplified shapes with few small details, flat clusters of colour. NOT a digital painting: no smooth gradients, no soft brush strokes, no blur, no anti-aliasing, no realistic textures, no fine lines. Strong contrast, glowing magical light. No text, no letters, no border, no card frame. Landscape 4:3. Subject: a tall trickster forest demon from Asturian folklore, half goat and half man, long curved horns, glowing yellow eyes, black fur and hooves, a wide mocking smile, one hand raised with purple fire that pulls ghostly forest creatures out of the ground. Setting: a clearing in a black twisted forest, a blood-orange moon behind the trees, purple flames and dark blue shadows.
+```
