@@ -1,3 +1,4 @@
+/* Also read by the Noticias, Perfil and Amigos pages. */
 :root {
   --color-primary: #54612b;
   --color-primary-hover: #373f1c;
@@ -11,119 +12,112 @@
 .cardsCollected {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
   height: 100%;
-  overflow-y: auto;
-  overflow: hidden;
-  background-color: var(--color-light);
-  border-radius: 8px;
-  padding: 16px;
+  min-height: 0;
+  font-family: 'VT323', monospace;
+  color: #4a2a10;
 }
 
+/* Not a positioned box, so the filter panel measures itself against the row. */
+.filterWrapper {
+  position: static;
+}
+
+/* The menus open under the whole row and as wide as it, so they always fit in the panel. */
 .controls {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   position: relative;
   z-index: 10;
-}
-
-.buttonWrapper {
-  position: relative;
-  height: 100%;
 }
 
 .controlButton {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--color-primary);
-  color: var(--color-light);
-  border: none;
-  border-radius: 8px;
-  padding: 0.5rem 1rem;
-  font-size: 0.9rem;
-  font-weight: bold;
+  flex-shrink: 0;
+  width: 48px;
+  height: 44px;
+  padding: 0;
+  background: linear-gradient(180deg, #6b3d16 0%, #4a2a10 55%, #2f1a0a 100%);
+  color: #ffd76a;
+  border: 3px solid #241305;
+  box-shadow: 3px 3px 0 0 rgba(0, 0, 0, 0.4);
   cursor: pointer;
-  transition:
-    background-color 0.3s ease,
-    transform 0.2s ease;
-  font-family: var(--font-family);
-  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
-  height: 100%;
 }
 
 .controlButton:hover {
-  background-color: var(--color-primary-hover);
-  transform: translateY(-2px);
-  box-shadow: 0px 6px 8px rgba(0, 0, 0, 0.3);
+  filter: brightness(1.15);
 }
 
 .controlButton:active {
-  transform: translateY(0);
-  box-shadow: 0px 3px 5px rgba(0, 0, 0, 0.2);
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 0 rgba(0, 0, 0, 0.4);
 }
 
 .icon {
-  margin-right: 0.5rem;
-  font-size: 1.8rem;
-}
-
-.controlButton.small {
-  padding: 0.5rem;
-  font-size: 0.8rem;
-}
-
-.controlButton.small .icon {
-  margin-right: 0;
-}
-
-.filterMenuWrapper,
-.sortMenu {
-  position: absolute;
-  top: calc(100% + 20px);
-  left: 0;
-  background-color: #664631;
-  color: var(--color-text-light);
-  padding: 0.5rem;
-  z-index: 100;
-  min-width: 150px;
-  border-radius: 8px;
-  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.3);
-  word-wrap: break-word;
-  overflow: hidden;
+  font-size: 1.375rem;
 }
 
 .filterMenuWrapper {
-  min-width: 40vw;
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  right: 0;
+  z-index: 100;
 }
 
-.controls .sortOption {
-  display: block;
-  background-color: var(--color-button-bg);
-  color: var(--color-dark);
-  border: none;
+.sortWrapper {
+  position: relative;
+}
+
+.sortMenu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  z-index: 100;
+  box-sizing: border-box;
+  min-width: 150px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  background: linear-gradient(180deg, #6b3d16 0%, #4a2a10 100%);
+  border: 3px solid #241305;
+  box-shadow: 4px 4px 0 0 rgba(0, 0, 0, 0.45);
+  padding: 0.5rem;
+}
+
+.sortOption {
   width: 100%;
   text-align: left;
-  margin-top: 0.2rem;
-  padding: 0.5rem;
+  background: #fbf3de;
+  color: #4a2a10;
+  border: 3px solid #241305;
+  padding: 0.25rem 0.5rem;
+  font-family: 'VT323', monospace;
+  font-size: 1.25rem;
   cursor: pointer;
-  transition: background-color 0.2s ease;
-  font-family: var(--font-family);
 }
 
-.controls .sortOption:hover {
-  background-color: #cfc4aa;
+.sortOption:hover {
+  background: #ffd76a;
 }
 
 .cardsList {
+  flex: 1;
+  min-height: 0;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  align-content: start;
   gap: 12px;
   overflow-y: auto;
-  padding-right: 4px;
-  justify-content: start;
+  scrollbar-width: thin;
+  scrollbar-color: #6b3d16 #d8bf87;
+  padding: 4px;
+  background: rgba(255, 255, 255, 0.3);
+  border: 3px solid #b89860;
 }
 
 .cardWrapper {
@@ -133,52 +127,7 @@
   align-items: center;
 }
 
-@media (max-width: 829px) and (min-width: 769px) {
-  .controls {
-    display: flex;
-    flex-wrap: nowrap;
-    align-items: center;
-    gap: 12px;
-    position: relative;
-    z-index: 10;
-  }
-
-  .controlButton {
-    padding: 0.5rem;
-    font-size: 0.8rem;
-  }
-
-  .controlButton .icon {
-    margin-right: 0;
-  }
-
-  .controlButton span {
-    display: none;
-  }
-
-  .cardsList {
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  }
-}
-
 @media (max-width: 768px) {
-  .controls {
-    gap: 8px;
-  }
-
-  .controlButton {
-    padding: 0.5rem;
-    font-size: 0.8rem;
-  }
-
-  .controlButton .icon {
-    margin-right: 0;
-  }
-
-  .controlButton span {
-    display: none;
-  }
-
   .cardsList {
     grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
   }
@@ -186,7 +135,7 @@
 
 @media (max-width: 480px) {
   .controls {
-    gap: 4px;
+    gap: 8px;
   }
 
   .cardsList {

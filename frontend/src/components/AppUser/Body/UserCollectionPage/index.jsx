@@ -1,5 +1,4 @@
 import styles from './userCollectionPage.module.css';
-import PageTitle from '../Generic/PageTitle';
 import CardsCollectedDisplay from '../CreateNewDeck/CardsCollectedDisplay';
 import { useEffect, useState } from 'react';
 import { fetchUserCollection } from '../../../../lib/utils/apiUserCollection';
@@ -29,7 +28,7 @@ const UserCollectionPage = () => {
 
   return (
     <div className={styles.bodyUserCollectionPageContainer}>
-      <PageTitle title='Tu Colección' showAddIcon={false} showSercher={false} />
+      <h1 className={styles.titlePlaque}>Tu Colección</h1>
       <div className={styles.cardsCollectedWrapper}>
         <CardsCollectedDisplay cards={Array.isArray(userCards) ? userCards : []} addCard={false} />
       </div>

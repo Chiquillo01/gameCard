@@ -122,7 +122,7 @@ const CardsCollectedDisplay = ({ cards: ownedCards, addCard, onAddCard }) => {
   return (
     <div className={styles.cardsCollected}>
       <div className={styles.controls}>
-        <div className={styles.buttonWrapper}>
+        <div className={styles.filterWrapper}>
           <button className={styles.controlButton} onClick={toggleFilter}>
             <FaFilter className={styles.icon} />
           </button>
@@ -141,7 +141,7 @@ const CardsCollectedDisplay = ({ cards: ownedCards, addCard, onAddCard }) => {
             </div>
           )}
         </div>
-        <div className={styles.buttonWrapper}>
+        <div className={styles.sortWrapper}>
           <button className={styles.controlButton} onClick={toggleSort}>
             <FaSortAmountDown className={styles.icon} />
           </button>

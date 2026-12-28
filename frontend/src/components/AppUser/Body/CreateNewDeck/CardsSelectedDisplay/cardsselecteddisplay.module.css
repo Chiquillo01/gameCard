@@ -1,35 +1,29 @@
 .cardsSelected {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 10px;
   height: 100%;
-  background-color: #ffffff;
-  border-radius: 8px;
-  padding: 8px;
   width: 100%;
   position: relative;
 }
 
 .normalCardsContainer,
 .fusionCardsContainer {
-  /* Same cream used for the app's other panels (filter menu, deck wrapper, collection page). */
-  background-color: #f8edd3;
-  padding: 8px;
-  border-radius: 6px;
-  box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.15);
-  font-family: 'Metamorphous', sans-serif;
+  background-color: rgba(255, 255, 255, 0.3);
+  padding: 6px;
   width: 100%;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   overflow: hidden;
   min-height: 0;
-  border: 2px dashed transparent;
+  border: 3px solid #b89860;
   transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
-.dragOver {
-  border-color: #54612b;
-  background-color: #eee3c8;
+.cardsSelected .dragOver {
+  border: 3px dashed #2c6b46;
+  background-color: rgba(61, 139, 95, 0.2);
 }
 
 /* The two boxes split the panel's height 80/20 instead of just hugging their own content,
@@ -39,9 +33,12 @@
 }
 
 .fusionCardsContainer {
-  flex: 20 1 0;
+  flex: 20 0 0;
+  /* Always a whole row of cards. */
+  min-height: 172px;
   /* Light tint of the "Compilación" (fusion) category color used on the card badges. */
-  background-color: #e4d9ec;
+  background-color: rgba(142, 98, 178, 0.25);
+  border-color: #7d5a99;
 }
 
 .cardsList {
@@ -49,6 +46,8 @@
   grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
   gap: 4px;
   overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #6b3d16 #d8bf87;
   justify-content: start;
   align-content: start;
   padding: 4px;
