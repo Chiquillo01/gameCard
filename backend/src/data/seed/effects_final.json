@@ -13465,5 +13465,57 @@
       }
     ],
     "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [],
+    "_id": "JABALI_GUERRA_BUFF",
+    "type": "triggered",
+    "trigger": {
+      "fn": "onSummon"
+    },
+    "actions": [
+      {
+        "fn": "grantBuff",
+        "args": {
+          "filter": {
+            "family": "Bestia"
+          },
+          "buff": {
+            "atk": 1,
+            "def": 1
+          },
+          "excludeSelf": true
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [],
+    "_id": "COCATRIZ_WEAKEN",
+    "type": "triggered",
+    "trigger": {
+      "fn": "onSummon"
+    },
+    "requiresTarget": true,
+    "actions": [
+      {
+        "fn": "grantBuff",
+        "args": {
+          "target": "selected",
+          "side": "opponent",
+          "zone": "monster",
+          "buff": {
+            "atk": -2,
+            "def": -2
+          },
+          "destroyAt": 0,
+          "prompt": "Elige el monstruo del oponente que pierde 2 Atk y 2 Vida"
+        }
+      }
+    ],
+    "source": "authored"
   }
 ]

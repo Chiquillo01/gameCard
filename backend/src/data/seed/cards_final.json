@@ -7878,5 +7878,49 @@
       "QUIMERA_GY_RECOVER"
     ],
     "obtainable": false
+  },
+  {
+    "name": "Jabalí de Guerra",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "Tierra",
+    "type": "Besti Infernal",
+    "breed": "Besti Infernal",
+    "family": "Bestia",
+    "description": "-",
+    "rarity": "common",
+    "category": "monster",
+    "expansion": "SC",
+    "effect": "Al ser invocada:\n• Tus otros monstruos Bestia en el Campo ganan +1 Atk y +1 Vida.",
+    "atk": 2,
+    "def": 3,
+    "level": 3,
+    "state": 4,
+    "number": 409,
+    "effectCodes": [
+      "JABALI_GUERRA_BUFF"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Cocatriz",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "Veneno",
+    "type": "Bestia Alada",
+    "breed": "Bestia Alada",
+    "family": "Bestia",
+    "description": "-",
+    "rarity": "rare",
+    "category": "monster",
+    "expansion": "SC",
+    "effect": "Al ser invocada, selecciona 1 monstruo de tu oponente:\n• Pierde 2 Atk y 2 Vida. Si queda con 0 Vida o menos, es destruido.",
+    "atk": 3,
+    "def": 3,
+    "level": 4,
+    "state": 3,
+    "number": 410,
+    "effectCodes": [
+      "COCATRIZ_WEAKEN"
+    ],
+    "obtainable": false
   }
 ]

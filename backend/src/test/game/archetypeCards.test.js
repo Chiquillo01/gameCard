@@ -504,3 +504,42 @@ describe('Apoyos y Compilación de Bestias', () => {
     expect(state.players[0].hand).toContain(grifo);
   });
 });
+
+describe('Monstruos de bufos y debufos de Bestias', () => {
+  it('Jabalí de Guerra: your other Bestias gain +1/+1 for good when it is summoned, doubled by Mantícora', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const beast = await onField(state, 0, 'Gárgola');
+    const slime = await onField(state, 0, 'Slime');
+    const rival = await onField(state, 1, 'Gárgola');
+    const boar = await onField(state, 0, 'Jabalí de Guerra');
+    const before = [beast, slime, rival, boar].map((id) => statsOf(state, id));
+    summoned(state, 0, boar);
+    answer(state);
+    expect(statsOf(state, beast)).toMatchObject({ atk: before[0].atk + 1, def: before[0].def + 1 });
+    [slime, rival, boar].forEach((id, i) => expect(statsOf(state, id)).toMatchObject({ atk: before[i + 1].atk, def: before[i + 1].def }));
+    toPhase(state, 'main1', 1);
+    expect(statsOf(state, beast).atk).toBe(before[0].atk + 1);
+    await onField(state, 0, 'Mantícora');
+    expect(statsOf(state, beast)).toMatchObject({ atk: before[0].atk + 2, def: before[0].def + 2 });
+  });
+
+  it('Cocatriz: a rival monster loses 2/2 for good and is destroyed at 0 Vida; Mantícora doubles it', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const [gargola, valkiria] = [await onField(state, 1, 'Gárgola'), await onField(state, 1, 'Valkiria')]; // Vida 3 and 1
+    const own = await onField(state, 0, 'Gárgola');
+    const base = statsOf(state, gargola);
+    const enter = async (pick) => { const id = await onField(state, 0, 'Cocatriz'); summoned(state, 0, id); answer(state, [pick]); };
+    await enter(gargola);
+    expect(statsOf(state, gargola)).toMatchObject({ atk: Math.max(0, base.atk - 2), def: base.def - 2 });
+    await enter(valkiria);
+    expect(monster(state, valkiria)).toBeUndefined();
+    expect(state.players[1].graveyard).toContain(valkiria);
+    expect(monster(state, own)).toBeDefined();
+    const tough = await onField(state, 1, 'Bulette'); // Vida 4
+    await onField(state, 0, 'Mantícora');
+    await enter(tough);
+    expect(monster(state, tough)).toBeUndefined();
+  });
+});

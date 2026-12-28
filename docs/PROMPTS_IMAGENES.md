@@ -235,3 +235,15 @@ Detailed pixel art illustration for a fantasy trading card game, same style as t
 ```text
 Detailed pixel art illustration for a fantasy trading card game, same style as the rest of the set: fine retro pixels, rich textures, dramatic atmospheric lighting, a full detailed background scene, the subject large and centred. No text, no letters, no border, no card frame. Landscape 4:3 (423x308). Subject: a ferocious chimera with three heads, a roaring lion with a fiery mane in the centre, a horned goat with burning eyes on one side and a fire-breathing dragon on the other, powerful lion body with dark leathery wings and a hissing snake for a tail, flames pouring from its jaws. Setting: a volcanic ruin with broken pillars and rivers of lava, ash falling, red and orange glow against dark smoke, epic and menacing.
 ```
+
+## 409 · Jabalí de Guerra
+
+```text
+Detailed pixel art illustration for a fantasy trading card game, same style as the rest of the set: fine retro pixels, rich textures, dramatic atmospheric lighting, a full detailed background scene, the subject large and centred. No text, no letters, no border, no card frame. Landscape 4:3 (423x308). Subject: a massive war boar with bristling dark fur, enormous curved tusks wrapped in iron and spiked leather armour on its shoulders, stamping the ground and bellowing as a red war aura spreads from it towards the silhouettes of other beasts charging behind it, which glow with the same red energy. Setting: a muddy battlefield at the edge of a forest at dawn, torn earth, flying dirt, low golden light and fog, brutal and inspiring.
+```
+
+## 410 · Cocatriz
+
+```text
+Detailed pixel art illustration for a fantasy trading card game, same style as the rest of the set: fine retro pixels, rich textures, dramatic atmospheric lighting, a full detailed background scene, the subject large and centred. No text, no letters, no border, no card frame. Landscape 4:3 (423x308). Subject: a sinister cockatrice, a giant rooster with a blood-red crest, sharp beak, dark green feathered wings spread wide and a long scaly serpent tail, its glowing yellow-green eyes casting a sickly beam that drains the colour and strength from an armoured warrior who is slowly cracking and turning to grey stone. Setting: abandoned stone ruins covered in poisonous vines, eerie green mist, petrified statues of past victims in the background, cold moonlight, menacing.
+```

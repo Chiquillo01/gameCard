@@ -102,11 +102,17 @@ function weakenAllMonsters(ctx, args) {
     : allFieldMonsters(ctx.state);
   all.forEach((m) => addPermanentMod(m, { atk: 0, def: -(args.amount || 0) }, ctxSource(ctx)));
   log(ctx.state, `${args.side === 'opponent' ? 'Los monstruos del oponente' : 'Todos los monstruos'} pierden ${args.amount} de Vida (por ${ctxSource(ctx)}).`);
+  destroyAtVida(ctx, all, args.destroyAt);
+}
+
+// "Si queda con N Vida (o menos) es destruido" (Otyugh, Cocatriz), once everything that changes it
+// (Mantícora doubles it) is counted. The real Vida, which goes below 0 (the board shows 0): "si queda
+// con -1 Vida" is not the same as 0.
+function destroyAtVida(ctx, monsters, destroyAt) {
   require('../effectEngine').recomputeContinuous(ctx.state);
-  if (args.destroyAt == null) return;
-  // The real Vida, which goes below 0 (the board shows 0): "si queda con -1 Vida" is not the same as 0.
+  if (destroyAt == null) return;
   const vida = (m) => m.baseDef + ((m.tempBuff || {}).def || 0);
-  const dead = all.filter((m) => getFieldMonster(ctx.state, m.instanceId) && vida(m) <= args.destroyAt).map((m) => m.instanceId);
+  const dead = monsters.filter((m) => getFieldMonster(ctx.state, m.instanceId) && vida(m) <= destroyAt).map((m) => m.instanceId);
   if (dead.length) require('./fieldActions').destroy(ctx, { target: 'selected' }, dead);
 }
 
@@ -460,6 +466,7 @@ function grantBuff(ctx, args, targets) {
       addPermanentMod(m, gain, ctxSource(ctx));
       logStatChange(ctx, m.instanceId, gain);
     });
+    if (args.destroyAt != null) destroyAtVida(ctx, matched, args.destroyAt);
     return;
   }
   matched.forEach((m) => addTempMod(m, buff, ctxSource(ctx)));
