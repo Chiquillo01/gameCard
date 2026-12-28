@@ -7951,7 +7951,7 @@
   },
   {
     "name": "Trasgo del Bosque Oscuro",
-    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798490154/Gemini_Generated_Image_3f5851fdb9a3bd5f.jpg",
     "attribute": "Tierra",
     "type": "Hada",
     "breed": "Hada",
@@ -7973,7 +7973,7 @@
   },
   {
     "name": "Ventolín del Bosque Oscuro",
-    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798490154/Gemini_Generated_Image_b34c3553386b47e8.jpg",
     "attribute": "Viento",
     "type": "Hada",
     "breed": "Hada",
@@ -7995,7 +7995,7 @@
   },
   {
     "name": "Niebla del Bosque Oscuro",
-    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798490155/Gemini_Generated_Image_d07819a7ec203e12.jpg",
     "attribute": "none",
     "type": "instant",
     "description": "-",
@@ -8020,7 +8020,7 @@
   },
   {
     "name": "Llamada del Bosque Oscuro",
-    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798490155/Gemini_Generated_Image_d81490407a66a43f.jpg",
     "attribute": "none",
     "type": "normal",
     "description": "-",
