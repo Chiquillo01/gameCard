@@ -2247,7 +2247,7 @@
   {
     "name": "Íncubo",
     "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798220189/91.png",
-    "attribute": "Oscuridad",
+    "attribute": "Fuego",
     "type": "Pecador",
     "breed": "Pecador",
     "family": "Inframundo",
@@ -2271,7 +2271,7 @@
   {
     "name": "Súcubo",
     "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798220085/92.png",
-    "attribute": "Oscuridad",
+    "attribute": "Fuego",
     "type": "Pecador",
     "breed": "Pecador",
     "family": "Inframundo",
