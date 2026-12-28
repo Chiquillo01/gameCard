@@ -7922,5 +7922,31 @@
       "COCATRIZ_WEAKEN"
     ],
     "obtainable": false
+  },
+  {
+    "name": "Archivo Perdido",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "none",
+    "type": "normal",
+    "description": "-",
+    "rarity": "epic",
+    "category": "support",
+    "subtype": "normal",
+    "expansion": "SC",
+    "effect": "Activación 1, elige 1:\n• Añade a tu Mano \"Biblioteca Ancestral\" de tu Mazo.\n• Añade a tu Mano \"Bibliotecaria\" o \"Bibliotecario\" de tu Mazo.\nActivación 2, exilia esta carta de tu Cementerio:\n• Añade a tu Mano \"Biblioteca Ancestral\" de tu Cementerio.",
+    "invocationText": "Activación - 3 Píxel",
+    "state": 2,
+    "number": 411,
+    "activationCost": {
+      "fn": "payPixels",
+      "args": {
+        "amount": 3
+      }
+    },
+    "effectCodes": [
+      "ARCHIVO_PERDIDO_SEARCH",
+      "ARCHIVO_PERDIDO_RECOVER"
+    ],
+    "obtainable": false
   }
 ]

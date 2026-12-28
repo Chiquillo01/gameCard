@@ -543,3 +543,33 @@ describe('Monstruos de bufos y debufos de Bestias', () => {
     expect(monster(state, tough)).toBeUndefined();
   });
 });
+
+describe('Apoyo de Biblioteca', () => {
+  it('Archivo Perdido: finds Biblioteca Ancestral or a Bibliotecari in the Mazo; exiled, brings Biblioteca Ancestral back from the Cementerio', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const [a, b] = [await toHand(state, 0, 'Archivo Perdido'), await toHand(state, 0, 'Archivo Perdido')];
+    const field = await toDeckTop(state, 0, 'Biblioteca Ancestral');
+    const librarian = await toDeckTop(state, 0, 'Bibliotecario');
+    const px = (state.players[0].pixelcoins = 10);
+    expect(play(state, 0, a, [field]).ok).toBe(true);
+    expect(state.players[0].pixelcoins).toBe(px - 3);
+    expect(state.players[0].hand).toContain(field);
+    expect(play(state, 0, b, [librarian]).ok).toBe(true);
+    expect(state.players[0].hand).toContain(librarian);
+    expect(state.players[0].graveyard).toEqual(expect.arrayContaining([a, b]));
+
+    state.graveyardTurn = {}; // a later turn
+    state.players[0].hand = [];
+    const book = await toGraveyard(state, 0, 'Libro de hechizos - Volteo');
+    expect(effect(state, 0, 'ARCHIVO_PERDIDO_RECOVER', a).ok).toBe(false); // nothing to bring back
+    expect(state.players[0].graveyard).toContain(a);
+    const lost = await toGraveyard(state, 0, 'Biblioteca Ancestral');
+    const before = state.players[0].pixelcoins;
+    expect(effect(state, 0, 'ARCHIVO_PERDIDO_RECOVER', a, [lost]).ok).toBe(true);
+    expect(state.players[0].hand).toEqual([lost]);
+    expect(state.players[0].banished).toContain(a);
+    expect(state.players[0].graveyard).toContain(book);
+    expect(state.players[0].pixelcoins).toBe(before);
+  });
+});

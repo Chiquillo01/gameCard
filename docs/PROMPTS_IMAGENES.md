@@ -247,3 +247,9 @@ Detailed pixel art illustration for a fantasy trading card game, same style as t
 ```text
 Detailed pixel art illustration for a fantasy trading card game, same style as the rest of the set: fine retro pixels, rich textures, dramatic atmospheric lighting, a full detailed background scene, the subject large and centred. No text, no letters, no border, no card frame. Landscape 4:3 (423x308). Subject: a sinister cockatrice, a giant rooster with a blood-red crest, sharp beak, dark green feathered wings spread wide and a long scaly serpent tail, its glowing yellow-green eyes casting a sickly beam that drains the colour and strength from an armoured warrior who is slowly cracking and turning to grey stone. Setting: abandoned stone ruins covered in poisonous vines, eerie green mist, petrified statues of past victims in the background, cold moonlight, menacing.
 ```
+
+## 411 · Archivo Perdido
+
+```text
+Detailed pixel art illustration for a fantasy trading card game, same style as the rest of the set: fine retro pixels, rich textures, dramatic atmospheric lighting, a full detailed background scene, the subject large and centred. No text, no letters, no border, no card frame. Landscape 4:3 (423x308). Subject: a forgotten archive vault being rediscovered: a huge ancient tome bound in cracked leather and gold rests open on a stone lectern, and from its glowing pages rises a small luminous vision of a grand ancient library with endless shelves and arches, rebuilding itself out of floating pages and golden light. Setting: a buried underground chamber full of collapsed shelves, scattered scrolls, cobwebs and melted candles, dust floating in a beam of warm light against deep blue shadows, mysterious and hopeful.
+```
