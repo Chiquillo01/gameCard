@@ -6,6 +6,8 @@ Estas cartas tienen todavía una imagen provisional en pixel art hecha por códi
 2. Recórtala a **423x308** y súbela a Cloudinary.
 3. Pon la URL en `text.image` del Excel y pásamela: la cambio en la BD.
 
+**Estilo desde la 411:** las imágenes 400 a 410 salieron demasiado pintadas al lado de las antiguas. Para cartas nuevas, usa el comienzo del prompt de la 411 (hasta "Subject:"), que pide píxeles grandes y pocos colores.
+
 Si alguna no queda bien, añade al final del prompt lo que quieras cambiar.
 
 ## 161 · Perla de Fuego
@@ -251,5 +253,5 @@ Detailed pixel art illustration for a fantasy trading card game, same style as t
 ## 411 · Archivo Perdido
 
 ```text
-Detailed pixel art illustration for a fantasy trading card game, same style as the rest of the set: fine retro pixels, rich textures, dramatic atmospheric lighting, a full detailed background scene, the subject large and centred. No text, no letters, no border, no card frame. Landscape 4:3 (423x308). Subject: a forgotten archive vault being rediscovered: a huge ancient tome bound in cracked leather and gold rests open on a stone lectern, and from its glowing pages rises a small luminous vision of a grand ancient library with endless shelves and arches, rebuilding itself out of floating pages and golden light. Setting: a buried underground chamber full of collapsed shelves, scattered scrolls, cobwebs and melted candles, dust floating in a beam of warm light against deep blue shadows, mysterious and hopeful.
+True 16-bit pixel art, SNES / Mega Drive era RPG scene, for a fantasy trading card game. Drawn on a very low resolution canvas (about 212x154 pixels) and enlarged with nearest-neighbour scaling, so every square pixel is big and clearly visible. Limited palette of about 32 saturated colours, dithering for the shadows and gradients, hard stair-stepped edges, dark pixel outlines, chunky simplified shapes with few small details, flat clusters of colour. NOT a digital painting: no smooth gradients, no soft brush strokes, no blur, no anti-aliasing, no realistic textures, no fine lines. Strong contrast, glowing magical light. No text, no letters, no border, no card frame. Landscape 4:3. Subject: a huge ancient spellbook bound in leather and gold, open on a stone lectern in the centre, a small glowing golden library with arches and shelves rising from its pages, a few loose pages floating around it. Setting: a dark buried archive with collapsed bookshelves, rolled scrolls and lit candles, deep blue and purple shadows against the warm golden light.
 ```
