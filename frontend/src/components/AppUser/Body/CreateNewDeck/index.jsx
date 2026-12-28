@@ -210,6 +210,17 @@ const CreateNewDeck = () => {
               {MAX_FUSION_CARDS}
             </div>
             <TokenSelector availableTokens={ownedTokens} selectedTokens={selectedTokens} onToggleToken={handleToggleToken} />
+            {/* A deck under 40 cards can still be saved to keep building later — it just won't be
+                usable in a duel yet (see the status bar above and Duel's deck picker). Only the
+                hard ceilings (max deck size, max fusion cards) block saving outright. */}
+            <button
+              className={styles.saveDeckButton}
+              disabled={saving || overLimit.length > 0 || deckTitle.trim() === '' || totalMainCards > MAX_DECK_SIZE || totalFusionCards > MAX_FUSION_CARDS}
+              title={overLimit.length > 0 ? 'Quita las copias que sobran (ver el aviso de arriba)' : undefined}
+              onClick={handleSaveDeck}
+            >
+              {saving ? 'Guardando...' : deckId ? 'Actualizar Mazo' : 'Guardar Mazo'}
+            </button>
           </div>
           {overLimit.length > 0 && (
             <div className={styles.limitWarning} role='alert'>
@@ -237,17 +248,6 @@ const CreateNewDeck = () => {
               <CardsCollectedDisplay cards={deckableCards} onAddCard={handleAddCard} addCard={true} />
             </div>
           </div>
-          {/* A deck under 40 cards can still be saved to keep building later — it just won't be
-              usable in a duel yet (see the status bar above and Duel's deck picker). Only the
-              hard ceilings (max deck size, max fusion cards) block saving outright. */}
-          <button
-            className={styles.saveDeckButton}
-            disabled={saving || overLimit.length > 0 || deckTitle.trim() === '' || totalMainCards > MAX_DECK_SIZE || totalFusionCards > MAX_FUSION_CARDS}
-            title={overLimit.length > 0 ? 'Quita las copias que sobran (ver el aviso de arriba)' : undefined}
-            onClick={handleSaveDeck}
-          >
-            {saving ? 'Guardando...' : deckId ? 'Actualizar Mazo' : 'Guardar Mazo'}
-          </button>
         </>
       )}
     </div>

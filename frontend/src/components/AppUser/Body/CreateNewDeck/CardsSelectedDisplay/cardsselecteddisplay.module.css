@@ -1,7 +1,7 @@
 .cardsSelected {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   height: 100%;
   width: 100%;
   position: relative;
@@ -26,16 +26,13 @@
   background-color: rgba(61, 139, 95, 0.2);
 }
 
-/* The two boxes split the panel's height 80/20 instead of just hugging their own content,
-   which used to leave a big blank gap underneath a mostly-empty deck. */
+/* The Mazo Secundario keeps one whole row of cards; the Mazo Principal gets all the rest. */
 .normalCardsContainer {
-  flex: 80 1 0;
+  flex: 1 1 0;
 }
 
 .fusionCardsContainer {
-  flex: 20 0 0;
-  /* Always a whole row of cards. */
-  min-height: 172px;
+  flex: 0 0 166px;
   /* Light tint of the "Compilación" (fusion) category color used on the card badges. */
   background-color: rgba(142, 98, 178, 0.25);
   border-color: #7d5a99;
