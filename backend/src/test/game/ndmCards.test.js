@@ -272,7 +272,8 @@ describe('Biblioteca Ancestral', () => {
     passAll(state);
     expect(effect(state, 0, 'BIBLIOTECA_SEARCH', biblioteca).ok).toBe(false);
     expect(state.players[0].hand).toContain(tecaria);
-    expect(state.players[0].field.territory).toMatchObject({ instanceId: biblioteca });
+    expect(state.players[0].field.territory).toBeFalsy(); // a Permanente: it leaves the Reino zone free
+    expect(state.players[0].field.support.some((s) => s && s.instanceId === biblioteca)).toBe(true);
     expect(paid).toBe(cards.find((c) => c.name === 'Biblioteca Ancestral').activationCost.args.amount);
 
     // The rival's turn: a Castigo from the hand, for 1 Píxel.
