@@ -3433,33 +3433,6 @@
     ]
   },
   {
-    "_id": "CATAPULTA_CHOICE_DAMAGE",
-    "type": "ignition",
-    "oncePerTurn": true,
-    "conditions": [],
-    "requiresTarget": false,
-    "actions": [
-      {
-        "fn": "burnOpponent",
-        "args": {
-          "amount": 1
-        }
-      },
-      {
-        "fn": "destroy",
-        "args": {
-          "side": "any",
-          "zone": "monster",
-          "faceUp": true,
-          "maxDef": 3,
-          "pick": "random",
-          "count": 1
-        }
-      }
-    ],
-    "choice": true
-  },
-  {
     "_id": "ARPIA_DORADA_ALL_BUFF",
     "type": "continuous",
     "oncePerTurn": false,
@@ -13760,6 +13733,273 @@
           "filter": {
             "name": "Hada del Bosque Oscuro"
           }
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [],
+    "_id": "APRENDIZ_CONSTRUCTOR_SEARCH",
+    "type": "triggered",
+    "trigger": {
+      "fn": "onSummon"
+    },
+    "actions": [
+      {
+        "fn": "addCardToHandFromDeck",
+        "args": {
+          "count": 1,
+          "filter": {
+            "name": "Enano Constructor"
+          }
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [],
+    "_id": "AUTOMATA_ONSUMMON_GEARS",
+    "type": "triggered",
+    "trigger": {
+      "fn": "onSummon"
+    },
+    "actions": [
+      {
+        "fn": "addCounter",
+        "args": {
+          "counter": "gear",
+          "amount": 2
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [
+      {
+        "fn": "faceUp"
+      }
+    ],
+    "_id": "AUTOMATA_GEAR_ATK",
+    "type": "continuous",
+    "actions": [
+      {
+        "fn": "statFromCounterCount",
+        "args": {
+          "counter": "gear",
+          "stats": [
+            "atk"
+          ]
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [],
+    "_id": "REPUESTO_GEARS_BUFF",
+    "type": "activated",
+    "trigger": {
+      "fn": "onActivation",
+      "args": {
+        "phase": "all",
+        "from": "hand"
+      }
+    },
+    "requiresTarget": true,
+    "actions": [
+      {
+        "fn": "grantBuff",
+        "args": {
+          "target": "selected",
+          "side": "self",
+          "zone": "monster",
+          "filter": {
+            "breed": "Maquina"
+          },
+          "buff": {
+            "def": 2
+          },
+          "duration": "endOfTurn",
+          "prompt": "Elige el monstruo Máquina que recibe los Engranajes"
+        }
+      },
+      {
+        "fn": "addCounter",
+        "args": {
+          "target": "previous",
+          "counter": "gear",
+          "amount": 2
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [],
+    "_id": "TALLER_ENGRANAJE_BUFF",
+    "type": "continuous",
+    "trigger": {
+      "fn": "whileOnField"
+    },
+    "actions": [
+      {
+        "fn": "grantBuff",
+        "args": {
+          "filter": {
+            "breed": "Maquina"
+          },
+          "buff": {
+            "atk": 1,
+            "def": 2
+          }
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": true,
+    "conditions": [],
+    "_id": "TALLER_ENGRANAJE_GEAR",
+    "type": "activated",
+    "trigger": {
+      "fn": "onActivation",
+      "args": {
+        "phase": "main"
+      }
+    },
+    "requiresTarget": true,
+    "actions": [
+      {
+        "fn": "addCounter",
+        "args": {
+          "target": "selected",
+          "counter": "gear",
+          "amount": 1,
+          "prompt": "Elige la carta de tu Campo que gana 1 Engranaje"
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [],
+    "_id": "COLOSO_SPECIAL_SUMMON",
+    "type": "summon_rule",
+    "cost": {
+      "fn": "spendFieldCounters",
+      "args": {
+        "counter": "gear",
+        "amount": 3
+      }
+    },
+    "actions": [
+      {
+        "fn": "specialSummon",
+        "args": {
+          "card": "self",
+          "zone": "field"
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": true,
+    "conditions": [],
+    "_id": "COLOSO_DESTROY",
+    "type": "ignition",
+    "requiresTarget": true,
+    "cost": {
+      "fn": "spendFieldCounters",
+      "args": {
+        "counter": "gear",
+        "amount": 2
+      }
+    },
+    "actions": [
+      {
+        "fn": "destroy",
+        "args": {
+          "target": "selected",
+          "side": "opponent",
+          "prompt": "Elige la carta de tu oponente que se destruye"
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": true,
+    "conditions": [
+      {
+        "fn": "limitPerTurn",
+        "args": {
+          "name": "Catapulta",
+          "max": 1
+        }
+      }
+    ],
+    "_id": "CATAPULTA_BURN",
+    "type": "ignition",
+    "requiresTarget": false,
+    "cost": {
+      "fn": "spendFieldCounters",
+      "args": {
+        "counter": "gear",
+        "amount": 1
+      }
+    },
+    "actions": [
+      {
+        "fn": "burnOpponent",
+        "args": {
+          "amount": 1
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": true,
+    "conditions": [
+      {
+        "fn": "limitPerTurn",
+        "args": {
+          "name": "Catapulta",
+          "max": 1
+        }
+      }
+    ],
+    "_id": "CATAPULTA_DESTROY",
+    "type": "ignition",
+    "requiresTarget": false,
+    "cost": {
+      "fn": "spendFieldCounters",
+      "args": {
+        "counter": "gear",
+        "amount": 2
+      }
+    },
+    "actions": [
+      {
+        "fn": "destroy",
+        "args": {
+          "side": "any",
+          "zone": "monster",
+          "faceUp": true,
+          "maxDef": 3,
+          "pick": "random",
+          "count": 1
         }
       }
     ],

@@ -5141,7 +5141,7 @@
     "rarity": "common",
     "category": "fusion",
     "expansion": "NdM",
-    "effect": "Una vez por turno. Coste: retira Engranajes de tu Campo (por determinar). Elige 1:\n• Inflige 1 de daño a tu oponente.\n• Destruye 1 monstruo boca arriba al azar con 3 o menos Vida.",
+    "effect": "Una vez por turno, elige 1:\n• (Retira 1 Engranaje de tu Campo) Inflige 1 de daño a tu oponente.\n• (Retira 2 Engranajes de tu Campo) Destruye 1 monstruo boca arriba al azar con 3 o menos Vida.",
     "invocationText": "Compilación - 2 Tokens Balista",
     "atk": 1,
     "def": 5,
@@ -5161,7 +5161,8 @@
       }
     },
     "effectCodes": [
-      "CATAPULTA_CHOICE_DAMAGE"
+      "CATAPULTA_BURN",
+      "CATAPULTA_DESTROY"
     ],
     "obtainable": false
   },
@@ -8063,6 +8064,126 @@
     "effectCodes": [
       "DIANU_BO_REVIVE",
       "DIANU_BO_CALL_HADA"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Aprendiz del Constructor",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "Tierra",
+    "type": "Enano",
+    "breed": "Enano",
+    "family": "Humano",
+    "description": "-",
+    "rarity": "common",
+    "category": "monster",
+    "expansion": "SC",
+    "effect": "Al ser invocada:\n• Añade a tu Mano \"Enano Constructor\" de tu Mazo.",
+    "atk": 1,
+    "def": 2,
+    "level": 2,
+    "state": 4,
+    "number": 417,
+    "effectCodes": [
+      "APRENDIZ_CONSTRUCTOR_SEARCH"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Autómata de Engranaje",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "Metal",
+    "type": "Maquina",
+    "breed": "Maquina",
+    "family": "Objeto",
+    "description": "-",
+    "rarity": "common",
+    "category": "monster",
+    "expansion": "SC",
+    "effect": "Al ser invocada:\n• Esta carta gana 2 Engranajes.\nGana +1 Atk por cada Engranaje que tenga.",
+    "atk": 2,
+    "def": 4,
+    "level": 3,
+    "state": 4,
+    "number": 418,
+    "effectCodes": [
+      "AUTOMATA_ONSUMMON_GEARS",
+      "AUTOMATA_GEAR_ATK"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Engranaje de Repuesto",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "none",
+    "type": "instant",
+    "description": "-",
+    "rarity": "common",
+    "category": "support",
+    "subtype": "instant",
+    "expansion": "SC",
+    "effect": "Activación 1, selecciona 1 monstruo Máquina que controles:\n• Pon 2 Engranajes sobre él, y gana +2 Vida hasta el final del turno.",
+    "invocationText": "Activación - 2 Píxel",
+    "state": 4,
+    "number": 419,
+    "activationCost": {
+      "fn": "payPixels",
+      "args": {
+        "amount": 2
+      }
+    },
+    "effectCodes": [
+      "REPUESTO_GEARS_BUFF"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Taller de Engranaje",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "none",
+    "type": "field",
+    "description": "-",
+    "rarity": "rare",
+    "category": "support",
+    "subtype": "field",
+    "expansion": "SC",
+    "effect": "Los monstruos Máquina que controles ganan +1 Atk y +2 Vida.\nUna vez por turno, selecciona 1 carta en tu Campo:\n• Pon 1 Engranaje sobre ella.",
+    "invocationText": "Activación - 3 Píxel",
+    "state": 3,
+    "number": 420,
+    "activationCost": {
+      "fn": "payPixels",
+      "args": {
+        "amount": 3
+      }
+    },
+    "effectCodes": [
+      "TALLER_ENGRANAJE_BUFF",
+      "TALLER_ENGRANAJE_GEAR"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Coloso de Engranaje",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "Metal",
+    "type": "Maquina",
+    "breed": "Maquina",
+    "family": "Objeto",
+    "description": "-",
+    "rarity": "rare",
+    "category": "monster",
+    "expansion": "SC",
+    "effect": "Una vez por turno. Coste: retira 2 Engranajes de tu Campo:\n• Destruye 1 carta en el Campo de tu oponente.",
+    "invocationText": "Invocación especial: Coste: retira 3 Engranajes de tu Campo.",
+    "atk": 5,
+    "def": 5,
+    "level": 6,
+    "state": 3,
+    "number": 421,
+    "effectCodes": [
+      "COLOSO_SPECIAL_SUMMON",
+      "COLOSO_DESTROY"
     ],
     "obtainable": false
   }

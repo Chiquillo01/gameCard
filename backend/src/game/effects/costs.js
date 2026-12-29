@@ -241,6 +241,38 @@ function spendCounter(ctx, args) {
   return true;
 }
 
+// "Retira N Engranajes de tu Campo" (Coloso de Engranaje, Catapulta): from any of the player's own
+// cards. Each card picked gives all it has, in the order picked, until the cost is covered.
+function counterHolders(ctx, args) {
+  const { field } = player(ctx.state, ctx.controllerIndex);
+  return [...field.monsters, ...field.support, field.territory]
+    .filter((e) => e && ((e.counters || {})[args.counter] || 0) > 0)
+    .map((entry) => ({ id: entry.instanceId, entry, amount: entry.counters[args.counter] }));
+}
+
+function spendFieldCounters(ctx, args, picks) {
+  const holders = counterHolders(ctx, args);
+  let left = args.amount || 1;
+  if (holders.reduce((sum, h) => sum + h.amount, 0) < left) return false;
+  const picked = (picks || []).map((id) => holders.find((h) => h.id === id)).filter(Boolean);
+  [...new Set([...picked, ...holders])].forEach((h) => {
+    const taken = Math.min(left, h.amount);
+    h.entry.counters[args.counter] -= taken;
+    left -= taken;
+  });
+  return true;
+}
+
+// What's still to be chosen for that cost: nothing when the picks cover it or there's no real choice.
+function pendingCounterHolders(ctx, args, targets) {
+  const holders = counterHolders(ctx, args);
+  const picked = holders.filter((h) => (targets || []).includes(h.id));
+  const left = (args.amount || 1) - picked.reduce((sum, h) => sum + h.amount, 0);
+  const rest = holders.filter((h) => !picked.includes(h));
+  const total = rest.reduce((sum, h) => sum + h.amount, 0);
+  return left <= 0 || rest.length <= 1 || total <= left ? null : rest.map((h) => h.id);
+}
+
 // "Revela esta carta y un [filter] de tu Mano" (Licántropo Albino) — nothing moves, but the
 // revealed card is remembered for the effect that follows.
 function revealCards(ctx, args, picks) {
@@ -275,6 +307,7 @@ const registry = {
   banishSelf,
   revealCards,
   spendCounter,
+  spendFieldCounters,
   destroyMonster,
   destroyOwnMonster,
   sendToGraveyard,
@@ -359,6 +392,13 @@ const COST_PROMPTS = {
 // itself is never mistaken for a cost payment.
 function pendingCostChoice(ctx, cost, targets) {
   if (!cost) return null;
+  if (cost.fn === 'spendFieldCounters') {
+    const holders = pendingCounterHolders(ctx, cost.args || {}, targets);
+    if (!holders) return null;
+    const options = holders.map((id) => describeCostCandidate(ctx.state, id));
+    options.prompt = 'Elige de qué carta retiras los contadores';
+    return options;
+  }
   const poolFn = CHOICE_COST_POOLS[cost.fn];
   if (!poolFn) return null;
   const pool = poolFn(ctx, cost.args || {});

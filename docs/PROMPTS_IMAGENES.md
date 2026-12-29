@@ -285,3 +285,33 @@ True 16-bit pixel art, SNES / Mega Drive era RPG scene, for a fantasy trading ca
 ```text
 True 16-bit pixel art, SNES / Mega Drive era RPG scene, for a fantasy trading card game. Drawn on a very low resolution canvas (about 212x154 pixels) and enlarged with nearest-neighbour scaling, so every square pixel is big and clearly visible. Limited palette of about 32 saturated colours, dithering for the shadows and gradients, hard stair-stepped edges, dark pixel outlines, chunky simplified shapes with few small details, flat clusters of colour. NOT a digital painting: no smooth gradients, no soft brush strokes, no blur, no anti-aliasing, no realistic textures, no fine lines. Strong contrast, glowing magical light. No text, no letters, no border, no card frame. Landscape 4:3. Subject: a tall trickster forest demon from Asturian folklore, half goat and half man, long curved horns, glowing yellow eyes, black fur and hooves, a wide mocking smile, one hand raised with purple fire that pulls ghostly forest creatures out of the ground. Setting: a clearing in a black twisted forest, a blood-orange moon behind the trees, purple flames and dark blue shadows.
 ```
+
+## 417 · Aprendiz del Constructor
+
+```text
+True 16-bit pixel art, SNES / Mega Drive era RPG scene, for a fantasy trading card game. Drawn on a very low resolution canvas (about 212x154 pixels) and enlarged with nearest-neighbour scaling, so every square pixel is big and clearly visible. Limited palette of about 32 saturated colours, dithering for the shadows and gradients, hard stair-stepped edges, dark pixel outlines, chunky simplified shapes with few small details, flat clusters of colour. NOT a digital painting: no smooth gradients, no soft brush strokes, no blur, no anti-aliasing, no realistic textures, no fine lines. Strong contrast, glowing magical light. No text, no letters, no border, no card frame. Landscape 4:3. Subject: a young dwarf apprentice with a short red beard, oversized goggles and a leather apron, proudly holding up a big brass gear with one hand and a wrench with the other, a rolled blueprint under the arm, a half-built small ballista behind. Setting: a dwarven forge workshop with glowing furnaces, hanging tools and sparks, warm orange light against dark brown shadows.
+```
+
+## 418 · Autómata de Engranaje
+
+```text
+True 16-bit pixel art, SNES / Mega Drive era RPG scene, for a fantasy trading card game. Drawn on a very low resolution canvas (about 212x154 pixels) and enlarged with nearest-neighbour scaling, so every square pixel is big and clearly visible. Limited palette of about 32 saturated colours, dithering for the shadows and gradients, hard stair-stepped edges, dark pixel outlines, chunky simplified shapes with few small details, flat clusters of colour. NOT a digital painting: no smooth gradients, no soft brush strokes, no blur, no anti-aliasing, no realistic textures, no fine lines. Strong contrast, glowing magical light. No text, no letters, no border, no card frame. Landscape 4:3. Subject: a sturdy humanoid automaton made of brass and iron plates, big round chest with spinning gears visible inside, one glowing blue eye, heavy fists, steam puffing from pipes on its back. Setting: a dark clockwork factory with giant turning cogs on the walls, orange furnace glow and blue shadows.
+```
+
+## 419 · Engranaje de Repuesto
+
+```text
+True 16-bit pixel art, SNES / Mega Drive era RPG scene, for a fantasy trading card game. Drawn on a very low resolution canvas (about 212x154 pixels) and enlarged with nearest-neighbour scaling, so every square pixel is big and clearly visible. Limited palette of about 32 saturated colours, dithering for the shadows and gradients, hard stair-stepped edges, dark pixel outlines, chunky simplified shapes with few small details, flat clusters of colour. NOT a digital painting: no smooth gradients, no soft brush strokes, no blur, no anti-aliasing, no realistic textures, no fine lines. Strong contrast, glowing magical light. No text, no letters, no border, no card frame. Landscape 4:3. Subject: a shining golden spare gear floating in the centre and snapping into the open chest of a damaged iron machine, bright sparks and a ring of blue energy where it fits, small bolts flying around. Setting: a messy repair bench full of cogs, springs and tools, dark workshop background with warm lamp light.
+```
+
+## 420 · Taller de Engranaje
+
+```text
+True 16-bit pixel art, SNES / Mega Drive era RPG scene, for a fantasy trading card game. Drawn on a very low resolution canvas (about 212x154 pixels) and enlarged with nearest-neighbour scaling, so every square pixel is big and clearly visible. Limited palette of about 32 saturated colours, dithering for the shadows and gradients, hard stair-stepped edges, dark pixel outlines, chunky simplified shapes with few small details, flat clusters of colour. NOT a digital painting: no smooth gradients, no soft brush strokes, no blur, no anti-aliasing, no realistic textures, no fine lines. Strong contrast, glowing magical light. No text, no letters, no border, no card frame. Landscape 4:3. Subject: a huge underground dwarven workshop seen from the front, an enormous central gear turning above a glowing furnace, conveyor belts carrying cogs, cranes lifting parts of a war machine, small dwarf workers. Setting: a cavern of stone arches and iron beams, orange molten metal light, blue steam and deep shadows.
+```
+
+## 421 · Coloso de Engranaje
+
+```text
+True 16-bit pixel art, SNES / Mega Drive era RPG scene, for a fantasy trading card game. Drawn on a very low resolution canvas (about 212x154 pixels) and enlarged with nearest-neighbour scaling, so every square pixel is big and clearly visible. Limited palette of about 32 saturated colours, dithering for the shadows and gradients, hard stair-stepped edges, dark pixel outlines, chunky simplified shapes with few small details, flat clusters of colour. NOT a digital painting: no smooth gradients, no soft brush strokes, no blur, no anti-aliasing, no realistic textures, no fine lines. Strong contrast, glowing magical light. No text, no letters, no border, no card frame. Landscape 4:3. Subject: a colossal war golem of black iron and brass seen from below, gears turning in its shoulders and chest, a burning orange core, one giant hammer fist raised to smash, broken cogs falling around it. Setting: a ruined battlefield at night with a crumbling castle wall, smoke, orange fire and dark blue sky.
+```

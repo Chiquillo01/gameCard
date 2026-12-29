@@ -671,3 +671,97 @@ describe('Apoyo de Bosque Oscuro', () => {
     expect(state.players[0].pixelcoins).toBe(10 - 4 + 1);
   });
 });
+
+describe('Apoyo de Engranajes', () => {
+  const gears = (state, id) => {
+    const e = state.players.flatMap((p) => [...p.field.monsters, ...p.field.support, p.field.territory]).find((x) => x && x.instanceId === id);
+    return ((e && e.counters) || {}).gear || 0;
+  };
+  const setGears = (state, id, n) => { monster(state, id).counters = { gear: n }; };
+
+  it('Aprendiz del Constructor adds Enano Constructor from the Mazo', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const enano = await toDeckTop(state, 0, 'Enano Constructor');
+    const aprendiz = await onField(state, 0, 'Aprendiz del Constructor');
+    summoned(state, 0, aprendiz);
+    answer(state);
+    expect(state.players[0].hand).toContain(enano);
+  });
+
+  it('Autómata: 2 Engranajes when summoned, +1 Atk for each one it has', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const automata = await onField(state, 0, 'Autómata de Engranaje');
+    expect(statsOf(state, automata)).toMatchObject({ atk: 2, def: 4 });
+    summoned(state, 0, automata);
+    answer(state);
+    expect(gears(state, automata)).toBe(2);
+    expect(statsOf(state, automata)).toMatchObject({ atk: 4, def: 4 });
+  });
+
+  it('Engranaje de Repuesto: 2 Engranajes and +2 Vida this turn, only for your own Máquina', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    state.players[0].pixelcoins = 5;
+    const card = await toHand(state, 0, 'Engranaje de Repuesto');
+    const slime = await onField(state, 0, 'Slime');
+    await onField(state, 1, 'Golpeador de Engranaje');
+    expect(play(state, 0, card, [slime]).ok).toBe(false);
+    const machine = await onField(state, 0, 'Golpeador de Engranaje');
+    const base = statsOf(state, machine);
+    expect(play(state, 0, card, [machine]).ok).toBe(true);
+    expect(gears(state, machine)).toBe(2);
+    expect(statsOf(state, machine).def).toBe(base.def + 2);
+  });
+
+  it('Taller de Engranaje: your Máquinas +1/+2; once per turn 1 Engranaje on a card of your Campo', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    state.players[0].pixelcoins = 5;
+    const [mine, slime, rival] = [await onField(state, 0, 'Golpeador de Engranaje'), await onField(state, 0, 'Slime'), await onField(state, 1, 'Golpeador de Engranaje')];
+    const before = [mine, slime, rival].map((id) => statsOf(state, id));
+    const taller = await toHand(state, 0, 'Taller de Engranaje');
+    expect(play(state, 0, taller).ok).toBe(true);
+    expect(state.players[0].field.territory).toMatchObject({ instanceId: taller });
+    expect(statsOf(state, mine)).toMatchObject({ atk: before[0].atk + 1, def: before[0].def + 2 });
+    [slime, rival].forEach((id, i) => expect(statsOf(state, id)).toMatchObject({ atk: before[i + 1].atk, def: before[i + 1].def }));
+    expect(effect(state, 0, 'TALLER_ENGRANAJE_GEAR', taller, [mine]).ok).toBe(true);
+    expect(gears(state, mine)).toBe(1);
+    expect(effect(state, 0, 'TALLER_ENGRANAJE_GEAR', taller, [mine]).ok).toBe(false);
+  });
+
+  it('Coloso: special summoned for 3 Engranajes of your Campo, picking which cards give them; 2 more destroy a rival card once per turn', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const coloso = await toHand(state, 0, 'Coloso de Engranaje');
+    const [a, b, rivalMachine] = [await onField(state, 0, 'Golpeador de Engranaje'), await onField(state, 0, 'Machacador de Engranaje'), await onField(state, 1, 'Golpeador de Engranaje')];
+    const summon = (picks) => act(state, 0, { type: 'SPECIAL_SUMMON', instanceId: coloso }, picks);
+    setGears(state, a, 1); setGears(state, b, 1); setGears(state, rivalMachine, 5);
+    expect(summon().ok).toBe(false); // the rival's Engranajes don't pay
+    expect([gears(state, a), gears(state, b)]).toEqual([1, 1]);
+    setGears(state, a, 4); setGears(state, b, 3);
+    expect(summon([b]).ok).toBe(true);
+    expect([gears(state, a), gears(state, b), gears(state, rivalMachine)]).toEqual([4, 0, 5]);
+    expect(monster(state, coloso)).toBeDefined();
+    expect(effect(state, 0, 'COLOSO_DESTROY', coloso, [rivalMachine]).ok).toBe(true);
+    expect(monster(state, rivalMachine)).toBeUndefined();
+    expect(gears(state, a)).toBe(2);
+    const slime = await onField(state, 1, 'Slime');
+    expect(effect(state, 0, 'COLOSO_DESTROY', coloso, [slime]).ok).toBe(false);
+  });
+
+  it('Catapulta: 1 Engranaje of your Campo for 1 damage or 2 to destroy a monster, one of them per turn', async () => {
+    const state = await makeDuel();
+    toPhase(state, 'main1', 0);
+    const catapulta = await onField(state, 0, 'Catapulta');
+    const machine = await onField(state, 0, 'Golpeador de Engranaje');
+    expect(effect(state, 0, 'CATAPULTA_BURN', catapulta).ok).toBe(false);
+    setGears(state, machine, 3);
+    const vp = state.players[1].vp;
+    expect(effect(state, 0, 'CATAPULTA_BURN', catapulta).ok).toBe(true);
+    expect(state.players[1].vp).toBe(vp - 1);
+    expect(gears(state, machine)).toBe(2);
+    expect(effect(state, 0, 'CATAPULTA_DESTROY', catapulta).ok).toBe(false); // already used one
+  });
+});

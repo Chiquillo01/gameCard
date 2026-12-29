@@ -570,7 +570,7 @@ function mirrorEvent(ctx, args) {
 
 function addCounter(ctx, args, targets) {
   const instanceId = (targets && targets[0]) || ctx.sourceInstanceId;
-  const m = ctx.state.players.flatMap((p) => p.field.support.concat(p.field.monsters)).find((x) => x && x.instanceId === instanceId);
+  const m = ctx.state.players.flatMap((p) => [...p.field.support, ...p.field.monsters, p.field.territory]).find((x) => x && x.instanceId === instanceId);
   if (!m) return;
   m.counters = m.counters || {};
   m.counters[args.counter] = (m.counters[args.counter] || 0) + (args.amount || 1);

@@ -94,6 +94,7 @@ const COSTS = {
   discart: (a) => `Descarta ${count(a.count, 'carta(s)')}`,
   discardCard: (a) => `Descarta ${count(a.count, 'carta(s)')}`,
   discardCards: (a) => `Descarta ${count(a.count, what(a))}`,
+  spendFieldCounters: (a) => `Retira ${n(a.amount)} ${a.counter === 'gear' ? 'Engranaje(s)' : 'contador(es)'} de tu Campo`,
   spendCounter: (a) => `Gasta ${n(a.amount)} contador(es)`,
   tributeSelf: () => 'Sacrifica esta carta',
   tributeMonster: (a) => `Sacrifica ${count(a.count, 'monstruo(s)')}`,
