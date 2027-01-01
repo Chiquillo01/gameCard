@@ -315,3 +315,177 @@ True 16-bit pixel art, SNES / Mega Drive era RPG scene, for a fantasy trading ca
 ```text
 True 16-bit pixel art, SNES / Mega Drive era RPG scene, for a fantasy trading card game. Drawn on a very low resolution canvas (about 212x154 pixels) and enlarged with nearest-neighbour scaling, so every square pixel is big and clearly visible. Limited palette of about 32 saturated colours, dithering for the shadows and gradients, hard stair-stepped edges, dark pixel outlines, chunky simplified shapes with few small details, flat clusters of colour. NOT a digital painting: no smooth gradients, no soft brush strokes, no blur, no anti-aliasing, no realistic textures, no fine lines. Strong contrast, glowing magical light. No text, no letters, no border, no card frame. Landscape 4:3. Subject: a colossal war golem of black iron and brass seen from below, gears turning in its shoulders and chest, a burning orange core, one giant hammer fist raised to smash, broken cogs falling around it. Setting: a ruined battlefield at night with a crumbling castle wall, smoke, orange fire and dark blue sky.
 ```
+
+## 422 · Corneta Goblin
+
+```text
+True 16-bit pixel art, SNES / Mega Drive era RPG scene, for a fantasy trading card game. Drawn on a very low resolution canvas (about 212x154 pixels) and enlarged with nearest-neighbour scaling, so every square pixel is big and clearly visible. Limited palette of about 32 saturated colours, dithering for the shadows and gradients, hard stair-stepped edges, dark pixel outlines, chunky simplified shapes with few small details, flat clusters of colour. NOT a digital painting: no smooth gradients, no soft brush strokes, no blur, no anti-aliasing, no realistic textures, no fine lines. Strong contrast, glowing magical light. No text, no letters, no border, no card frame. Landscape 4:3. Subject: a small green goblin herald with huge ears blowing with puffed cheeks into an enormous curved bone horn, golden sound waves bursting from it, ragged red banner tied to the horn, two tiny goblins running out from behind. Setting: a muddy goblin camp of wooden palisades and crooked tents, orange sunset light and dark green shadows.
+```
+
+## 423 · Goblin Chamán
+
+```text
+True 16-bit pixel art, SNES / Mega Drive era RPG scene, for a fantasy trading card game. Drawn on a very low resolution canvas (about 212x154 pixels) and enlarged with nearest-neighbour scaling, so every square pixel is big and clearly visible. Limited palette of about 32 saturated colours, dithering for the shadows and gradients, hard stair-stepped edges, dark pixel outlines, chunky simplified shapes with few small details, flat clusters of colour. NOT a digital painting: no smooth gradients, no soft brush strokes, no blur, no anti-aliasing, no realistic textures, no fine lines. Strong contrast, glowing magical light. No text, no letters, no border, no card frame. Landscape 4:3. Subject: an old hunched goblin shaman with long ears, a feathered bone mask pushed up on the forehead, necklaces of teeth, holding a crooked staff topped with a burning skull, orange flames forming the shape of a grinning goblin face above it. Setting: a dark cave with painted walls and a ritual bonfire, warm fire light and deep purple shadows.
+```
+
+## 424 · Motín Goblin
+
+```text
+True 16-bit pixel art, SNES / Mega Drive era RPG scene, for a fantasy trading card game. Drawn on a very low resolution canvas (about 212x154 pixels) and enlarged with nearest-neighbour scaling, so every square pixel is big and clearly visible. Limited palette of about 32 saturated colours, dithering for the shadows and gradients, hard stair-stepped edges, dark pixel outlines, chunky simplified shapes with few small details, flat clusters of colour. NOT a digital painting: no smooth gradients, no soft brush strokes, no blur, no anti-aliasing, no realistic textures, no fine lines. Strong contrast, glowing magical light. No text, no letters, no border, no card frame. Landscape 4:3. Subject: a furious mob of five small green goblins charging towards the viewer, raising torches, rusty knives and pitchforks, mouths wide open, the leader jumping in front. Setting: a burning medieval village street at night, orange flames, thick smoke and dark blue sky.
+```
+
+## 425 · Ataúd Ancestral
+
+```text
+True 16-bit pixel art, SNES / Mega Drive era RPG scene, for a fantasy trading card game. Drawn on a very low resolution canvas (about 212x154 pixels) and enlarged with nearest-neighbour scaling, so every square pixel is big and clearly visible. Limited palette of about 32 saturated colours, dithering for the shadows and gradients, hard stair-stepped edges, dark pixel outlines, chunky simplified shapes with few small details, flat clusters of colour. NOT a digital painting: no smooth gradients, no soft brush strokes, no blur, no anti-aliasing, no realistic textures, no fine lines. Strong contrast, glowing magical light. No text, no letters, no border, no card frame. Landscape 4:3. Subject: an ancient black stone coffin standing open, a pale clawed hand gripping its edge from inside, two glowing red eyes in the darkness within, red mist pouring out, engraved bats and silver chains broken on the lid. Setting: a gothic crypt with arches, melted candles and cobwebs, cold blue light and crimson glow.
+```
+
+## 426 · Ileana, Novia de Drácula
+
+```text
+True 16-bit pixel art, SNES / Mega Drive era RPG scene, for a fantasy trading card game. Drawn on a very low resolution canvas (about 212x154 pixels) and enlarged with nearest-neighbour scaling, so every square pixel is big and clearly visible. Limited palette of about 32 saturated colours, dithering for the shadows and gradients, hard stair-stepped edges, dark pixel outlines, chunky simplified shapes with few small details, flat clusters of colour. NOT a digital painting: no smooth gradients, no soft brush strokes, no blur, no anti-aliasing, no realistic textures, no fine lines. Strong contrast, glowing magical light. No text, no letters, no border, no card frame. Landscape 4:3. Subject: an elegant adult vampire noblewoman with long white hair, pale skin, red eyes, a high-collared dark blue and silver gown covering her fully, holding a glowing blood-red chalice, small bats circling around her. Setting: a gothic castle balcony under a huge blue moon, tall spires, cold blue light with red accents.
+```
+
+## 427 · Sorina, Novia de Drácula
+
+```text
+True 16-bit pixel art, SNES / Mega Drive era RPG scene, for a fantasy trading card game. Drawn on a very low resolution canvas (about 212x154 pixels) and enlarged with nearest-neighbour scaling, so every square pixel is big and clearly visible. Limited palette of about 32 saturated colours, dithering for the shadows and gradients, hard stair-stepped edges, dark pixel outlines, chunky simplified shapes with few small details, flat clusters of colour. NOT a digital painting: no smooth gradients, no soft brush strokes, no blur, no anti-aliasing, no realistic textures, no fine lines. Strong contrast, glowing magical light. No text, no letters, no border, no card frame. Landscape 4:3. Subject: a fierce adult vampire noblewoman with long black hair, glowing crimson eyes, a dark red and black armored gown with a high collar, one hand stretched forward controlling thin red strings of energy that wrap a helpless knight silhouette. Setting: a throne room with red curtains and broken stained glass windows, crimson light and black shadows.
+```
+
+## 428 · Ganzúa Maestra
+
+```text
+True 16-bit pixel art, SNES / Mega Drive era RPG scene, for a fantasy trading card game. Drawn on a very low resolution canvas (about 212x154 pixels) and enlarged with nearest-neighbour scaling, so every square pixel is big and clearly visible. Limited palette of about 32 saturated colours, dithering for the shadows and gradients, hard stair-stepped edges, dark pixel outlines, chunky simplified shapes with few small details, flat clusters of colour. NOT a digital painting: no smooth gradients, no soft brush strokes, no blur, no anti-aliasing, no realistic textures, no fine lines. Strong contrast, glowing magical light. No text, no letters, no border, no card frame. Landscape 4:3. Subject: an ornate golden master lockpick with a skull-shaped handle entering a complex iron lock, tiny gears turning inside the keyhole, golden light escaping from it, a gloved hand in shadow holding the pick. Setting: a heavy vault door in a dark corridor, dark brown and blue tones with a strong golden glow.
+```
+
+## 429 · Saqueadora de Bóvedas
+
+```text
+True 16-bit pixel art, SNES / Mega Drive era RPG scene, for a fantasy trading card game. Drawn on a very low resolution canvas (about 212x154 pixels) and enlarged with nearest-neighbour scaling, so every square pixel is big and clearly visible. Limited palette of about 32 saturated colours, dithering for the shadows and gradients, hard stair-stepped edges, dark pixel outlines, chunky simplified shapes with few small details, flat clusters of colour. NOT a digital painting: no smooth gradients, no soft brush strokes, no blur, no anti-aliasing, no realistic textures, no fine lines. Strong contrast, glowing magical light. No text, no letters, no border, no card frame. Landscape 4:3. Subject: an agile adult female thief in dark purple leather armor with hood and scarf, stepping out of a broken vault, holding a glowing stolen card in one hand and a bag of gold over the shoulder, confident smile. Setting: a treasure vault with piles of coins and open chests, gold highlights and dark violet shadows.
+```
+
+## 430 · Golpe Maestro
+
+```text
+True 16-bit pixel art, SNES / Mega Drive era RPG scene, for a fantasy trading card game. Drawn on a very low resolution canvas (about 212x154 pixels) and enlarged with nearest-neighbour scaling, so every square pixel is big and clearly visible. Limited palette of about 32 saturated colours, dithering for the shadows and gradients, hard stair-stepped edges, dark pixel outlines, chunky simplified shapes with few small details, flat clusters of colour. NOT a digital painting: no smooth gradients, no soft brush strokes, no blur, no anti-aliasing, no realistic textures, no fine lines. Strong contrast, glowing magical light. No text, no letters, no border, no card frame. Landscape 4:3. Subject: three hooded thieves leaping together over a castle wall with daggers drawn, seen from below, the leader in front with a flying cloak, a guard below looking the wrong way. Setting: a full moon over rooftops of a medieval city at night, deep blue sky and yellow windows.
+```
+
+## 431 · Hormiga Obrera
+
+```text
+True 16-bit pixel art, SNES / Mega Drive era RPG scene, for a fantasy trading card game. Drawn on a very low resolution canvas (about 212x154 pixels) and enlarged with nearest-neighbour scaling, so every square pixel is big and clearly visible. Limited palette of about 32 saturated colours, dithering for the shadows and gradients, hard stair-stepped edges, dark pixel outlines, chunky simplified shapes with few small details, flat clusters of colour. NOT a digital painting: no smooth gradients, no soft brush strokes, no blur, no anti-aliasing, no realistic textures, no fine lines. Strong contrast, glowing magical light. No text, no letters, no border, no card frame. Landscape 4:3. Subject: a sturdy brown worker ant standing on its hind legs, big mandibles, carrying a huge green leaf and a small stone over its head, shiny segmented armor, other ants in a line behind it. Setting: an earth tunnel with roots and glowing mushrooms, warm brown tones and soft orange light.
+```
+
+## 432 · Mantis Segadora
+
+```text
+True 16-bit pixel art, SNES / Mega Drive era RPG scene, for a fantasy trading card game. Drawn on a very low resolution canvas (about 212x154 pixels) and enlarged with nearest-neighbour scaling, so every square pixel is big and clearly visible. Limited palette of about 32 saturated colours, dithering for the shadows and gradients, hard stair-stepped edges, dark pixel outlines, chunky simplified shapes with few small details, flat clusters of colour. NOT a digital painting: no smooth gradients, no soft brush strokes, no blur, no anti-aliasing, no realistic textures, no fine lines. Strong contrast, glowing magical light. No text, no letters, no border, no card frame. Landscape 4:3. Subject: a giant emerald green praying mantis warrior with two enormous scythe-like arms crossed and ready to strike, sharp yellow eyes, blade edges shining, cut leaves flying around it. Setting: a dense jungle clearing with giant leaves, green light and dark teal shadows.
+```
+
+## 433 · Metamorfosis
+
+```text
+True 16-bit pixel art, SNES / Mega Drive era RPG scene, for a fantasy trading card game. Drawn on a very low resolution canvas (about 212x154 pixels) and enlarged with nearest-neighbour scaling, so every square pixel is big and clearly visible. Limited palette of about 32 saturated colours, dithering for the shadows and gradients, hard stair-stepped edges, dark pixel outlines, chunky simplified shapes with few small details, flat clusters of colour. NOT a digital painting: no smooth gradients, no soft brush strokes, no blur, no anti-aliasing, no realistic textures, no fine lines. Strong contrast, glowing magical light. No text, no letters, no border, no card frame. Landscape 4:3. Subject: a large cracked cocoon hanging in the centre, bright golden light bursting from the cracks, a powerful insect silhouette with wings and claws emerging from it, fragments of shell flying. Setting: a dark forest hollow with silk threads and dew drops, green shadows and strong golden light.
+```
+
+## 434 · Hormiguero Primigenio
+
+```text
+True 16-bit pixel art, SNES / Mega Drive era RPG scene, for a fantasy trading card game. Drawn on a very low resolution canvas (about 212x154 pixels) and enlarged with nearest-neighbour scaling, so every square pixel is big and clearly visible. Limited palette of about 32 saturated colours, dithering for the shadows and gradients, hard stair-stepped edges, dark pixel outlines, chunky simplified shapes with few small details, flat clusters of colour. NOT a digital painting: no smooth gradients, no soft brush strokes, no blur, no anti-aliasing, no realistic textures, no fine lines. Strong contrast, glowing magical light. No text, no letters, no border, no card frame. Landscape 4:3. Subject: a colossal primeval ant hill shaped like a tower fortress, hundreds of tunnels glowing amber, giant ants, a wasp and a spider walking on its walls, a huge queen silhouette inside the top chamber. Setting: a prehistoric jungle valley with giant ferns, orange dusk sky and green mist.
+```
+
+## 435 · Orco Berserker
+
+```text
+True 16-bit pixel art, SNES / Mega Drive era RPG scene, for a fantasy trading card game. Drawn on a very low resolution canvas (about 212x154 pixels) and enlarged with nearest-neighbour scaling, so every square pixel is big and clearly visible. Limited palette of about 32 saturated colours, dithering for the shadows and gradients, hard stair-stepped edges, dark pixel outlines, chunky simplified shapes with few small details, flat clusters of colour. NOT a digital painting: no smooth gradients, no soft brush strokes, no blur, no anti-aliasing, no realistic textures, no fine lines. Strong contrast, glowing magical light. No text, no letters, no border, no card frame. Landscape 4:3. Subject: a muscular green orc berserker with no armor, covered in scars and red war paint, screaming with eyes glowing red, swinging two huge bloodless battle axes, red rage aura around the body. Setting: a battlefield full of smoke and broken spears, red sky and dark brown ground.
+```
+
+## 436 · Orco Tamborilero
+
+```text
+True 16-bit pixel art, SNES / Mega Drive era RPG scene, for a fantasy trading card game. Drawn on a very low resolution canvas (about 212x154 pixels) and enlarged with nearest-neighbour scaling, so every square pixel is big and clearly visible. Limited palette of about 32 saturated colours, dithering for the shadows and gradients, hard stair-stepped edges, dark pixel outlines, chunky simplified shapes with few small details, flat clusters of colour. NOT a digital painting: no smooth gradients, no soft brush strokes, no blur, no anti-aliasing, no realistic textures, no fine lines. Strong contrast, glowing magical light. No text, no letters, no border, no card frame. Landscape 4:3. Subject: a big green orc hitting a gigantic war drum made of hide and bones with two mallets, orange shock waves coming out of the drum, tusks, fur shoulder pads, mouth open shouting. Setting: an orc war camp on a hill with spiked banners, silhouettes of an army behind, orange dusk light.
+```
+
+## 437 · Sangre por Gloria
+
+```text
+True 16-bit pixel art, SNES / Mega Drive era RPG scene, for a fantasy trading card game. Drawn on a very low resolution canvas (about 212x154 pixels) and enlarged with nearest-neighbour scaling, so every square pixel is big and clearly visible. Limited palette of about 32 saturated colours, dithering for the shadows and gradients, hard stair-stepped edges, dark pixel outlines, chunky simplified shapes with few small details, flat clusters of colour. NOT a digital painting: no smooth gradients, no soft brush strokes, no blur, no anti-aliasing, no realistic textures, no fine lines. Strong contrast, glowing magical light. No text, no letters, no border, no card frame. Landscape 4:3. Subject: a proud orc warrior kneeling with one fist on the chest offering his axe to a stone war altar, red spiritual energy rising from him and turning into two shining golden runes above. Setting: an ancient orc shrine with totems, skulls and braziers, dark red light and black shadows.
+```
+
+## 438 · Todo o Nada
+
+```text
+True 16-bit pixel art, SNES / Mega Drive era RPG scene, for a fantasy trading card game. Drawn on a very low resolution canvas (about 212x154 pixels) and enlarged with nearest-neighbour scaling, so every square pixel is big and clearly visible. Limited palette of about 32 saturated colours, dithering for the shadows and gradients, hard stair-stepped edges, dark pixel outlines, chunky simplified shapes with few small details, flat clusters of colour. NOT a digital painting: no smooth gradients, no soft brush strokes, no blur, no anti-aliasing, no realistic textures, no fine lines. Strong contrast, glowing magical light. No text, no letters, no border, no card frame. Landscape 4:3. Subject: an enormous orc chief jumping from a cliff with an axe raised over the head, body wrapped in blazing red and yellow fire, his horde jumping behind him, all in a desperate final attack. Setting: a stormy canyon with lightning, crimson sky, falling rocks and dark silhouettes of enemies below.
+```
+
+## 439 · Semilla Explosiva
+
+```text
+True 16-bit pixel art, SNES / Mega Drive era RPG scene, for a fantasy trading card game. Drawn on a very low resolution canvas (about 212x154 pixels) and enlarged with nearest-neighbour scaling, so every square pixel is big and clearly visible. Limited palette of about 32 saturated colours, dithering for the shadows and gradients, hard stair-stepped edges, dark pixel outlines, chunky simplified shapes with few small details, flat clusters of colour. NOT a digital painting: no smooth gradients, no soft brush strokes, no blur, no anti-aliasing, no realistic textures, no fine lines. Strong contrast, glowing magical light. No text, no letters, no border, no card frame. Landscape 4:3. Subject: a round plant seed with an angry little face, cracked shell glowing orange from inside like a bomb, a burning green sprout as a fuse on top, small roots as feet, sparks flying. Setting: a forest floor with moss and dry leaves, dark green background and strong orange glow.
+```
+
+## 440 · Brote Curioso
+
+```text
+True 16-bit pixel art, SNES / Mega Drive era RPG scene, for a fantasy trading card game. Drawn on a very low resolution canvas (about 212x154 pixels) and enlarged with nearest-neighbour scaling, so every square pixel is big and clearly visible. Limited palette of about 32 saturated colours, dithering for the shadows and gradients, hard stair-stepped edges, dark pixel outlines, chunky simplified shapes with few small details, flat clusters of colour. NOT a digital painting: no smooth gradients, no soft brush strokes, no blur, no anti-aliasing, no realistic textures, no fine lines. Strong contrast, glowing magical light. No text, no letters, no border, no card frame. Landscape 4:3. Subject: a cute tiny green sprout creature with two big curious eyes peeking out of the soil, one leaf on its head, little root hands holding the edge of the hole, a shining butterfly in front of it. Setting: a sunny garden with flowers and soft grass, light green tones and warm yellow light.
+```
+
+## 441 · Mandrágora Gritona
+
+```text
+True 16-bit pixel art, SNES / Mega Drive era RPG scene, for a fantasy trading card game. Drawn on a very low resolution canvas (about 212x154 pixels) and enlarged with nearest-neighbour scaling, so every square pixel is big and clearly visible. Limited palette of about 32 saturated colours, dithering for the shadows and gradients, hard stair-stepped edges, dark pixel outlines, chunky simplified shapes with few small details, flat clusters of colour. NOT a digital painting: no smooth gradients, no soft brush strokes, no blur, no anti-aliasing, no realistic textures, no fine lines. Strong contrast, glowing magical light. No text, no letters, no border, no card frame. Landscape 4:3. Subject: a mandrake creature with a twisted brown root body shaped like a little old man, leaves and purple flowers as hair, mouth wide open in a terrible scream, purple sound waves deforming the air around it. Setting: a dark swampy garden at night with broken clay pots, purple and green light.
+```
+
+## 442 · Raíces Durmientes
+
+```text
+True 16-bit pixel art, SNES / Mega Drive era RPG scene, for a fantasy trading card game. Drawn on a very low resolution canvas (about 212x154 pixels) and enlarged with nearest-neighbour scaling, so every square pixel is big and clearly visible. Limited palette of about 32 saturated colours, dithering for the shadows and gradients, hard stair-stepped edges, dark pixel outlines, chunky simplified shapes with few small details, flat clusters of colour. NOT a digital painting: no smooth gradients, no soft brush strokes, no blur, no anti-aliasing, no realistic textures, no fine lines. Strong contrast, glowing magical light. No text, no letters, no border, no card frame. Landscape 4:3. Subject: a tangle of thick sleeping roots forming a closed cradle around a dormant flower bud, half of the image above the ground and half below, the bud glowing softly green, little spores floating. Setting: a cross-section of forest soil with stones and crystals, dark brown and emerald tones.
+```
+
+## 443 · Jardín Silencioso
+
+```text
+True 16-bit pixel art, SNES / Mega Drive era RPG scene, for a fantasy trading card game. Drawn on a very low resolution canvas (about 212x154 pixels) and enlarged with nearest-neighbour scaling, so every square pixel is big and clearly visible. Limited palette of about 32 saturated colours, dithering for the shadows and gradients, hard stair-stepped edges, dark pixel outlines, chunky simplified shapes with few small details, flat clusters of colour. NOT a digital painting: no smooth gradients, no soft brush strokes, no blur, no anti-aliasing, no realistic textures, no fine lines. Strong contrast, glowing magical light. No text, no letters, no border, no card frame. Landscape 4:3. Subject: a silent secret garden full of closed flower buds, small hidden eyes shining between the leaves, a stone path leading to an old fountain covered with ivy, glowing blue pollen in the air. Setting: ancient garden walls and a broken arch at dusk, blue and green tones with soft cyan light.
+```
+
+## 444 · Escudera del Sol
+
+```text
+True 16-bit pixel art, SNES / Mega Drive era RPG scene, for a fantasy trading card game. Drawn on a very low resolution canvas (about 212x154 pixels) and enlarged with nearest-neighbour scaling, so every square pixel is big and clearly visible. Limited palette of about 32 saturated colours, dithering for the shadows and gradients, hard stair-stepped edges, dark pixel outlines, chunky simplified shapes with few small details, flat clusters of colour. NOT a digital painting: no smooth gradients, no soft brush strokes, no blur, no anti-aliasing, no realistic textures, no fine lines. Strong contrast, glowing magical light. No text, no letters, no border, no card frame. Landscape 4:3. Subject: a young adult female squire in golden and white armor with a red cape, short orange hair made of soft flames, kneeling with a round sun-shaped shield and a short spear, looking up with determination. Setting: a temple of white marble with a giant sun disk behind, bright golden light and orange clouds.
+```
+
+## 445 · Equipo Sunna - Reactor Solar
+
+```text
+True 16-bit pixel art, SNES / Mega Drive era RPG scene, for a fantasy trading card game. Drawn on a very low resolution canvas (about 212x154 pixels) and enlarged with nearest-neighbour scaling, so every square pixel is big and clearly visible. Limited palette of about 32 saturated colours, dithering for the shadows and gradients, hard stair-stepped edges, dark pixel outlines, chunky simplified shapes with few small details, flat clusters of colour. NOT a digital painting: no smooth gradients, no soft brush strokes, no blur, no anti-aliasing, no realistic textures, no fine lines. Strong contrast, glowing magical light. No text, no letters, no border, no card frame. Landscape 4:3. Subject: a futuristic armor piece shaped like a round solar reactor, rings of white and gold metal spinning around a small burning sun in the centre, energy cables and orange lightning coming out. Setting: a high-tech hangar with dark blue metal walls, holographic panels and strong golden light.
+```
+
+## 446 · Equipo Sunna - Recarga
+
+```text
+True 16-bit pixel art, SNES / Mega Drive era RPG scene, for a fantasy trading card game. Drawn on a very low resolution canvas (about 212x154 pixels) and enlarged with nearest-neighbour scaling, so every square pixel is big and clearly visible. Limited palette of about 32 saturated colours, dithering for the shadows and gradients, hard stair-stepped edges, dark pixel outlines, chunky simplified shapes with few small details, flat clusters of colour. NOT a digital painting: no smooth gradients, no soft brush strokes, no blur, no anti-aliasing, no realistic textures, no fine lines. Strong contrast, glowing magical light. No text, no letters, no border, no card frame. Landscape 4:3. Subject: a mechanical gauntlet of white and gold armor inserting a glowing orange energy cell into its forearm, charge bars of light filling up, sparks and a holographic card returning to the open palm. Setting: a dark blue technological workshop with cables and screens, orange and cyan light.
+```
+
+## 447 · Zombie Guardián
+
+```text
+True 16-bit pixel art, SNES / Mega Drive era RPG scene, for a fantasy trading card game. Drawn on a very low resolution canvas (about 212x154 pixels) and enlarged with nearest-neighbour scaling, so every square pixel is big and clearly visible. Limited palette of about 32 saturated colours, dithering for the shadows and gradients, hard stair-stepped edges, dark pixel outlines, chunky simplified shapes with few small details, flat clusters of colour. NOT a digital painting: no smooth gradients, no soft brush strokes, no blur, no anti-aliasing, no realistic textures, no fine lines. Strong contrast, glowing magical light. No text, no letters, no border, no card frame. Landscape 4:3. Subject: a huge skeleton warrior standing still as a wall, thick yellowed bones, rusty broken armor, holding an enormous cracked tower shield in front of the body, two dim blue lights in the eye sockets. Setting: an old cemetery gate with crooked tombstones, fog, dark blue night and pale moonlight.
+```
+
+## 448 · Nada Fuera de lo Normal
+
+```text
+True 16-bit pixel art, SNES / Mega Drive era RPG scene, for a fantasy trading card game. Drawn on a very low resolution canvas (about 212x154 pixels) and enlarged with nearest-neighbour scaling, so every square pixel is big and clearly visible. Limited palette of about 32 saturated colours, dithering for the shadows and gradients, hard stair-stepped edges, dark pixel outlines, chunky simplified shapes with few small details, flat clusters of colour. NOT a digital painting: no smooth gradients, no soft brush strokes, no blur, no anti-aliasing, no realistic textures, no fine lines. Strong contrast, glowing magical light. No text, no letters, no border, no card frame. Landscape 4:3. Subject: a completely ordinary skeleton shrugging calmly in the centre while a powerful purple magic blast breaks into harmless pieces against its open bony hand, a surprised demon silhouette fading behind. Setting: a foggy graveyard path with a wooden fence, grey and blue tones with purple light.
+```
+
+## 449 · Velatorio Eterno
+
+```text
+True 16-bit pixel art, SNES / Mega Drive era RPG scene, for a fantasy trading card game. Drawn on a very low resolution canvas (about 212x154 pixels) and enlarged with nearest-neighbour scaling, so every square pixel is big and clearly visible. Limited palette of about 32 saturated colours, dithering for the shadows and gradients, hard stair-stepped edges, dark pixel outlines, chunky simplified shapes with few small details, flat clusters of colour. NOT a digital painting: no smooth gradients, no soft brush strokes, no blur, no anti-aliasing, no realistic textures, no fine lines. Strong contrast, glowing magical light. No text, no letters, no border, no card frame. Landscape 4:3. Subject: an open wooden coffin surrounded by dozens of lit candles and dried flowers, three simple skeletons in old clothes sitting around it peacefully, a greenish spirit light floating above. Setting: a small stone chapel at night with a round window, warm candle light and dark green shadows.
+```
+
+## 450 · Coloso de Huesos
+
+```text
+True 16-bit pixel art, SNES / Mega Drive era RPG scene, for a fantasy trading card game. Drawn on a very low resolution canvas (about 212x154 pixels) and enlarged with nearest-neighbour scaling, so every square pixel is big and clearly visible. Limited palette of about 32 saturated colours, dithering for the shadows and gradients, hard stair-stepped edges, dark pixel outlines, chunky simplified shapes with few small details, flat clusters of colour. NOT a digital painting: no smooth gradients, no soft brush strokes, no blur, no anti-aliasing, no realistic textures, no fine lines. Strong contrast, glowing magical light. No text, no letters, no border, no card frame. Landscape 4:3. Subject: a colossal giant made of thousands of bones and skulls rising from the ground, enormous ribcage with green ghost fire inside, a giant bone arm reaching towards the viewer, tiny warriors fleeing below. Setting: a battlefield cemetery under a stormy night sky, green light, black clouds and mist.
+```

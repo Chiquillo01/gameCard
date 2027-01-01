@@ -324,7 +324,38 @@ function notActivatedThisTurn(ctx) {
   return !log || log.turn !== ctx.state.turnNumber || !log.list.some((a) => a.instanceId === ctx.sourceInstanceId);
 }
 
+// "Si (no) tienes cartas en tu Mazo-C" (the Ladrones' cards): `not` asks for the opposite.
+function extraDeckEmpty(ctx, args = {}) {
+  const empty = !player(ctx.state, ctx.controllerIndex).extra.length;
+  return args.not ? !empty : empty;
+}
+
+// "Si controlas 3 Insectos de distinta Raza" (Hormiguero Primigenio): how many different breeds the
+// player's face-up monsters matching `filter` have.
+function controlsDistinctBreeds(ctx, args) {
+  const breeds = player(ctx.state, ctx.controllerIndex).field.monsters
+    .filter((m) => m && !m.faceDown && matchesFilter(m, args.filter || {}))
+    .map((m) => m.breedOverride || (m.isToken ? m.tokenDef.breed : getCard(m.cardId).breed));
+  return new Set(breeds.filter(Boolean)).size >= (args.count || 1);
+}
+
+// "Si esta carta atacó" (Orco Berserker).
+function attackedThisTurn(ctx) {
+  const m = getFieldMonster(ctx.state, ctx.sourceInstanceId);
+  return !!m && (m.attacksThisTurn || 0) > 0;
+}
+
+// Marks a "una vez por turno" effect as shared by every copy of the card its player has (Hormiga
+// Obrera): effectEngine.turnLimitKey reads it, nothing to check here.
+function sharedByCopies() {
+  return true;
+}
+
 const registry = {
+  extraDeckEmpty,
+  controlsDistinctBreeds,
+  attackedThisTurn,
+  sharedByCopies,
   notActivatedThisTurn,
   sacrificedThisTurn,
   notSummonedThisTurn,

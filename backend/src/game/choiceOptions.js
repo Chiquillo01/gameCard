@@ -2,7 +2,7 @@
 // that card is, so two copies of the same card can be told apart: whose it is, which zone and
 // which zone number, its position and Atk/Vida, what an Equipo is attached to. A card the viewer
 // isn't allowed to see (the rival's face-down cards, or their hand/Mazo) keeps its location but
-// not its name or image.
+// not its name or image — unless the effect itself shows it (`revealed`, targets.js).
 const { findInstanceLocation, getFieldMonster } = require('./zones');
 const { getEffectiveStats } = require('./effectEngine');
 const { getCard } = require('./cardIndex');
@@ -40,7 +40,7 @@ function withLocation(state, option, viewerIndex) {
   }
 
   const hidden = owner === 'rival' && (where.faceDown || ['hand', 'deck', 'extra'].includes(where.zone));
-  if (!hidden) return { ...option, where };
+  if (!hidden || option.revealed) return { ...option, where };
   const name = where.zone === 'monster' ? 'Monstruo boca abajo' : where.zone === 'support' ? 'Apoyo boca abajo' : 'Carta oculta';
   return { instanceId: option.instanceId, name, image: null, where };
 }

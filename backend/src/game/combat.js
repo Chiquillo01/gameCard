@@ -49,9 +49,9 @@ function attackBlockReason(state, controllerIndex, attacker, targetInstanceId) {
   const oppPl = player(state, opponentIndex(controllerIndex));
   if (!targetInstanceId) {
     // Motor de Engranaje "no puede ser objetivo de ataques": a board of only those doesn't stop a
-    // direct attack. Homúnculo/Acechador Invisible "puede atacar directamente" ignore the board.
+    // direct attack. Golpe Maestro's Ladrones and Homúnculo/Acechador Invisible "puede atacar directamente" ignore the board.
     const attackable = oppPl.field.monsters.some((m) => m && !m.untargetable);
-    if (attackable && !attacker.canAttackDirectly) return 'must-target-a-monster';
+    if (attackable && !attacker.canAttackDirectly && !hasAbility(attacker, 'directAttack')) return 'must-target-a-monster';
   } else {
     const defender = oppPl.field.monsters.find((m) => m && m.instanceId === targetInstanceId);
     if (!defender) return 'defender-not-found';

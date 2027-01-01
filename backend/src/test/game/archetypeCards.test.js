@@ -765,3 +765,406 @@ describe('Apoyo de Engranajes', () => {
     expect(effect(state, 0, 'CATAPULTA_DESTROY', catapulta).ok).toBe(false); // already used one
   });
 });
+
+describe('Goblins, Inmortales, Ladrones, Insectos, Orcos, Plantas, Sunna y Zombis: cartas de apoyo', () => {
+  const start = async () => { const state = await makeDuel(); state.firstTurn = false; toPhase(state, 'main1', 0); state.players[0].pixelcoins = 10; return state; };
+  const support = async (state, p, name) => { const id = await instance(p, name); placeSupport(state, id, p, { faceDown: false }); return id; };
+  const endPhase = (state, picks) => { toPhase(state, 'end', 0); answer(state, picks); };
+  const attack = (state, attackerInstanceId, targetInstanceId, picks) => {
+    const res = applyAction(state, 0, { type: 'DECLARE_ATTACK', attackerInstanceId, targetInstanceId });
+    if (res.ok) { passAll(state); answer(state, picks); }
+    return res;
+  };
+  const compile = (state, instanceId, materialInstanceIds, picks) => {
+    const res = applyAction(state, 0, { type: 'COMPILE_SUMMON', instanceId, materialInstanceIds });
+    if (res.ok) answer(state, picks);
+    return res;
+  };
+  const flip = (state, id, picks) => {
+    const res = applyAction(state, 0, { type: 'CHANGE_POSITION', instanceId: id, position: 'attack' });
+    answer(state, picks);
+    return res;
+  };
+
+  it('Corneta Goblin: a Goblin of Nivel 2 or less from the Mano and 1 card; nothing to summon, no activation', async () => {
+    const state = await start();
+    const corneta = await toHand(state, 0, 'Corneta Goblin');
+    await toHand(state, 0, 'Goblin Chamán'); // Nivel 3
+    expect(play(state, 0, corneta).ok).toBe(false);
+    const goblin = await toHand(state, 0, 'Goblin Solitario');
+    const deck = state.players[0].deck.length;
+    expect(play(state, 0, corneta).ok).toBe(true);
+    expect(monster(state, goblin)).toBeDefined();
+    expect(state.players[0].deck.length).toBe(deck - 1);
+  });
+
+  it('Corneta Goblin: with the Campo full nobody is summoned and no card is drawn', async () => {
+    const state = await start();
+    for (let i = 0; i < state.players[0].field.monsters.length; i++) await onField(state, 0, 'Slime');
+    const corneta = await toHand(state, 0, 'Corneta Goblin');
+    await toHand(state, 0, 'Goblin Solitario');
+    const deck = state.players[0].deck.length;
+    play(state, 0, corneta);
+    expect(state.players[0].deck.length).toBe(deck);
+  });
+
+  it('Goblin Chamán adds Grover from the Mazo or the Cementerio', async () => {
+    const state = await start();
+    const grover = await toGraveyard(state, 0, 'Grover, el Goblin');
+    const chaman = await onField(state, 0, 'Goblin Chamán');
+    summoned(state, 0, chaman);
+    answer(state);
+    expect(state.players[0].hand).toContain(grover);
+  });
+
+  it('Motín Goblin: your Goblins +2 Atk this turn; from the Cementerio, 1 card with a Compilación Goblin', async () => {
+    const state = await start();
+    const [mine, rival] = [await onField(state, 0, 'Goblin Solitario'), await onField(state, 1, 'Goblin Solitario')];
+    const motin = await toHand(state, 0, 'Motín Goblin');
+    expect(play(state, 0, motin).ok).toBe(true);
+    expect([statsOf(state, mine).atk, statsOf(state, rival).atk]).toEqual([5, 3]);
+    expect(effect(state, 0, 'MOTIN_GOBLIN_DRAW', motin).ok).toBe(false);
+    await onField(state, 0, 'Grover, el Goblin Guardián');
+    const hand = state.players[0].hand.length;
+    expect(effect(state, 0, 'MOTIN_GOBLIN_DRAW', motin).ok).toBe(true);
+    expect(state.players[0].hand.length).toBe(hand + 1);
+    expect(state.players[0].banished).toContain(motin);
+  });
+
+  it('Ataúd Ancestral brings back an Inmortal of Nivel 4 or less', async () => {
+    const state = await start();
+    const ataud = await toHand(state, 0, 'Ataúd Ancestral');
+    await toGraveyard(state, 0, 'Vampiresa'); // Nivel 5
+    expect(play(state, 0, ataud).ok).toBe(false);
+    const neofito = await toGraveyard(state, 0, 'Neófito Sediento');
+    expect(play(state, 0, ataud).ok).toBe(true);
+    expect(monster(state, neofito)).toBeDefined();
+  });
+
+  it('Ileana: 2 Inmortales of Nivel 4 or less, an Inmortal back to the Mano and 2 VP for each one you control', async () => {
+    const state = await start();
+    const ileana = await inExtra(state, 0, 'Ileana, Novia de Drácula');
+    const [a, b, big] = [await onField(state, 0, 'Neófito Sediento'), await onField(state, 0, 'Neófito Sediento'), await onField(state, 0, 'Vampiresa')];
+    const back = await toGraveyard(state, 0, 'Vampiresa');
+    expect(compile(state, ileana, [a, big]).ok).toBe(false);
+    expect(compile(state, ileana, [a, b]).ok).toBe(true);
+    expect(state.players[0].hand).toContain(back);
+    const vp = state.players[0].vp;
+    endPhase(state);
+    expect(state.players[0].vp).toBe(vp + 4);
+  });
+
+  it('Sorina takes a face-up rival monster of Nivel 5 or less until the end of the turn', async () => {
+    const state = await start();
+    const sorina = await inExtra(state, 0, 'Sorina, Novia de Drácula');
+    const [vampiresa, neofito] = [await onField(state, 0, 'Vampiresa'), await onField(state, 0, 'Neófito Sediento')];
+    const [hidden, big] = [await onField(state, 1, 'Slime', { position: 'defense', faceDown: true }), await onField(state, 1, 'Orco Jefe')];
+    const slime = await onField(state, 1, 'Slime');
+    expect(compile(state, sorina, [vampiresa, neofito], [hidden, big]).ok).toBe(true);
+    const mine = () => state.players[0].field.monsters.filter(Boolean).map((m) => m.instanceId);
+    expect(mine()).toEqual(expect.arrayContaining([sorina, slime]));
+    expect(mine()).not.toContain(hidden);
+    endPhase(state);
+    expect(mine()).not.toContain(slime);
+    expect(state.players[1].field.monsters.some((m) => m && m.instanceId === slime)).toBe(true);
+  });
+
+  it('Sorina: the monster she took goes to its owner\'s Cementerio when it has no zone to go back to', async () => {
+    const state = await start();
+    const sorina = await inExtra(state, 0, 'Sorina, Novia de Drácula');
+    const [vampiresa, neofito] = [await onField(state, 0, 'Vampiresa'), await onField(state, 0, 'Neófito Sediento')];
+    const slime = await onField(state, 1, 'Slime');
+    compile(state, sorina, [vampiresa, neofito]);
+    while (state.players[1].field.monsters.includes(null)) await onField(state, 1, 'Orco Jefe');
+    endPhase(state);
+    expect(state.players[1].graveyard).toContain(slime);
+  });
+
+  it('Sorina: with Drácula your Inmortales can\'t be destroyed by effects', async () => {
+    const state = await start();
+    await onField(state, 0, 'Sorina, Novia de Drácula');
+    const neofito = await onField(state, 0, 'Neófito Sediento');
+    recomputeContinuous(state);
+    expect(monster(state, neofito).cannotBeDestroyedByEffects).toBe(false);
+    await onField(state, 0, 'Drácula, El primer Inmortal');
+    recomputeContinuous(state);
+    expect(monster(state, neofito).cannotBeDestroyedByEffects).toBe(true);
+  });
+
+  it('Ganzúa Maestra: 1 card with a Ladrón, 2 with an empty Mazo-C', async () => {
+    const state = await start();
+    const [first, second] = [await toHand(state, 0, 'Ganzúa Maestra'), await toHand(state, 0, 'Ganzúa Maestra')];
+    expect(play(state, 0, first).ok).toBe(false);
+    await onField(state, 0, 'Matón');
+    let deck = state.players[0].deck.length;
+    expect(play(state, 0, first).ok).toBe(true);
+    expect(state.players[0].deck.length).toBe(deck - 2);
+    await inExtra(state, 0, 'Drácula, El primer Inmortal');
+    deck = state.players[0].deck.length;
+    expect(play(state, 0, second).ok).toBe(true);
+    expect(state.players[0].deck.length).toBe(deck - 1);
+  });
+
+  it('Saqueadora de Bóvedas: special summoned with a Ladrón and no Mazo-C; its player sees the rival\'s and exiles the card picked', async () => {
+    const state = await start();
+    const saqueadora = await toHand(state, 0, 'Saqueadora de Bóvedas');
+    const summon = () => applyAction(state, 0, { type: 'SPECIAL_SUMMON', instanceId: saqueadora });
+    const own = await inExtra(state, 0, 'Ileana, Novia de Drácula');
+    const [a, b] = [await inExtra(state, 1, 'Ileana, Novia de Drácula'), await inExtra(state, 1, 'Drácula, El primer Inmortal')];
+    await onField(state, 0, 'Matón');
+    expect(summon().ok).toBe(false);
+    state.players[0].extra = state.players[0].extra.filter((id) => id !== own);
+    expect(summon().ok).toBe(true);
+    applyAction(state, 0, { type: 'RESOLVE_TRIGGER_CHOICE', targets: ['position:attack'] });
+    const names = viewFor(state, 0).pendingTriggerChoice.options.map((o) => o.name).sort();
+    expect(names).toEqual(['Drácula, El primer Inmortal', 'Ileana, Novia de Drácula']);
+    answer(state, [b]);
+    expect(state.players[1].extra).toEqual([a]);
+    expect(state.players[1].banished).toContain(b);
+  });
+
+  it('Golpe Maestro: with no Mazo-C your Ladrones attack directly this turn', async () => {
+    const state = await start();
+    const golpe = await toHand(state, 0, 'Golpe Maestro');
+    const [maton, slime] = [await onField(state, 0, 'Matón'), await onField(state, 0, 'Slime')];
+    await onField(state, 1, 'Orco Jefe');
+    const own = await inExtra(state, 0, 'Ileana, Novia de Drácula');
+    expect(play(state, 0, golpe).ok).toBe(false);
+    state.players[0].extra = state.players[0].extra.filter((id) => id !== own);
+    expect(play(state, 0, golpe).ok).toBe(true);
+    toPhase(state, 'battle', 0);
+    const vp = state.players[1].vp;
+    expect(attack(state, slime, null).ok).toBe(false);
+    expect(attack(state, maton, null).ok).toBe(true);
+    expect(state.players[1].vp).toBe(vp - 3);
+  });
+
+  it('Hormiga Obrera brings one more, and that one doesn\'t bring another the same turn', async () => {
+    const state = await start();
+    const [a, b, c] = [await toHand(state, 0, 'Hormiga Obrera'), await toDeckTop(state, 0, 'Hormiga Obrera'), await toDeckTop(state, 0, 'Hormiga Obrera')];
+    expect(act(state, 0, { type: 'NORMAL_SUMMON', instanceId: a }).ok).toBe(true);
+    expect(state.players[0].field.monsters.filter(Boolean)).toHaveLength(2);
+    expect([b, c].filter((id) => state.players[0].deck.includes(id))).toHaveLength(1);
+  });
+
+  it('Mantis Segadora: special summoned with 2 Insectos, and attacks again once after destroying', async () => {
+    const state = await start();
+    const mantis = await toHand(state, 0, 'Mantis Segadora');
+    await onField(state, 0, 'Hormiga Obrera');
+    const summon = () => act(state, 0, { type: 'SPECIAL_SUMMON', instanceId: mantis });
+    expect(summon().ok).toBe(false);
+    await onField(state, 0, 'Hormiga Obrera');
+    expect(summon().ok).toBe(true);
+    const prey = [await onField(state, 1, 'Slime'), await onField(state, 1, 'Slime'), await onField(state, 1, 'Slime')];
+    toPhase(state, 'battle', 0);
+    expect(attack(state, mantis, prey[0]).ok).toBe(true);
+    expect(attack(state, mantis, prey[1]).ok).toBe(true);
+    expect(attack(state, mantis, prey[2]).ok).toBe(false);
+  });
+
+  it('Metamorfosis: an Insecto up to 3 Niveles above the one sacrificed', async () => {
+    const state = await start();
+    const meta = await toHand(state, 0, 'Metamorfosis');
+    expect(play(state, 0, meta).ok).toBe(false);
+    const [low, high] = [await onField(state, 0, 'Hormiga Obrera'), await onField(state, 0, 'Avispa gigante')]; // Nivel 2 and 3
+    const mantis = await toDeckTop(state, 0, 'Mantis Segadora'); // Nivel 5
+    const reina = await toDeckTop(state, 0, 'Avispa Reina');
+    const level = getCard(reina.split(':')[1]).level;
+    expect(level).toBeGreaterThan(5);
+    const first = applyAction(state, 0, { type: 'ACTIVATE_SUPPORT', instanceId: meta, targets: [low] });
+    expect(first.options.map((o) => o.instanceId)).toEqual([mantis]);
+    expect(play(state, 0, meta, [low, mantis]).ok).toBe(true);
+    expect(monster(state, mantis)).toBeDefined();
+    expect(monster(state, low)).toBeUndefined();
+    expect(monster(state, high)).toBeDefined();
+  });
+
+  it('Hormiguero Primigenio: your Insectos +1/+1, and 1 card with 3 of different Raza', async () => {
+    const state = await start();
+    const hormiguero = await toHand(state, 0, 'Hormiguero Primigenio');
+    const hormiga = await onField(state, 0, 'Hormiga Obrera');
+    await onField(state, 0, 'Avispa gigante'); // also Himenóptero
+    await onField(state, 0, 'Mantis Segadora');
+    expect(play(state, 0, hormiguero).ok).toBe(true);
+    expect(statsOf(state, hormiga)).toMatchObject({ atk: 2, def: 3 });
+    expect(effect(state, 0, 'HORMIGUERO_DRAW', hormiguero).ok).toBe(false);
+    await onField(state, 0, cards.find((c) => c.breed === 'Araneidos' && c.category === 'monster').name);
+    const deck = state.players[0].deck.length;
+    expect(effect(state, 0, 'HORMIGUERO_DRAW', hormiguero).ok).toBe(true);
+    expect(state.players[0].deck.length).toBe(deck - 1);
+    expect(effect(state, 0, 'HORMIGUERO_DRAW', hormiguero).ok).toBe(false);
+  });
+
+  it('Orco Berserker is destroyed at the end of the turn only if it attacked', async () => {
+    const state = await start();
+    const [fighter, idle] = [await onField(state, 0, 'Orco Berserker'), await onField(state, 0, 'Orco Berserker')];
+    toPhase(state, 'battle', 0);
+    expect(attack(state, fighter, null).ok).toBe(true);
+    endPhase(state);
+    expect(state.players[0].graveyard).toContain(fighter);
+    expect(monster(state, idle)).toBeDefined();
+  });
+
+  it('Orco Tamborilero adds an Orco of Nivel 4 or less other than itself', async () => {
+    const state = await start();
+    const berserker = await toDeckTop(state, 0, 'Orco Berserker');
+    const [jefe, copy] = [await toDeckTop(state, 0, 'Orco Jefe'), await toDeckTop(state, 0, 'Orco Tamborilero')];
+    const tamborilero = await onField(state, 0, 'Orco Tamborilero');
+    summoned(state, 0, tamborilero);
+    answer(state, [jefe, copy]);
+    expect(state.players[0].hand).toEqual([berserker]);
+  });
+
+  it('Sangre por Gloria: sacrifice an Orco, draw 2', async () => {
+    const state = await start();
+    const sangre = await toHand(state, 0, 'Sangre por Gloria');
+    await onField(state, 0, 'Slime');
+    expect(play(state, 0, sangre).ok).toBe(false);
+    const orco = await onField(state, 0, 'Orco Berserker');
+    expect(play(state, 0, sangre).ok).toBe(true);
+    expect(monster(state, orco)).toBeUndefined();
+    expect(state.players[0].hand).toHaveLength(2);
+  });
+
+  it('Todo o Nada: your Orcos +4 Atk, and those that attacked are destroyed at the end of the turn', async () => {
+    const state = await start();
+    const todo = await toHand(state, 0, 'Todo o Nada');
+    const [fighter, idle, slime] = [await onField(state, 0, 'Orco Guerrero'), await onField(state, 0, 'Orco Guerrero'), await onField(state, 0, 'Slime')];
+    const base = statsOf(state, fighter).atk;
+    expect(play(state, 0, todo).ok).toBe(true);
+    expect(statsOf(state, fighter).atk).toBe(base + 4);
+    toPhase(state, 'battle', 0);
+    attack(state, fighter, null);
+    attack(state, slime, null);
+    endPhase(state);
+    expect(monster(state, fighter)).toBeUndefined();
+    expect(monster(state, idle)).toBeDefined();
+    expect(monster(state, slime)).toBeDefined();
+  });
+
+  it('Semilla Explosiva, Brote Curioso and Mandrágora Gritona work when turned face-up', async () => {
+    const state = await start();
+    const set = { position: 'defense', faceDown: true };
+    const ids = [await onField(state, 0, 'Semilla Explosiva', set), await onField(state, 0, 'Brote Curioso', set), await onField(state, 0, 'Mandrágora Gritona', set)];
+    ids.forEach((id) => { monster(state, id).summonedTurn = state.turnNumber - 2; });
+    const [slime, jefe] = [await onField(state, 1, 'Slime'), await onField(state, 1, 'Jefe de Matones')];
+    expect(flip(state, ids[0], [jefe]).ok).toBe(true); // Nivel 6: not a legal pick
+    expect(monster(state, slime)).toBeUndefined();
+    expect(monster(state, jefe)).toBeDefined();
+    flip(state, ids[1]);
+    expect(state.players[0].hand).toHaveLength(1);
+    flip(state, ids[2], [jefe]);
+    expect(state.players[1].hand).toContain(jefe);
+  });
+
+  it('Raíces Durmientes turns your Planta over either way, and turning it face-up sets its effect off', async () => {
+    const state = await start();
+    const brote = await onField(state, 0, 'Brote Curioso', { position: 'defense', faceDown: true });
+    const [one, two] = [await toHand(state, 0, 'Raíces Durmientes'), await toHand(state, 0, 'Raíces Durmientes')];
+    expect(play(state, 0, one, [brote]).ok).toBe(true);
+    expect(monster(state, brote)).toMatchObject({ faceDown: false, position: 'defense' });
+    expect(state.players[0].hand).toHaveLength(2); // the other Raíces and the card drawn
+    expect(play(state, 0, two, [brote]).ok).toBe(true);
+    expect(monster(state, brote)).toMatchObject({ faceDown: true, position: 'defense' });
+  });
+
+  it('Jardín Silencioso: sets a Planta from the Mano, and 1 Píxel once per turn when one of yours is turned over', async () => {
+    const state = await start();
+    const jardin = await support(state, 0, 'Jardín Silencioso');
+    const brote = await toHand(state, 0, 'Brote Curioso');
+    expect(effect(state, 0, 'JARDIN_SILENCIOSO_SUMMON', jardin).ok).toBe(true);
+    expect(monster(state, brote)).toMatchObject({ faceDown: true, position: 'defense' });
+    const other = await onField(state, 0, 'Brote Curioso', { position: 'defense', faceDown: true });
+    const rival = await onField(state, 1, 'Brote Curioso', { position: 'defense', faceDown: true });
+    const raices = [await toHand(state, 0, 'Raíces Durmientes'), await toHand(state, 0, 'Raíces Durmientes')];
+    monster(state, rival).faceDown = false;
+    const px = state.players[0].pixelcoins;
+    fireTrigger(state, 'flipped', { instanceId: rival });
+    expect(state.players[0].pixelcoins).toBe(px);
+    play(state, 0, raices[0], [brote]);
+    expect(state.players[0].pixelcoins).toBe(px); // pays 1, gains 1
+    play(state, 0, raices[1], [other]);
+    expect(state.players[0].pixelcoins).toBe(px - 1);
+  });
+
+  it('Escudera del Sol adds Sunna', async () => {
+    const state = await start();
+    const sunna = await toDeckTop(state, 0, 'Sunna, Princesa del Sol');
+    summoned(state, 0, await onField(state, 0, 'Escudera del Sol'));
+    answer(state);
+    expect(state.players[0].hand).toContain(sunna);
+  });
+
+  it('Reactor Solar: 2 Píxel once per turn for a Soporte that isn\'t "Equipo Sunna", with an Armadura', async () => {
+    const state = await start();
+    await support(state, 0, 'Equipo Sunna - Reactor Solar');
+    await onField(state, 0, 'Orco Berserker');
+    await onField(state, 0, 'Matón');
+    const ganzuas = [];
+    for (let i = 0; i < 3; i++) ganzuas.push(await toHand(state, 0, 'Ganzúa Maestra')); // costs 2
+    const px = state.players[0].pixelcoins;
+    play(state, 0, ganzuas[0]);
+    expect(state.players[0].pixelcoins).toBe(px - 2);
+    await onField(state, 0, 'Armadura Sunna, Prometea');
+    await toGraveyard(state, 0, 'Ganzúa Maestra');
+    play(state, 0, await toHand(state, 0, 'Equipo Sunna - Recarga')); // costs 1
+    expect(state.players[0].pixelcoins).toBe(px - 3);
+    play(state, 0, ganzuas[1]);
+    expect(state.players[0].pixelcoins).toBe(px - 3);
+    play(state, 0, ganzuas[2]);
+    expect(state.players[0].pixelcoins).toBe(px - 5);
+  });
+
+  it('Recarga: a Soporte back from the Cementerio, neither "Equipo Sunna" nor Legendario, with an Armadura', async () => {
+    const state = await start();
+    const recarga = await toHand(state, 0, 'Equipo Sunna - Recarga');
+    const wrong = [await toGraveyard(state, 0, 'Equipo Sunna - Reactor Solar'), await toGraveyard(state, 0, cards.find((c) => c.category === 'support' && c.rarity === 'legendary').name)];
+    const djinni = await toGraveyard(state, 0, 'Djinni');
+    expect(play(state, 0, recarga).ok).toBe(false);
+    await onField(state, 0, 'Armadura Sunna, Prometea');
+    expect(play(state, 0, recarga, wrong).ok).toBe(true);
+    expect(state.players[0].hand).toEqual([djinni]);
+  });
+
+  it('Nada Fuera de lo Normal: negates a rival monster\'s effect and destroys it, with a monster without effect', async () => {
+    const state = await start();
+    const nada = await instance(1, 'Nada Fuera de lo Normal');
+    placeSupport(state, nada, 1, { faceDown: true });
+    state.players[1].field.support.find((s) => s && s.instanceId === nada).setTurn = 0;
+    const vampiresa = await onField(state, 0, 'Vampiresa');
+    const px = state.players[0].pixelcoins;
+    const activate = (id) => applyAction(state, 0, { type: 'ACTIVATE_EFFECT', effectId: 'VAMPIRESA_CHOICE', sourceInstanceId: id, targets: ['choice:0'] });
+    expect(activate(vampiresa).ok).toBe(true);
+    expect(applyAction(state, 1, { type: 'ACTIVATE_EFFECT', effectId: 'NADA_NORMAL_NEGATE', sourceInstanceId: nada }).ok).toBe(false);
+    passAll(state);
+    expect(state.players[0].pixelcoins).toBe(px + 1);
+    await onField(state, 1, 'Zombie Guardián');
+    const second = await onField(state, 0, 'Vampiresa');
+    expect(activate(second).ok).toBe(true);
+    expect(applyAction(state, 1, { type: 'ACTIVATE_EFFECT', effectId: 'NADA_NORMAL_NEGATE', sourceInstanceId: nada })).toEqual({ ok: true });
+    passAll(state);
+    expect(state.players[0].pixelcoins).toBe(px + 1);
+    expect(state.players[0].graveyard).toContain(second);
+  });
+
+  it('Velatorio Eterno: monsters without effect are safe from effects, and 2 of them draw a card at the end of your turn', async () => {
+    const state = await start();
+    await support(state, 0, 'Velatorio Eterno');
+    const [guardian, maton] = [await onField(state, 0, 'Zombie Guardián'), await onField(state, 0, 'Matón')];
+    recomputeContinuous(state);
+    expect([guardian, maton].map((id) => monster(state, id).cannotBeDestroyedByEffects)).toEqual([true, false]);
+    await onField(state, 0, 'Zombie Guardián');
+    const deck = state.players[0].deck.length;
+    endPhase(state);
+    expect(state.players[0].deck.length).toBe(deck - 1);
+  });
+
+  it('Coloso de Huesos: 2 Zombis; the rival\'s monsters with an effect lose 2 Atk', async () => {
+    const state = await start();
+    const coloso = await inExtra(state, 0, 'Coloso de Huesos');
+    const mats = [await onField(state, 0, 'Zombie Guardián'), await onField(state, 0, 'Zombie Guardián')];
+    const [plain, maton, mine] = [await onField(state, 1, 'Zombie Guardián'), await onField(state, 1, 'Matón'), await onField(state, 0, 'Matón')];
+    expect(compile(state, coloso, mats).ok).toBe(true);
+    expect([plain, maton, mine].map((id) => statsOf(state, id).atk)).toEqual([1, 1, 3]);
+  });
+});

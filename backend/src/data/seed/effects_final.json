@@ -14004,5 +14004,1026 @@
       }
     ],
     "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [],
+    "_id": "CORNETA_GOBLIN_SUMMON",
+    "type": "activated",
+    "trigger": {
+      "fn": "onActivation",
+      "args": {
+        "phase": "main",
+        "from": "hand"
+      }
+    },
+    "actions": [
+      {
+        "fn": "summonFromHand",
+        "args": {
+          "filter": {
+            "breed": "Goblin",
+            "maxLevel": 2,
+            "category": "monster"
+          }
+        }
+      },
+      {
+        "fn": "drawCards",
+        "args": {
+          "amount": 1,
+          "conditionalOn": "previousActionSucceeded"
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [],
+    "_id": "GOBLIN_CHAMAN_SEARCH",
+    "type": "triggered",
+    "trigger": {
+      "fn": "onSummon"
+    },
+    "actions": [
+      {
+        "fn": "addCardToHandFromDeck",
+        "args": {
+          "count": 1,
+          "scope": [
+            "deck",
+            "graveyard"
+          ],
+          "filter": {
+            "name": "Grover, el Goblin"
+          }
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [],
+    "_id": "MOTIN_GOBLIN_BUFF",
+    "type": "activated",
+    "trigger": {
+      "fn": "onActivation",
+      "args": {
+        "phase": "all",
+        "from": "hand"
+      }
+    },
+    "actions": [
+      {
+        "fn": "grantBuff",
+        "args": {
+          "filter": {
+            "breed": "Goblin"
+          },
+          "buff": {
+            "atk": 2
+          },
+          "duration": "endOfTurn"
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [
+      {
+        "fn": "controlsMonster",
+        "args": {
+          "filter": {
+            "breed": "Goblin",
+            "category": "fusion"
+          }
+        }
+      }
+    ],
+    "_id": "MOTIN_GOBLIN_DRAW",
+    "type": "activated",
+    "trigger": {
+      "fn": "onActivation",
+      "args": {
+        "phase": "all",
+        "from": "graveyard"
+      }
+    },
+    "cost": {
+      "fn": "banishSelf",
+      "args": {
+        "from": "graveyard"
+      }
+    },
+    "actions": [
+      {
+        "fn": "drawCards",
+        "args": {
+          "amount": 1
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [],
+    "_id": "ATAUD_ANCESTRAL_SUMMON",
+    "type": "activated",
+    "trigger": {
+      "fn": "onActivation",
+      "args": {
+        "phase": "main",
+        "from": "hand"
+      }
+    },
+    "actions": [
+      {
+        "fn": "specialSummonFromGY",
+        "args": {
+          "filter": {
+            "breed": "Inmortal",
+            "maxLevel": 4,
+            "category": "monster"
+          }
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [],
+    "_id": "ILEANA_RECOVER",
+    "type": "triggered",
+    "trigger": {
+      "fn": "onSummon"
+    },
+    "actions": [
+      {
+        "fn": "addCardToHandFromGraveyard",
+        "args": {
+          "count": 1,
+          "filter": {
+            "breed": "Inmortal",
+            "category": "monster"
+          }
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [
+      {
+        "fn": "ownTurn",
+        "args": {}
+      },
+      {
+        "fn": "faceUp",
+        "args": {}
+      }
+    ],
+    "_id": "ILEANA_VP",
+    "type": "trigger",
+    "trigger": {
+      "fn": "phase",
+      "args": {
+        "timing": "endPhase"
+      }
+    },
+    "actions": [
+      {
+        "fn": "gainVP",
+        "args": {
+          "amount": 2,
+          "perControlled": {
+            "breed": "Inmortal"
+          }
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [],
+    "_id": "SORINA_CONTROL",
+    "type": "triggered",
+    "trigger": {
+      "fn": "onSummon"
+    },
+    "actions": [
+      {
+        "fn": "takeControl",
+        "args": {
+          "duration": "endOfTurn",
+          "filter": {
+            "maxLevel": 5,
+            "faceUp": true
+          }
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [
+      {
+        "fn": "faceUp",
+        "args": {}
+      },
+      {
+        "fn": "controlsCard",
+        "args": {
+          "name": "Drácula, El primer Inmortal"
+        }
+      }
+    ],
+    "_id": "SORINA_PROTECT",
+    "type": "continuous",
+    "trigger": {
+      "fn": "whileOnField"
+    },
+    "actions": [
+      {
+        "fn": "protectFromEffectDestruction",
+        "args": {
+          "filter": {
+            "breed": "Inmortal"
+          }
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [
+      {
+        "fn": "controlsMonster",
+        "args": {
+          "filter": {
+            "breed": "Ladrón"
+          }
+        }
+      }
+    ],
+    "_id": "GANZUA_MAESTRA_DRAW",
+    "type": "activated",
+    "trigger": {
+      "fn": "onActivation",
+      "args": {
+        "phase": "main",
+        "from": "hand"
+      }
+    },
+    "actions": [
+      {
+        "fn": "drawCards",
+        "args": {
+          "amount": 1,
+          "ifConditions": [
+            {
+              "fn": "extraDeckEmpty",
+              "args": {
+                "not": true
+              }
+            }
+          ]
+        }
+      },
+      {
+        "fn": "drawCards",
+        "args": {
+          "amount": 2,
+          "ifConditions": [
+            {
+              "fn": "extraDeckEmpty",
+              "args": {}
+            }
+          ]
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [
+      {
+        "fn": "controlsMonster",
+        "args": {
+          "filter": {
+            "breed": "Ladrón"
+          }
+        }
+      },
+      {
+        "fn": "extraDeckEmpty",
+        "args": {}
+      }
+    ],
+    "_id": "SAQUEADORA_SPECIAL_SUMMON",
+    "type": "summon_rule",
+    "actions": [
+      {
+        "fn": "specialSummon",
+        "args": {
+          "card": "self",
+          "zone": "field"
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [],
+    "_id": "SAQUEADORA_EXILE",
+    "type": "triggered",
+    "trigger": {
+      "fn": "onSummon"
+    },
+    "actions": [
+      {
+        "fn": "exileFromRivalExtra",
+        "args": {
+          "count": 1
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [
+      {
+        "fn": "extraDeckEmpty",
+        "args": {}
+      }
+    ],
+    "_id": "GOLPE_MAESTRO_DIRECT",
+    "type": "activated",
+    "trigger": {
+      "fn": "onActivation",
+      "args": {
+        "phase": "all",
+        "from": "hand"
+      }
+    },
+    "actions": [
+      {
+        "fn": "grantAbility",
+        "args": {
+          "filter": {
+            "breed": "Ladrón"
+          },
+          "ability": "directAttack",
+          "duration": "endOfTurn"
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": true,
+    "conditions": [
+      {
+        "fn": "sharedByCopies",
+        "args": {}
+      }
+    ],
+    "_id": "HORMIGA_OBRERA_SUMMON",
+    "type": "triggered",
+    "trigger": {
+      "fn": "onSummon"
+    },
+    "actions": [
+      {
+        "fn": "summonFromZones",
+        "args": {
+          "zones": [
+            "hand",
+            "deck"
+          ],
+          "filter": {
+            "name": "Hormiga Obrera",
+            "category": "monster"
+          }
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [
+      {
+        "fn": "controlsMonster",
+        "args": {
+          "filter": {
+            "family": "Insecto"
+          },
+          "count": 2
+        }
+      }
+    ],
+    "_id": "MANTIS_SEGADORA_SPECIAL_SUMMON",
+    "type": "summon_rule",
+    "actions": [
+      {
+        "fn": "specialSummon",
+        "args": {
+          "card": "self",
+          "zone": "field"
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": true,
+    "conditions": [],
+    "_id": "MANTIS_SEGADORA_ATTACK",
+    "type": "triggered",
+    "trigger": {
+      "fn": "destroysMonsterInBattle"
+    },
+    "actions": [
+      {
+        "fn": "grantExtraAttack",
+        "args": {
+          "amount": 1
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [],
+    "_id": "METAMORFOSIS_SUMMON",
+    "type": "activated",
+    "trigger": {
+      "fn": "onActivation",
+      "args": {
+        "phase": "main",
+        "from": "hand"
+      }
+    },
+    "cost": {
+      "fn": "sacrificeFiltered",
+      "args": {
+        "filter": {
+          "family": "Insecto"
+        }
+      }
+    },
+    "actions": [
+      {
+        "fn": "summonFromDeck",
+        "args": {
+          "filter": {
+            "family": "Insecto",
+            "category": "monster"
+          },
+          "levelsOverCost": 3,
+          "costFilter": {
+            "family": "Insecto"
+          }
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [],
+    "_id": "HORMIGUERO_BUFF",
+    "type": "continuous",
+    "trigger": {
+      "fn": "whileOnField"
+    },
+    "actions": [
+      {
+        "fn": "grantBuff",
+        "args": {
+          "filter": {
+            "family": "Insecto"
+          },
+          "buff": {
+            "atk": 1,
+            "def": 1
+          }
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": true,
+    "conditions": [
+      {
+        "fn": "controlsDistinctBreeds",
+        "args": {
+          "filter": {
+            "family": "Insecto"
+          },
+          "count": 3
+        }
+      }
+    ],
+    "_id": "HORMIGUERO_DRAW",
+    "type": "activated",
+    "trigger": {
+      "fn": "onActivation",
+      "args": {
+        "phase": "main"
+      }
+    },
+    "actions": [
+      {
+        "fn": "drawCards",
+        "args": {
+          "amount": 1
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [
+      {
+        "fn": "faceUp",
+        "args": {}
+      },
+      {
+        "fn": "attackedThisTurn",
+        "args": {}
+      }
+    ],
+    "_id": "ORCO_BERSERKER_DESTROY",
+    "type": "trigger",
+    "trigger": {
+      "fn": "phase",
+      "args": {
+        "timing": "endPhase"
+      }
+    },
+    "actions": [
+      {
+        "fn": "destroy",
+        "args": {
+          "target": "self"
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [],
+    "_id": "ORCO_TAMBORILERO_SEARCH",
+    "type": "triggered",
+    "trigger": {
+      "fn": "onSummon"
+    },
+    "actions": [
+      {
+        "fn": "addCardToHandFromDeck",
+        "args": {
+          "count": 1,
+          "filter": {
+            "breed": "Orco",
+            "maxLevel": 4,
+            "category": "monster",
+            "excludeName": "Orco Tamborilero"
+          }
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [],
+    "_id": "SANGRE_GLORIA_DRAW",
+    "type": "activated",
+    "trigger": {
+      "fn": "onActivation",
+      "args": {
+        "phase": "main",
+        "from": "hand"
+      }
+    },
+    "cost": {
+      "fn": "sacrificeFiltered",
+      "args": {
+        "filter": {
+          "breed": "Orco"
+        }
+      }
+    },
+    "actions": [
+      {
+        "fn": "drawCards",
+        "args": {
+          "amount": 2
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [],
+    "_id": "TODO_O_NADA_BUFF",
+    "type": "activated",
+    "trigger": {
+      "fn": "onActivation",
+      "args": {
+        "phase": "all",
+        "from": "hand"
+      }
+    },
+    "actions": [
+      {
+        "fn": "grantBuff",
+        "args": {
+          "filter": {
+            "breed": "Orco"
+          },
+          "buff": {
+            "atk": 4
+          },
+          "duration": "endOfTurn"
+        }
+      },
+      {
+        "fn": "atEndOfTurn",
+        "args": {
+          "step": {
+            "fn": "destroy",
+            "args": {
+              "target": "allMonsters",
+              "side": "self",
+              "filter": {
+                "breed": "Orco",
+                "attackedThisTurn": true
+              }
+            }
+          }
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [],
+    "_id": "SEMILLA_EXPLOSIVA_DESTROY",
+    "type": "triggered",
+    "trigger": {
+      "fn": "flipped"
+    },
+    "actions": [
+      {
+        "fn": "destroy",
+        "args": {
+          "target": "selected",
+          "side": "opponent",
+          "zone": "monster",
+          "filter": {
+            "maxLevel": 5
+          }
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [],
+    "_id": "BROTE_CURIOSO_DRAW",
+    "type": "triggered",
+    "trigger": {
+      "fn": "flipped"
+    },
+    "actions": [
+      {
+        "fn": "drawCards",
+        "args": {
+          "amount": 1
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [],
+    "_id": "MANDRAGORA_GRITONA_BOUNCE",
+    "type": "triggered",
+    "trigger": {
+      "fn": "flipped"
+    },
+    "actions": [
+      {
+        "fn": "bounceToHand",
+        "args": {
+          "target": "selected",
+          "side": "opponent",
+          "zone": "monster"
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [],
+    "_id": "RAICES_DURMIENTES_FLIP",
+    "type": "activated",
+    "trigger": {
+      "fn": "onActivation",
+      "args": {
+        "phase": "all",
+        "from": "hand"
+      }
+    },
+    "requiresTarget": true,
+    "actions": [
+      {
+        "fn": "flipOver",
+        "args": {
+          "filter": {
+            "family": "Planta"
+          }
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": true,
+    "conditions": [],
+    "_id": "JARDIN_SILENCIOSO_SUMMON",
+    "type": "activated",
+    "trigger": {
+      "fn": "onActivation",
+      "args": {
+        "phase": "main"
+      }
+    },
+    "actions": [
+      {
+        "fn": "summonFromHand",
+        "args": {
+          "filter": {
+            "family": "Planta",
+            "maxLevel": 4,
+            "category": "monster"
+          },
+          "faceDown": true
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": true,
+    "conditions": [],
+    "_id": "JARDIN_SILENCIOSO_PIXEL",
+    "type": "triggered",
+    "trigger": {
+      "fn": "allyFlipped",
+      "args": {
+        "filter": {
+          "family": "Planta"
+        }
+      }
+    },
+    "actions": [
+      {
+        "fn": "generatePixels",
+        "args": {
+          "amount": 1
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [],
+    "_id": "ESCUDERA_SOL_SEARCH",
+    "type": "triggered",
+    "trigger": {
+      "fn": "onSummon"
+    },
+    "actions": [
+      {
+        "fn": "addCardToHandFromDeck",
+        "args": {
+          "count": 1,
+          "filter": {
+            "name": "Sunna, Princesa del Sol"
+          }
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": true,
+    "conditions": [
+      {
+        "fn": "controlsMonster",
+        "args": {
+          "filter": {
+            "nameContains": "Armadura Sunna"
+          }
+        }
+      }
+    ],
+    "_id": "REACTOR_SOLAR_PIXEL",
+    "type": "triggered",
+    "trigger": {
+      "fn": "supportActivated",
+      "args": {
+        "filter": {
+          "excludeNameContains": "Equipo Sunna"
+        }
+      }
+    },
+    "actions": [
+      {
+        "fn": "generatePixels",
+        "args": {
+          "amount": 2
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [
+      {
+        "fn": "controlsMonster",
+        "args": {
+          "filter": {
+            "nameContains": "Armadura Sunna"
+          }
+        }
+      }
+    ],
+    "_id": "RECARGA_RECOVER",
+    "type": "activated",
+    "trigger": {
+      "fn": "onActivation",
+      "args": {
+        "phase": "main",
+        "from": "hand"
+      }
+    },
+    "actions": [
+      {
+        "fn": "addCardToHandFromGraveyard",
+        "args": {
+          "count": 1,
+          "filter": {
+            "category": "support",
+            "excludeNameContains": "Equipo Sunna",
+            "excludeRarity": "legendary"
+          }
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [
+      {
+        "fn": "controlsMonster",
+        "args": {
+          "filter": {
+            "effectless": true
+          }
+        }
+      }
+    ],
+    "_id": "NADA_NORMAL_NEGATE",
+    "type": "activated",
+    "trigger": {
+      "fn": "card_effect_activated",
+      "args": {
+        "phase": "all",
+        "source": "opponent",
+        "cardType": "monster"
+      }
+    },
+    "requiresTarget": true,
+    "targetSelector": "triggeredEffect",
+    "actions": [
+      {
+        "fn": "negateAndDestroy",
+        "args": {}
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [],
+    "_id": "VELATORIO_PROTECT",
+    "type": "continuous",
+    "trigger": {
+      "fn": "whileOnField"
+    },
+    "actions": [
+      {
+        "fn": "protectFromEffectDestruction",
+        "args": {
+          "filter": {
+            "effectless": true
+          }
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [
+      {
+        "fn": "ownTurn",
+        "args": {}
+      },
+      {
+        "fn": "controlsMonster",
+        "args": {
+          "filter": {
+            "effectless": true
+          },
+          "count": 2
+        }
+      }
+    ],
+    "_id": "VELATORIO_DRAW",
+    "type": "trigger",
+    "trigger": {
+      "fn": "phase",
+      "args": {
+        "timing": "endPhase"
+      }
+    },
+    "actions": [
+      {
+        "fn": "drawCards",
+        "args": {
+          "amount": 1
+        }
+      }
+    ],
+    "source": "authored"
+  },
+  {
+    "oncePerTurn": false,
+    "conditions": [
+      {
+        "fn": "faceUp",
+        "args": {}
+      }
+    ],
+    "_id": "COLOSO_HUESOS_DEBUFF",
+    "type": "continuous",
+    "trigger": {
+      "fn": "whileOnField"
+    },
+    "actions": [
+      {
+        "fn": "grantBuff",
+        "args": {
+          "target": "allEnemyMonsters",
+          "filter": {
+            "effectless": false
+          },
+          "buff": {
+            "atk": -2
+          }
+        }
+      }
+    ],
+    "source": "authored"
   }
 ]

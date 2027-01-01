@@ -170,13 +170,21 @@ function resolveActivation(state, controllerIndex, instanceId, card, targets, se
   const oneShot = card.subtype === 'normal' || card.subtype === 'instant' || card.subtype === 'counter';
   if (!runningEffects.length) {
     // Nothing to resolve (a pure Continuo buff, say) — nothing goes on the Pila.
+    announceSupportActivated(state, controllerIndex, instanceId);
     recomputeContinuous(state);
     checkWin(state);
     return { ok: true };
   }
 
   addLink(state, { controllerIndex, sourceInstanceId: instanceId, cardName: card.name, effects: runningEffects, targets: effectTargets.filter((t) => !costTaken.includes(t)), speed, afterResolve: oneShot ? 'graveyard' : null, costPaid: ctx.paidCards || [] });
+  announceSupportActivated(state, controllerIndex, instanceId);
   return { ok: true };
+}
+
+// "Cuando actives un Soporte" (Equipo Sunna - Reactor Solar): playing the card, not using later one
+// of its abilities on the field.
+function announceSupportActivated(state, controllerIndex, instanceId) {
+  require('./effectEngine').fireTrigger(state, 'supportActivated', { instanceId, cardId: cardIdFromInstance(instanceId), controllerIndex });
 }
 
 // Which face-up field monsters an Equipo card can legally be equipped to right now: its own side

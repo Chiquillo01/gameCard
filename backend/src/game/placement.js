@@ -114,10 +114,10 @@ function finishPlacement(state, pending, slot) {
       return true;
     }
     case 'effectSummon': {
-      if (!placeMonster(state, pending.instanceId, pending.controllerIndex, { position: pending.position || 'attack', slot })) return false;
+      if (!placeMonster(state, pending.instanceId, pending.controllerIndex, { position: pending.position || 'attack', faceDown: !!pending.faceDown, slot })) return false;
       const card = getCard(cardIdFromInstance(pending.instanceId));
-      log(state, `${pl.userId} invoca a ${card.name} por un efecto.`);
-      require('./summon').announceSummon(state, pending.controllerIndex, pending.instanceId, card, false, {
+      log(state, pending.faceDown ? `${pl.userId} coloca un monstruo boca abajo por un efecto.` : `${pl.userId} invoca a ${card.name} por un efecto.`);
+      require('./summon').announceSummon(state, pending.controllerIndex, pending.instanceId, card, !!pending.faceDown, {
         positionFixed: !!pending.positionFixed,
         byEffect: true,
         bySourceInstanceId: pending.bySourceInstanceId || null,
@@ -133,9 +133,11 @@ function finishPlacement(state, pending, slot) {
       // Through removeFromZone, so any Equipo cards on it are released (they don't follow it).
       removeFromZone(state, pending.instanceId, loc);
       chosen.attackLockTurn = state.turnNumber;
+      if (pending.untilEndOfTurn) chosen.returnControl = { ownerIndex: loc.ownerIndex, turn: state.turnNumber };
+      else delete chosen.returnControl;
       if (pending.changeBreed) chosen.breedOverride = pending.changeBreed;
       pl.field.monsters[slot] = chosen;
-      log(state, `${pl.userId} toma el control de ${chosen.isToken ? chosen.tokenDef.name : nameOf(pending.instanceId)}.`);
+      log(state, `${pl.userId} ${pending.returning ? 'recupera' : 'toma'} el control de ${chosen.isToken ? chosen.tokenDef.name : nameOf(pending.instanceId)}.`);
       if (pending.destroyOthers) {
         const { sendToGraveyard } = require('./effects/fieldActions');
         const ctx = { state, controllerIndex: pending.controllerIndex, sourceInstanceId: pending.sourceInstanceId };
@@ -165,6 +167,10 @@ function noRoom(state, pending) {
   else if (pending.purpose === 'decompile') {
     require('./zones').moveToZone(state, pending.instanceId, 'graveyard');
     log(state, `${nameOf(pending.instanceId)} no cabe en el Campo: va al Cementerio.`);
+  } else if (pending.returning) {
+    // It can't stay with who borrowed it: with no zone to go back to, it goes to the Cementerio.
+    require('./zones').moveToZone(state, pending.instanceId, 'graveyard');
+    log(state, 'El monstruo no cabe en el Campo de su dueño: va al Cementerio.');
   } else log(state, 'No hay espacio en el Campo.');
 }
 

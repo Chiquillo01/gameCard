@@ -93,6 +93,8 @@ function destroy(ctx, args, targets) {
   ctx.destroyedCount = 0;
   ctx.destroyedAtk = 0;
   let rows;
+  // "Destrúyela": this very card (Orco Berserker).
+  if (args.target === 'self') targets = [ctx.sourceInstanceId];
   // "Destruye al monstruo atacado" (Perro de la Muerte): the one in the battle that set it off.
   if (args.target === 'defender') targets = [ctx.event && ctx.event.defenderInstanceId].filter(Boolean);
   if (args.target === 'defender' && !targets.length) return;
@@ -180,6 +182,8 @@ function takeControl(ctx, args, targets) {
     sourceInstanceId: chosen.instanceId,
     changeBreed: args.changeBreed || null,
     destroyOthers: !!args.destroyOthers,
+    // "Toma su control hasta el final del turno" (Sorina): turns.returnControl gives it back.
+    untilEndOfTurn: args.duration === 'endOfTurn',
     // "...y equipa esta carta a ese monstruo" (Armadura Animada).
     equipSource: args.equipSelf ? ctx.sourceInstanceId : null,
     prompt: `Elige dónde colocas ${chosen.isToken ? chosen.tokenDef.name : getCard(chosen.cardId).name}`,
@@ -298,7 +302,7 @@ const SEARCH_FNS = ['addCardToHandFromDeck', 'recoverCardsToHand', 'searchDeck',
 // Every one of these brings out exactly the cards the player picked (targets.js pools them), then
 // announces the summon like any other — so its "en invocación" effects fire — and marks it as a
 // summon *by an effect*, which "cuando es invocado por el efecto de un Licano" cards react to.
-function summonByEffect(ctx, instanceId, { position = 'attack', positionFixed = false, ownerIndex = ctx.controllerIndex } = {}) {
+function summonByEffect(ctx, instanceId, { position = 'attack', positionFixed = false, faceDown = false, ownerIndex = ctx.controllerIndex } = {}) {
   const { requestPlacement, freeMonsterSlots } = require('../placement');
   const card = getCard(cardIdFromInstance(instanceId));
   if (!require('../summon').summonRequirementsMet(ctx.state, ownerIndex, instanceId, card)) {
@@ -323,6 +327,7 @@ function summonByEffect(ctx, instanceId, { position = 'attack', positionFixed = 
     sourceInstanceId: instanceId,
     position,
     positionFixed,
+    faceDown,
     bySourceInstanceId: by,
     prompt: `Elige dónde invocas ${getCard(cardIdFromInstance(instanceId)).name}`,
   });
@@ -346,7 +351,9 @@ function summonPicked(ctx, args, targets) {
   // "Invoca especial esta carta del Cementerio" (Héroe Fénix).
   const picks = args.target === 'self' ? [ctx.sourceInstanceId].filter((id) => player(ctx.state, ctx.controllerIndex).graveyard.includes(id)) : targets || [];
   // "En posición de Defensa/Ataque" when the card says so; otherwise the player picks.
-  ctx.lastSummoned = picks.filter((id) => summonByEffect(ctx, id, { position: args.position || 'attack', positionFixed: !!args.position }));
+  // "Boca abajo en Defensa" (Jardín Silencioso): set, so nothing it does when summoned happens.
+  ctx.lastSummoned = picks.filter((id) => summonByEffect(ctx, id, { position: args.faceDown ? 'defense' : args.position || 'attack', positionFixed: !!(args.position || args.faceDown), faceDown: !!args.faceDown }));
+  ctx.previousSucceeded = ctx.lastSummoned.length > 0;
 }
 
 // "Envía al Cementerio un [filter] de tu Mazo" (Héroe de Marfil) — the one the player picks.

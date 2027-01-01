@@ -87,6 +87,8 @@ function runPhaseEntryNow(state) {
 
   if (state.phase === 'end') {
     fireTrigger(state, 'phase', { timing: 'endPhase' });
+    runEndOfTurnSteps(state);
+    returnControl(state);
     returnExiled(state);
     applyBurnDamage(state);
     // Book contradicts itself on the exact number and destination (7-to-exile vs 8-to-graveyard
@@ -102,6 +104,32 @@ function runPhaseEntryNow(state) {
 
   recomputeContinuous(state);
   checkWin(state);
+}
+
+// "Al final del turno: X" left by a card that is already in the Cementerio (Todo o Nada): the steps
+// extraActions.atEndOfTurn wrote down.
+function runEndOfTurnSteps(state) {
+  const due = (state.endOfTurnSteps || []).filter((s) => s.turn <= state.turnNumber);
+  state.endOfTurnSteps = (state.endOfTurnSteps || []).filter((s) => !due.includes(s));
+  due.forEach(({ controllerIndex, sourceInstanceId, step }) => require('./effects/actions').runAction({ state, controllerIndex, sourceInstanceId }, step, []));
+}
+
+// Monsters taken "hasta el final del turno" (Sorina) go back to the player who had them, who picks
+// the zone.
+function returnControl(state) {
+  const { getFieldMonster } = require('./zones');
+  const due = state.players.flatMap((p) => p.field.monsters).filter((m) => m && m.returnControl && m.returnControl.turn <= state.turnNumber);
+  due.forEach((m) => {
+    if (!getFieldMonster(state, m.instanceId)) return;
+    require('./placement').requestPlacement(state, {
+      purpose: 'takeControl',
+      returning: true,
+      controllerIndex: m.returnControl.ownerIndex,
+      instanceId: m.instanceId,
+      sourceInstanceId: m.instanceId,
+      prompt: `Elige dónde vuelve ${m.isToken ? m.tokenDef.name : getCard(m.cardId).name}`,
+    });
+  });
 }
 
 // Monsters exiled "hasta la Fase Final" come back to their owner's field now (bringBack).

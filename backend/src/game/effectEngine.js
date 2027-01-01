@@ -80,6 +80,13 @@ function violatesUnique(state, controllerIndex, card) {
 const asChoice = (c) => (Array.isArray(c) ? { options: [...c], prompt: c.prompt } : c);
 const chooseTarget = (choice) => ({ ok: false, reason: 'choose-target', ...asChoice(choice) });
 
+// "Una vez por turno" is each copy's own, unless the effect says every copy shares it
+// (`sharedByCopies`: Hormiga Obrera, whose copies would otherwise summon each other in a row).
+function turnLimitKey(state, effect, controllerIndex, instanceId) {
+  const shared = (effect.conditions || []).some((c) => c.fn === 'sharedByCopies');
+  return `${state.turnNumber}:${effect._id}:${shared ? `player${controllerIndex}` : instanceId}`;
+}
+
 // Player-initiated activation (quick / ignition / activated). Returns {ok, reason?}.
 function activateEffect(state, controllerIndex, effectId, sourceInstanceId, targets = []) {
   const effect = getEffect(effectId);
@@ -132,7 +139,7 @@ function activateEffect(state, controllerIndex, effectId, sourceInstanceId, targ
   // each get their own turn, so the key includes the source instance, not just the effect id.
   if (effect.oncePerTurn) {
     state.turnLimits = state.turnLimits || {};
-    const key = `${state.turnNumber}:${effectId}:${sourceInstanceId}`;
+    const key = turnLimitKey(state, effect, controllerIndex, sourceInstanceId);
     if (state.turnLimits[key]) return { ok: false, reason: 'once-per-turn' };
   }
 
@@ -154,7 +161,7 @@ function activateEffect(state, controllerIndex, effectId, sourceInstanceId, targ
 
   // The ACTIVATION is what "una vez por turno" limits, not whether it goes on to resolve — a
   // negated effect still used up the turn's activation, same as a real TCG.
-  if (effect.oncePerTurn) state.turnLimits[`${state.turnNumber}:${effectId}:${sourceInstanceId}`] = true;
+  if (effect.oncePerTurn) state.turnLimits[turnLimitKey(state, effect, controllerIndex, sourceInstanceId)] = true;
   const cond = (effect.conditions || []).find((c) => c.fn === 'limitPerTurn');
   if (cond) markLimitUsed(state, cond.args.name, sourceInstanceId);
   markDuelLimitUsed(state, controllerIndex, effect.conditions);
@@ -198,7 +205,8 @@ function resolveActions(ctx, effect, targets = []) {
         if (step.fn === 'destroy' || step.fn === 'destroyUpToHeroCount') ctx.destroyedCount = 0;
         // "Pierde 2 Atk y tú ganas 2 VP" (Lamprea del Bosque Oscuro): with no monster, no VP either.
         // Cadejo: with no first card back in the Mano, no second one either.
-        if (step.fn === 'grantBuff' || step.fn === 'returnCardToHand') ctx.previousSucceeded = false;
+        // Corneta Goblin: with nobody summoned, no card drawn.
+        if (step.fn === 'grantBuff' || step.fn === 'returnCardToHand' || step.fn === 'summonFromHand') ctx.previousSucceeded = false;
         return;
       }
       previousTargets = stepTargets;
@@ -227,6 +235,10 @@ function triggerAccepts(state, m, effect, eventName, eventArgs) {
   // A face-down Set isn't a summon anyone can point at (Llamada Normal).
   if (eventName === 'opponentSummoned' && args.faceUp && eventArgs.faceDown) return false;
   if (eventName === 'allySummoned' && eventArgs.cardId && !matchesCardFilter(getCard(eventArgs.cardId), args.filter || {})) return false;
+  // Jardín Silencioso: "cuando una Planta que controles sea volteada boca arriba".
+  if (eventName === 'allyFlipped' && (eventArgs.controllerIndex !== m.controllerIndex || !matchesCardFilter(eventCard, args.filter || {}))) return false;
+  // Reactor Solar: "cuando actives un Soporte que no sea \"Equipo Sunna\"".
+  if (eventName === 'supportActivated' && (eventArgs.controllerIndex !== m.controllerIndex || eventArgs.instanceId === m.instanceId || !matchesCardFilter(eventCard, args.filter || {}))) return false;
   if (eventName === 'monsterSacrificed' && !matchesCardFilter(eventCard, args.filter || {})) return false;
   // "Cuando [el monstruo equipado] destruye un monstruo en batalla" (Daga del Gremio).
   if (eventName === 'allyDestroysMonsterInBattle' && args.equipped && (!m.equippedTo || m.equippedTo !== eventArgs.destroyerInstanceId)) return false;
@@ -359,6 +371,8 @@ function fireTrigger(state, eventName, eventArgs = {}) {
     state.destroyedThisTurn.cardIds.push(eventArgs.cardId);
     answerLoss(state, 'destroyedByOpponent', eventArgs.ownerIndex, eventArgs.byPlayer);
   }
+  // Read before the flip effects run: what was turned over may not be on the field afterwards.
+  const flippedAt = eventName === 'flipped' ? findInstanceLocation(state, eventArgs.instanceId) : null;
   const order = [state.turnPlayer, state.turnPlayer === 0 ? 1 : 0];
   order.forEach((controllerIndex) => {
     const pl = player(state, controllerIndex);
@@ -393,7 +407,7 @@ function fireTrigger(state, eventName, eventArgs = {}) {
         if (!checkConditions(ctx, effect.conditions)) return;
         if (effect.oncePerTurn) {
           state.turnLimits = state.turnLimits || {};
-          const key = `${state.turnNumber}:${effectId}:${m.instanceId}`;
+          const key = turnLimitKey(state, effect, controllerIndex, m.instanceId);
           if (state.turnLimits[key]) return;
           state.turnLimits[key] = true;
         }
@@ -402,6 +416,7 @@ function fireTrigger(state, eventName, eventArgs = {}) {
       });
     });
   });
+  if (flippedAt && !String(eventArgs.instanceId).startsWith('token:')) fireTrigger(state, 'allyFlipped', { instanceId: eventArgs.instanceId, cardId: cardIdFromInstance(eventArgs.instanceId), controllerIndex: flippedAt.ownerIndex });
   recomputeContinuous(state);
   checkWin(state);
 }
@@ -422,7 +437,7 @@ function runTriggered(state, ctx, effect, card, targets) {
   // A single-step "una vez por turno" with nothing it could act on (Último Vuelo, no Hada to bring
   // back) doesn't happen, so the turn's use is still there.
   if (effect.oncePerTurn && effect.actions.length === 1 && hasNoLegalTarget(ctx, effect)) {
-    if (state.turnLimits) delete state.turnLimits[`${state.turnNumber}:${effect._id}:${ctx.sourceInstanceId}`];
+    if (state.turnLimits) delete state.turnLimits[turnLimitKey(state, effect, ctx.controllerIndex, ctx.sourceInstanceId)];
     return false;
   }
   // An optional effect whose VP cost can't be paid isn't offered (Strigoi Desenterrado).
@@ -430,7 +445,7 @@ function runTriggered(state, ctx, effect, card, targets) {
   if (declined(targets)) {
     log(state, `${player(state, ctx.controllerIndex).userId} decide no usar el efecto de ${card.name}.`);
     // Not using it isn't using it up: "una vez por turno" stays available.
-    if (effect.oncePerTurn && state.turnLimits) delete state.turnLimits[`${state.turnNumber}:${effect._id}:${ctx.sourceInstanceId}`];
+    if (effect.oncePerTurn && state.turnLimits) delete state.turnLimits[turnLimitKey(state, effect, ctx.controllerIndex, ctx.sourceInstanceId)];
     return false;
   }
   const costChoice = effect.cost && pendingCostChoice(ctx, effect.cost, targets);

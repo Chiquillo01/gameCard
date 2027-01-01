@@ -33,6 +33,12 @@ function matchesFilter(monsterEntry, filter = {}) {
     const { minMaterials, ...rest } = filter;
     return matchesFilter(monsterEntry, rest);
   }
+  // "Que hayan atacado" (Todo o Nada): it declared an attack this turn.
+  if (filter.attackedThisTurn) {
+    if (!(monsterEntry.attacksThisTurn > 0)) return false;
+    const { attackedThisTurn, ...rest } = filter;
+    return matchesFilter(monsterEntry, rest);
+  }
   // A token is a monster too: it matches by its own definition (Tentáculo Musculoso: Agua / Pez).
   if (monsterEntry.isToken) {
     if (filter.position && monsterEntry.position !== filter.position) return false;
@@ -79,6 +85,8 @@ function matchesCardFilter(card, filter = {}, zone = null) {
   const contains = filter.nameContains || filter.nameIncludes;
   if (contains && ![card.name, ...extraNamesOf(card)].some((n) => normalize(n).includes(normalize(contains)))) return false;
   if (filter.excludeName && sameText(card.name, filter.excludeName)) return false;
+  // "Que no sea Legendario" (Equipo Sunna - Recarga).
+  if (filter.excludeRarity && card.rarity === filter.excludeRarity) return false;
   const breeds = [card.breed, ...extraBreedsOf(card, zone)];
   if (filter.breed && !breeds.some((b) => sameText(b, filter.breed))) return false;
   if (filter.breedIn && !filter.breedIn.some((b) => breeds.some((own) => sameText(own, b)))) return false;

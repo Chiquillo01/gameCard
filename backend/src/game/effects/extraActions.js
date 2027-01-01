@@ -331,6 +331,44 @@ function setFaceDownDefense(ctx, args, targets) {
   if (list.length) log(ctx.state, `${list.length === 1 ? 'Un monstruo pasa' : `${list.length} monstruos pasan`} a defensa boca abajo${args.lockPosition ? ' y no pueden cambiar su posición' : ''}.`);
 }
 
+// Raíces Durmientes: "si está boca abajo, voltéala boca arriba. Si está boca arriba, ponla boca abajo
+// en Defensa". Turned face-up by an effect it still counts as volteada, and stays in Defensa.
+function flipOver(ctx, args, targets) {
+  (targets || []).forEach((id) => {
+    const m = getFieldMonster(ctx.state, id);
+    if (!m || m.isToken) return;
+    if (m.faceDown) {
+      m.faceDown = false;
+      log(ctx.state, `${getCard(m.cardId).name} es volteado boca arriba (por ${ctxSource(ctx)}).`);
+      require('../effectEngine').fireTrigger(ctx.state, 'flipped', { instanceId: id });
+      return;
+    }
+    lazy().registry.changePosition(ctx, { position: 'defenseDown' }, [id]);
+  });
+}
+
+// Saqueadora de Bóvedas: the card picked from the rival's Mazo-C goes to their Exilio.
+function exileFromRivalExtra(ctx, args, targets) {
+  const rival = player(ctx.state, opponentIndex(ctx.controllerIndex));
+  (targets || []).filter((id) => rival.extra.includes(id)).forEach((id) => {
+    require('../zones').moveToZone(ctx.state, id, 'banished');
+    log(ctx.state, `${getCard(cardIdFromInstance(id)).name} es exiliada del Mazo-C de ${rival.userId}.`);
+  });
+}
+
+// "Al final del turno: X" from a card that won't be on the field by then (Todo o Nada): kept on the
+// state as plain data and run by turns.runEndOfTurnSteps.
+function atEndOfTurn(ctx, args) {
+  ctx.state.endOfTurnSteps = ctx.state.endOfTurnSteps || [];
+  ctx.state.endOfTurnSteps.push({ controllerIndex: ctx.controllerIndex, sourceInstanceId: ctx.sourceInstanceId, turn: ctx.state.turnNumber, step: args.step });
+}
+
+// Nada Fuera de lo Normal: "niega el efecto y destruye ese monstruo" (if it's still on the field).
+function negateAndDestroy(ctx) {
+  const negated = lazy().registry.negateActivation(ctx);
+  if (negated && getFieldMonster(ctx.state, negated.sourceInstanceId)) require('./fieldActions').destroy(ctx, { target: 'selected' }, [negated.sourceInstanceId]);
+}
+
 // "Si lo haces, esta carta gana su Atk y Vida" (Grifo, Hipogrifo): the printed stats of what the
 // previous step summoned, for good.
 function gainStatsOfSummoned(ctx) {
@@ -617,6 +655,10 @@ module.exports = {
   destroyAndGainVP,
   addExtraTurn,
   disableAttacks,
+  flipOver,
+  exileFromRivalExtra,
+  atEndOfTurn,
+  negateAndDestroy,
 };
 
 // Not a card action (every enumerable export here is registered as one): resolveTriggerChoice

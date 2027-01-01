@@ -8186,5 +8186,737 @@
       "COLOSO_DESTROY"
     ],
     "obtainable": false
+  },
+  {
+    "name": "Corneta Goblin",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "none",
+    "type": "normal",
+    "description": "-",
+    "rarity": "common",
+    "category": "support",
+    "subtype": "normal",
+    "expansion": "SC",
+    "effect": "Activación 1:\n• Invoca especial 1 monstruo Goblin de Nivel 2 o inferior de tu Mano, y si lo haces, roba 1 carta.",
+    "invocationText": "Activación - 2 Píxel",
+    "state": 4,
+    "number": 422,
+    "activationCost": {
+      "fn": "payPixels",
+      "args": {
+        "amount": 2
+      }
+    },
+    "effectCodes": [
+      "CORNETA_GOBLIN_SUMMON"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Goblin Chamán",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "Fuego",
+    "type": "Goblin",
+    "breed": "Goblin",
+    "family": "Grokkar",
+    "description": "-",
+    "rarity": "rare",
+    "category": "monster",
+    "expansion": "SC",
+    "effect": "Al ser invocada:\n• Añade a tu Mano \"Grover, el Goblin\" de tu Mazo o Cementerio.",
+    "atk": 2,
+    "def": 3,
+    "level": 3,
+    "state": 3,
+    "number": 423,
+    "effectCodes": [
+      "GOBLIN_CHAMAN_SEARCH"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Motín Goblin",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "none",
+    "type": "instant",
+    "description": "-",
+    "rarity": "rare",
+    "category": "support",
+    "subtype": "instant",
+    "expansion": "SC",
+    "effect": "Activación 1:\n• Los monstruos Goblin que controles ganan +2 Atk hasta el final del turno.\nActivación 2, exilia esta carta de tu Cementerio si controlas una Compilación Goblin:\n• Roba 1 carta.",
+    "invocationText": "Activación - 2 Píxel",
+    "state": 3,
+    "number": 424,
+    "activationCost": {
+      "fn": "payPixels",
+      "args": {
+        "amount": 2
+      }
+    },
+    "effectCodes": [
+      "MOTIN_GOBLIN_BUFF",
+      "MOTIN_GOBLIN_DRAW"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Ataúd Ancestral",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "none",
+    "type": "normal",
+    "description": "-",
+    "rarity": "common",
+    "category": "support",
+    "subtype": "normal",
+    "expansion": "SC",
+    "effect": "Activación 1:\n• Invoca especial 1 monstruo Inmortal de Nivel 4 o inferior de tu Cementerio.",
+    "invocationText": "Activación - 2 Píxel",
+    "state": 4,
+    "number": 425,
+    "activationCost": {
+      "fn": "payPixels",
+      "args": {
+        "amount": 2
+      }
+    },
+    "effectCodes": [
+      "ATAUD_ANCESTRAL_SUMMON"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Ileana, Novia de Drácula",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "Oscuridad",
+    "type": "Inmortal",
+    "breed": "Inmortal",
+    "family": "Inframundo",
+    "description": "-",
+    "rarity": "rare",
+    "category": "fusion",
+    "expansion": "SC",
+    "effect": "Al ser invocada:\n• Añade a tu Mano 1 monstruo Inmortal de tu Cementerio.\nAl final de tu turno:\n• Gana 2 VP por cada Inmortal que controles.",
+    "invocationText": "Compilación - 2 Inmortal de Nivel 4 o inferior",
+    "atk": 5,
+    "def": 6,
+    "level": 6,
+    "state": 3,
+    "number": 426,
+    "activationCost": {
+      "fn": "compileFrom",
+      "args": {
+        "materials": [
+          {
+            "breed": "Inmortal",
+            "maxLevel": 4,
+            "count": 2
+          }
+        ]
+      }
+    },
+    "effectCodes": [
+      "ILEANA_RECOVER",
+      "ILEANA_VP"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Sorina, Novia de Drácula",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "Oscuridad",
+    "type": "Inmortal",
+    "breed": "Inmortal",
+    "family": "Inframundo",
+    "description": "-",
+    "rarity": "epic",
+    "category": "fusion",
+    "expansion": "SC",
+    "effect": "Al ser invocada, selecciona 1 monstruo boca arriba de Nivel 5 o inferior de tu oponente:\n• Toma su control hasta el final del turno.\nMientras controles a \"Drácula, El primer Inmortal\":\n• Tus monstruos Inmortal no pueden ser destruidos por efectos de cartas.",
+    "invocationText": "Compilación - \"Vampiresa\" + 1 Inmortal",
+    "atk": 7,
+    "def": 4,
+    "level": 7,
+    "state": 2,
+    "number": 427,
+    "activationCost": {
+      "fn": "compileFrom",
+      "args": {
+        "materials": [
+          {
+            "name": "Vampiresa",
+            "count": 1
+          },
+          {
+            "breed": "Inmortal",
+            "count": 1
+          }
+        ]
+      }
+    },
+    "effectCodes": [
+      "SORINA_CONTROL",
+      "SORINA_PROTECT"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Ganzúa Maestra",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "none",
+    "type": "normal",
+    "description": "-",
+    "rarity": "rare",
+    "category": "support",
+    "subtype": "normal",
+    "expansion": "SC",
+    "effect": "Activación 1, si controlas 1 Ladrón:\n• Roba 1 carta. Si no tienes cartas en tu Mazo-C, roba 2 en su lugar.",
+    "invocationText": "Activación - 2 Píxel",
+    "state": 3,
+    "number": 428,
+    "activationCost": {
+      "fn": "payPixels",
+      "args": {
+        "amount": 2
+      }
+    },
+    "effectCodes": [
+      "GANZUA_MAESTRA_DRAW"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Saqueadora de Bóvedas",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "Oscuridad",
+    "type": "Ladrón",
+    "breed": "Ladrón",
+    "family": "Humano",
+    "description": "-",
+    "rarity": "rare",
+    "category": "monster",
+    "expansion": "SC",
+    "effect": "Al ser invocada:\n• Mira el Mazo-C de tu oponente y exilia 1 carta de él.",
+    "invocationText": "Invocación especial: si controlas 1 Ladrón y no tienes cartas en tu Mazo-C.",
+    "atk": 3,
+    "def": 3,
+    "level": 4,
+    "state": 3,
+    "number": 429,
+    "effectCodes": [
+      "SAQUEADORA_SPECIAL_SUMMON",
+      "SAQUEADORA_EXILE"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Golpe Maestro",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "none",
+    "type": "instant",
+    "description": "-",
+    "rarity": "epic",
+    "category": "support",
+    "subtype": "instant",
+    "expansion": "SC",
+    "effect": "Activación 1, si no tienes cartas en tu Mazo-C:\n• Los monstruos Ladrón que controles pueden atacar directamente este turno.",
+    "invocationText": "Activación - 3 Píxel",
+    "state": 2,
+    "number": 430,
+    "activationCost": {
+      "fn": "payPixels",
+      "args": {
+        "amount": 3
+      }
+    },
+    "effectCodes": [
+      "GOLPE_MAESTRO_DIRECT"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Hormiga Obrera",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "Tierra",
+    "type": "Himenóptero",
+    "breed": "Himenóptero",
+    "family": "Insecto",
+    "description": "-",
+    "rarity": "common",
+    "category": "monster",
+    "expansion": "SC",
+    "effect": "Una vez por turno, al ser invocada:\n• Invoca especial 1 \"Hormiga Obrera\" de tu Mano o Mazo.",
+    "atk": 1,
+    "def": 2,
+    "level": 2,
+    "state": 4,
+    "number": 431,
+    "effectCodes": [
+      "HORMIGA_OBRERA_SUMMON"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Mantis Segadora",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "Natura",
+    "type": "Mántido",
+    "breed": "Mántido",
+    "family": "Insecto",
+    "description": "-",
+    "rarity": "rare",
+    "category": "monster",
+    "expansion": "SC",
+    "effect": "Una vez por turno, al destruir un monstruo en batalla:\n• Puede atacar otra vez.",
+    "invocationText": "Invocación especial: si controlas 2 Insectos.",
+    "atk": 5,
+    "def": 3,
+    "level": 5,
+    "state": 3,
+    "number": 432,
+    "effectCodes": [
+      "MANTIS_SEGADORA_SPECIAL_SUMMON",
+      "MANTIS_SEGADORA_ATTACK"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Metamorfosis",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "none",
+    "type": "normal",
+    "description": "-",
+    "rarity": "rare",
+    "category": "support",
+    "subtype": "normal",
+    "expansion": "SC",
+    "effect": "Activación 1, sacrifica 1 Insecto que controles:\n• Invoca especial de tu Mazo 1 Insecto de hasta 3 Niveles más que el sacrificado.",
+    "invocationText": "Activación - 2 Píxel",
+    "state": 3,
+    "number": 433,
+    "activationCost": {
+      "fn": "payPixels",
+      "args": {
+        "amount": 2
+      }
+    },
+    "effectCodes": [
+      "METAMORFOSIS_SUMMON"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Hormiguero Primigenio",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "none",
+    "type": "field",
+    "description": "-",
+    "rarity": "epic",
+    "category": "support",
+    "subtype": "field",
+    "expansion": "SC",
+    "effect": "Los monstruos Insecto que controles ganan +1 Atk y +1 Vida.\nUna vez por turno, si controlas 3 Insectos de distinta Raza:\n• Roba 1 carta.",
+    "invocationText": "Activación - 3 Píxel",
+    "state": 2,
+    "number": 434,
+    "activationCost": {
+      "fn": "payPixels",
+      "args": {
+        "amount": 3
+      }
+    },
+    "effectCodes": [
+      "HORMIGUERO_BUFF",
+      "HORMIGUERO_DRAW"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Orco Berserker",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "Tierra",
+    "type": "Orco",
+    "breed": "Orco",
+    "family": "Grokkar",
+    "description": "-",
+    "rarity": "common",
+    "category": "monster",
+    "expansion": "SC",
+    "effect": "Al final del turno, si esta carta atacó:\n• Destrúyela.",
+    "atk": 7,
+    "def": 1,
+    "level": 4,
+    "state": 4,
+    "number": 435,
+    "effectCodes": [
+      "ORCO_BERSERKER_DESTROY"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Orco Tamborilero",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "Tierra",
+    "type": "Orco",
+    "breed": "Orco",
+    "family": "Grokkar",
+    "description": "-",
+    "rarity": "rare",
+    "category": "monster",
+    "expansion": "SC",
+    "effect": "Al ser invocada:\n• Añade a tu Mano 1 Orco de Nivel 4 o inferior de tu Mazo, excepto \"Orco Tamborilero\".",
+    "atk": 2,
+    "def": 1,
+    "level": 4,
+    "state": 3,
+    "number": 436,
+    "effectCodes": [
+      "ORCO_TAMBORILERO_SEARCH"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Sangre por Gloria",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "none",
+    "type": "normal",
+    "description": "-",
+    "rarity": "rare",
+    "category": "support",
+    "subtype": "normal",
+    "expansion": "SC",
+    "effect": "Activación 1, sacrifica 1 Orco que controles:\n• Roba 2 cartas.",
+    "invocationText": "Activación - 1 Píxel",
+    "state": 3,
+    "number": 437,
+    "activationCost": {
+      "fn": "payPixels",
+      "args": {
+        "amount": 1
+      }
+    },
+    "effectCodes": [
+      "SANGRE_GLORIA_DRAW"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Todo o Nada",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "none",
+    "type": "instant",
+    "description": "-",
+    "rarity": "epic",
+    "category": "support",
+    "subtype": "instant",
+    "expansion": "SC",
+    "effect": "Activación 1:\n• Los Orcos que controles ganan +4 Atk hasta el final del turno.\nAl final del turno:\n• Destruye los Orcos que controles que hayan atacado.",
+    "invocationText": "Activación - 3 Píxel",
+    "state": 2,
+    "number": 438,
+    "activationCost": {
+      "fn": "payPixels",
+      "args": {
+        "amount": 3
+      }
+    },
+    "effectCodes": [
+      "TODO_O_NADA_BUFF"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Semilla Explosiva",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "Natura",
+    "type": "Flor",
+    "breed": "Flor",
+    "family": "Planta",
+    "description": "-",
+    "rarity": "common",
+    "category": "monster",
+    "expansion": "SC",
+    "effect": "Al ser volteada boca arriba, selecciona 1 monstruo de Nivel 5 o inferior de tu oponente:\n• Destrúyelo.",
+    "atk": 1,
+    "def": 2,
+    "level": 2,
+    "state": 4,
+    "number": 439,
+    "effectCodes": [
+      "SEMILLA_EXPLOSIVA_DESTROY"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Brote Curioso",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "Natura",
+    "type": "Flor",
+    "breed": "Flor",
+    "family": "Planta",
+    "description": "-",
+    "rarity": "common",
+    "category": "monster",
+    "expansion": "SC",
+    "effect": "Al ser volteada boca arriba:\n• Roba 1 carta.",
+    "atk": 0,
+    "def": 3,
+    "level": 1,
+    "state": 4,
+    "number": 440,
+    "effectCodes": [
+      "BROTE_CURIOSO_DRAW"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Mandrágora Gritona",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "Natura",
+    "type": "Mutación",
+    "breed": "Mutación",
+    "family": "Planta",
+    "description": "-",
+    "rarity": "rare",
+    "category": "monster",
+    "expansion": "SC",
+    "effect": "Al ser volteada boca arriba, selecciona 1 monstruo de tu oponente:\n• Devuélvelo a su Mano.",
+    "atk": 3,
+    "def": 4,
+    "level": 4,
+    "state": 3,
+    "number": 441,
+    "effectCodes": [
+      "MANDRAGORA_GRITONA_BOUNCE"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Raíces Durmientes",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "none",
+    "type": "instant",
+    "description": "-",
+    "rarity": "rare",
+    "category": "support",
+    "subtype": "instant",
+    "expansion": "SC",
+    "effect": "Activación 1, selecciona 1 Planta que controles:\n• Si está boca abajo, voltéala boca arriba. Si está boca arriba, ponla boca abajo en Defensa.",
+    "invocationText": "Activación - 1 Píxel",
+    "state": 3,
+    "number": 442,
+    "activationCost": {
+      "fn": "payPixels",
+      "args": {
+        "amount": 1
+      }
+    },
+    "effectCodes": [
+      "RAICES_DURMIENTES_FLIP"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Jardín Silencioso",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "none",
+    "type": "continuous",
+    "description": "-",
+    "rarity": "epic",
+    "category": "support",
+    "subtype": "continuous",
+    "expansion": "SC",
+    "effect": "Una vez por turno:\n• Invoca especial 1 Planta de Nivel 4 o inferior de tu Mano, boca abajo en Defensa.\nUna vez por turno, cuando una Planta que controles sea volteada boca arriba:\n• Genera 1 Píxel.",
+    "invocationText": "Activación - 3 Píxel",
+    "state": 2,
+    "number": 443,
+    "activationCost": {
+      "fn": "payPixels",
+      "args": {
+        "amount": 3
+      }
+    },
+    "effectCodes": [
+      "JARDIN_SILENCIOSO_SUMMON",
+      "JARDIN_SILENCIOSO_PIXEL"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Escudera del Sol",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "Fuego",
+    "type": "Fuego",
+    "breed": "Fuego",
+    "family": "Elemental",
+    "description": "-",
+    "rarity": "rare",
+    "category": "monster",
+    "expansion": "SC",
+    "effect": "Al ser invocada:\n• Añade a tu Mano 1 \"Sunna, Princesa del Sol\" de tu Mazo.",
+    "atk": 2,
+    "def": 3,
+    "level": 3,
+    "state": 3,
+    "number": 444,
+    "effectCodes": [
+      "ESCUDERA_SOL_SEARCH"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Equipo Sunna - Reactor Solar",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "none",
+    "type": "continuous",
+    "description": "-",
+    "rarity": "epic",
+    "category": "support",
+    "subtype": "continuous",
+    "expansion": "SC",
+    "effect": "Una vez por turno, cuando actives un Soporte que no sea \"Equipo Sunna\", si controlas una \"Armadura Sunna\":\n• Genera 2 Píxel.",
+    "invocationText": "Activación - 2 Píxel",
+    "state": 2,
+    "number": 445,
+    "activationCost": {
+      "fn": "payPixels",
+      "args": {
+        "amount": 2
+      }
+    },
+    "effectCodes": [
+      "REACTOR_SOLAR_PIXEL"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Equipo Sunna - Recarga",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "none",
+    "type": "normal",
+    "description": "-",
+    "rarity": "rare",
+    "category": "support",
+    "subtype": "normal",
+    "expansion": "SC",
+    "effect": "Activación 1, selecciona en tu Cementerio 1 Soporte que no sea \"Equipo Sunna\" ni Legendario:\n• Añádelo a tu Mano.\n! Solo puedes activar esta carta si controlas 1 \"Armadura Sunna\".",
+    "invocationText": "Activación - 1 Píxel",
+    "state": 3,
+    "number": 446,
+    "activationCost": {
+      "fn": "payPixels",
+      "args": {
+        "amount": 1
+      }
+    },
+    "effectCodes": [
+      "RECARGA_RECOVER"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Zombie Guardián",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "Oscuridad",
+    "type": "Zombi",
+    "breed": "Zombi",
+    "family": "NoMuerto",
+    "description": "-",
+    "rarity": "common",
+    "category": "monster",
+    "expansion": "SC",
+    "effect": "Monstruo sin efecto.",
+    "atk": 1,
+    "def": 7,
+    "level": 4,
+    "state": 4,
+    "number": 447,
+    "effectCodes": [],
+    "obtainable": false
+  },
+  {
+    "name": "Nada Fuera de lo Normal",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "none",
+    "type": "counter",
+    "description": "-",
+    "rarity": "rare",
+    "category": "support",
+    "subtype": "counter",
+    "expansion": "SC",
+    "effect": "Activación 1, cuando tu oponente activa el efecto de un monstruo, si controlas un monstruo sin efecto:\n• Niega el efecto y destruye ese monstruo.",
+    "invocationText": "Activación - 2 Píxel",
+    "state": 3,
+    "number": 448,
+    "activationCost": {
+      "fn": "payPixels",
+      "args": {
+        "amount": 2
+      }
+    },
+    "effectCodes": [
+      "NADA_NORMAL_NEGATE"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Velatorio Eterno",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "none",
+    "type": "continuous",
+    "description": "-",
+    "rarity": "rare",
+    "category": "support",
+    "subtype": "continuous",
+    "expansion": "SC",
+    "effect": "Los monstruos sin efecto que controles no pueden ser destruidos por efectos de cartas.\nAl final de tu turno, si controlas 2 o más monstruos sin efecto:\n• Roba 1 carta.",
+    "invocationText": "Activación - 2 Píxel",
+    "state": 3,
+    "number": 449,
+    "activationCost": {
+      "fn": "payPixels",
+      "args": {
+        "amount": 2
+      }
+    },
+    "effectCodes": [
+      "VELATORIO_PROTECT",
+      "VELATORIO_DRAW"
+    ],
+    "obtainable": false
+  },
+  {
+    "name": "Coloso de Huesos",
+    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "attribute": "Oscuridad",
+    "type": "Zombi",
+    "breed": "Zombi",
+    "family": "NoMuerto",
+    "description": "-",
+    "rarity": "rare",
+    "category": "fusion",
+    "expansion": "SC",
+    "effect": "Los monstruos con efecto de tu oponente pierden 2 Atk.",
+    "invocationText": "Compilación - 2 Zombi",
+    "atk": 4,
+    "def": 8,
+    "level": 7,
+    "state": 3,
+    "number": 450,
+    "activationCost": {
+      "fn": "compileFrom",
+      "args": {
+        "materials": [
+          {
+            "breed": "Zombi",
+            "count": 2
+          }
+        ]
+      }
+    },
+    "effectCodes": [
+      "COLOSO_HUESOS_DEBUFF"
+    ],
+    "obtainable": false
   }
 ]

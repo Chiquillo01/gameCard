@@ -23,6 +23,7 @@ function requirementLabel(req) {
     if (req.attributeIn) parts.push(`de ${req.attributeIn.join(' y/o ')}`);
     if (req.level != null) parts.push(`de Nivel ${req.level}`);
     if (req.minLevel != null) parts.push(`de Nivel ${req.minLevel} o más`);
+    if (req.maxLevel != null) parts.push(`de Nivel ${req.maxLevel} o menos`);
     if (req.nameContains) parts.push(`con «${req.nameContains}» en el nombre`);
     if (req.minMaterials != null) parts.push(`con ${req.minMaterials} o más materiales`);
     if (req.excludeAttribute) parts.push(`que no sea de ${req.excludeAttribute}`);

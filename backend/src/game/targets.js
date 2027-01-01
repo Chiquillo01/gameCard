@@ -108,6 +108,14 @@ function summonZonePool(ctx, zones, args) {
   const pl = player(ctx.state, ctx.controllerIndex);
   const filter = { ...(args.filter || {}), zone: undefined, exclude: undefined, level: args.filter?.level ?? args.level };
   if (args.levelOrLower) filter.maxLevel = args.levelOrLower;
+  // "De hasta 3 Niveles más que el sacrificado" (Metamorfosis). Before the cost is chosen, the best
+  // one its player could sacrifice sets the limit. A token has no Nivel.
+  if (args.levelsOverCost != null) {
+    const paid = [...(ctx.costPaid || []), ...(ctx.paidCards || [])];
+    const sacrificed = paid.length ? paid : pl.field.monsters.filter((m) => m && matchesFilter(m, args.costFilter || {})).map((m) => m.instanceId);
+    const levels = sacrificed.map((id) => (String(id).startsWith('token:') ? 0 : cardOf(id).level || 0));
+    filter.maxLevel = levels.length ? Math.max(...levels) + args.levelsOverCost : 0;
+  }
   const exclude = args.exclude || (args.filter && args.filter.exclude);
   // 'self' leaves out every copy of the card (by name); 'thisCard', only the very card whose effect
   // it is (Nuberu del Bosque Oscuro may bring back another Nuberu).
@@ -169,6 +177,12 @@ function stepPool(ctx, step) {
     // Hechizo de volteo: "selecciona un monstruo en el Campo: pásalo a defensa boca abajo".
     case 'changePosition':
       return isSelect(args) ? ids(faceUpMonsters(selectRows(ctx, args))) : null;
+    // Raíces Durmientes: one of your own, face-up or face-down.
+    case 'flipOver':
+      return ids(selectRows(ctx, { ...args, side: 'self', zone: 'monster', target: 'selected', excludeSelf: false }).filter((r) => !r.entry.isToken));
+    // Saqueadora de Bóvedas: "mira el Mazo-C de tu oponente y exilia 1 carta de él".
+    case 'exileFromRivalExtra':
+      return [...player(ctx.state, opponentIndex(ctx.controllerIndex)).extra];
     // Capitán Bandido: "selecciona un monstruo en el Campo de tu oponente: toma el control".
     case 'takeControl':
       return ids(selectRows(ctx, { ...args, side: 'opponent', zone: 'monster', target: 'selected' }));
@@ -380,7 +394,11 @@ function choiceLabels(ctx, effect) {
   return (effect.actions || []).map((_, i) => bullets[i] || `Opción ${i + 1}`);
 }
 
+const SHOWS_RIVAL_CARDS = new Set(['exileFromRivalExtra', 'excavateOpponentToGY']);
+
 const STEP_PROMPTS = {
+  flipOver: 'Elige el monstruo que volteas',
+  exileFromRivalExtra: 'Mazo-C de tu oponente: elige la carta que exilias',
   destroy: 'Elige la carta que se destruye',
   destroyTarget: 'Elige la carta que se destruye',
   destroyCards: 'Elige la carta que se destruye',
@@ -464,7 +482,8 @@ function pendingEffectChoice(ctx, effect, targets = [], exclude = []) {
     if (remaining.length === 0) continue;
     return {
       prompt: (step.args && step.args.prompt) || STEP_PROMPTS[step.fn] || 'Elige un objetivo',
-      options: remaining.map((id) => describeCandidate(ctx.state, id, ctx.controllerIndex)),
+      // "Mira el Mazo-C de tu oponente": the cards it lets its player see, hidden otherwise.
+      options: remaining.map((id) => ({ ...describeCandidate(ctx.state, id, ctx.controllerIndex), ...(SHOWS_RIVAL_CARDS.has(step.fn) ? { revealed: true } : {}) })),
     };
   }
   return null;
