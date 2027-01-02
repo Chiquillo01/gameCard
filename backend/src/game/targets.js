@@ -84,7 +84,7 @@ function selectRows(ctx, args) {
   rows = rows.filter((r) => !untargetableFor(ctx, r.entry));
   const filter = args.filter ? { ...args.filter, category: undefined } : null;
   const hasFilter = filter && Object.values(filter).some((v) => v !== undefined && v !== null && v !== '');
-  // A rival's face-down card shows nothing: a pick that depends on what it is (a breed, an
+  // A rival's face-down card shows nothing: a pick that depends on what it is (a Familia, an
   // attribute, its Atk...) can't choose it. Whether it's face-down/face-up or its position is
   // plain to see (Oscuro: "destruye una carta boca abajo").
   const VISIBLE_KEYS = ['faceDown', 'faceUp', 'position'];
@@ -197,7 +197,7 @@ function stepPool(ctx, step) {
       return require('./effects/actions').graveyardMonstersToReturn(ctx.state, ctx.controllerIndex, ctx.sourceInstanceId);
     case 'sendFromDeckToGY': {
       const pl = player(ctx.state, ctx.controllerIndex);
-      return (args.zones || ['deck']).flatMap((z) => pl[z] || []).filter((id) => matchesCardFilter(cardOf(id), args.filter || { breed: args.breed, family: args.family }));
+      return (args.zones || ['deck']).flatMap((z) => pl[z] || []).filter((id) => matchesCardFilter(cardOf(id), args.filter || { family: args.family }));
     }
     case 'summonFromDeck':
     case 'specialSummonFromDeck':
@@ -246,7 +246,7 @@ function stepPool(ctx, step) {
     case 'damageMonster':
     case 'setAtk':
       return isSelect(args) ? ids(faceUpMonsters(selectRows(ctx, args))) : null;
-    // Familiar Mágico: "puede ser equipada a un Mago en el Campo" (one of its controller's, unless
+    // Familiar Mágico: "puede ser equipada a un Humano en el Campo" (one of its controller's, unless
     // `side` says otherwise: Esqueleto Parásito goes on a rival's).
     case 'equipSelfTo':
       return ids(faceUpMonsters(selectRows(ctx, { ...args, side: args.side || 'self', zone: 'monster', target: 'selected' })).filter((r) => !r.entry.isToken));
@@ -299,7 +299,7 @@ function stepPool(ctx, step) {
 // Distinct names among the Héroe monsters on the whole field (Héroe de la Esperanza).
 function heroCount(ctx, countBy = {}) {
   const heroes = fieldRows(ctx.state, 'any', ctx.controllerIndex)
-    .filter((r) => r.kind === 'monster' && !r.entry.isToken && !r.entry.faceDown && matchesFilter(r.entry, countBy.filter || { breed: countBy.breed }))
+    .filter((r) => r.kind === 'monster' && !r.entry.isToken && !r.entry.faceDown && matchesFilter(r.entry, countBy.filter || { family: countBy.family }))
     .map((r) => getCard(r.entry.cardId).name);
   return countBy.uniqueNames === false ? heroes.length : new Set(heroes).size;
 }

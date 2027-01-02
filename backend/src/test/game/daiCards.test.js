@@ -164,7 +164,7 @@ describe('Jefe de Matones and the "Matón"', () => {
     const other = await onField(state, 1, 'Kraken');
     expect(effect(state, 0, 'JEFE_MATONES_STEAL', jefe, [taken]).ok).toBe(true);
     settle(state);
-    expect(state.players[0].field.monsters.some((m) => m && m.instanceId === taken && m.breedOverride === 'Ladrón')).toBe(true);
+    expect(state.players[0].field.monsters.some((m) => m && m.instanceId === taken && m.familyOverride === 'Ladrón')).toBe(true);
     expect(state.players[1].field.monsters.some((m) => m && m.instanceId === other)).toBe(true);
   });
 

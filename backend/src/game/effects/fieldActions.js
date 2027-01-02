@@ -16,8 +16,8 @@ function isProtectedFrom(entry, ownerIndex, ctx) {
 }
 
 // What a monster counted as on the field, kept for events about it once it has left.
-function entrySnapshot({ instanceId, cardId, isToken, tokenDef, position, breedOverride, familyOverride, nameOverride, gainsAllTypes }) {
-  return { instanceId, cardId, isToken, tokenDef, position, breedOverride, familyOverride, nameOverride, gainsAllTypes };
+function entrySnapshot({ instanceId, cardId, isToken, tokenDef, position, familyOverride, nameOverride, gainsAllTypes }) {
+  return { instanceId, cardId, isToken, tokenDef, position, familyOverride, nameOverride, gainsAllTypes };
 }
 
 // Cards an effect just added to `controllerIndex`'s hand (a search, a dig, an effect's draw, a stolen
@@ -160,7 +160,7 @@ function growSelf(ctx, args) {
 }
 
 // Takes control of an opponent's monster (the picked one, else the strongest), optionally changing
-// its breed and destroying the rest of that player's monsters.
+// its Familia and destroying the rest of that player's monsters.
 function takeControl(ctx, args, targets) {
   const oppIdx = opponentIndex(ctx.controllerIndex);
   const opp = player(ctx.state, oppIdx);
@@ -180,7 +180,7 @@ function takeControl(ctx, args, targets) {
     controllerIndex: ctx.controllerIndex,
     instanceId: chosen.instanceId,
     sourceInstanceId: chosen.instanceId,
-    changeBreed: args.changeBreed || null,
+    changeFamily: args.changeFamily || null,
     destroyOthers: !!args.destroyOthers,
     // "Toma su control hasta el final del turno" (Sorina): turns.returnControl gives it back.
     untilEndOfTurn: args.duration === 'endOfTurn',
@@ -196,16 +196,16 @@ function takeControl(ctx, args, targets) {
 
 // Normalizes the handful of search-action shapes the effect data uses into one { filter, zones, count }.
 function normalizeSearchArgs(fn, args = {}) {
-  if (fn === 'searchDeck') return { filter: args.filter || { attribute: args.attribute, breed: args.breed, family: args.family }, zones: ['deck'], count: args.count || 1 };
+  if (fn === 'searchDeck') return { filter: args.filter || { attribute: args.attribute, family: args.family }, zones: ['deck'], count: args.count || 1 };
   if (fn === 'searchFromDeck') return { filter: args, zones: ['deck'], count: 1 };
   if (fn === 'addCardToHandFromGraveyard') return { filter: args.filter || args, zones: ['graveyard'], count: args.count || 1 };
   if (fn === 'recoverCardsToHand') {
     const zones = (Array.isArray(args.scope) ? args.scope : [args.scope || 'graveyard']).map((z) => (z === 'banished' ? 'banished' : 'graveyard'));
-    return { filter: args.filter || { breed: args.breed, family: args.family }, zones, count: args.count || 1 };
+    return { filter: args.filter || { family: args.family }, zones, count: args.count || 1 };
   }
   // addCardToHandFromDeck (the default/most general one)
   const zones = (Array.isArray(args.scope) ? args.scope : [args.scope || 'deck']).map((z) => (z === 'banished' ? 'banished' : z === 'graveyard' ? 'graveyard' : 'deck'));
-  return { filter: args.filter || { breed: args.breed, family: args.family, name: args.name, attribute: args.attribute, nameContains: args.nameContains }, zones, count: args.count || 1 };
+  return { filter: args.filter || { family: args.family, name: args.name, attribute: args.attribute, nameContains: args.nameContains }, zones, count: args.count || 1 };
 }
 
 // Every card instance a search step could legally pick right now — what the player gets to choose

@@ -135,7 +135,7 @@ function finishPlacement(state, pending, slot) {
       chosen.attackLockTurn = state.turnNumber;
       if (pending.untilEndOfTurn) chosen.returnControl = { ownerIndex: loc.ownerIndex, turn: state.turnNumber };
       else delete chosen.returnControl;
-      if (pending.changeBreed) chosen.breedOverride = pending.changeBreed;
+      if (pending.changeFamily) chosen.familyOverride = pending.changeFamily;
       pl.field.monsters[slot] = chosen;
       log(state, `${pl.userId} ${pending.returning ? 'recupera' : 'toma'} el control de ${chosen.isToken ? chosen.tokenDef.name : nameOf(pending.instanceId)}.`);
       if (pending.destroyOthers) {

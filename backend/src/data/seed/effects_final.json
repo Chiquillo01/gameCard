@@ -14,7 +14,7 @@
         "args": {
           "atk": 10,
           "scope": "field",
-          "breed": "Dragón"
+          "family": "Dragón"
         }
       }
     ],
@@ -54,7 +54,7 @@
         "args": {
           "player": "self",
           "atk": 1,
-          "breed": "Hada",
+          "family": "Celestial",
           "target": "self"
         }
       }
@@ -95,7 +95,7 @@
         "fn": "buffAtkPerMonster",
         "args": {
           "atk": 15,
-          "breed": "Pez"
+          "family": "Marino"
         }
       }
     ],
@@ -137,7 +137,7 @@
             "graveyard",
             "banished"
           ],
-          "breed": "Dragón"
+          "family": "Dragón"
         }
       }
     ],
@@ -271,7 +271,7 @@
     "trigger": {
       "fn": "onMonsterDestroyed",
       "args": {
-        "monsterFamily": "Pez",
+        "monsterFamily": "Marino",
         "reason": [
           "battle",
           "effect"
@@ -316,7 +316,6 @@
             "name": "Tentáculo Musculoso",
             "attribute": "Agua",
             "family": "Marino",
-            "breed": "Pez",
             "level": 3,
             "atk": 0,
             "def": 0
@@ -469,7 +468,7 @@
       {
         "fn": "searchFromDeck",
         "args": {
-          "breed": "Dragón"
+          "family": "Dragón"
         }
       }
     ],
@@ -1084,11 +1083,9 @@
           "count": 2,
           "filter": {
             "category": "monster",
-            "breedIn": [
-              "Demonio",
-              "Inmortal",
-              "Pecador",
-              "Cambiaformas"
+            "familyIn": [
+              "Inframundo",
+              "Inmortal"
             ]
           }
         }
@@ -1254,8 +1251,7 @@
           "token": {
             "name": "Balista",
             "attribute": "Metal",
-            "family": "Objeto",
-            "breed": "Maquina",
+            "family": "Máquina",
             "level": 2,
             "atk": 1,
             "def": 1
@@ -1464,7 +1460,7 @@
         "args": {
           "count": 1,
           "filter": {
-            "breed": "Zombi",
+            "family": "NoMuerto",
             "maxLevel": 2,
             "zone": [
               "graveyard",
@@ -1489,11 +1485,9 @@
         "fn": "grantBuff",
         "args": {
           "filter": {
-            "breedIn": [
-              "Demonio",
-              "Inmortal",
-              "Pecador",
-              "Cambiaformas"
+            "familyIn": [
+              "Inframundo",
+              "Inmortal"
             ]
           },
           "buff": {
@@ -1519,7 +1513,7 @@
         "fn": "grantBuff",
         "args": {
           "filter": {
-            "breed": "Héroe"
+            "family": "Héroe"
           },
           "buff": {
             "atk": 2
@@ -1544,7 +1538,7 @@
         "fn": "grantBuff",
         "args": {
           "filter": {
-            "breed": "Dragón"
+            "family": "Dragón"
           },
           "buff": {
             "atk": 1,
@@ -1668,7 +1662,7 @@
         "fn": "grantBuff",
         "args": {
           "filter": {
-            "breed": "Hada"
+            "family": "Celestial"
           },
           "buff": {
             "atk": 1,
@@ -1733,7 +1727,7 @@
       {
         "fn": "firstTimeSummon",
         "args": {
-          "breed": "Himenóptero"
+          "family": "Insecto"
         }
       }
     ],
@@ -1881,7 +1875,7 @@
       "fn": "discardSelfAndCard",
       "args": {
         "filter": {
-          "breed": "Dragón"
+          "family": "Dragón"
         },
         "count": 1
       }
@@ -1991,8 +1985,7 @@
           "token": {
             "name": "Balista",
             "attribute": "Tierra",
-            "family": "Objeto",
-            "breed": "Maquina",
+            "family": "Máquina",
             "level": 4,
             "atk": 1,
             "def": 1
@@ -2017,7 +2010,7 @@
           "count": 1,
           "filter": {
             "category": "monster",
-            "breed": "Héroe"
+            "family": "Héroe"
           }
         }
       }
@@ -2058,7 +2051,10 @@
         "fn": "summonFromZones",
         "args": {
           "filter": {
-            "family": "Grokkar"
+            "familyIn": [
+              "Goblin",
+              "Orco"
+            ]
           },
           "zones": [
             "graveyard",
@@ -2096,7 +2092,7 @@
             "atk": 2
           },
           "condition": {
-            "costCardBreed": "Orco"
+            "costCardFamily": "Orco"
           },
           "target": "self"
         }
@@ -2258,14 +2254,14 @@
     "trigger": {
       "fn": "summonedByEffect",
       "args": {
-        "breed": "Licano"
+        "family": "Licano"
       }
     },
     "conditions": [],
     "cost": {
       "fn": "millSpecific",
       "args": {
-        "breed": "Licano",
+        "family": "Licano",
         "count": 1,
         "destination": "graveyard"
       }
@@ -2314,7 +2310,7 @@
     "trigger": {
       "fn": "summonedByEffect",
       "args": {
-        "breed": "Licano"
+        "family": "Licano"
       }
     },
     "conditions": [],
@@ -2440,7 +2436,7 @@
             "graveyard"
           ],
           "filter": {
-            "breed": "Roca",
+            "family": "Elemental",
             "category": "monster"
           }
         }
@@ -2502,7 +2498,7 @@
         "args": {
           "player": "self",
           "filter": {
-            "breed": "Máquina"
+            "family": "Máquina"
           },
           "scope": "ownGY"
         }
@@ -2637,7 +2633,7 @@
       {
         "fn": "controlsMonster",
         "args": {
-          "breed": "Héroe"
+          "family": "Héroe"
         }
       }
     ],
@@ -2648,7 +2644,7 @@
         "args": {
           "player": "self",
           "filter": {
-            "breed": "Héroe"
+            "family": "Héroe"
           },
           "scope": "ownGY"
         }
@@ -2798,7 +2794,7 @@
       "fn": "discardSelfAndCard",
       "args": {
         "filter": {
-          "breed": "Dragón"
+          "family": "Dragón"
         },
         "count": 1
       }
@@ -2858,7 +2854,7 @@
       "args": {
         "count": 2,
         "filter": {
-          "breed": "Dragón",
+          "family": "Dragón",
           "zone": "hand"
         }
       }
@@ -2953,7 +2949,7 @@
     "trigger": {
       "fn": "usedAsMaterial",
       "args": {
-        "compiledFamily": "Maquina"
+        "compiledFamily": "Máquina"
       }
     },
     "conditions": [],
@@ -2985,7 +2981,7 @@
           "token": {
             "name": "Nube",
             "attribute": "Aire",
-            "breed": "Elemental",
+            "family": "Elemental",
             "level": 1,
             "atk": 0,
             "def": 0
@@ -3008,7 +3004,7 @@
         "fn": "summonFromHand",
         "args": {
           "filter": {
-            "breed": "Héroe"
+            "family": "Héroe"
           },
           "ignoreCost": true
         }
@@ -3045,7 +3041,7 @@
         "fn": "grantBuff",
         "args": {
           "filter": {
-            "breed": "Orco"
+            "family": "Orco"
           },
           "buff": {
             "atk": 2
@@ -3204,7 +3200,7 @@
       "args": {
         "by": "effect",
         "filter": {
-          "breed": "Licano"
+          "family": "Licano"
         }
       }
     },
@@ -3262,7 +3258,7 @@
       "args": {
         "by": "effect",
         "filter": {
-          "breed": "Licano"
+          "family": "Licano"
         }
       }
     },
@@ -3385,7 +3381,7 @@
         "args": {
           "target": "opponentField",
           "countBy": {
-            "breed": "Héroe",
+            "family": "Héroe",
             "uniqueNames": true,
             "scope": "field"
           },
@@ -3408,7 +3404,7 @@
       "fn": "involvedInBattle",
       "args": {
         "filter": {
-          "breed": "Héroe"
+          "family": "Héroe"
         },
         "excludeSelf": true
       }
@@ -3626,7 +3622,7 @@
         "args": {
           "token": {
             "name": "Caballo de Paja",
-            "breed": "Planta",
+            "family": "Planta",
             "attribute": "Tierra",
             "level": 2,
             "atk": 0,
@@ -3727,7 +3723,7 @@
       "fn": "discardCards",
       "args": {
         "count": 2,
-        "breed": "Dragón",
+        "family": "Dragón",
         "zone": "hand"
       }
     },
@@ -3759,7 +3755,7 @@
         "fn": "recoverCardsToHand",
         "args": {
           "count": 1,
-          "breed": "Dragón",
+          "family": "Dragón",
           "scope": [
             "graveyard",
             "banished"
@@ -3788,7 +3784,7 @@
       "fn": "discardCards",
       "args": {
         "count": 2,
-        "breed": "Dragón",
+        "family": "Dragón",
         "zone": "hand"
       }
     },
@@ -3820,7 +3816,7 @@
       "fn": "discardSelfAndCard",
       "args": {
         "filter": {
-          "breed": "Dragón"
+          "family": "Dragón"
         },
         "count": 1
       }
@@ -3917,7 +3913,7 @@
       "fn": "allySummoned",
       "args": {
         "filter": {
-          "breed": "Maquina"
+          "family": "Máquina"
         }
       }
     },
@@ -4143,7 +4139,7 @@
         "args": {
           "amount": 1,
           "perControlled": {
-            "breed": "Hada"
+            "family": "Celestial"
           }
         }
       }
@@ -4184,7 +4180,7 @@
     "trigger": {
       "fn": "summonedByCardEffect",
       "args": {
-        "breed": "Licano"
+        "family": "Licano"
       }
     },
     "conditions": [],
@@ -4258,7 +4254,7 @@
         "args": {
           "count": 1,
           "filter": {
-            "breed": "Zombi",
+            "family": "NoMuerto",
             "category": "monster",
             "effectless": true
           }
@@ -4283,7 +4279,7 @@
         "fn": "summonFromDeck",
         "args": {
           "filter": {
-            "breed": "Zombi"
+            "family": "NoMuerto"
           },
           "exclude": "self"
         }
@@ -4460,7 +4456,7 @@
         "fn": "specialSummonFromGY",
         "args": {
           "filter": {
-            "breed": "Héroe"
+            "family": "Héroe"
           },
           "position": "defense"
         }
@@ -4581,7 +4577,7 @@
         "fn": "summonFromDeck",
         "args": {
           "filter": {
-            "breed": "Héroe"
+            "family": "Héroe"
           },
           "levelOrLower": 4,
           "destination": "field",
@@ -4617,7 +4613,7 @@
           "from": "graveyard",
           "count": 1,
           "filter": {
-            "breed": "Héroe",
+            "family": "Héroe",
             "isMonster": true
           },
           "required": true,
@@ -4760,7 +4756,7 @@
         "args": {
           "filter": {
             "category": "monster",
-            "breed": "Himenóptero",
+            "family": "Insecto",
             "levelOrLower": 3
           },
           "count": 1
@@ -4785,7 +4781,7 @@
       "fn": "discardSelfAndCard",
       "args": {
         "filter": {
-          "breed": "Dragón"
+          "family": "Dragón"
         },
         "count": 1
       }
@@ -4817,7 +4813,7 @@
       {
         "fn": "addCardToHandFromDeck",
         "args": {
-          "breed": "Dragón",
+          "family": "Dragón",
           "count": 1
         }
       }
@@ -4843,7 +4839,7 @@
       "fn": "discardCards",
       "args": {
         "filter": {
-          "breed": "Dragón"
+          "family": "Dragón"
         },
         "count": 2,
         "zone": "hand"
@@ -4892,7 +4888,7 @@
         "args": {
           "player": "self",
           "filter": {
-            "breed": "Himenóptero"
+            "family": "Insecto"
           },
           "levelOrLower": 3,
           "limitPerTurn": 1,
@@ -4964,7 +4960,7 @@
         "args": {
           "player": "self",
           "target": "self",
-          "breed": "Héroe",
+          "family": "Héroe",
           "atk": -1,
           "def": -1,
           "excludeSelf": true
@@ -5118,7 +5114,7 @@
     "trigger": {
       "fn": "summonedByEffect",
       "args": {
-        "breed": "Licano"
+        "family": "Licano"
       }
     },
     "conditions": [],
@@ -5128,7 +5124,7 @@
         "args": {
           "count": 1,
           "filter": {
-            "breed": "Licano",
+            "family": "Licano",
             "zone": [
               "hand"
             ]
@@ -5171,7 +5167,7 @@
     "trigger": {
       "fn": "summonedByEffect",
       "args": {
-        "breed": "Licano"
+        "family": "Licano"
       }
     },
     "conditions": [],
@@ -5255,7 +5251,7 @@
             "extra"
           ],
           "filter": {
-            "breed": "Licano",
+            "family": "Licano",
             "category": "Compilado"
           },
           "exclude": "self"
@@ -5360,7 +5356,7 @@
         "args": {
           "count": 2,
           "filter": {
-            "breed": "Licano",
+            "family": "Licano",
             "zone": [
               "deck"
             ]
@@ -5609,7 +5605,7 @@
     "trigger": {
       "fn": "usedAsCompileMaterial",
       "args": {
-        "breed": "Hada"
+        "family": "Celestial"
       }
     },
     "conditions": [],
@@ -5727,7 +5723,7 @@
             "banished"
           ],
           "filter": {
-            "breed": "Dragón"
+            "family": "Dragón"
           }
         }
       }
@@ -5749,7 +5745,7 @@
         "fn": "buffPerCount",
         "args": {
           "filter": {
-            "breed": "Dragón"
+            "family": "Dragón"
           },
           "atk": 1,
           "scope": "field",
@@ -5791,7 +5787,7 @@
       {
         "fn": "takeControl",
         "args": {
-          "changeBreed": "Ladrón",
+          "changeFamily": "Ladrón",
           "destroyOthers": true
         }
       }
@@ -5912,7 +5908,7 @@
           "side": "any",
           "zone": "monster",
           "filter": {
-            "breed": "Demonio"
+            "family": "Inframundo"
           },
           "count": 1
         }
@@ -6020,7 +6016,7 @@
       {
         "fn": "controlsMonster",
         "args": {
-          "breed": "Hada",
+          "family": "Celestial",
           "count": 1
         }
       }
@@ -6066,7 +6062,7 @@
     "cost": {
       "fn": "discardFromHand",
       "args": {
-        "breed": "Dragón",
+        "family": "Dragón",
         "count": 2
       }
     }
@@ -6099,7 +6095,7 @@
     "cost": {
       "fn": "discardFromHand",
       "args": {
-        "breed": "Dragón",
+        "family": "Dragón",
         "count": 2
       }
     }
@@ -6132,7 +6128,7 @@
     "cost": {
       "fn": "discardFromHand",
       "args": {
-        "breed": "Dragón",
+        "family": "Dragón",
         "count": 2
       }
     }
@@ -6165,7 +6161,7 @@
     "cost": {
       "fn": "discardFromHand",
       "args": {
-        "breed": "Dragón",
+        "family": "Dragón",
         "count": 2
       }
     }
@@ -6206,7 +6202,7 @@
       {
         "fn": "controlsMonster",
         "args": {
-          "breed": "Héroe"
+          "family": "Héroe"
         }
       }
     ],
@@ -6229,7 +6225,7 @@
       {
         "fn": "controlsMonster",
         "args": {
-          "breed": "Héroe"
+          "family": "Héroe"
         }
       }
     ],
@@ -6298,7 +6294,12 @@
       {
         "fn": "controlsMonster",
         "args": {
-          "family": "Grokkar",
+          "filter": {
+            "familyIn": [
+              "Goblin",
+              "Orco"
+            ]
+          },
           "count": 2
         }
       }
@@ -6432,7 +6433,7 @@
       {
         "fn": "controlsMonster",
         "args": {
-          "breed": "Demonio"
+          "family": "Inframundo"
         }
       }
     ],
@@ -6862,7 +6863,7 @@
         "args": {
           "filter": {
             "category": "fusion",
-            "breed": "Himenóptero"
+            "family": "Insecto"
           }
         }
       }
@@ -7226,7 +7227,7 @@
         "args": {
           "by": "monster",
           "unless": {
-            "breed": "Dragón"
+            "family": "Dragón"
           }
         }
       }
@@ -7315,7 +7316,7 @@
         "args": {
           "by": "any",
           "unless": {
-            "breed": "Dragón"
+            "family": "Dragón"
           }
         }
       }
@@ -7336,7 +7337,7 @@
         "fn": "grantBuff",
         "args": {
           "filter": {
-            "breed": "Dragón"
+            "family": "Dragón"
           },
           "buff": {
             "atk": 2,
@@ -7355,9 +7356,9 @@
     "type": "rule",
     "actions": [
       {
-        "fn": "gainBreed",
+        "fn": "gainFamily",
         "args": {
-          "breed": "Dragón",
+          "family": "Dragón",
           "zones": [
             "field",
             "graveyard"
@@ -7381,7 +7382,7 @@
         "fn": "buffPerCount",
         "args": {
           "filter": {
-            "breed": "Dragón"
+            "family": "Dragón"
           },
           "atk": 2,
           "scope": "field"
@@ -7617,7 +7618,10 @@
         "args": {
           "scope": "field",
           "filter": {
-            "excludeFamily": "Grokkar"
+            "excludeFamily": [
+              "Goblin",
+              "Orco"
+            ]
           },
           "buff": {
             "atk": -1
@@ -7632,7 +7636,7 @@
       {
         "fn": "controlsMonster",
         "args": {
-          "breed": "Orco"
+          "family": "Orco"
         }
       }
     ],
@@ -7670,7 +7674,10 @@
         "args": {
           "scope": "field",
           "filter": {
-            "family": "Grokkar"
+            "familyIn": [
+              "Goblin",
+              "Orco"
+            ]
           },
           "buff": {
             "atk": 1
@@ -7685,7 +7692,7 @@
       {
         "fn": "controlsMonster",
         "args": {
-          "breed": "Orco"
+          "family": "Orco"
         }
       }
     ],
@@ -7792,7 +7799,10 @@
         "fn": "summonFromHand",
         "args": {
           "filter": {
-            "family": "Grokkar",
+            "familyIn": [
+              "Goblin",
+              "Orco"
+            ],
             "category": "monster"
           }
         }
@@ -7876,7 +7886,7 @@
           "from": "graveyard",
           "count": 3,
           "filter": {
-            "breed": "Goblin",
+            "family": "Goblin",
             "category": "monster"
           },
           "required": true,
@@ -7896,7 +7906,7 @@
       "args": {
         "filter": {
           "category": "Compilado",
-          "breed": "Goblin"
+          "family": "Goblin"
         }
       }
     },
@@ -7974,7 +7984,10 @@
         "fn": "summonFromDeck",
         "args": {
           "filter": {
-            "family": "Grokkar",
+            "familyIn": [
+              "Goblin",
+              "Orco"
+            ],
             "category": "monster"
           },
           "destination": "field",
@@ -8094,7 +8107,7 @@
         "fn": "forceAttackPosition",
         "args": {
           "filter": {
-            "excludeBreed": "Orco"
+            "excludeFamily": "Orco"
           }
         }
       }
@@ -8180,7 +8193,7 @@
         "fn": "summonFromHand",
         "args": {
           "filter": {
-            "breed": "Goblin",
+            "family": "Goblin",
             "category": "monster"
           }
         }
@@ -8205,7 +8218,7 @@
         "fn": "controlsMonster",
         "args": {
           "filter": {
-            "breed": "Goblin",
+            "family": "Goblin",
             "category": "Compilado"
           }
         }
@@ -8273,7 +8286,6 @@
           "token": {
             "name": "Caballo de Paja",
             "family": "Planta",
-            "breed": "Flor",
             "attribute": "Tierra",
             "level": 2,
             "atk": 0,
@@ -8302,7 +8314,7 @@
         "args": {
           "count": 1,
           "filter": {
-            "breed": "Inmortal"
+            "family": "Inmortal"
           }
         }
       }
@@ -8337,7 +8349,7 @@
         "args": {
           "amount": 5,
           "perControlled": {
-            "breed": "Inmortal"
+            "family": "Inmortal"
           }
         }
       }
@@ -8404,7 +8416,7 @@
         "fn": "compileFromExtra",
         "args": {
           "filter": {
-            "breed": "Héroe"
+            "family": "Héroe"
           },
           "zones": [
             "hand",
@@ -8432,7 +8444,7 @@
       {
         "fn": "recoverCardsToHand",
         "args": {
-          "breed": "Inmortal",
+          "family": "Inmortal",
           "count": 1,
           "scope": [
             "graveyard",
@@ -8465,7 +8477,7 @@
           {
             "reason": "effect",
             "bySource": {
-              "breed": "Inmortal"
+              "family": "Inmortal"
             }
           }
         ]
@@ -8519,7 +8531,7 @@
         "fn": "specialSummonFromGY",
         "args": {
           "filter": {
-            "breed": "Hada"
+            "family": "Celestial"
           },
           "sacrificeSelf": true
         }
@@ -8530,7 +8542,7 @@
           "count": 1,
           "filter": {
             "category": "monster",
-            "breed": "Hada",
+            "family": "Celestial",
             "maxLevel": 4
           }
         }
@@ -8545,7 +8557,7 @@
     "trigger": {
       "fn": "usedAsCompileMaterial",
       "args": {
-        "breed": "Hada"
+        "family": "Celestial"
       }
     },
     "conditions": [],
@@ -8642,7 +8654,6 @@
           "replaceWithToken": {
             "name": "Ficha Sombra",
             "family": "Inframundo",
-            "breed": "Cambiaformas",
             "attribute": "Oscuridad",
             "level": 2,
             "atk": 1,
@@ -8708,7 +8719,7 @@
         "args": {
           "filter": {
             "category": "monster",
-            "breed": "Hada"
+            "family": "Celestial"
           },
           "recover": true
         }
@@ -9265,7 +9276,7 @@
       {
         "fn": "controlsMonster",
         "args": {
-          "breed": "Hada",
+          "family": "Celestial",
           "count": 1
         }
       }
@@ -9496,7 +9507,7 @@
       "fn": "monstersLeftField",
       "args": {
         "filter": {
-          "breed": "Hada"
+          "family": "Celestial"
         }
       }
     },
@@ -9522,7 +9533,7 @@
       "args": {
         "filter": {
           "category": "monster",
-          "breed": "Hada"
+          "family": "Celestial"
         }
       }
     },
@@ -9736,7 +9747,6 @@
           "token": {
             "name": "Cabeza de Hidra",
             "family": "Bestia",
-            "breed": "Reptil",
             "level": 2,
             "atk": 0,
             "def": 0,
@@ -9837,7 +9847,7 @@
         "fn": "buffPerCount",
         "args": {
           "filter": {
-            "breed": "Pez"
+            "family": "Marino"
           },
           "atk": 1,
           "target": "self"
@@ -9852,7 +9862,7 @@
       {
         "fn": "controlsMonster",
         "args": {
-          "breed": "Pez",
+          "family": "Marino",
           "count": 1
         }
       }
@@ -9884,7 +9894,7 @@
         "fn": "makeUntargetable",
         "args": {
           "filter": {
-            "breed": "Pez"
+            "family": "Marino"
           },
           "scope": "field"
         }
@@ -9907,7 +9917,7 @@
         "args": {
           "filter": {
             "category": "monster",
-            "breed": "Pez"
+            "family": "Marino"
           }
         }
       }
@@ -9946,7 +9956,7 @@
         "fn": "specialSummonFromGY",
         "args": {
           "filter": {
-            "breed": "Pez"
+            "family": "Marino"
           }
         }
       }
@@ -10161,7 +10171,7 @@
           "count": 1,
           "filter": {
             "category": "monster",
-            "breed": "Roca"
+            "family": "Elemental"
           }
         }
       }
@@ -10550,7 +10560,7 @@
         "fn": "equipSelfTo",
         "args": {
           "filter": {
-            "breed": "Mago"
+            "family": "Humano"
           }
         }
       }
@@ -10588,7 +10598,7 @@
         "fn": "equipSelfTo",
         "args": {
           "filter": {
-            "breed": "Mago"
+            "family": "Humano"
           }
         }
       }
@@ -10626,7 +10636,7 @@
         "fn": "equipSelfTo",
         "args": {
           "filter": {
-            "breed": "Mago"
+            "family": "Humano"
           }
         }
       }
@@ -11384,7 +11394,7 @@
         "args": {
           "count": 1,
           "filter": {
-            "breed": "Bestia Alada",
+            "family": "Bestia",
             "isMonster": true,
             "excludeName": "Avís, Explorador de los Cielos"
           }
@@ -11413,7 +11423,7 @@
             "graveyard"
           ],
           "filter": {
-            "breed": "Bestia Alada",
+            "family": "Bestia",
             "isMonster": true
           }
         }
@@ -11730,7 +11740,7 @@
       {
         "fn": "controlsMonster",
         "args": {
-          "breed": "Demonio"
+          "family": "Inframundo"
         }
       }
     ],
@@ -11755,7 +11765,7 @@
       {
         "fn": "takeControl",
         "args": {
-          "changeBreed": "Ladrón"
+          "changeFamily": "Ladrón"
         }
       }
     ],
@@ -11850,7 +11860,7 @@
           "count": 1,
           "filter": {
             "category": "monster",
-            "breed": "Ladrón",
+            "family": "Ladrón",
             "maxLevel": 4
           }
         }
@@ -11922,7 +11932,7 @@
       {
         "fn": "controlsMonster",
         "args": {
-          "breed": "Ladrón"
+          "family": "Ladrón"
         }
       }
     ],
@@ -11947,7 +11957,7 @@
       {
         "fn": "controlsMonster",
         "args": {
-          "breed": "Ladrón"
+          "family": "Ladrón"
         }
       }
     ],
@@ -11986,7 +11996,7 @@
     "trigger": {
       "fn": "whileEquipped",
       "args": {
-        "breed": "Ladrón"
+        "family": "Ladrón"
       }
     },
     "actions": [
@@ -12033,7 +12043,7 @@
         "fn": "grantBuff",
         "args": {
           "filter": {
-            "breed": "Ladrón"
+            "family": "Ladrón"
           },
           "buff": {
             "atk": 1
@@ -12053,7 +12063,7 @@
       "args": {
         "controlled": true,
         "filter": {
-          "breed": "Ladrón"
+          "family": "Ladrón"
         }
       }
     },
@@ -12064,7 +12074,7 @@
           "count": 1,
           "filter": {
             "category": "monster",
-            "breed": "Ladrón",
+            "family": "Ladrón",
             "maxLevel": 4
           },
           "notNamedLikeEvent": true
@@ -12121,7 +12131,7 @@
       {
         "fn": "controlsMonster",
         "args": {
-          "breed": "Ladrón",
+          "family": "Ladrón",
           "count": 2
         }
       }
@@ -12150,7 +12160,7 @@
       {
         "fn": "controlsMonster",
         "args": {
-          "breed": "Héroe",
+          "family": "Héroe",
           "excludeSelf": true
         }
       }
@@ -12376,7 +12386,7 @@
         "args": {
           "filter": {
             "category": "monster",
-            "breed": "Goblin",
+            "family": "Goblin",
             "maxLevel": 2
           }
         }
@@ -12546,7 +12556,7 @@
           "count": 2,
           "token": {
             "name": "Araña Oscura",
-            "breed": "Bicho",
+            "family": "Insecto",
             "attribute": "Oscuridad",
             "level": 1,
             "atk": 1,
@@ -12635,7 +12645,7 @@
     "trigger": {
       "fn": "usedAsCompileMaterial",
       "args": {
-        "breed": "Maquina"
+        "family": "Máquina"
       }
     },
     "conditions": [],
@@ -12657,7 +12667,7 @@
     "trigger": {
       "fn": "usedAsCompileMaterial",
       "args": {
-        "breed": "Maquina"
+        "family": "Máquina"
       }
     },
     "conditions": [],
@@ -12783,7 +12793,7 @@
         "args": {
           "count": 1,
           "filter": {
-            "breed": "Pez",
+            "family": "Marino",
             "category": "monster"
           },
           "namedLikeGraveyard": true,
@@ -13035,7 +13045,7 @@
         "args": {
           "count": 1,
           "filter": {
-            "breed": "Hada",
+            "family": "Celestial",
             "category": "monster",
             "maxLevel": 4
           }
@@ -13050,7 +13060,7 @@
       {
         "fn": "controlsMonster",
         "args": {
-          "breed": "Hada",
+          "family": "Celestial",
           "count": 1
         }
       }
@@ -13076,7 +13086,7 @@
         "args": {
           "amount": 1,
           "perControlled": {
-            "breed": "Hada"
+            "family": "Celestial"
           }
         }
       }
@@ -13104,7 +13114,7 @@
           "side": "self",
           "zone": "monster",
           "filter": {
-            "breed": "Hada"
+            "family": "Celestial"
           },
           "buff": {
             "atk": 2
@@ -13134,7 +13144,7 @@
       "args": {
         "controlled": true,
         "filter": {
-          "breed": "Hada"
+          "family": "Celestial"
         }
       }
     },
@@ -13146,7 +13156,7 @@
             "graveyard"
           ],
           "filter": {
-            "breed": "Hada",
+            "family": "Celestial",
             "category": "monster",
             "maxLevel": 4
           },
@@ -13821,7 +13831,7 @@
           "side": "self",
           "zone": "monster",
           "filter": {
-            "breed": "Maquina"
+            "family": "Máquina"
           },
           "buff": {
             "def": 2
@@ -13854,7 +13864,7 @@
         "fn": "grantBuff",
         "args": {
           "filter": {
-            "breed": "Maquina"
+            "family": "Máquina"
           },
           "buff": {
             "atk": 1,
@@ -14022,7 +14032,7 @@
         "fn": "summonFromHand",
         "args": {
           "filter": {
-            "breed": "Goblin",
+            "family": "Goblin",
             "maxLevel": 2,
             "category": "monster"
           }
@@ -14080,7 +14090,7 @@
         "fn": "grantBuff",
         "args": {
           "filter": {
-            "breed": "Goblin"
+            "family": "Goblin"
           },
           "buff": {
             "atk": 2
@@ -14098,7 +14108,7 @@
         "fn": "controlsMonster",
         "args": {
           "filter": {
-            "breed": "Goblin",
+            "family": "Goblin",
             "category": "fusion"
           }
         }
@@ -14146,7 +14156,7 @@
         "fn": "specialSummonFromGY",
         "args": {
           "filter": {
-            "breed": "Inmortal",
+            "family": "Inmortal",
             "maxLevel": 4,
             "category": "monster"
           }
@@ -14169,7 +14179,7 @@
         "args": {
           "count": 1,
           "filter": {
-            "breed": "Inmortal",
+            "family": "Inmortal",
             "category": "monster"
           }
         }
@@ -14203,7 +14213,7 @@
         "args": {
           "amount": 2,
           "perControlled": {
-            "breed": "Inmortal"
+            "family": "Inmortal"
           }
         }
       }
@@ -14256,7 +14266,7 @@
         "fn": "protectFromEffectDestruction",
         "args": {
           "filter": {
-            "breed": "Inmortal"
+            "family": "Inmortal"
           }
         }
       }
@@ -14270,7 +14280,7 @@
         "fn": "controlsMonster",
         "args": {
           "filter": {
-            "breed": "Ladrón"
+            "family": "Ladrón"
           }
         }
       }
@@ -14321,7 +14331,7 @@
         "fn": "controlsMonster",
         "args": {
           "filter": {
-            "breed": "Ladrón"
+            "family": "Ladrón"
           }
         }
       },
@@ -14383,7 +14393,7 @@
         "fn": "grantAbility",
         "args": {
           "filter": {
-            "breed": "Ladrón"
+            "family": "Ladrón"
           },
           "ability": "directAttack",
           "duration": "endOfTurn"
@@ -14531,7 +14541,7 @@
     "oncePerTurn": true,
     "conditions": [
       {
-        "fn": "controlsDistinctBreeds",
+        "fn": "controlsDistinctNames",
         "args": {
           "filter": {
             "family": "Insecto"
@@ -14602,7 +14612,7 @@
         "args": {
           "count": 1,
           "filter": {
-            "breed": "Orco",
+            "family": "Orco",
             "maxLevel": 4,
             "category": "monster",
             "excludeName": "Orco Tamborilero"
@@ -14628,7 +14638,7 @@
       "fn": "sacrificeFiltered",
       "args": {
         "filter": {
-          "breed": "Orco"
+          "family": "Orco"
         }
       }
     },
@@ -14659,7 +14669,7 @@
         "fn": "grantBuff",
         "args": {
           "filter": {
-            "breed": "Orco"
+            "family": "Orco"
           },
           "buff": {
             "atk": 4
@@ -14676,7 +14686,7 @@
               "target": "allMonsters",
               "side": "self",
               "filter": {
-                "breed": "Orco",
+                "family": "Orco",
                 "attackedThisTurn": true
               }
             }

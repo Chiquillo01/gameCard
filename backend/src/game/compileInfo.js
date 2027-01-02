@@ -16,8 +16,7 @@ function requirementLabel(req) {
   if (req.name) parts.push(`"${req.name}"`);
   else {
     parts.push(req.category && /compil/i.test(req.category) ? 'Compilación' : 'monstruo');
-    if (req.breed) parts.push(req.breed);
-    if (req.breedIn) parts.push(req.breedIn.join(' / '));
+    if (req.familyIn) parts.push(req.familyIn.join(' / '));
     if (req.family) parts.push(req.family);
     if (req.attribute) parts.push(`de ${req.attribute}`);
     if (req.attributeIn) parts.push(`de ${req.attributeIn.join(' y/o ')}`);

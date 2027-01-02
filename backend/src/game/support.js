@@ -189,13 +189,13 @@ function announceSupportActivated(state, controllerIndex, instanceId) {
 
 // Which face-up field monsters an Equipo card can legally be equipped to right now: its own side
 // unless the effect's whileEquipped trigger says `side: "opponent"` (Fuegos Fatuos), narrowed by
-// whatever breed/family/attribute restriction that trigger's args carry (e.g. "Solo se puede ser
+// whatever family/attribute restriction that trigger's args carry (e.g. "Solo se puede ser
 // equipada a un monstruo Insecto") — read from the data, not parsed out of the card's text.
 function legalEquipTargets(state, controllerIndex, card) {
   const equipEffect = (card.effectCodes || []).map(getEffect).find((e) => e && e.trigger && e.trigger.fn === 'whileEquipped');
   const restriction = (equipEffect && equipEffect.trigger.args) || {};
   const sides = restriction.side === 'any' ? [controllerIndex, opponentIndex(controllerIndex)] : [restriction.side === 'opponent' ? opponentIndex(controllerIndex) : controllerIndex];
-  const filter = { breed: restriction.breed, family: restriction.family, attribute: restriction.attribute };
+  const filter = { family: restriction.family, attribute: restriction.attribute };
   const hasFilter = Object.values(filter).some(Boolean);
   const { canAffect } = require('./targets');
   const { getEffectiveStats } = require('./effectEngine');

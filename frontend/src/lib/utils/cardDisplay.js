@@ -127,12 +127,11 @@ export const CATEGORY_LABELS = {
   token: 'Token',
 };
 
-// A monster/fusion card's `type` is its breed, already a display-ready Spanish word (e.g.
-// "Dragón") — no translation table needed, just render it as-is. A support card's `type` is the
-// internal subtype code above, which DOES need translating.
+// What kind of card it is: a monster's Familia, already a display-ready Spanish word (e.g.
+// "Dragón"), or a support card's subtype, an internal code that needs translating.
 export function getTypeLabel(card) {
   if (card.category === 'support') return SUPPORT_SUBTYPE_LABELS[card.type] || card.type;
-  return card.type || '';
+  return card.family || '';
 }
 
 export function getTypeIcon(card) {

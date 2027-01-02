@@ -254,7 +254,7 @@ function imposeActivationCost(ctx, args) {
 // Static rules read straight from the card data elsewhere (cardIndex.extraAttributesOf,
 // summon.allowsSameTurnDecompile): nothing to do when "run".
 function gainAttribute() {}
-function gainBreed() {}
+function gainFamily() {}
 function gainName() {}
 function ownStandbyEveryTurn() {}
 function onlySummonedBy() {}
@@ -464,7 +464,7 @@ function askMaterials(state, pending, picks) {
 
 // --- Nacimiento de la Magia ----------------------------------------------------------------------
 
-// Familiar Mágico: "esta carta puede ser equipada a un Mago en el Campo" — the card leaves its
+// Familiar Mágico: "esta carta puede ser equipada a un Humano en el Campo" — the card leaves its
 // monster zone and sits in its controller's support zone as an Equipo of the picked monster.
 function equipSelfTo(ctx, args, targets) {
   const holderId = (targets || [])[0];
@@ -495,7 +495,7 @@ function equipSelfTo(ctx, args, targets) {
   });
 }
 
-// What an equipped Familiar gives its Mago (continuous, `whileEquipped`): `flags` set on the
+// What an equipped Familiar gives its Humano (continuous, `whileEquipped`): `flags` set on the
 // monster it's equipped to ("no puede ser destruido en Batalla" / "no puede ser Exiliado" / "no
 // puede ser seleccionado con efectos de cartas"). recomputeContinuous clears them first.
 const EQUIP_FLAGS = ['cannotBeDestroyedByBattle', 'cannotBeExiledByEffects', 'untargetable'];
@@ -621,7 +621,7 @@ module.exports = {
   target,
   fairyLeaveBonus,
   afterOpponentSearch,
-  gainBreed,
+  gainFamily,
   onlySummonedBy,
   summonRequires,
   untargetableBy,

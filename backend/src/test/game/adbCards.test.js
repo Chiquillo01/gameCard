@@ -93,8 +93,8 @@ describe('Safira', () => {
 describe('El Jinete Original, Draco', () => {
   it('counts as a Dragón on the field and in the Cementerio, not in the other zones', async () => {
     const draco = getCard(await idOf('El Jinete Original, Draco'));
-    ['field', 'graveyard'].forEach((zone) => expect(matchesCardFilter(draco, { breed: 'Dragón' }, zone)).toBe(true));
-    ['hand', 'deck', 'extra', 'banished'].forEach((zone) => expect(matchesCardFilter(draco, { breed: 'Dragón' }, zone)).toBe(false));
+    ['field', 'graveyard'].forEach((zone) => expect(matchesCardFilter(draco, { family: 'Dragón' }, zone)).toBe(true));
+    ['hand', 'deck', 'extra', 'banished'].forEach((zone) => expect(matchesCardFilter(draco, { family: 'Dragón' }, zone)).toBe(false));
   });
 
   it('gives your Dragones +2 Atk per Dragón on the field', async () => {
@@ -115,7 +115,7 @@ describe('Grifo / Hipogrifo', () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
     const grifo = await toHand(state, 0, 'Grifo');
-    const beast = await toHand(state, 0, 'Dragón de Fuego Bebé');
+    const beast = await toHand(state, 0, 'Basilisco');
     expect(applyAction(state, 0, { type: 'NORMAL_SUMMON', instanceId: grifo }).ok).toBe(true);
     resolveChoices(state, 0, (pending) => (pending.options.find((o) => o.instanceId === beast) || {}).instanceId);
     passAll(state);
@@ -130,7 +130,7 @@ describe('Grifo / Hipogrifo', () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
     const hipo = await toHand(state, 0, 'Hipogrifo');
-    const beast = await toGraveyard(state, 0, 'Dragón de Tierra Bebé');
+    const beast = await toGraveyard(state, 0, 'Basilisco');
     expect(applyAction(state, 0, { type: 'NORMAL_SUMMON', instanceId: hipo }).ok).toBe(true);
     resolveChoices(state, 0, (pending) => (pending.options.find((o) => o.instanceId === beast) || {}).instanceId);
     passAll(state);
@@ -146,10 +146,10 @@ describe('Mantícora', () => {
     const state = await makeDuel();
     toPhase(state, 'main1', 1);
     await onField(state, 1, 'Mantícora');
-    const baby = await onField(state, 1, 'Dragón de Fuego Bebé'); // a Bestia (Dragón)
-    placeSupport(state, await instance(1, 'Templo del Dragón'), 1, { faceDown: false });
+    const baby = await onField(state, 1, 'Basilisco');
+    placeSupport(state, await instance(1, 'Coto Salvaje'), 1, { faceDown: false });
     recomputeContinuous(state);
-    expect(monster(state, baby).tempBuff).toEqual({ atk: 2, def: 2 }); // Templo's +1/+1, doubled
+    expect(monster(state, baby).tempBuff).toEqual({ atk: 2, def: 2 }); // Coto's +1/+1, doubled
   });
 
   it('doubles what the rival\'s monsters lose, for good or not, only while it is on the field; never its own side\'s', async () => {
@@ -315,7 +315,7 @@ describe('Safira: "solo puede ser invocada especial por el efecto de Safira"', (
     toPhase(state, 'main1', 0);
     const hipo = await toHand(state, 0, 'Hipogrifo');
     const reina = await toGraveyard(state, 0, 'Safira, la Reina Dragón');
-    const beast = await toGraveyard(state, 0, 'Dragón de Tierra Bebé');
+    const beast = await toGraveyard(state, 0, 'Basilisco');
     expect(applyAction(state, 0, { type: 'NORMAL_SUMMON', instanceId: hipo }).ok).toBe(true);
     let offered = [];
     resolveChoices(state, 0, (pending) => { offered = pending.options.map((o) => o.instanceId); return null; });

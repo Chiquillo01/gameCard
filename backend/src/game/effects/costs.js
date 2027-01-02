@@ -114,7 +114,7 @@ function payFromPool(ctx, pool, count, picks, toZone, { destroyed = false, sacri
 // --- The cost pools: which of the player's cards could pay each cost. Shared by the cost fns
 // themselves and by pendingCostChoice, so what's offered and what's paid never drift apart. ---
 
-const filterOf = (args) => args.filter || { breed: args.breed, family: args.family, attribute: args.attribute };
+const filterOf = (args) => args.filter || { family: args.family, attribute: args.attribute };
 const cleanFilter = (filter) => { const { includeSelf, zone, ...rest } = filter || {}; return rest; };
 const includesSelf = (args) => !!(args.includeSelf || args.includesSelf || (args.filter && args.filter.includeSelf));
 
@@ -279,7 +279,7 @@ function revealCards(ctx, args, picks) {
   const pl = player(ctx.state, ctx.controllerIndex);
   if (!pl.hand.includes(ctx.sourceInstanceId)) return false;
   const wanted = (args.cards || []).filter((c) => c !== 'self');
-  const pool = pl.hand.filter((id) => id !== ctx.sourceInstanceId && wanted.every((w) => matchesCardFilter(cardOf(id), { breed: w }, 'hand')));
+  const pool = pl.hand.filter((id) => id !== ctx.sourceInstanceId && wanted.every((w) => matchesCardFilter(cardOf(id), { family: w }, 'hand')));
   const chosen = fillChoice((picks || []).filter((id) => pool.includes(id)), pool, wanted.length);
   if (chosen.length < wanted.length) return false;
   ctx.revealedCards = chosen;

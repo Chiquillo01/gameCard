@@ -6,8 +6,8 @@ import styles from './filtermenu.module.css';
 const RARITY_ORDER = ['common', 'rare', 'epic', 'legendary'];
 
 // Category and rarity have a small, fixed, known set of values, so they're listed directly —
-// but a "type" (a card's breed, e.g. "Dragón") has dozens of possible values and grows as new
-// cards are added, so its options come from `availableTypes` (whatever's actually in the
+// but a Familia (e.g. "Dragón") or an attribute has many possible values and grows as new
+// cards are added, so its options come from `availableFamilies` and the like (whatever's actually in the
 // player's collection right now) instead of a list that would just go stale again.
 const FilterMenu = ({ filters, onFilterChange, onClearFilters, availableCategories = [], availableTypes = [], availableAttributes = [], availableFamilies = [], availableExpansions = [] }) => {
   const categoryOptions = availableCategories.length
@@ -36,7 +36,7 @@ const FilterMenu = ({ filters, onFilterChange, onClearFilters, availableCategori
       </div>
 
       <div className={styles.filterSection}>
-        <h5>Tipo</h5>
+        <h5>Tipo de Apoyo</h5>
         <select value={filters.type} onChange={(e) => onFilterChange('type', e.target.value)} className={styles.select}>
           <option value=''>Todos</option>
           {availableTypes.map((type) => (

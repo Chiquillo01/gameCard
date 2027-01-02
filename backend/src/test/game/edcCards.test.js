@@ -121,7 +121,7 @@ describe('Caballo de Paja', () => {
     passAll(state);
     resolveChoices(state);
     const horse = state.players[1].field.monsters.find((m) => m && m.isToken);
-    expect(horse).toMatchObject({ tokenDef: { name: 'Caballo de Paja', family: 'Planta', breed: 'Flor', level: 2 }, baseAtk: 0, baseDef: 0 });
+    expect(horse).toMatchObject({ tokenDef: { name: 'Caballo de Paja', family: 'Planta', level: 2 }, baseAtk: 0, baseDef: 0 });
     expect(state.players[0].field.monsters.some((m) => m && m.isToken)).toBe(false);
   });
 });
@@ -447,7 +447,7 @@ describe('Héroe Silencioso', () => {
     const polar = await onField(state, 0, 'Héroe Frío Polar');
     recomputeContinuous(state);
     expect(monster(state, silencioso).tempBuff.atk).toBe(1);
-    monster(state, polar).breedOverride = 'Dragón'; // the class counts, not the name
+    monster(state, polar).familyOverride = 'Dragón'; // the Familia counts, not the name
     recomputeContinuous(state);
     expect(monster(state, silencioso).tempBuff.atk).toBe(0);
   });

@@ -245,7 +245,7 @@ describe('Actions and flags that used to do nothing', () => {
     const doppel = await onField(state, 0, 'Doppelganger');
     const ciempies = await onField(state, 1, 'Ciempiés Gigante');
     recomputeContinuous(state);
-    expect(matchesFilter(monster(state, doppel), { breed: 'Insecto' })).toBe(true);
+    expect(matchesFilter(monster(state, doppel), { family: 'Insecto' })).toBe(true);
     expect(activate(state, 0, 'DOPPEL_COPY_EFFECT', doppel, [ciempies]).ok).toBe(true);
     passAll(state);
     expect(monster(state, ciempies)).toBeUndefined();
@@ -580,7 +580,7 @@ describe('Mazo-C: what each Compilación needs', () => {
     toPhase(state, 'main1', 0);
     const catapulta = await instance(0, 'Catapulta');
     state.players[0].extra.push(catapulta);
-    const def = { name: 'Balista', attribute: 'Tierra', breed: 'Metal', level: 2, atk: 2, def: 2 };
+    const def = { name: 'Balista', attribute: 'Tierra', family: 'Máquina', level: 2, atk: 2, def: 2 };
     const tokens = [0, 1].map((slot) => {
       const id = `token:Balista:test${slot}`;
       state.players[0].field.monsters[slot] = { instanceId: id, cardId: null, isToken: true, tokenDef: def, position: 'attack', faceDown: false, baseAtk: 2, baseDef: 2, summonedTurn: 0, equips: [], counters: {} };

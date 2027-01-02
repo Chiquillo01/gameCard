@@ -88,7 +88,7 @@ describe('SPECIAL_SUMMON', () => {
     expect(applyAction(state, 0, { type: 'SPECIAL_SUMMON', instanceId: pegaso })).toMatchObject({ ok: false, reason: 'special-summon-condition-not-met' });
 
     const { getCard } = require('../../game/cardIndex');
-    const hadaCard = await Card.findOne({ breed: 'Hada' }).lean();
+    const hadaCard = await Card.findOne({ family: 'Celestial' }).lean();
     const hadaId = `0:${hadaCard._id}:h`;
     placeMonster(state, hadaId, 0, { position: 'attack' });
     expect(applyAction(state, 0, { type: 'SPECIAL_SUMMON', instanceId: pegaso })).toMatchObject({ ok: true });

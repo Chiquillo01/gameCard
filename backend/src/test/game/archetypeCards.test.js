@@ -269,7 +269,7 @@ describe('Engranajes and Sunna (NdM)', () => {
 
   it('the Engranaje counters of Golpeador and Machacador go to the Maquina compiled with them', async () => {
     const { fireMaterialTriggers } = require('../../game/effectEngine');
-    const machine = cards.find((c) => c.category === 'fusion' && c.breed === 'Maquina').name;
+    const machine = cards.find((c) => c.category === 'fusion' && c.family === 'Máquina').name;
     const state = await makeDuel();
     toPhase(state, 'main1', 0);
     const compiled = await instance(0, machine);
@@ -979,16 +979,16 @@ describe('Goblins, Inmortales, Ladrones, Insectos, Orcos, Plantas, Sunna y Zombi
     expect(monster(state, high)).toBeDefined();
   });
 
-  it('Hormiguero Primigenio: your Insectos +1/+1, and 1 card with 3 of different Raza', async () => {
+  it('Hormiguero Primigenio: your Insectos +1/+1, and 1 card with 3 of different name', async () => {
     const state = await start();
     const hormiguero = await toHand(state, 0, 'Hormiguero Primigenio');
     const hormiga = await onField(state, 0, 'Hormiga Obrera');
-    await onField(state, 0, 'Avispa gigante'); // also Himenóptero
+    await onField(state, 0, 'Hormiga Obrera'); // the same name
     await onField(state, 0, 'Mantis Segadora');
     expect(play(state, 0, hormiguero).ok).toBe(true);
     expect(statsOf(state, hormiga)).toMatchObject({ atk: 2, def: 3 });
     expect(effect(state, 0, 'HORMIGUERO_DRAW', hormiguero).ok).toBe(false);
-    await onField(state, 0, cards.find((c) => c.breed === 'Araneidos' && c.category === 'monster').name);
+    await onField(state, 0, 'Araña de Fase');
     const deck = state.players[0].deck.length;
     expect(effect(state, 0, 'HORMIGUERO_DRAW', hormiguero).ok).toBe(true);
     expect(state.players[0].deck.length).toBe(deck - 1);

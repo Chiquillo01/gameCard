@@ -78,7 +78,7 @@ const CardsCollectedDisplay = ({ cards: ownedCards, addCard, onAddCard }) => {
   // is exactly what went stale here before (English keys like "fire"/"dragon" against cards
   // that store "Fuego"/"Dragón", and no "token" category at all).
   const availableCategories = [...new Set(cards.map((c) => c.category))].filter(Boolean);
-  const availableTypes = [...new Set(cards.map((c) => c.type))].filter(Boolean).sort();
+  const availableTypes = [...new Set(cards.filter((c) => c.category === 'support').map((c) => c.type))].filter(Boolean).sort();
   const availableAttributes = [...new Set(cards.map((c) => c.attribute))].filter((a) => a && a !== 'none').sort();
   const availableFamilies = [...new Set(cards.map((c) => c.family))].filter(Boolean).sort();
   // Listed in the editions' own order; an edition the database doesn't know goes last, by code.

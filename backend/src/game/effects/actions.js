@@ -441,12 +441,12 @@ function grantBuff(ctx, args, targets) {
     return;
   }
   // Orco Gladiador: "si el monstruo sacrificado es un Orco" — read from the cost that was paid.
-  if (args.condition && args.condition.costCardBreed) {
+  if (args.condition && args.condition.costCardFamily) {
     const paid = (ctx.costPaid || ctx.paidCards || []).filter((id) => !String(id).startsWith('token:')).map((id) => getCard(cardIdFromInstance(id)));
-    if (!paid.some((c) => matchesFilter({ cardId: c._id.toString() }, { breed: args.condition.costCardBreed }))) return;
+    if (!paid.some((c) => matchesFilter({ cardId: c._id.toString() }, { family: args.condition.costCardFamily }))) return;
   }
   if (!buffPhaseActive(ctx.state, args.phase)) return;
-  const filter = args.filter || { attribute: args.attribute || args.atribute, breed: args.breed, family: args.family, name: args.name };
+  const filter = args.filter || { attribute: args.attribute || args.atribute, family: args.family, name: args.name };
   let matched = buffTargets(ctx, args, targets).filter((m) => monsterMatches(m, filter));
   if (args.excludeSelf) matched = matched.filter((m) => m.instanceId !== ctx.sourceInstanceId);
   if (args.perCounter) {
@@ -630,7 +630,7 @@ function cannotBeNegated() {
 //   applyTo "field"       : the buff lands on the matching monsters of both sides.
 // The buff it applied is kept on ctx.lastScaledBuff for a following mirrorStatToOpponent step.
 function applyScaledBuff(ctx, args, targets) {
-  const filter = args.filter || { name: args.name, nameContains: args.nameContains, breed: args.breed, family: args.family, attribute: args.attribute };
+  const filter = args.filter || { name: args.name, nameContains: args.nameContains, family: args.family, attribute: args.attribute };
   const hasFilter = Object.values(filter).some((v) => v !== undefined && v !== null && v !== '');
   const controllerMonsters = allOwnedMonsters(ctx.state, ctx.controllerIndex);
   const enemyMonsters = player(ctx.state, opponentIndex(ctx.controllerIndex)).field.monsters.filter(Boolean);
@@ -850,15 +850,14 @@ function coinFlip(ctx, args) {
   return heads;
 }
 
-// Pegaso: "Convierte al objetivo en un Hada" — it counts as that breed while it's on the field.
+// Pegaso: "Convierte al objetivo en Celestial" — it counts as that Familia while it's on the field.
 function changeBeed(ctx, args, targets) {
   const list = targets && targets.length ? targets : [];
   list.forEach((id) => {
     const target = getFieldMonster(ctx.state, id);
     if (!target) return;
-    if (args.family) target.familyOverride = args.family;
-    else target.breedOverride = args.breed;
-    log(ctx.state, `${getCard(target.cardId).name} se convierte en ${args.family || args.breed}.`);
+    target.familyOverride = args.family;
+    log(ctx.state, `${getCard(target.cardId).name} se convierte en ${args.family}.`);
   });
 }
 
@@ -911,7 +910,7 @@ function damageMonster(ctx, args, targets) {
 // "Tus monstruos de Metal pueden atacar este turno en Posición de Defensa" (Relicario): an ability
 // kept on each monster until the turn ends (combat.js reads `attackInDefense`).
 function grantAbility(ctx, args, targets) {
-  const filter = args.filter || { attribute: args.attribute || args.atribute, breed: args.breed, name: args.name };
+  const filter = args.filter || { attribute: args.attribute || args.atribute, family: args.family, name: args.name };
   const list = targets && targets.length ? targets.map((id) => getFieldMonster(ctx.state, id)).filter(Boolean)
     : args.target === 'self' ? [getFieldMonster(ctx.state, ctx.sourceInstanceId)].filter(Boolean)
       // "Los OTROS monstruos Bestia que controles" (Huargo): `excludeSelf` leaves the source out.

@@ -185,6 +185,6 @@ describe('The Safira line', () => {
 describe('Hidra', () => {
   it('its Cabeza de Hidra tokens are Agua', () => {
     const token = effects.find((e) => e._id === 'HIDRA_HEAD_TOKEN').actions[0].args.token;
-    expect(token).toMatchObject({ name: 'Cabeza de Hidra', family: 'Bestia', breed: 'Reptil', attribute: 'Agua', level: 2, atk: 0, def: 0 });
+    expect(token).toMatchObject({ name: 'Cabeza de Hidra', family: 'Bestia', attribute: 'Agua', level: 2, atk: 0, def: 0 });
   });
 });

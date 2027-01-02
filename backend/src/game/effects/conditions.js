@@ -42,7 +42,7 @@ function canBeSummonedFrom(ctx, args) {
 
 function firstTimeSummon(ctx, args) {
   ctx.state.summonHistory = ctx.state.summonHistory || {};
-  const key = `${args.breed}`;
+  const key = `${args.family}`;
   const already = ctx.state.summonHistory[key];
   ctx.state.summonHistory[key] = true;
   return !already;
@@ -69,10 +69,10 @@ function markCardEffectUsed(ctx) {
 }
 
 // "Si controlas a X": a face-up monster or Apoyo of yours with that name.
-// "Si controlas [count] monstruo(s) [filter]" (breed/family/attribute/name) — count defaults to 1.
+// "Si controlas [count] monstruo(s) [filter]" (family/attribute/name) — count defaults to 1.
 function controlsMonster(ctx, args) {
   const pl = player(ctx.state, ctx.controllerIndex);
-  const filter = args.filter || { breed: args.breed, family: args.family, attribute: args.attribute, name: args.name };
+  const filter = args.filter || { family: args.family, attribute: args.attribute, name: args.name };
   const count = args.count || 1;
   return pl.field.monsters.filter((m) => m && !m.faceDown && !(args.excludeSelf && m.instanceId === ctx.sourceInstanceId) && matchesFilter(m, filter)).length >= count;
 }
@@ -271,12 +271,12 @@ function notSameTurnSentToGraveyard(ctx) {
   return ((ctx.state.graveyardTurn || {})[ctx.sourceInstanceId]) !== ctx.state.turnNumber;
 }
 
-// An Equipo card equipped to a monster of a given breed (args.breed; any monster if none given).
+// An Equipo card equipped to a monster of a given Familia (args.family; any monster if none given).
 function isEquippedToRace(ctx, args) {
   const entry = findFieldEntry(ctx.state, ctx.sourceInstanceId);
   const target = entry && entry.equippedTo && getFieldMonster(ctx.state, entry.equippedTo);
   if (!target) return false;
-  return !args.breed || matchesFilter(target, { breed: args.breed });
+  return !args.family || matchesFilter(target, { family: args.family });
 }
 
 // "En tu siguiente Fase de Espera": it's the controller's own turn, and the card has been on the
@@ -330,13 +330,13 @@ function extraDeckEmpty(ctx, args = {}) {
   return args.not ? !empty : empty;
 }
 
-// "Si controlas 3 Insectos de distinta Raza" (Hormiguero Primigenio): how many different breeds the
+// "Si controlas 3 Insectos con distinto nombre" (Hormiguero Primigenio): how many different names the
 // player's face-up monsters matching `filter` have.
-function controlsDistinctBreeds(ctx, args) {
-  const breeds = player(ctx.state, ctx.controllerIndex).field.monsters
+function controlsDistinctNames(ctx, args) {
+  const names = player(ctx.state, ctx.controllerIndex).field.monsters
     .filter((m) => m && !m.faceDown && matchesFilter(m, args.filter || {}))
-    .map((m) => m.breedOverride || (m.isToken ? m.tokenDef.breed : getCard(m.cardId).breed));
-  return new Set(breeds.filter(Boolean)).size >= (args.count || 1);
+    .map((m) => (m.nameOverride && m.nameOverride.name) || (m.isToken ? m.tokenDef.name : getCard(m.cardId).name));
+  return new Set(names).size >= (args.count || 1);
 }
 
 // "Si esta carta atacó" (Orco Berserker).
@@ -353,7 +353,7 @@ function sharedByCopies() {
 
 const registry = {
   extraDeckEmpty,
-  controlsDistinctBreeds,
+  controlsDistinctNames,
   attackedThisTurn,
   sharedByCopies,
   notActivatedThisTurn,

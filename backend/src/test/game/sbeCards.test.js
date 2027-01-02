@@ -343,7 +343,7 @@ describe('Extensor de Vida / El poder de las plantas', () => {
     const slot = state.players[0].field.monsters.findIndex((m) => !m);
     state.players[0].field.monsters[slot] = { instanceId: token, cardId: null, isToken: true, tokenDef: { name: 'Ficha Sombra', atk: 1, def: 1 }, position: 'attack', faceDown: false, baseAtk: 1, baseDef: 1, summonedTurn: 0, equips: [], counters: {} };
     const atk = getEffectiveStats(monster(state, gladiador)).atk;
-    const effectId = cards.find((c) => c.name === 'Orco Gladiador').effectCodes.find((id) => JSON.stringify(effects.find((e) => e._id === id)).includes('costCardBreed'));
+    const effectId = cards.find((c) => c.name === 'Orco Gladiador').effectCodes.find((id) => JSON.stringify(effects.find((e) => e._id === id)).includes('costCardFamily'));
     expect(effect(state, 0, effectId, gladiador, [token]).ok).toBe(true);
     passAll(state);
     expect(monster(state, token)).toBeUndefined();

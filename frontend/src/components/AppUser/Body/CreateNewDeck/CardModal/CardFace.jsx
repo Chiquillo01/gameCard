@@ -26,7 +26,7 @@ export const EffectDisplay = ({ effect }) => {
 // The card itself (border, name, art, effect text, Atk/Vida) — shared by the card modal and the
 // duel's hover preview. `style` lets the caller size/scale it; `onClick` is for the modal.
 const CardFace = ({ card, style, onClick }) => {
-  const { name, image, rarity, category, expansion, atk, def, effect, level, family, invocationText } = card;
+  const { name, image, rarity, category, expansion, atk, def, effect, level, invocationText } = card;
   const expansions = useExpansions();
 
   const rarityColor = RARITY_COLORS[rarity] || 'gray';
@@ -34,10 +34,6 @@ const CardFace = ({ card, style, onClick }) => {
   const translatedRarity = RARITY_LABELS[rarity] || rarity;
   const translatedType = getTypeLabel(card);
   const showStats = category === 'monster' || category === 'fusion';
-  // A monster/fusion card's breed is already in `translatedType` (e.g. "Dragón") — pairing it
-  // with the broader `family` group (e.g. "Marino") gives "Marino · Dragón". A support card has
-  // no family, so this just falls back to its subtype (e.g. "Reino").
-  const familyClassLabel = [family, translatedType].filter(Boolean).join(' · ');
 
   const Icon = getTypeIcon(card);
   const badgeColor = getTypeBadgeColor(card, rarityColor);
@@ -71,9 +67,9 @@ const CardFace = ({ card, style, onClick }) => {
 
       {/* Detalles */}
       <div className={styles.cardDetails}>
-        {/* Familia y Clase | icono del tipo (solo Apoyos) | Colección */}
+        {/* Familia, o tipo de Apoyo | icono del tipo (solo Apoyos) | Colección */}
         <div className={styles.metaRow}>
-          <span className={styles.cardFamily}>{familyClassLabel}</span>
+          <span className={styles.cardFamily}>{translatedType}</span>
           {!showStats && typeIcon}
           <span className={styles.cardExpansion} title={expansionName(expansion, expansions)}>{expansion}</span>
         </div>

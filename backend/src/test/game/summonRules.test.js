@@ -356,16 +356,16 @@ describe('Effects rewritten to match the new descriptions', () => {
     placePending(state);
     expect(state.players[1].field.monsters.some(Boolean)).toBe(false);
     const stolen = [a, b].map((id) => onField(state, 0, id)).find(Boolean);
-    expect(stolen.breedOverride).toBe('Ladrón');
+    expect(stolen.familyOverride).toBe('Ladrón');
   });
 
   it('Xorn can search the graveyard as well as the deck', async () => {
     const { state, inHand } = await makeMatch(['Xorn', 'Kraken']);
     const { registry } = require('../../game/effects/actions');
-    const cardDoc = await Card.findOne({ breed: 'Roca', category: 'monster' }).lean();
+    const cardDoc = await Card.findOne({ family: 'Elemental', category: 'monster' }).lean();
     const id = `0:${cardDoc._id}:gy`;
     state.players[0].graveyard.push(id);
-    registry.addCardToHandFromDeck({ state, controllerIndex: 0, sourceInstanceId: inHand('Xorn') }, { count: 1, scope: ['deck', 'graveyard'], filter: { breed: 'Roca', category: 'monster' } });
+    registry.addCardToHandFromDeck({ state, controllerIndex: 0, sourceInstanceId: inHand('Xorn') }, { count: 1, scope: ['deck', 'graveyard'], filter: { family: 'Elemental', category: 'monster' } });
     expect(state.players[0].hand).toContain(id);
   });
 });

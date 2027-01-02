@@ -228,9 +228,9 @@ const sameWord = (a, b) => String(a || '').normalize('NFD').replace(/[̀-ͯ]/g, 
 function triggerAccepts(state, m, effect, eventName, eventArgs) {
   const args = (effect.trigger && effect.trigger.args) || {};
   const eventCard = eventArgs.cardId ? getCard(eventArgs.cardId) : null;
-  // "Cuando un Pez es destruido" / "cuando se invoca un Insecto": by breed or family.
-  if (args.monsterFamily && eventCard && !(sameWord(eventCard.breed, args.monsterFamily) || sameWord(eventCard.family, args.monsterFamily))) return false;
-  if (args.monsterFamily && !eventCard && eventArgs.breed && !sameWord(eventArgs.breed, args.monsterFamily)) return false;
+  // "Cuando un Marino es destruido" / "cuando se invoca un Insecto": by Familia.
+  if (args.monsterFamily && eventCard && !sameWord(eventCard.family, args.monsterFamily)) return false;
+  if (args.monsterFamily && !eventCard && eventArgs.family && !sameWord(eventArgs.family, args.monsterFamily)) return false;
   if (eventName === 'phase' && args.timing && (TIMING_ALIASES[args.timing] || args.timing) !== eventArgs.timing) return false;
   // A face-down Set isn't a summon anyone can point at (Llamada Normal).
   if (eventName === 'opponentSummoned' && args.faceUp && eventArgs.faceDown) return false;
@@ -256,7 +256,7 @@ function triggerAccepts(state, m, effect, eventName, eventArgs) {
     if (!eventArgs.byEffect) return false;
     if (args.filter && !(bySource && matchesCardFilter(bySource, args.filter))) return false;
   }
-  if ((eventName === 'summonedByEffect' || eventName === 'summonedByCardEffect') && args.breed && !(bySource && matchesCardFilter(bySource, { breed: args.breed }))) return false;
+  if ((eventName === 'summonedByEffect' || eventName === 'summonedByCardEffect') && args.family && !(bySource && matchesCardFilter(bySource, { family: args.family }))) return false;
   // "Cuando es enviada DEL CAMPO al Cementerio" (Aboleth) / "...por batalla" (Duende Reptante).
   if (eventName === 'sentToGraveyard') {
     if (args.from && eventArgs.from && args.from !== eventArgs.from) return false;
@@ -821,13 +821,12 @@ function releaseCorrosion(state) {
   });
 }
 
-// "Si se usa como material para una Compilación Insecto/Agua/Hada": the trigger's args narrow which
-// compiled monsters count (by family, breed or attribute; the old key `compiledType`/`compiledFamily`
+// "Si se usa como material para una Compilación Insecto/Agua/Celestial": the trigger's args narrow which
+// compiled monsters count (by Familia or attribute; the old key `compiledType`/`compiledFamily`
 // means family).
 function compiledMatches(compiledCard, args = {}) {
   const family = args.family || args.compiledType || args.compiledFamily;
   if (family && !sameWord(compiledCard.family, family)) return false;
-  if (args.breed && !sameWord(compiledCard.breed, args.breed)) return false;
   if (args.attribute && !sameWord(compiledCard.attribute, args.attribute)) return false;
   return true;
 }

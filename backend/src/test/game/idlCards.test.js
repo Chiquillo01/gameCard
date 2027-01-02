@@ -23,10 +23,10 @@ describe('Solar, el Vergudo de los Cielos', () => {
     toPhase(state, 'main1', 0);
     const solar = await instance(0, 'Solar, el Vergudo de los Cielos');
     placeMonster(state, solar, 0, { position: 'attack' });
-    const vampiro = await onField(state, 1, 'Vampiro'); // Inframundo
+    const beholder = await onField(state, 1, 'Beholder'); // Inframundo
     const kraken = await onField(state, 1, 'Kraken'); // not Inframundo
     recomputeContinuous(state);
-    expect(getEffectiveStats(monster(state, vampiro))).toEqual({ atk: 0, def: 0 });
+    expect(getEffectiveStats(monster(state, beholder))).toEqual({ atk: 0, def: 0 });
     expect(getEffectiveStats(monster(state, kraken)).atk).toBeGreaterThan(0);
     expect(getEffectiveStats(monster(state, solar)).atk).toBeGreaterThan(0);
   });

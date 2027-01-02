@@ -357,8 +357,8 @@ function destroyInBattle(state, ownerIndex, victim, destroyer) {
   // "Cuando un monstruo Bestia que controles destruya en batalla un monstruo del oponente" (Huargo):
   // for the destroyer's controller's cards. The destroyer as it was (it may have fallen too).
   if (destroyer) {
-    const { cardId, isToken, tokenDef, breedOverride, familyOverride, nameOverride, gainsAllTypes } = destroyer;
-    fireTrigger(state, 'allyDestroysMonsterInBattle', { controllerIndex: opponentIndex(ownerIndex), destroyerInstanceId: destroyer.instanceId, victimInstanceId: victim.instanceId, destroyer: { instanceId: destroyer.instanceId, cardId, isToken, tokenDef, breedOverride, familyOverride, nameOverride, gainsAllTypes } });
+    const { cardId, isToken, tokenDef, familyOverride, nameOverride, gainsAllTypes } = destroyer;
+    fireTrigger(state, 'allyDestroysMonsterInBattle', { controllerIndex: opponentIndex(ownerIndex), destroyerInstanceId: destroyer.instanceId, victimInstanceId: victim.instanceId, destroyer: { instanceId: destroyer.instanceId, cardId, isToken, tokenDef, familyOverride, nameOverride, gainsAllTypes } });
   }
 }
 

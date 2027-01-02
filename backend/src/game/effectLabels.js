@@ -8,7 +8,8 @@ const n = (v, fallback = 1) => (v == null ? fallback : v);
 function what(args = {}) {
   const f = { ...(args.filter || {}), ...args };
   const parts = [];
-  if (f.breed) parts.push(f.breed);
+  if (f.family) parts.push(f.family);
+  else if (f.familyIn) parts.push(f.familyIn.join(' / '));
   else if (f.nameContains) parts.push(`"${f.nameContains}"`);
   else if (f.category === 'Compilado') parts.push('monstruo compilado');
   else if (f.category === 'support') parts.push('Apoyo');
@@ -73,7 +74,7 @@ const ACTIONS = {
   equipMonsterToSelf: () => 'Se equipa un monstruo',
   relocateSelf: () => 'Se mueve a otra zona',
   changePosition: () => 'Cambia la posición de un monstruo',
-  changeBeed: (a) => `Pasa a ser ${a.breed || 'otro tipo'}`,
+  changeBeed: (a) => `Pasa a ser ${a.family || 'otro tipo'}`,
   addCounter: (a) => `Añade ${n(a.amount)} contador(es)`,
   coinFlip: () => 'Lanza una moneda',
   addExtraTurn: () => 'Juega un turno extra',

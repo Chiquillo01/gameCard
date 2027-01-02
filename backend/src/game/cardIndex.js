@@ -60,17 +60,17 @@ function extraAttributesOf(card) {
   return attrs;
 }
 
-// Breeds a card counts as on top of its own (Draco: "siempre es tratada como un Dragón"), read from
-// its `rule` effects' gainBreed actions. One can be limited to some zones (`zones`: "en Campo y
+// Familias a card counts as on top of its own (Draco: "siempre es tratada como un Dragón"), read from
+// its `rule` effects' gainFamily actions. One can be limited to some zones (`zones`: "en Campo y
 // Cementerio"): it doesn't count when the card is known to be in another one.
-function extraBreedsOf(card, zone = null) {
-  const breeds = [];
+function extraFamiliesOf(card, zone = null) {
+  const families = [];
   (card && card.effectCodes ? card.effectCodes : []).forEach((id) => {
     const effect = getEffect(id);
     if (!effect || effect.type !== 'rule') return;
-    (effect.actions || []).forEach((a) => { if (a.fn === 'gainBreed' && a.args && a.args.breed && (!zone || !a.args.zones || a.args.zones.includes(zone))) breeds.push(a.args.breed); });
+    (effect.actions || []).forEach((a) => { if (a.fn === 'gainFamily' && a.args && a.args.family && (!zone || !a.args.zones || a.args.zones.includes(zone))) families.push(a.args.family); });
   });
-  return breeds;
+  return families;
 }
 
 // Names a card also goes by (Ladrón de Tumbas: "también se considera \"Matón\""), read from its
@@ -101,4 +101,4 @@ function maySummon(card, sourceInstanceId) {
   return require('./filters').matchesCardFilter(getCard(cardIdFromInstance(sourceInstanceId)), only);
 }
 
-module.exports = { loadCardIndex, getCard, getEffect, isIndexLoaded, effectCodesOf, isEffectless, extraAttributesOf, extraBreedsOf, extraNamesOf, summonedOnlyBy, maySummon };
+module.exports = { loadCardIndex, getCard, getEffect, isIndexLoaded, effectCodesOf, isEffectless, extraAttributesOf, extraFamiliesOf, extraNamesOf, summonedOnlyBy, maySummon };

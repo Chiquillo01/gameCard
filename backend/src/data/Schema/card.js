@@ -32,18 +32,11 @@ const cardSchema = new Schema(
       type: String,
       default: 'none',
     },
-    // Historically doubled as both "creature species" and "support card subtype". Kept as a
-    // free string for backward compatibility with the deck-builder's Tipo filter. The game
-    // engine itself reads `breed`/`family` below, which are always the faithful source value.
+    // A support card's subtype, for the deck-builder's "Tipo de Apoyo" filter; monsters have none.
     type: {
       type: String,
     },
-    // Specific species used by effect filters (e.g. "Dragón", "Zombi", "Licano", "Héroe").
-    breed: {
-      type: String,
-    },
-    // Optional broad grouping (e.g. "Bestia", "Insectoide", "Celestial") — only meaningful
-    // when a card effect explicitly filters by the broad group rather than the species.
+    // A monster's Familia, used by effect filters (e.g. "Dragón", "NoMuerto", "Bestia").
     family: {
       type: String,
     },

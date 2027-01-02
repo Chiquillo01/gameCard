@@ -152,7 +152,7 @@ function specialSummon(state, controllerIndex, instanceId, targets = [], slot = 
 // 'special' for every other way (the default).
 function announceSummon(state, controllerIndex, instanceId, card, faceDown = false, by = {}) {
   const { positionFixed, ...rest } = by;
-  const event = { breed: card.breed, instanceId, controllerIndex, cardId: cardIdFromInstance(instanceId), faceDown, kind: 'special', ...rest };
+  const event = { family: card.family, instanceId, controllerIndex, cardId: cardIdFromInstance(instanceId), faceDown, kind: 'special', ...rest };
   // "Solo puede ser invocada una vez por turno" (the Armaduras Sunna): what each player summoned.
   if (!state.summonedThisTurn || state.summonedThisTurn.turn !== state.turnNumber) state.summonedThisTurn = { turn: state.turnNumber, list: [] };
   state.summonedThisTurn.list.push({ controllerIndex, cardId: event.cardId });
@@ -260,7 +260,7 @@ function materialMatches(state, id, req) {
   const card = materialCard(state, id);
   if (!card || !(card.isToken || ['monster', 'fusion'].includes(card.category))) return false;
   // On the field it counts as what it is right now: a monster an effect turned into another
-  // breed or family (Pegaso: "convierte al objetivo en Celestial"), or that took another name.
+  // another Familia (Pegaso: "convierte al objetivo en Celestial"), or that took another name.
   const loc = findInstanceLocation(state, id);
   if (loc && loc.zone === 'field:monster') return require('./filters').matchesFilter(state.players[loc.ownerIndex].field.monsters[loc.slot], req);
   return matchesCardFilter(card, req, loc && loc.zone);

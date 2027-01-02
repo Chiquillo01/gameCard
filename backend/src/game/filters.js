@@ -1,4 +1,4 @@
-const { getCard, isEffectless, extraAttributesOf, extraBreedsOf, extraNamesOf } = require('./cardIndex');
+const { getCard, isEffectless, extraAttributesOf, extraFamiliesOf, extraNamesOf } = require('./cardIndex');
 
 // Card text has drifted slightly across data-entry passes (accents dropped/added, e.g. "Marino"
 // vs "Maríno"), while meaning the same thing. Effect/fusion filters compare accent-insensitively
@@ -39,25 +39,24 @@ function matchesFilter(monsterEntry, filter = {}) {
     const { attackedThisTurn, ...rest } = filter;
     return matchesFilter(monsterEntry, rest);
   }
-  // A token is a monster too: it matches by its own definition (Tentáculo Musculoso: Agua / Pez).
+  // A token is a monster too: it matches by its own definition (Tentáculo Musculoso: Agua / Marino).
   if (monsterEntry.isToken) {
     if (filter.position && monsterEntry.position !== filter.position) return false;
     return matchesCardFilter({ ...monsterEntry.tokenDef, category: 'monster' }, filter);
   }
   const base = getCard(monsterEntry.cardId);
-  // What the card counts as right now on the field: a monster turned into another breed (Pegaso,
-  // Capitán Bandido) matches as that breed; one that took another card's name and level
+  // What the card counts as right now on the field: a monster turned into another Familia (Pegaso,
+  // Capitán Bandido) matches as that one; one that took another card's name and level
   // (Licántropo Mago, "hasta el final del turno") matches as that name/level; Doppelganger ("es
-  // considerado de todos los tipos") matches any breed or family.
+  // considerado de todos los tipos") matches any Familia.
   const card = {
     ...base,
-    breed: monsterEntry.breedOverride || base.breed,
     family: monsterEntry.familyOverride || base.family,
     name: (monsterEntry.nameOverride && monsterEntry.nameOverride.name) || base.name,
     level: monsterEntry.nameOverride && monsterEntry.nameOverride.level != null ? monsterEntry.nameOverride.level : base.level,
   };
   if (filter.position && monsterEntry.position !== filter.position) return false;
-  if (monsterEntry.gainsAllTypes) return matchesCardFilter(card, { ...filter, breed: undefined, breedIn: undefined, family: undefined });
+  if (monsterEntry.gainsAllTypes) return matchesCardFilter(card, { ...filter, family: undefined, familyIn: undefined });
   return matchesCardFilter(card, filter);
 }
 
@@ -87,13 +86,11 @@ function matchesCardFilter(card, filter = {}, zone = null) {
   if (filter.excludeName && sameText(card.name, filter.excludeName)) return false;
   // "Que no sea Legendario" (Equipo Sunna - Recarga).
   if (filter.excludeRarity && card.rarity === filter.excludeRarity) return false;
-  const breeds = [card.breed, ...extraBreedsOf(card, zone)];
-  if (filter.breed && !breeds.some((b) => sameText(b, filter.breed))) return false;
-  if (filter.breedIn && !filter.breedIn.some((b) => breeds.some((own) => sameText(own, b)))) return false;
-  if (filter.family && !sameText(card.family, filter.family)) return false;
-  // "Que no sea Orco / Grokkar / un \"Orco\"" (the Conjuradores, Orco Traicionero).
-  if (filter.excludeBreed && breeds.some((b) => sameText(b, filter.excludeBreed))) return false;
-  if (filter.excludeFamily && sameText(card.family, filter.excludeFamily)) return false;
+  const families = [card.family, ...extraFamiliesOf(card, zone)];
+  if (filter.family && !families.some((f) => sameText(f, filter.family))) return false;
+  if (filter.familyIn && !filter.familyIn.some((f) => families.some((own) => sameText(own, f)))) return false;
+  // "Que no sea Orco / ni Goblin ni Orco / un \"Orco\"" (the Conjuradores, Orco Traicionero).
+  if (filter.excludeFamily && [].concat(filter.excludeFamily).some((x) => families.some((f) => sameText(f, x)))) return false;
   if (filter.excludeNameContains && normalize(card.name).includes(normalize(filter.excludeNameContains))) return false;
   // "Que mencione a X como uno de sus materiales" (Grover, el Goblin): a name in its recipe.
   if (filter.recipeIncludes && !((card.activationCost && card.activationCost.args && card.activationCost.args.materials) || []).some((m) => m.name && sameText(m.name, filter.recipeIncludes))) return false;
