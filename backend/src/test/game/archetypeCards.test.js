@@ -630,7 +630,7 @@ describe('Apoyo de Bosque Oscuro', () => {
     expect(play(state, 0, a, [xana, hada]).ok).toBe(true);
     expect(state.players[0].graveyard).toContain(xana);
     expect(state.players[0].hand).toContain(hada);
-    expect(state.players[0].pixelcoins).toBe(7);
+    expect(state.players[0].pixelcoins).toBe(8);
     state.players[0].hand = [b];
     state.players[0].graveyard.push(hada);
     const lamprea = await toHand(state, 0, full('Lamprea'));
@@ -1070,7 +1070,8 @@ describe('Goblins, Inmortales, Ladrones, Insectos, Orcos, Plantas, Sunna y Zombi
 
   it('Jardín Silencioso: sets a Planta from the Mano, and 1 Píxel once per turn when one of yours is turned over', async () => {
     const state = await start();
-    const jardin = await support(state, 0, 'Jardín Silencioso');
+    const jardin = await toHand(state, 0, 'Jardín Silencioso'); // a Reino
+    expect(play(state, 0, jardin).ok).toBe(true);
     const brote = await toHand(state, 0, 'Brote Curioso');
     expect(effect(state, 0, 'JARDIN_SILENCIOSO_SUMMON', jardin).ok).toBe(true);
     expect(monster(state, brote)).toMatchObject({ faceDown: true, position: 'defense' });
@@ -1138,7 +1139,7 @@ describe('Goblins, Inmortales, Ladrones, Insectos, Orcos, Plantas, Sunna y Zombi
     expect(applyAction(state, 1, { type: 'ACTIVATE_EFFECT', effectId: 'NADA_NORMAL_NEGATE', sourceInstanceId: nada }).ok).toBe(false);
     passAll(state);
     expect(state.players[0].pixelcoins).toBe(px + 1);
-    await onField(state, 1, 'Zombie Guardián');
+    await onField(state, 1, 'Esqueleto Guardián');
     const second = await onField(state, 0, 'Vampiresa');
     expect(activate(second).ok).toBe(true);
     expect(applyAction(state, 1, { type: 'ACTIVATE_EFFECT', effectId: 'NADA_NORMAL_NEGATE', sourceInstanceId: nada })).toEqual({ ok: true });
@@ -1150,10 +1151,10 @@ describe('Goblins, Inmortales, Ladrones, Insectos, Orcos, Plantas, Sunna y Zombi
   it('Velatorio Eterno: monsters without effect are safe from effects, and 2 of them draw a card at the end of your turn', async () => {
     const state = await start();
     await support(state, 0, 'Velatorio Eterno');
-    const [guardian, maton] = [await onField(state, 0, 'Zombie Guardián'), await onField(state, 0, 'Matón')];
+    const [guardian, maton] = [await onField(state, 0, 'Esqueleto Guardián'), await onField(state, 0, 'Matón')];
     recomputeContinuous(state);
     expect([guardian, maton].map((id) => monster(state, id).cannotBeDestroyedByEffects)).toEqual([true, false]);
-    await onField(state, 0, 'Zombie Guardián');
+    await onField(state, 0, 'Esqueleto Guardián');
     const deck = state.players[0].deck.length;
     endPhase(state);
     expect(state.players[0].deck.length).toBe(deck - 1);
@@ -1162,8 +1163,8 @@ describe('Goblins, Inmortales, Ladrones, Insectos, Orcos, Plantas, Sunna y Zombi
   it('Coloso de Huesos: 2 Zombis; the rival\'s monsters with an effect lose 2 Atk', async () => {
     const state = await start();
     const coloso = await inExtra(state, 0, 'Coloso de Huesos');
-    const mats = [await onField(state, 0, 'Zombie Guardián'), await onField(state, 0, 'Zombie Guardián')];
-    const [plain, maton, mine] = [await onField(state, 1, 'Zombie Guardián'), await onField(state, 1, 'Matón'), await onField(state, 0, 'Matón')];
+    const mats = [await onField(state, 0, 'Esqueleto Guardián'), await onField(state, 0, 'Esqueleto Guardián')];
+    const [plain, maton, mine] = [await onField(state, 1, 'Esqueleto Guardián'), await onField(state, 1, 'Matón'), await onField(state, 0, 'Matón')];
     expect(compile(state, coloso, mats).ok).toBe(true);
     expect([plain, maton, mine].map((id) => statsOf(state, id).atk)).toEqual([1, 1, 3]);
   });

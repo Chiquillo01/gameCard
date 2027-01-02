@@ -6001,9 +6001,9 @@
     "name": "Licántropo Zombie",
     "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1792173828/licantropozombietcg.png",
     "attribute": "Oscuridad",
-    "type": "Licano",
-    "breed": "Licano",
-    "family": "Bestia",
+    "type": "Zombi",
+    "breed": "Zombi",
+    "family": "NoMuerto",
     "description": "Un ser aterrador camina entre las ruinas de un pueblo abandonado, iluminado solo por los relámpagos que cruzan el cielo tormentoso. Su piel y pelaje están podridos, dejando ver huesos y costillas al descubierto. Sus ojos verdes brillan con un hambre insaciable mientras la lluvia resbala por su cuerpo de no-muerto. Antaño una criatura feroz, ahora es solo una sombra de lo que fue, una pesadilla ambulante que persigue a los incautos que se aventuran en su territorio.",
     "rarity": "epic",
     "category": "monster",
@@ -8030,13 +8030,13 @@
     "subtype": "normal",
     "expansion": "SC",
     "effect": "Activación 1. Coste: envía al Cementerio 1 monstruo \"Bosque Oscuro\" de tu Mano o Campo:\n• Añade a tu Mano \"Hada del Bosque Oscuro\" de tu Mazo o Cementerio.",
-    "invocationText": "Activación - 3 Píxel",
+    "invocationText": "Activación - 2 Píxel",
     "state": 3,
     "number": 415,
     "activationCost": {
       "fn": "payPixels",
       "args": {
-        "amount": 3
+        "amount": 2
       }
     },
     "effectCodes": [
@@ -8069,7 +8069,7 @@
   },
   {
     "name": "Aprendiz del Constructor",
-    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798577516/Gemini_Generated_Image_6457297476a886d1.jpg",
     "attribute": "Tierra",
     "type": "Enano",
     "breed": "Enano",
@@ -8091,7 +8091,7 @@
   },
   {
     "name": "Autómata de Engranaje",
-    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798577517/Gemini_Generated_Image_267a54cb6111edd2.jpg",
     "attribute": "Metal",
     "type": "Maquina",
     "breed": "Maquina",
@@ -8114,7 +8114,7 @@
   },
   {
     "name": "Engranaje de Repuesto",
-    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798577521/Gemini_Generated_Image_08b087ab7d83e9cf.jpg",
     "attribute": "none",
     "type": "instant",
     "description": "-",
@@ -8139,7 +8139,7 @@
   },
   {
     "name": "Taller de Engranaje",
-    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798577519/Gemini_Generated_Image_2cca0ff2529d411d.jpg",
     "attribute": "none",
     "type": "field",
     "description": "-",
@@ -8165,7 +8165,7 @@
   },
   {
     "name": "Coloso de Engranaje",
-    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798577524/Gemini_Generated_Image_afac463b95daee67.jpg",
     "attribute": "Metal",
     "type": "Maquina",
     "breed": "Maquina",
@@ -8189,7 +8189,7 @@
   },
   {
     "name": "Corneta Goblin",
-    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798833685/Gemini_Generated_Image_0e9a955f269da975.jpg",
     "attribute": "none",
     "type": "normal",
     "description": "-",
@@ -8198,13 +8198,13 @@
     "subtype": "normal",
     "expansion": "SC",
     "effect": "Activación 1:\n• Invoca especial 1 monstruo Goblin de Nivel 2 o inferior de tu Mano, y si lo haces, roba 1 carta.",
-    "invocationText": "Activación - 2 Píxel",
+    "invocationText": "Activación - 3 Píxel",
     "state": 4,
     "number": 422,
     "activationCost": {
       "fn": "payPixels",
       "args": {
-        "amount": 2
+        "amount": 3
       }
     },
     "effectCodes": [
@@ -8214,7 +8214,7 @@
   },
   {
     "name": "Goblin Chamán",
-    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798833693/Gemini_Generated_Image_a2c7b22c81546da8.jpg",
     "attribute": "Fuego",
     "type": "Goblin",
     "breed": "Goblin",
@@ -8236,7 +8236,7 @@
   },
   {
     "name": "Motín Goblin",
-    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798833683/Gemini_Generated_Image_e54968838196c41c.jpg",
     "attribute": "none",
     "type": "instant",
     "description": "-",
@@ -8245,13 +8245,13 @@
     "subtype": "instant",
     "expansion": "SC",
     "effect": "Activación 1:\n• Los monstruos Goblin que controles ganan +2 Atk hasta el final del turno.\nActivación 2, exilia esta carta de tu Cementerio si controlas una Compilación Goblin:\n• Roba 1 carta.",
-    "invocationText": "Activación - 2 Píxel",
+    "invocationText": "Activación - 3 Píxel",
     "state": 3,
     "number": 424,
     "activationCost": {
       "fn": "payPixels",
       "args": {
-        "amount": 2
+        "amount": 3
       }
     },
     "effectCodes": [
@@ -8262,7 +8262,7 @@
   },
   {
     "name": "Ataúd Ancestral",
-    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798833687/Gemini_Generated_Image_031ac44a6303d81f.jpg",
     "attribute": "none",
     "type": "normal",
     "description": "-",
@@ -8287,7 +8287,7 @@
   },
   {
     "name": "Ileana, Novia de Drácula",
-    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798833690/Gemini_Generated_Image_956dd3cdbe5aa214.jpg",
     "attribute": "Oscuridad",
     "type": "Inmortal",
     "breed": "Inmortal",
@@ -8323,7 +8323,7 @@
   },
   {
     "name": "Sorina, Novia de Drácula",
-    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798833694/Gemini_Generated_Image_a874b314123e9d71.jpg",
     "attribute": "Oscuridad",
     "type": "Inmortal",
     "breed": "Inmortal",
@@ -8362,7 +8362,7 @@
   },
   {
     "name": "Ganzúa Maestra",
-    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798833695/Gemini_Generated_Image_aac89fa600403bfe.jpg",
     "attribute": "none",
     "type": "normal",
     "description": "-",
@@ -8387,7 +8387,7 @@
   },
   {
     "name": "Saqueadora de Bóvedas",
-    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798833692/Gemini_Generated_Image_14541a48ddcccc91.jpg",
     "attribute": "Oscuridad",
     "type": "Ladrón",
     "breed": "Ladrón",
@@ -8411,7 +8411,7 @@
   },
   {
     "name": "Golpe Maestro",
-    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798833689/Gemini_Generated_Image_658c31a611ed4acd.jpg",
     "attribute": "none",
     "type": "instant",
     "description": "-",
@@ -8420,13 +8420,13 @@
     "subtype": "instant",
     "expansion": "SC",
     "effect": "Activación 1, si no tienes cartas en tu Mazo-C:\n• Los monstruos Ladrón que controles pueden atacar directamente este turno.",
-    "invocationText": "Activación - 3 Píxel",
+    "invocationText": "Activación - 2 Píxel",
     "state": 2,
     "number": 430,
     "activationCost": {
       "fn": "payPixels",
       "args": {
-        "amount": 3
+        "amount": 2
       }
     },
     "effectCodes": [
@@ -8436,7 +8436,7 @@
   },
   {
     "name": "Hormiga Obrera",
-    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798833686/Gemini_Generated_Image_3ade2294106daf69.jpg",
     "attribute": "Tierra",
     "type": "Himenóptero",
     "breed": "Himenóptero",
@@ -8458,8 +8458,8 @@
   },
   {
     "name": "Mantis Segadora",
-    "image": "assets/CardImg/cardplaceholdertcg.png",
-    "attribute": "Natura",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798833684/Gemini_Generated_Image_f003783e63d82bc9.jpg",
+    "attribute": "Tierra",
     "type": "Mántido",
     "breed": "Mántido",
     "family": "Insecto",
@@ -8482,7 +8482,7 @@
   },
   {
     "name": "Metamorfosis",
-    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798833683/Gemini_Generated_Image_f24a90fb4a5839d3.jpg",
     "attribute": "none",
     "type": "normal",
     "description": "-",
@@ -8507,7 +8507,7 @@
   },
   {
     "name": "Hormiguero Primigenio",
-    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798833683/Gemini_Generated_Image_db6fdbe3d2f7e6c4.jpg",
     "attribute": "none",
     "type": "field",
     "description": "-",
@@ -8533,7 +8533,7 @@
   },
   {
     "name": "Orco Berserker",
-    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798833688/Gemini_Generated_Image_583eda121b108446.jpg",
     "attribute": "Tierra",
     "type": "Orco",
     "breed": "Orco",
@@ -8555,7 +8555,7 @@
   },
   {
     "name": "Orco Tamborilero",
-    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798833687/Gemini_Generated_Image_7e2bf90c8f4b7423.jpg",
     "attribute": "Tierra",
     "type": "Orco",
     "breed": "Orco",
@@ -8577,7 +8577,7 @@
   },
   {
     "name": "Sangre por Gloria",
-    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798833692/Gemini_Generated_Image_600708c9c261209d.jpg",
     "attribute": "none",
     "type": "normal",
     "description": "-",
@@ -8602,7 +8602,7 @@
   },
   {
     "name": "Todo o Nada",
-    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798833691/Gemini_Generated_Image_983adad9ca7cbe0c.jpg",
     "attribute": "none",
     "type": "instant",
     "description": "-",
@@ -8627,7 +8627,7 @@
   },
   {
     "name": "Semilla Explosiva",
-    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798891118/Gemini_Generated_Image_26f4c2f52824c995.jpg",
     "attribute": "Natura",
     "type": "Flor",
     "breed": "Flor",
@@ -8649,7 +8649,7 @@
   },
   {
     "name": "Brote Curioso",
-    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798891119/Gemini_Generated_Image_edd7c325ef1c797c.jpg",
     "attribute": "Natura",
     "type": "Flor",
     "breed": "Flor",
@@ -8671,7 +8671,7 @@
   },
   {
     "name": "Mandrágora Gritona",
-    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798891118/Gemini_Generated_Image_4d14560023ebe7ce.jpg",
     "attribute": "Natura",
     "type": "Mutación",
     "breed": "Mutación",
@@ -8693,7 +8693,7 @@
   },
   {
     "name": "Raíces Durmientes",
-    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798891118/Gemini_Generated_Image_82502a829640e3df.jpg",
     "attribute": "none",
     "type": "instant",
     "description": "-",
@@ -8718,13 +8718,13 @@
   },
   {
     "name": "Jardín Silencioso",
-    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798891118/Gemini_Generated_Image_8ca5c8605588363f.jpg",
     "attribute": "none",
-    "type": "continuous",
+    "type": "field",
     "description": "-",
     "rarity": "epic",
     "category": "support",
-    "subtype": "continuous",
+    "subtype": "field",
     "expansion": "SC",
     "effect": "Una vez por turno:\n• Invoca especial 1 Planta de Nivel 4 o inferior de tu Mano, boca abajo en Defensa.\nUna vez por turno, cuando una Planta que controles sea volteada boca arriba:\n• Genera 1 Píxel.",
     "invocationText": "Activación - 3 Píxel",
@@ -8744,7 +8744,7 @@
   },
   {
     "name": "Escudera del Sol",
-    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798891119/Gemini_Generated_Image_32df1a5b4aa2c5f8.jpg",
     "attribute": "Fuego",
     "type": "Fuego",
     "breed": "Fuego",
@@ -8766,7 +8766,7 @@
   },
   {
     "name": "Equipo Sunna - Reactor Solar",
-    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798891119/Gemini_Generated_Image_4f3beb277fecf6b9.jpg",
     "attribute": "none",
     "type": "continuous",
     "description": "-",
@@ -8791,7 +8791,7 @@
   },
   {
     "name": "Equipo Sunna - Recarga",
-    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798891118/Gemini_Generated_Image_575e9db4e21110c2.jpg",
     "attribute": "none",
     "type": "normal",
     "description": "-",
@@ -8815,8 +8815,8 @@
     "obtainable": false
   },
   {
-    "name": "Zombie Guardián",
-    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "name": "Esqueleto Guardián",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798891118/Gemini_Generated_Image_dc84a0346702835d.jpg",
     "attribute": "Oscuridad",
     "type": "Zombi",
     "breed": "Zombi",
@@ -8836,7 +8836,7 @@
   },
   {
     "name": "Nada Fuera de lo Normal",
-    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798891118/Gemini_Generated_Image_24a01266bd8ec154.jpg",
     "attribute": "none",
     "type": "counter",
     "description": "-",
@@ -8861,7 +8861,7 @@
   },
   {
     "name": "Velatorio Eterno",
-    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798891118/Gemini_Generated_Image_c8640f31fd7e559c.jpg",
     "attribute": "none",
     "type": "continuous",
     "description": "-",
@@ -8887,7 +8887,7 @@
   },
   {
     "name": "Coloso de Huesos",
-    "image": "assets/CardImg/cardplaceholdertcg.png",
+    "image": "https://res.cloudinary.com/dmngr7jkp/image/upload/v1798891118/Gemini_Generated_Image_002f053a4af2a670.jpg",
     "attribute": "Oscuridad",
     "type": "Zombi",
     "breed": "Zombi",
